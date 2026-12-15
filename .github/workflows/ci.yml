@@ -133,7 +133,7 @@ jobs:
         with:
           arch: x64
       - name: Run JVM and Android host tests
-        run: ./gradlew :kffi:jvmTest :kffi-objc:jvmTest :kffi-coretext:jvmTest :kffi-harfbuzz:jvmTest :kffi-fontconfig:jvmTest :kffi-directwrite:jvmTest :kffi:testAndroidHostTest
+        run: ./gradlew :kffi:jvmTest :kffi-objc:jvmTest :kffi-coretext:jvmTest :kffi-harfbuzz:jvmTest :kffi-fontconfig:jvmTest :kffi-directwrite:jvmTest :kffi-posix:jvmTest :kffi:testAndroidHostTest
       - name: Run HarfBuzz web tests
         run: ./gradlew :kffi-harfbuzz:jsNodeTest :kffi-harfbuzz:wasmJsNodeTest
       - name: Run Win32 integration tests
