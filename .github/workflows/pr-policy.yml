@@ -1,8 +1,7 @@
 name: PR policy
 
 on:
-  pull_request_target:
-    types: [opened, synchronize, reopened, edited]
+  pull_request:
     branches:
       - master
 
