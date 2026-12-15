@@ -62,7 +62,7 @@ val iosDigestTasks = listOf(
             )
         }
     }
-    targetName to (generator to generatedDirectory)
+    targetName to generator
 }
 
 // ---------------------------------------------------------------------------
@@ -402,12 +402,15 @@ kotlin {
             }
         }
 
-        // Wire the generated identity constants into each iOS slice.
+        // Wire the generated identity constants into each iOS slice. Passing the generator's task
+        // provider rather than its output directory makes Gradle record the dependency on every
+        // consumer of these sources: the iOS compilations and, because the archive publication
+        // format bundles each platform source set into the root sources jar, that jar as well.
         val iosArm64Main by getting {
-            kotlin.srcDir(iosDigestTasks.getValue("iosArm64").second)
+            kotlin.srcDir(iosDigestTasks.getValue("iosArm64"))
         }
         val iosSimulatorArm64Main by getting {
-            kotlin.srcDir(iosDigestTasks.getValue("iosSimulatorArm64").second)
+            kotlin.srcDir(iosDigestTasks.getValue("iosSimulatorArm64"))
         }
         val iosSimulatorArm64Test by getting {
             kotlin.srcDir(iosFontFixtureDirectory)
@@ -418,18 +421,9 @@ kotlin {
     }
 }
 
-// Make each iOS compilation depend on the digest generator for its slice, so the reported
-// identity is always produced from the archive that compilation links.
-tasks.named("compileKotlinIosArm64") { dependsOn(iosDigestTasks.getValue("iosArm64").first) }
-tasks.named("compileKotlinIosSimulatorArm64") { dependsOn(iosDigestTasks.getValue("iosSimulatorArm64").first) }
+// The font fixture is wired through its output directory, so its single consumer keeps a
+// hand-declared dependency.
 tasks.named("compileTestKotlinIosSimulatorArm64") { dependsOn(generateHarfBuzzIosFontFixture) }
-
-// The generated identity constants live in the iOS main source set, so the per-slice sources
-// jars (built by the publication) consume the generator's output and must depend on it too.
-tasks.matching { it.name == "iosArm64SourcesJar" }
-    .configureEach { dependsOn(iosDigestTasks.getValue("iosArm64").first) }
-tasks.matching { it.name == "iosSimulatorArm64SourcesJar" }
-    .configureEach { dependsOn(iosDigestTasks.getValue("iosSimulatorArm64").first) }
 
 tasks.withType<Test>().configureEach {
     useJUnitPlatform()

@@ -46,6 +46,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   both threw on every call — and a first configure always carries an empty array, which left windows
   permanently unmapped. `wl_keyboard.enter` also returned the header words instead of the pressed
   keycodes.
+- `kffi-harfbuzz` wires its iOS digest generators into the iOS source sets through the generating
+  task rather than its output directory, so Gradle records the dependency for every consumer of
+  those sources. The archive publication format bundles each platform source set into the root
+  sources jar, which made `sourcesJar` read `build/generated/harfbuzzIosDigest*` without a declared
+  dependency, and `publishToMavenCentral` failed on `Property has implicit dependency`: no snapshot
+  has been published since the format changed.
 
 ### Removed
 
