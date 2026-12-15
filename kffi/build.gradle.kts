@@ -207,7 +207,6 @@ kotlin {
         tvosArm64(),
         tvosSimulatorArm64(),
         macosArm64Target,
-        macosX64(),
         linuxArm64(),
         linuxX64(),
         mingwX64(),

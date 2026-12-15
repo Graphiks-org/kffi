@@ -102,15 +102,10 @@ Before submitting a PR, make sure:
   :kffi:compileKotlinIosX64 \
   :kffi:compileKotlinIosArm64 \
   :kffi:compileKotlinIosSimulatorArm64 \
-  :kffi:compileKotlinMacosArm64 \
-  :kffi:compileKotlinMacosX64
+  :kffi:compileKotlinMacosArm64
 
 # macOS Native tests
-if [[ "$(uname -m)" == "arm64" ]]; then
-  ./gradlew :kffi:macosArm64Test
-else
-  ./gradlew :kffi:macosX64Test
-fi
+./gradlew :kffi:macosArm64Test
 
 # Linux Native callback token codec compilation and tests
 ./gradlew :kffi:compileKotlinLinuxX64 :kffi:compileKotlinLinuxArm64

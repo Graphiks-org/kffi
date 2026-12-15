@@ -26,6 +26,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   SDK, so `scripts/gen-kffi-objc.sh --check` is green again on that toolchain.
 - `GCHapticsLocality` was removed by the regeneration: macOS 27 no longer declares
   it.
+- Kotlin is upgraded to 2.5.0, and KSP from 2.3.11 to 2.3.15: KSP 2.3.11 fails on 2.5.0 with `NoSuchMethodError: KotlinNativeCompile.getKonanHome()`, a property the new Kotlin Gradle plugin no longer exposes.
+- Multiplatform publications adopt the Kotlin 2.5.0 publication format (`KotlinPublicationFormat.KOTLIN_ARCHIVE`, experimental), enabled once in the `kmp-publish` convention. The klibs of every Native target now travel in a single `.kar.xz` archive attached to the module's root publication instead of one artifact per target: `:kffi` publishes `kffi-<version>.kar.xz`, which carries all eleven Native targets, next to the unchanged `kffi-jvm` and `kffi-android` modules. There are no `kffi-<target>` coordinates anymore, so the README and the quickstart now describe one root coordinate for KMP consumers.
 - Maven Central publication uses `com.vanniktech.maven.publish` 0.37.0, which stops uploading the checksums of `.asc` signature files and the `sha256`/`sha512` checksums that neither Gradle nor Maven Central reads. Only `md5` and `sha1` are published, cutting the number of files uploaded per release.
 - `kffi-benchmark-spi` is no longer published. It is internal benchmark tooling consumed as a Gradle project by `kffi-benchmark-jvm`, `kffi-benchmark-native`, and `kffi-benchmark-android`, none of which publish either.
 
@@ -37,6 +39,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   both threw on every call — and a first configure always carries an empty array, which left windows
   permanently unmapped. `wl_keyboard.enter` also returned the header words instead of the pressed
   keycodes.
+
+### Removed
+
+- The `macosX64` Native target is gone from `kffi`, `kffi-benchmark-spi`, `kffi-benchmark-native`, and CI: Kotlin 2.5.0 rejects its compilation with `Compilation for this target is no longer supported`, and the target is scheduled for removal upstream. Intel macOS hosts keep the JVM backend.
 
 ## [0.1.0] - 2026-11-14
 

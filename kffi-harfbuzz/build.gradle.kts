@@ -132,7 +132,8 @@ val generateHarfBuzzIosFontFixture = tasks.register("generateHarfBuzzIosFontFixt
 // carries it under `default/targets/<target>/included/`), whose "Old MIT"
 // licence requires the copyright notice to accompany binary distributions. The
 // notice and the licence text live in the (unpublished) native module and are
-// attached as classified artifacts to the root and both iOS publications.
+// attached as classified artifacts to the root publication, which is the single
+// place the iOS klibs are published from: they travel inside the Kotlin archive.
 //
 // Classified artifacts are *not* fetched by Gradle on normal resolution, so a
 // consumer would receive the binary klib without the notice. The POM therefore
@@ -163,7 +164,7 @@ publishing {
                 }
             }
         }
-        if (name == "kotlinMultiplatform" || name.startsWith("ios")) {
+        if (name == "kotlinMultiplatform") {
             artifact(harfBuzzNoticeFile) {
                 classifier = "NOTICE"
                 extension = "md"

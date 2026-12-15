@@ -1,4 +1,4 @@
-@file:OptIn(kotlinx.cinterop.ExperimentalForeignApi::class, kotlin.experimental.ExperimentalNativeApi::class)
+@file:OptIn(kotlinx.cinterop.ExperimentalForeignApi::class)
 
 package org.graphiks.kffi.benchmark.native
 
@@ -6,12 +6,9 @@ import benchFixture.bench_empty
 import org.graphiks.kffi.benchmark.BenchmarkReport
 import org.graphiks.kffi.benchmark.BenchmarkResult
 import org.graphiks.kffi.benchmark.BenchmarkScenario
-import kotlin.native.CpuArchitecture
-import kotlin.native.Platform
 import kotlin.time.measureTime
 
-private val backendLabel: String =
-    if (Platform.cpuArchitecture == CpuArchitecture.ARM64) "native-macosArm64" else "native-macosX64"
+private val backendLabel: String = "native-macosArm64"
 
 private fun measureDowncallEmpty(): Double {
     repeat(1000) { bench_empty() } // warmup
