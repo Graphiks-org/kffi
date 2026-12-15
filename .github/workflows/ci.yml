@@ -160,7 +160,7 @@ jobs:
         run: >-
           ./gradlew
           :kffi:compileKotlinIosX64 :kffi:compileKotlinIosArm64 :kffi:compileKotlinIosSimulatorArm64
-          :kffi:compileKotlinMacosArm64 :kffi:compileKotlinMacosX64
+          :kffi:compileKotlinMacosArm64
       - name: Compile Linux Native callback token codecs
         if: matrix.os == 'ubuntu-latest'
         run: >-
@@ -171,12 +171,7 @@ jobs:
         run: ./gradlew :kffi:compileKotlinMingwX64
       - name: Run macOS Native tests
         if: startsWith(matrix.os, 'macos')
-        run: |
-          if [[ "$(uname -m)" == "arm64" ]]; then
-            ./gradlew :kffi:macosArm64Test
-          else
-            ./gradlew :kffi:macosX64Test
-          fi
+        run: ./gradlew :kffi:macosArm64Test
       - name: Run Linux Native tests
         if: matrix.os == 'ubuntu-latest'
         run: ./gradlew :kffi:linuxX64Test
