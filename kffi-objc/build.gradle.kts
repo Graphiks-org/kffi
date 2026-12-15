@@ -68,3 +68,23 @@ tasks.register<Test>("objcIntegrationTest") {
         objcIntegrationEnabled.get()
     }
 }
+
+// AppKit refuses UI work off the process main thread, and a Gradle Test worker cannot offer it.
+// A forked JavaExec runs the probe's main() on the primordial thread, so the windowing path is
+// exercised the way a consumer application exercises it.
+tasks.register<JavaExec>("appkitWindowProbe") {
+    group = "verification"
+    description = "Opens a real NSWindow with a CAMetalLayer and checks it against the Window Server."
+
+    dependsOn(tasks.named("jvmTestClasses"))
+    classpath = files(jvmTestTask.get().classpath, jvmTestTask.get().testClassesDirs)
+    mainClass.set("org.graphiks.kffi.objc.AppKitWindowProbeKt")
+    jvmArgs("--enable-native-access=ALL-UNNAMED")
+    // AppKit gates NSWindow instantiation on pthread_main_np(), which the JDK launcher does not
+    // satisfy by default: it runs main() on a thread of its own. This flag widens main() onto the
+    // process first thread, the same remedy LWJGL and Skiko consumers document.
+    jvmArgs("-XstartOnFirstThread")
+    onlyIf("the probe is macOS-only") {
+        System.getProperty("os.name").startsWith("Mac OS")
+    }
+}
