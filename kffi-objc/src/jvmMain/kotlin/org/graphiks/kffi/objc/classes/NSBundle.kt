@@ -644,19 +644,19 @@ open class NSBundle(override val ptr: MemorySegment) : NSObject(ptr) {
 
 // ── Category: NSBundleResourceRequestAdditions on NSBundle ─────────────────────────────────────────
 
-@PlatformAvailability(platform = "ios", introducedMajor = 9, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "ios", introducedMajor = 9, introducedMinor = 0, introducedSubminor = -1, deprecated = true, deprecatedMajor = 27, deprecatedMinor = 0, deprecatedSubminor = -1, message = "Use Background Assets instead.")
 @PlatformAvailability(platform = "macos", unavailable = true)
-@PlatformAvailability(platform = "tvos", introducedMajor = 9, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "watchos", introducedMajor = 2, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "tvos", introducedMajor = 9, introducedMinor = 0, introducedSubminor = -1, deprecated = true, deprecatedMajor = 27, deprecatedMinor = 0, deprecatedSubminor = -1, message = "Use Background Assets instead.")
+@PlatformAvailability(platform = "watchos", introducedMajor = 2, introducedMinor = 0, introducedSubminor = -1, deprecated = true, deprecatedMajor = 27, deprecatedMinor = 0, deprecatedSubminor = -1, message = "Use Background Assets instead.")
 fun NSBundle.setPreservationPriority_forTags(priority: Double, tags: MemorySegment): Unit {
     val sel = ObjCRuntime.sel("setPreservationPriority:forTags:")
     ObjCRuntime.msgSend(null, this.ptr, sel, priority, tags)
 }
 
-@PlatformAvailability(platform = "ios", introducedMajor = 9, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "ios", introducedMajor = 9, introducedMinor = 0, introducedSubminor = -1, deprecated = true, deprecatedMajor = 27, deprecatedMinor = 0, deprecatedSubminor = -1, message = "Use Background Assets instead.")
 @PlatformAvailability(platform = "macos", unavailable = true)
-@PlatformAvailability(platform = "tvos", introducedMajor = 9, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "watchos", introducedMajor = 2, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "tvos", introducedMajor = 9, introducedMinor = 0, introducedSubminor = -1, deprecated = true, deprecatedMajor = 27, deprecatedMinor = 0, deprecatedSubminor = -1, message = "Use Background Assets instead.")
+@PlatformAvailability(platform = "watchos", introducedMajor = 2, introducedMinor = 0, introducedSubminor = -1, deprecated = true, deprecatedMajor = 27, deprecatedMinor = 0, deprecatedSubminor = -1, message = "Use Background Assets instead.")
 fun NSBundle.preservationPriorityForTag(tag: MemorySegment): Double {
     val sel = ObjCRuntime.sel("preservationPriorityForTag:")
     return ObjCRuntime.msgSend(ValueLayout.JAVA_DOUBLE, this.ptr, sel, tag) as Double

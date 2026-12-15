@@ -7,6 +7,230 @@ import java.lang.foreign.*
 import java.lang.foreign.MemoryLayout.PathElement.*
 
 /**
+ * {@snippet lang=c : NSApplicationDidUnhideNotification typedef NSNotificationName = typedef NSString = (Void)*
+ */
+private val NSApplicationDidUnhideNotification_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
+private val NSApplicationDidUnhideNotification_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSApplicationDidUnhideNotification").orElseThrow().reinterpret(NSApplicationDidUnhideNotification_LAYOUT.byteSize()) }
+private val NSApplicationDidUnhideNotification_VH: VarHandle by lazy { NSApplicationDidUnhideNotification_LAYOUT.varHandle() }
+
+@PlatformAvailability(platform = "ios", unavailable = true)
+var NSApplicationDidUnhideNotification: MemorySegment
+    get() = NSApplicationDidUnhideNotification_VH.get(NSApplicationDidUnhideNotification_SEGMENT, 0L) as MemorySegment
+    set(value) = NSApplicationDidUnhideNotification_VH.set(NSApplicationDidUnhideNotification_SEGMENT, 0L, value)
+
+/**
+ * {@snippet lang=c : NSApplicationDidUpdateNotification typedef NSNotificationName = typedef NSString = (Void)*
+ */
+private val NSApplicationDidUpdateNotification_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
+private val NSApplicationDidUpdateNotification_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSApplicationDidUpdateNotification").orElseThrow().reinterpret(NSApplicationDidUpdateNotification_LAYOUT.byteSize()) }
+private val NSApplicationDidUpdateNotification_VH: VarHandle by lazy { NSApplicationDidUpdateNotification_LAYOUT.varHandle() }
+
+@PlatformAvailability(platform = "ios", unavailable = true)
+var NSApplicationDidUpdateNotification: MemorySegment
+    get() = NSApplicationDidUpdateNotification_VH.get(NSApplicationDidUpdateNotification_SEGMENT, 0L) as MemorySegment
+    set(value) = NSApplicationDidUpdateNotification_VH.set(NSApplicationDidUpdateNotification_SEGMENT, 0L, value)
+
+/**
+ * {@snippet lang=c : NSApplicationWillBecomeActiveNotification typedef NSNotificationName = typedef NSString = (Void)*
+ */
+private val NSApplicationWillBecomeActiveNotification_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
+private val NSApplicationWillBecomeActiveNotification_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSApplicationWillBecomeActiveNotification").orElseThrow().reinterpret(NSApplicationWillBecomeActiveNotification_LAYOUT.byteSize()) }
+private val NSApplicationWillBecomeActiveNotification_VH: VarHandle by lazy { NSApplicationWillBecomeActiveNotification_LAYOUT.varHandle() }
+
+@PlatformAvailability(platform = "ios", unavailable = true)
+var NSApplicationWillBecomeActiveNotification: MemorySegment
+    get() = NSApplicationWillBecomeActiveNotification_VH.get(NSApplicationWillBecomeActiveNotification_SEGMENT, 0L) as MemorySegment
+    set(value) = NSApplicationWillBecomeActiveNotification_VH.set(NSApplicationWillBecomeActiveNotification_SEGMENT, 0L, value)
+
+/**
+ * {@snippet lang=c : NSApplicationWillHideNotification typedef NSNotificationName = typedef NSString = (Void)*
+ */
+private val NSApplicationWillHideNotification_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
+private val NSApplicationWillHideNotification_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSApplicationWillHideNotification").orElseThrow().reinterpret(NSApplicationWillHideNotification_LAYOUT.byteSize()) }
+private val NSApplicationWillHideNotification_VH: VarHandle by lazy { NSApplicationWillHideNotification_LAYOUT.varHandle() }
+
+@PlatformAvailability(platform = "ios", unavailable = true)
+var NSApplicationWillHideNotification: MemorySegment
+    get() = NSApplicationWillHideNotification_VH.get(NSApplicationWillHideNotification_SEGMENT, 0L) as MemorySegment
+    set(value) = NSApplicationWillHideNotification_VH.set(NSApplicationWillHideNotification_SEGMENT, 0L, value)
+
+/**
+ * {@snippet lang=c : NSApplicationWillFinishLaunchingNotification typedef NSNotificationName = typedef NSString = (Void)*
+ */
+private val NSApplicationWillFinishLaunchingNotification_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
+private val NSApplicationWillFinishLaunchingNotification_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSApplicationWillFinishLaunchingNotification").orElseThrow().reinterpret(NSApplicationWillFinishLaunchingNotification_LAYOUT.byteSize()) }
+private val NSApplicationWillFinishLaunchingNotification_VH: VarHandle by lazy { NSApplicationWillFinishLaunchingNotification_LAYOUT.varHandle() }
+
+@PlatformAvailability(platform = "ios", unavailable = true)
+var NSApplicationWillFinishLaunchingNotification: MemorySegment
+    get() = NSApplicationWillFinishLaunchingNotification_VH.get(NSApplicationWillFinishLaunchingNotification_SEGMENT, 0L) as MemorySegment
+    set(value) = NSApplicationWillFinishLaunchingNotification_VH.set(NSApplicationWillFinishLaunchingNotification_SEGMENT, 0L, value)
+
+/**
+ * {@snippet lang=c : NSApplicationWillResignActiveNotification typedef NSNotificationName = typedef NSString = (Void)*
+ */
+private val NSApplicationWillResignActiveNotification_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
+private val NSApplicationWillResignActiveNotification_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSApplicationWillResignActiveNotification").orElseThrow().reinterpret(NSApplicationWillResignActiveNotification_LAYOUT.byteSize()) }
+private val NSApplicationWillResignActiveNotification_VH: VarHandle by lazy { NSApplicationWillResignActiveNotification_LAYOUT.varHandle() }
+
+@PlatformAvailability(platform = "ios", unavailable = true)
+var NSApplicationWillResignActiveNotification: MemorySegment
+    get() = NSApplicationWillResignActiveNotification_VH.get(NSApplicationWillResignActiveNotification_SEGMENT, 0L) as MemorySegment
+    set(value) = NSApplicationWillResignActiveNotification_VH.set(NSApplicationWillResignActiveNotification_SEGMENT, 0L, value)
+
+/**
+ * {@snippet lang=c : NSApplicationWillUnhideNotification typedef NSNotificationName = typedef NSString = (Void)*
+ */
+private val NSApplicationWillUnhideNotification_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
+private val NSApplicationWillUnhideNotification_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSApplicationWillUnhideNotification").orElseThrow().reinterpret(NSApplicationWillUnhideNotification_LAYOUT.byteSize()) }
+private val NSApplicationWillUnhideNotification_VH: VarHandle by lazy { NSApplicationWillUnhideNotification_LAYOUT.varHandle() }
+
+@PlatformAvailability(platform = "ios", unavailable = true)
+var NSApplicationWillUnhideNotification: MemorySegment
+    get() = NSApplicationWillUnhideNotification_VH.get(NSApplicationWillUnhideNotification_SEGMENT, 0L) as MemorySegment
+    set(value) = NSApplicationWillUnhideNotification_VH.set(NSApplicationWillUnhideNotification_SEGMENT, 0L, value)
+
+/**
+ * {@snippet lang=c : NSApplicationWillUpdateNotification typedef NSNotificationName = typedef NSString = (Void)*
+ */
+private val NSApplicationWillUpdateNotification_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
+private val NSApplicationWillUpdateNotification_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSApplicationWillUpdateNotification").orElseThrow().reinterpret(NSApplicationWillUpdateNotification_LAYOUT.byteSize()) }
+private val NSApplicationWillUpdateNotification_VH: VarHandle by lazy { NSApplicationWillUpdateNotification_LAYOUT.varHandle() }
+
+@PlatformAvailability(platform = "ios", unavailable = true)
+var NSApplicationWillUpdateNotification: MemorySegment
+    get() = NSApplicationWillUpdateNotification_VH.get(NSApplicationWillUpdateNotification_SEGMENT, 0L) as MemorySegment
+    set(value) = NSApplicationWillUpdateNotification_VH.set(NSApplicationWillUpdateNotification_SEGMENT, 0L, value)
+
+/**
+ * {@snippet lang=c : NSApplicationWillTerminateNotification typedef NSNotificationName = typedef NSString = (Void)*
+ */
+private val NSApplicationWillTerminateNotification_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
+private val NSApplicationWillTerminateNotification_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSApplicationWillTerminateNotification").orElseThrow().reinterpret(NSApplicationWillTerminateNotification_LAYOUT.byteSize()) }
+private val NSApplicationWillTerminateNotification_VH: VarHandle by lazy { NSApplicationWillTerminateNotification_LAYOUT.varHandle() }
+
+@PlatformAvailability(platform = "ios", unavailable = true)
+var NSApplicationWillTerminateNotification: MemorySegment
+    get() = NSApplicationWillTerminateNotification_VH.get(NSApplicationWillTerminateNotification_SEGMENT, 0L) as MemorySegment
+    set(value) = NSApplicationWillTerminateNotification_VH.set(NSApplicationWillTerminateNotification_SEGMENT, 0L, value)
+
+/**
+ * {@snippet lang=c : NSApplicationDidChangeScreenParametersNotification typedef NSNotificationName = typedef NSString = (Void)*
+ */
+private val NSApplicationDidChangeScreenParametersNotification_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
+private val NSApplicationDidChangeScreenParametersNotification_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSApplicationDidChangeScreenParametersNotification").orElseThrow().reinterpret(NSApplicationDidChangeScreenParametersNotification_LAYOUT.byteSize()) }
+private val NSApplicationDidChangeScreenParametersNotification_VH: VarHandle by lazy { NSApplicationDidChangeScreenParametersNotification_LAYOUT.varHandle() }
+
+@PlatformAvailability(platform = "ios", unavailable = true)
+var NSApplicationDidChangeScreenParametersNotification: MemorySegment
+    get() = NSApplicationDidChangeScreenParametersNotification_VH.get(NSApplicationDidChangeScreenParametersNotification_SEGMENT, 0L) as MemorySegment
+    set(value) = NSApplicationDidChangeScreenParametersNotification_VH.set(NSApplicationDidChangeScreenParametersNotification_SEGMENT, 0L, value)
+
+/**
+ * {@snippet lang=c : NSApplicationProtectedDataWillBecomeUnavailableNotification typedef NSNotificationName = typedef NSString = (Void)*
+ */
+private val NSApplicationProtectedDataWillBecomeUnavailableNotification_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
+private val NSApplicationProtectedDataWillBecomeUnavailableNotification_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSApplicationProtectedDataWillBecomeUnavailableNotification").orElseThrow().reinterpret(NSApplicationProtectedDataWillBecomeUnavailableNotification_LAYOUT.byteSize()) }
+private val NSApplicationProtectedDataWillBecomeUnavailableNotification_VH: VarHandle by lazy { NSApplicationProtectedDataWillBecomeUnavailableNotification_LAYOUT.varHandle() }
+
+@PlatformAvailability(platform = "ios", unavailable = true)
+@PlatformAvailability(platform = "macos", introducedMajor = 12, introducedMinor = 0, introducedSubminor = -1)
+var NSApplicationProtectedDataWillBecomeUnavailableNotification: MemorySegment
+    get() = NSApplicationProtectedDataWillBecomeUnavailableNotification_VH.get(NSApplicationProtectedDataWillBecomeUnavailableNotification_SEGMENT, 0L) as MemorySegment
+    set(value) = NSApplicationProtectedDataWillBecomeUnavailableNotification_VH.set(NSApplicationProtectedDataWillBecomeUnavailableNotification_SEGMENT, 0L, value)
+
+/**
+ * {@snippet lang=c : NSApplicationProtectedDataDidBecomeAvailableNotification typedef NSNotificationName = typedef NSString = (Void)*
+ */
+private val NSApplicationProtectedDataDidBecomeAvailableNotification_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
+private val NSApplicationProtectedDataDidBecomeAvailableNotification_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSApplicationProtectedDataDidBecomeAvailableNotification").orElseThrow().reinterpret(NSApplicationProtectedDataDidBecomeAvailableNotification_LAYOUT.byteSize()) }
+private val NSApplicationProtectedDataDidBecomeAvailableNotification_VH: VarHandle by lazy { NSApplicationProtectedDataDidBecomeAvailableNotification_LAYOUT.varHandle() }
+
+@PlatformAvailability(platform = "ios", unavailable = true)
+@PlatformAvailability(platform = "macos", introducedMajor = 12, introducedMinor = 0, introducedSubminor = -1)
+var NSApplicationProtectedDataDidBecomeAvailableNotification: MemorySegment
+    get() = NSApplicationProtectedDataDidBecomeAvailableNotification_VH.get(NSApplicationProtectedDataDidBecomeAvailableNotification_SEGMENT, 0L) as MemorySegment
+    set(value) = NSApplicationProtectedDataDidBecomeAvailableNotification_VH.set(NSApplicationProtectedDataDidBecomeAvailableNotification_SEGMENT, 0L, value)
+
+/**
+ * {@snippet lang=c : NSApplicationShouldBeginSuppressingHighDynamicRangeContentNotification typedef NSNotificationName = typedef NSString = (Void)*
+ */
+private val NSApplicationShouldBeginSuppressingHighDynamicRangeContentNotification_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
+private val NSApplicationShouldBeginSuppressingHighDynamicRangeContentNotification_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSApplicationShouldBeginSuppressingHighDynamicRangeContentNotification").orElseThrow().reinterpret(NSApplicationShouldBeginSuppressingHighDynamicRangeContentNotification_LAYOUT.byteSize()) }
+private val NSApplicationShouldBeginSuppressingHighDynamicRangeContentNotification_VH: VarHandle by lazy { NSApplicationShouldBeginSuppressingHighDynamicRangeContentNotification_LAYOUT.varHandle() }
+
+@PlatformAvailability(platform = "ios", unavailable = true)
+@PlatformAvailability(platform = "macos", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
+var NSApplicationShouldBeginSuppressingHighDynamicRangeContentNotification: MemorySegment
+    get() = NSApplicationShouldBeginSuppressingHighDynamicRangeContentNotification_VH.get(NSApplicationShouldBeginSuppressingHighDynamicRangeContentNotification_SEGMENT, 0L) as MemorySegment
+    set(value) = NSApplicationShouldBeginSuppressingHighDynamicRangeContentNotification_VH.set(NSApplicationShouldBeginSuppressingHighDynamicRangeContentNotification_SEGMENT, 0L, value)
+
+/**
+ * {@snippet lang=c : NSApplicationShouldEndSuppressingHighDynamicRangeContentNotification typedef NSNotificationName = typedef NSString = (Void)*
+ */
+private val NSApplicationShouldEndSuppressingHighDynamicRangeContentNotification_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
+private val NSApplicationShouldEndSuppressingHighDynamicRangeContentNotification_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSApplicationShouldEndSuppressingHighDynamicRangeContentNotification").orElseThrow().reinterpret(NSApplicationShouldEndSuppressingHighDynamicRangeContentNotification_LAYOUT.byteSize()) }
+private val NSApplicationShouldEndSuppressingHighDynamicRangeContentNotification_VH: VarHandle by lazy { NSApplicationShouldEndSuppressingHighDynamicRangeContentNotification_LAYOUT.varHandle() }
+
+@PlatformAvailability(platform = "ios", unavailable = true)
+@PlatformAvailability(platform = "macos", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
+var NSApplicationShouldEndSuppressingHighDynamicRangeContentNotification: MemorySegment
+    get() = NSApplicationShouldEndSuppressingHighDynamicRangeContentNotification_VH.get(NSApplicationShouldEndSuppressingHighDynamicRangeContentNotification_SEGMENT, 0L) as MemorySegment
+    set(value) = NSApplicationShouldEndSuppressingHighDynamicRangeContentNotification_VH.set(NSApplicationShouldEndSuppressingHighDynamicRangeContentNotification_SEGMENT, 0L, value)
+
+/**
+ * {@snippet lang=c : NSApplicationLaunchIsDefaultLaunchKey (Void)*
+ */
+private val NSApplicationLaunchIsDefaultLaunchKey_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
+private val NSApplicationLaunchIsDefaultLaunchKey_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSApplicationLaunchIsDefaultLaunchKey").orElseThrow().reinterpret(NSApplicationLaunchIsDefaultLaunchKey_LAYOUT.byteSize()) }
+private val NSApplicationLaunchIsDefaultLaunchKey_VH: VarHandle by lazy { NSApplicationLaunchIsDefaultLaunchKey_LAYOUT.varHandle() }
+
+@PlatformAvailability(platform = "ios", unavailable = true)
+@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 7, introducedSubminor = -1)
+var NSApplicationLaunchIsDefaultLaunchKey: MemorySegment
+    get() = NSApplicationLaunchIsDefaultLaunchKey_VH.get(NSApplicationLaunchIsDefaultLaunchKey_SEGMENT, 0L) as MemorySegment
+    set(value) = NSApplicationLaunchIsDefaultLaunchKey_VH.set(NSApplicationLaunchIsDefaultLaunchKey_SEGMENT, 0L, value)
+
+/**
+ * {@snippet lang=c : NSApplicationLaunchUserNotificationKey (Void)*
+ */
+private val NSApplicationLaunchUserNotificationKey_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
+private val NSApplicationLaunchUserNotificationKey_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSApplicationLaunchUserNotificationKey").orElseThrow().reinterpret(NSApplicationLaunchUserNotificationKey_LAYOUT.byteSize()) }
+private val NSApplicationLaunchUserNotificationKey_VH: VarHandle by lazy { NSApplicationLaunchUserNotificationKey_LAYOUT.varHandle() }
+
+@PlatformAvailability(platform = "ios", unavailable = true)
+@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 8, introducedSubminor = -1)
+var NSApplicationLaunchUserNotificationKey: MemorySegment
+    get() = NSApplicationLaunchUserNotificationKey_VH.get(NSApplicationLaunchUserNotificationKey_SEGMENT, 0L) as MemorySegment
+    set(value) = NSApplicationLaunchUserNotificationKey_VH.set(NSApplicationLaunchUserNotificationKey_SEGMENT, 0L, value)
+
+/**
+ * {@snippet lang=c : NSApplicationLaunchRemoteNotificationKey (Void)*
+ */
+private val NSApplicationLaunchRemoteNotificationKey_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
+private val NSApplicationLaunchRemoteNotificationKey_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSApplicationLaunchRemoteNotificationKey").orElseThrow().reinterpret(NSApplicationLaunchRemoteNotificationKey_LAYOUT.byteSize()) }
+private val NSApplicationLaunchRemoteNotificationKey_VH: VarHandle by lazy { NSApplicationLaunchRemoteNotificationKey_LAYOUT.varHandle() }
+
+@PlatformAvailability(platform = "ios", unavailable = true)
+@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 7, introducedSubminor = -1, deprecated = true, deprecatedMajor = 10, deprecatedMinor = 8, deprecatedSubminor = -1)
+var NSApplicationLaunchRemoteNotificationKey: MemorySegment
+    get() = NSApplicationLaunchRemoteNotificationKey_VH.get(NSApplicationLaunchRemoteNotificationKey_SEGMENT, 0L) as MemorySegment
+    set(value) = NSApplicationLaunchRemoteNotificationKey_VH.set(NSApplicationLaunchRemoteNotificationKey_SEGMENT, 0L, value)
+
+/**
+ * {@snippet lang=c : NSApplicationDidChangeOcclusionStateNotification typedef const NSNotificationName = (Void)*
+ */
+private val NSApplicationDidChangeOcclusionStateNotification_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
+private val NSApplicationDidChangeOcclusionStateNotification_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSApplicationDidChangeOcclusionStateNotification").orElseThrow().reinterpret(NSApplicationDidChangeOcclusionStateNotification_LAYOUT.byteSize()) }
+private val NSApplicationDidChangeOcclusionStateNotification_VH: VarHandle by lazy { NSApplicationDidChangeOcclusionStateNotification_LAYOUT.varHandle() }
+
+@PlatformAvailability(platform = "ios", unavailable = true)
+@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 9, introducedSubminor = -1)
+var NSApplicationDidChangeOcclusionStateNotification: MemorySegment
+    get() = NSApplicationDidChangeOcclusionStateNotification_VH.get(NSApplicationDidChangeOcclusionStateNotification_SEGMENT, 0L) as MemorySegment
+    set(value) = NSApplicationDidChangeOcclusionStateNotification_VH.set(NSApplicationDidChangeOcclusionStateNotification_SEGMENT, 0L, value)
+
+/**
  * {@snippet lang=c : NSColorListDidChangeNotification typedef NSNotificationName = typedef NSString = (Void)*
  */
 private val NSColorListDidChangeNotification_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
@@ -2789,6 +3013,54 @@ var kCIImageTextureFormat: MemorySegment
     set(value) = kCIImageTextureFormat_VH.set(kCIImageTextureFormat_SEGMENT, 0L, value)
 
 /**
+ * {@snippet lang=c : kCIImageSubsampleFactor typedef const CIImageOption = (Void)*
+ */
+private val kCIImageSubsampleFactor_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
+private val kCIImageSubsampleFactor_SEGMENT: MemorySegment by lazy { LOOKUP.find("kCIImageSubsampleFactor").orElseThrow().reinterpret(kCIImageSubsampleFactor_LAYOUT.byteSize()) }
+private val kCIImageSubsampleFactor_VH: VarHandle by lazy { kCIImageSubsampleFactor_LAYOUT.varHandle() }
+
+@PlatformAvailability(platform = "ios", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "tvos", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "watchos", unavailable = true)
+@PlatformAvailability(platform = "xros", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+var kCIImageSubsampleFactor: MemorySegment
+    get() = kCIImageSubsampleFactor_VH.get(kCIImageSubsampleFactor_SEGMENT, 0L) as MemorySegment
+    set(value) = kCIImageSubsampleFactor_VH.set(kCIImageSubsampleFactor_SEGMENT, 0L, value)
+
+/**
+ * {@snippet lang=c : kCIImageTypeIdentifierHint typedef const CIImageOption = (Void)*
+ */
+private val kCIImageTypeIdentifierHint_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
+private val kCIImageTypeIdentifierHint_SEGMENT: MemorySegment by lazy { LOOKUP.find("kCIImageTypeIdentifierHint").orElseThrow().reinterpret(kCIImageTypeIdentifierHint_LAYOUT.byteSize()) }
+private val kCIImageTypeIdentifierHint_VH: VarHandle by lazy { kCIImageTypeIdentifierHint_LAYOUT.varHandle() }
+
+@PlatformAvailability(platform = "ios", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "tvos", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "watchos", unavailable = true)
+@PlatformAvailability(platform = "xros", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+var kCIImageTypeIdentifierHint: MemorySegment
+    get() = kCIImageTypeIdentifierHint_VH.get(kCIImageTypeIdentifierHint_SEGMENT, 0L) as MemorySegment
+    set(value) = kCIImageTypeIdentifierHint_VH.set(kCIImageTypeIdentifierHint_SEGMENT, 0L, value)
+
+/**
+ * {@snippet lang=c : kCIImageUseHardwareAcceleration typedef const CIImageOption = (Void)*
+ */
+private val kCIImageUseHardwareAcceleration_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
+private val kCIImageUseHardwareAcceleration_SEGMENT: MemorySegment by lazy { LOOKUP.find("kCIImageUseHardwareAcceleration").orElseThrow().reinterpret(kCIImageUseHardwareAcceleration_LAYOUT.byteSize()) }
+private val kCIImageUseHardwareAcceleration_VH: VarHandle by lazy { kCIImageUseHardwareAcceleration_LAYOUT.varHandle() }
+
+@PlatformAvailability(platform = "ios", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "tvos", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "watchos", unavailable = true)
+@PlatformAvailability(platform = "xros", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+var kCIImageUseHardwareAcceleration: MemorySegment
+    get() = kCIImageUseHardwareAcceleration_VH.get(kCIImageUseHardwareAcceleration_SEGMENT, 0L) as MemorySegment
+    set(value) = kCIImageUseHardwareAcceleration_VH.set(kCIImageUseHardwareAcceleration_SEGMENT, 0L, value)
+
+/**
  * {@snippet lang=c : kCIImageAuxiliaryDepth typedef const CIImageOption = (Void)*
  */
 private val kCIImageAuxiliaryDepth_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
@@ -3690,276 +3962,3 @@ private val NSImageNameDotMac_VH: VarHandle by lazy { NSImageNameDotMac_LAYOUT.v
 var NSImageNameDotMac: MemorySegment
     get() = NSImageNameDotMac_VH.get(NSImageNameDotMac_SEGMENT, 0L) as MemorySegment
     set(value) = NSImageNameDotMac_VH.set(NSImageNameDotMac_SEGMENT, 0L, value)
-
-/**
- * {@snippet lang=c : NSImageNameMobileMe typedef const NSImageName = (Void)*
- */
-private val NSImageNameMobileMe_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
-private val NSImageNameMobileMe_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSImageNameMobileMe").orElseThrow().reinterpret(NSImageNameMobileMe_LAYOUT.byteSize()) }
-private val NSImageNameMobileMe_VH: VarHandle by lazy { NSImageNameMobileMe_LAYOUT.varHandle() }
-
-@PlatformAvailability(platform = "ios", unavailable = true)
-@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 6, introducedSubminor = -1)
-var NSImageNameMobileMe: MemorySegment
-    get() = NSImageNameMobileMe_VH.get(NSImageNameMobileMe_SEGMENT, 0L) as MemorySegment
-    set(value) = NSImageNameMobileMe_VH.set(NSImageNameMobileMe_SEGMENT, 0L, value)
-
-/**
- * {@snippet lang=c : NSImageNameMultipleDocuments typedef const NSImageName = (Void)*
- */
-private val NSImageNameMultipleDocuments_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
-private val NSImageNameMultipleDocuments_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSImageNameMultipleDocuments").orElseThrow().reinterpret(NSImageNameMultipleDocuments_LAYOUT.byteSize()) }
-private val NSImageNameMultipleDocuments_VH: VarHandle by lazy { NSImageNameMultipleDocuments_LAYOUT.varHandle() }
-
-@PlatformAvailability(platform = "ios", unavailable = true)
-@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 5, introducedSubminor = -1)
-var NSImageNameMultipleDocuments: MemorySegment
-    get() = NSImageNameMultipleDocuments_VH.get(NSImageNameMultipleDocuments_SEGMENT, 0L) as MemorySegment
-    set(value) = NSImageNameMultipleDocuments_VH.set(NSImageNameMultipleDocuments_SEGMENT, 0L, value)
-
-/**
- * {@snippet lang=c : NSImageNameUserAccounts typedef const NSImageName = (Void)*
- */
-private val NSImageNameUserAccounts_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
-private val NSImageNameUserAccounts_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSImageNameUserAccounts").orElseThrow().reinterpret(NSImageNameUserAccounts_LAYOUT.byteSize()) }
-private val NSImageNameUserAccounts_VH: VarHandle by lazy { NSImageNameUserAccounts_LAYOUT.varHandle() }
-
-@PlatformAvailability(platform = "ios", unavailable = true)
-@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 5, introducedSubminor = -1)
-var NSImageNameUserAccounts: MemorySegment
-    get() = NSImageNameUserAccounts_VH.get(NSImageNameUserAccounts_SEGMENT, 0L) as MemorySegment
-    set(value) = NSImageNameUserAccounts_VH.set(NSImageNameUserAccounts_SEGMENT, 0L, value)
-
-/**
- * {@snippet lang=c : NSImageNamePreferencesGeneral typedef const NSImageName = (Void)*
- */
-private val NSImageNamePreferencesGeneral_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
-private val NSImageNamePreferencesGeneral_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSImageNamePreferencesGeneral").orElseThrow().reinterpret(NSImageNamePreferencesGeneral_LAYOUT.byteSize()) }
-private val NSImageNamePreferencesGeneral_VH: VarHandle by lazy { NSImageNamePreferencesGeneral_LAYOUT.varHandle() }
-
-@PlatformAvailability(platform = "ios", unavailable = true)
-@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 5, introducedSubminor = -1)
-var NSImageNamePreferencesGeneral: MemorySegment
-    get() = NSImageNamePreferencesGeneral_VH.get(NSImageNamePreferencesGeneral_SEGMENT, 0L) as MemorySegment
-    set(value) = NSImageNamePreferencesGeneral_VH.set(NSImageNamePreferencesGeneral_SEGMENT, 0L, value)
-
-/**
- * {@snippet lang=c : NSImageNameAdvanced typedef const NSImageName = (Void)*
- */
-private val NSImageNameAdvanced_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
-private val NSImageNameAdvanced_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSImageNameAdvanced").orElseThrow().reinterpret(NSImageNameAdvanced_LAYOUT.byteSize()) }
-private val NSImageNameAdvanced_VH: VarHandle by lazy { NSImageNameAdvanced_LAYOUT.varHandle() }
-
-@PlatformAvailability(platform = "ios", unavailable = true)
-@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 5, introducedSubminor = -1)
-var NSImageNameAdvanced: MemorySegment
-    get() = NSImageNameAdvanced_VH.get(NSImageNameAdvanced_SEGMENT, 0L) as MemorySegment
-    set(value) = NSImageNameAdvanced_VH.set(NSImageNameAdvanced_SEGMENT, 0L, value)
-
-/**
- * {@snippet lang=c : NSImageNameInfo typedef const NSImageName = (Void)*
- */
-private val NSImageNameInfo_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
-private val NSImageNameInfo_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSImageNameInfo").orElseThrow().reinterpret(NSImageNameInfo_LAYOUT.byteSize()) }
-private val NSImageNameInfo_VH: VarHandle by lazy { NSImageNameInfo_LAYOUT.varHandle() }
-
-@PlatformAvailability(platform = "ios", unavailable = true)
-@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 5, introducedSubminor = -1)
-var NSImageNameInfo: MemorySegment
-    get() = NSImageNameInfo_VH.get(NSImageNameInfo_SEGMENT, 0L) as MemorySegment
-    set(value) = NSImageNameInfo_VH.set(NSImageNameInfo_SEGMENT, 0L, value)
-
-/**
- * {@snippet lang=c : NSImageNameFontPanel typedef const NSImageName = (Void)*
- */
-private val NSImageNameFontPanel_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
-private val NSImageNameFontPanel_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSImageNameFontPanel").orElseThrow().reinterpret(NSImageNameFontPanel_LAYOUT.byteSize()) }
-private val NSImageNameFontPanel_VH: VarHandle by lazy { NSImageNameFontPanel_LAYOUT.varHandle() }
-
-@PlatformAvailability(platform = "ios", unavailable = true)
-@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 5, introducedSubminor = -1)
-var NSImageNameFontPanel: MemorySegment
-    get() = NSImageNameFontPanel_VH.get(NSImageNameFontPanel_SEGMENT, 0L) as MemorySegment
-    set(value) = NSImageNameFontPanel_VH.set(NSImageNameFontPanel_SEGMENT, 0L, value)
-
-/**
- * {@snippet lang=c : NSImageNameColorPanel typedef const NSImageName = (Void)*
- */
-private val NSImageNameColorPanel_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
-private val NSImageNameColorPanel_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSImageNameColorPanel").orElseThrow().reinterpret(NSImageNameColorPanel_LAYOUT.byteSize()) }
-private val NSImageNameColorPanel_VH: VarHandle by lazy { NSImageNameColorPanel_LAYOUT.varHandle() }
-
-@PlatformAvailability(platform = "ios", unavailable = true)
-@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 5, introducedSubminor = -1)
-var NSImageNameColorPanel: MemorySegment
-    get() = NSImageNameColorPanel_VH.get(NSImageNameColorPanel_SEGMENT, 0L) as MemorySegment
-    set(value) = NSImageNameColorPanel_VH.set(NSImageNameColorPanel_SEGMENT, 0L, value)
-
-/**
- * {@snippet lang=c : NSImageNameUser typedef const NSImageName = (Void)*
- */
-private val NSImageNameUser_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
-private val NSImageNameUser_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSImageNameUser").orElseThrow().reinterpret(NSImageNameUser_LAYOUT.byteSize()) }
-private val NSImageNameUser_VH: VarHandle by lazy { NSImageNameUser_LAYOUT.varHandle() }
-
-@PlatformAvailability(platform = "ios", unavailable = true)
-@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 5, introducedSubminor = -1)
-var NSImageNameUser: MemorySegment
-    get() = NSImageNameUser_VH.get(NSImageNameUser_SEGMENT, 0L) as MemorySegment
-    set(value) = NSImageNameUser_VH.set(NSImageNameUser_SEGMENT, 0L, value)
-
-/**
- * {@snippet lang=c : NSImageNameUserGroup typedef const NSImageName = (Void)*
- */
-private val NSImageNameUserGroup_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
-private val NSImageNameUserGroup_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSImageNameUserGroup").orElseThrow().reinterpret(NSImageNameUserGroup_LAYOUT.byteSize()) }
-private val NSImageNameUserGroup_VH: VarHandle by lazy { NSImageNameUserGroup_LAYOUT.varHandle() }
-
-@PlatformAvailability(platform = "ios", unavailable = true)
-@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 5, introducedSubminor = -1)
-var NSImageNameUserGroup: MemorySegment
-    get() = NSImageNameUserGroup_VH.get(NSImageNameUserGroup_SEGMENT, 0L) as MemorySegment
-    set(value) = NSImageNameUserGroup_VH.set(NSImageNameUserGroup_SEGMENT, 0L, value)
-
-/**
- * {@snippet lang=c : NSImageNameEveryone typedef const NSImageName = (Void)*
- */
-private val NSImageNameEveryone_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
-private val NSImageNameEveryone_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSImageNameEveryone").orElseThrow().reinterpret(NSImageNameEveryone_LAYOUT.byteSize()) }
-private val NSImageNameEveryone_VH: VarHandle by lazy { NSImageNameEveryone_LAYOUT.varHandle() }
-
-@PlatformAvailability(platform = "ios", unavailable = true)
-@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 5, introducedSubminor = -1)
-var NSImageNameEveryone: MemorySegment
-    get() = NSImageNameEveryone_VH.get(NSImageNameEveryone_SEGMENT, 0L) as MemorySegment
-    set(value) = NSImageNameEveryone_VH.set(NSImageNameEveryone_SEGMENT, 0L, value)
-
-/**
- * {@snippet lang=c : NSImageNameUserGuest typedef const NSImageName = (Void)*
- */
-private val NSImageNameUserGuest_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
-private val NSImageNameUserGuest_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSImageNameUserGuest").orElseThrow().reinterpret(NSImageNameUserGuest_LAYOUT.byteSize()) }
-private val NSImageNameUserGuest_VH: VarHandle by lazy { NSImageNameUserGuest_LAYOUT.varHandle() }
-
-@PlatformAvailability(platform = "ios", unavailable = true)
-@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 6, introducedSubminor = -1)
-var NSImageNameUserGuest: MemorySegment
-    get() = NSImageNameUserGuest_VH.get(NSImageNameUserGuest_SEGMENT, 0L) as MemorySegment
-    set(value) = NSImageNameUserGuest_VH.set(NSImageNameUserGuest_SEGMENT, 0L, value)
-
-/**
- * {@snippet lang=c : NSImageNameMenuOnStateTemplate typedef const NSImageName = (Void)*
- */
-private val NSImageNameMenuOnStateTemplate_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
-private val NSImageNameMenuOnStateTemplate_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSImageNameMenuOnStateTemplate").orElseThrow().reinterpret(NSImageNameMenuOnStateTemplate_LAYOUT.byteSize()) }
-private val NSImageNameMenuOnStateTemplate_VH: VarHandle by lazy { NSImageNameMenuOnStateTemplate_LAYOUT.varHandle() }
-
-@PlatformAvailability(platform = "ios", unavailable = true)
-@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 6, introducedSubminor = -1)
-var NSImageNameMenuOnStateTemplate: MemorySegment
-    get() = NSImageNameMenuOnStateTemplate_VH.get(NSImageNameMenuOnStateTemplate_SEGMENT, 0L) as MemorySegment
-    set(value) = NSImageNameMenuOnStateTemplate_VH.set(NSImageNameMenuOnStateTemplate_SEGMENT, 0L, value)
-
-/**
- * {@snippet lang=c : NSImageNameMenuMixedStateTemplate typedef const NSImageName = (Void)*
- */
-private val NSImageNameMenuMixedStateTemplate_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
-private val NSImageNameMenuMixedStateTemplate_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSImageNameMenuMixedStateTemplate").orElseThrow().reinterpret(NSImageNameMenuMixedStateTemplate_LAYOUT.byteSize()) }
-private val NSImageNameMenuMixedStateTemplate_VH: VarHandle by lazy { NSImageNameMenuMixedStateTemplate_LAYOUT.varHandle() }
-
-@PlatformAvailability(platform = "ios", unavailable = true)
-@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 6, introducedSubminor = -1)
-var NSImageNameMenuMixedStateTemplate: MemorySegment
-    get() = NSImageNameMenuMixedStateTemplate_VH.get(NSImageNameMenuMixedStateTemplate_SEGMENT, 0L) as MemorySegment
-    set(value) = NSImageNameMenuMixedStateTemplate_VH.set(NSImageNameMenuMixedStateTemplate_SEGMENT, 0L, value)
-
-/**
- * {@snippet lang=c : NSImageNameApplicationIcon typedef const NSImageName = (Void)*
- */
-private val NSImageNameApplicationIcon_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
-private val NSImageNameApplicationIcon_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSImageNameApplicationIcon").orElseThrow().reinterpret(NSImageNameApplicationIcon_LAYOUT.byteSize()) }
-private val NSImageNameApplicationIcon_VH: VarHandle by lazy { NSImageNameApplicationIcon_LAYOUT.varHandle() }
-
-@PlatformAvailability(platform = "ios", unavailable = true)
-@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 6, introducedSubminor = -1)
-var NSImageNameApplicationIcon: MemorySegment
-    get() = NSImageNameApplicationIcon_VH.get(NSImageNameApplicationIcon_SEGMENT, 0L) as MemorySegment
-    set(value) = NSImageNameApplicationIcon_VH.set(NSImageNameApplicationIcon_SEGMENT, 0L, value)
-
-/**
- * {@snippet lang=c : NSImageNameTouchBarAddDetailTemplate typedef const NSImageName = (Void)*
- */
-private val NSImageNameTouchBarAddDetailTemplate_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
-private val NSImageNameTouchBarAddDetailTemplate_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSImageNameTouchBarAddDetailTemplate").orElseThrow().reinterpret(NSImageNameTouchBarAddDetailTemplate_LAYOUT.byteSize()) }
-private val NSImageNameTouchBarAddDetailTemplate_VH: VarHandle by lazy { NSImageNameTouchBarAddDetailTemplate_LAYOUT.varHandle() }
-
-@PlatformAvailability(platform = "ios", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 12, introducedSubminor = 2)
-var NSImageNameTouchBarAddDetailTemplate: MemorySegment
-    get() = NSImageNameTouchBarAddDetailTemplate_VH.get(NSImageNameTouchBarAddDetailTemplate_SEGMENT, 0L) as MemorySegment
-    set(value) = NSImageNameTouchBarAddDetailTemplate_VH.set(NSImageNameTouchBarAddDetailTemplate_SEGMENT, 0L, value)
-
-/**
- * {@snippet lang=c : NSImageNameTouchBarAddTemplate typedef const NSImageName = (Void)*
- */
-private val NSImageNameTouchBarAddTemplate_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
-private val NSImageNameTouchBarAddTemplate_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSImageNameTouchBarAddTemplate").orElseThrow().reinterpret(NSImageNameTouchBarAddTemplate_LAYOUT.byteSize()) }
-private val NSImageNameTouchBarAddTemplate_VH: VarHandle by lazy { NSImageNameTouchBarAddTemplate_LAYOUT.varHandle() }
-
-@PlatformAvailability(platform = "ios", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 12, introducedSubminor = 2)
-var NSImageNameTouchBarAddTemplate: MemorySegment
-    get() = NSImageNameTouchBarAddTemplate_VH.get(NSImageNameTouchBarAddTemplate_SEGMENT, 0L) as MemorySegment
-    set(value) = NSImageNameTouchBarAddTemplate_VH.set(NSImageNameTouchBarAddTemplate_SEGMENT, 0L, value)
-
-/**
- * {@snippet lang=c : NSImageNameTouchBarAlarmTemplate typedef const NSImageName = (Void)*
- */
-private val NSImageNameTouchBarAlarmTemplate_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
-private val NSImageNameTouchBarAlarmTemplate_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSImageNameTouchBarAlarmTemplate").orElseThrow().reinterpret(NSImageNameTouchBarAlarmTemplate_LAYOUT.byteSize()) }
-private val NSImageNameTouchBarAlarmTemplate_VH: VarHandle by lazy { NSImageNameTouchBarAlarmTemplate_LAYOUT.varHandle() }
-
-@PlatformAvailability(platform = "ios", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 12, introducedSubminor = 2)
-var NSImageNameTouchBarAlarmTemplate: MemorySegment
-    get() = NSImageNameTouchBarAlarmTemplate_VH.get(NSImageNameTouchBarAlarmTemplate_SEGMENT, 0L) as MemorySegment
-    set(value) = NSImageNameTouchBarAlarmTemplate_VH.set(NSImageNameTouchBarAlarmTemplate_SEGMENT, 0L, value)
-
-/**
- * {@snippet lang=c : NSImageNameTouchBarAudioInputMuteTemplate typedef const NSImageName = (Void)*
- */
-private val NSImageNameTouchBarAudioInputMuteTemplate_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
-private val NSImageNameTouchBarAudioInputMuteTemplate_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSImageNameTouchBarAudioInputMuteTemplate").orElseThrow().reinterpret(NSImageNameTouchBarAudioInputMuteTemplate_LAYOUT.byteSize()) }
-private val NSImageNameTouchBarAudioInputMuteTemplate_VH: VarHandle by lazy { NSImageNameTouchBarAudioInputMuteTemplate_LAYOUT.varHandle() }
-
-@PlatformAvailability(platform = "ios", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 12, introducedSubminor = 2)
-var NSImageNameTouchBarAudioInputMuteTemplate: MemorySegment
-    get() = NSImageNameTouchBarAudioInputMuteTemplate_VH.get(NSImageNameTouchBarAudioInputMuteTemplate_SEGMENT, 0L) as MemorySegment
-    set(value) = NSImageNameTouchBarAudioInputMuteTemplate_VH.set(NSImageNameTouchBarAudioInputMuteTemplate_SEGMENT, 0L, value)
-
-/**
- * {@snippet lang=c : NSImageNameTouchBarAudioInputTemplate typedef const NSImageName = (Void)*
- */
-private val NSImageNameTouchBarAudioInputTemplate_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
-private val NSImageNameTouchBarAudioInputTemplate_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSImageNameTouchBarAudioInputTemplate").orElseThrow().reinterpret(NSImageNameTouchBarAudioInputTemplate_LAYOUT.byteSize()) }
-private val NSImageNameTouchBarAudioInputTemplate_VH: VarHandle by lazy { NSImageNameTouchBarAudioInputTemplate_LAYOUT.varHandle() }
-
-@PlatformAvailability(platform = "ios", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 12, introducedSubminor = 2)
-var NSImageNameTouchBarAudioInputTemplate: MemorySegment
-    get() = NSImageNameTouchBarAudioInputTemplate_VH.get(NSImageNameTouchBarAudioInputTemplate_SEGMENT, 0L) as MemorySegment
-    set(value) = NSImageNameTouchBarAudioInputTemplate_VH.set(NSImageNameTouchBarAudioInputTemplate_SEGMENT, 0L, value)
-
-/**
- * {@snippet lang=c : NSImageNameTouchBarAudioOutputMuteTemplate typedef const NSImageName = (Void)*
- */
-private val NSImageNameTouchBarAudioOutputMuteTemplate_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
-private val NSImageNameTouchBarAudioOutputMuteTemplate_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSImageNameTouchBarAudioOutputMuteTemplate").orElseThrow().reinterpret(NSImageNameTouchBarAudioOutputMuteTemplate_LAYOUT.byteSize()) }
-private val NSImageNameTouchBarAudioOutputMuteTemplate_VH: VarHandle by lazy { NSImageNameTouchBarAudioOutputMuteTemplate_LAYOUT.varHandle() }
-
-@PlatformAvailability(platform = "ios", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 12, introducedSubminor = 2)
-var NSImageNameTouchBarAudioOutputMuteTemplate: MemorySegment
-    get() = NSImageNameTouchBarAudioOutputMuteTemplate_VH.get(NSImageNameTouchBarAudioOutputMuteTemplate_SEGMENT, 0L) as MemorySegment
-    set(value) = NSImageNameTouchBarAudioOutputMuteTemplate_VH.set(NSImageNameTouchBarAudioOutputMuteTemplate_SEGMENT, 0L, value)

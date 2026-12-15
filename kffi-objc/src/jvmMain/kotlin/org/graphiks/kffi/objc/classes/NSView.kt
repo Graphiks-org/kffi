@@ -3233,6 +3233,13 @@ fun NSView.printJobTitle(): MemorySegment {
 // ── Category: NSDrag on NSView ─────────────────────────────────────────
 
 @PlatformAvailability(platform = "ios", unavailable = true)
+@PlatformAvailability(platform = "macos", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+fun NSView.beginDraggingSessionWithItems_gesture_source(items: MemorySegment, gesture: MemorySegment, source: MemorySegment): MemorySegment {
+    val sel = ObjCRuntime.sel("beginDraggingSessionWithItems:gesture:source:")
+    return ObjCRuntime.msgSend(ValueLayout.ADDRESS, this.ptr, sel, items, gesture, source) as MemorySegment
+}
+
+@PlatformAvailability(platform = "ios", unavailable = true)
 @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 7, introducedSubminor = -1)
 fun NSView.beginDraggingSessionWithItems_event_source(items: MemorySegment, event: MemorySegment, source: MemorySegment): MemorySegment {
     val sel = ObjCRuntime.sel("beginDraggingSessionWithItems:event:source:")
@@ -3337,6 +3344,20 @@ fun NSView.setGestureRecognizers(gestureRecognizers: MemorySegment): Unit {
     ObjCRuntime.msgSend(null, this.ptr, sel, gestureRecognizers)
 }
 
+@PlatformAvailability(platform = "ios", unavailable = true)
+@PlatformAvailability(platform = "macos", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+fun NSView.exclusiveGestureBehavior(): NSViewExclusiveGestureBehavior {
+    val sel = ObjCRuntime.sel("exclusiveGestureBehavior")
+    return NSViewExclusiveGestureBehavior(ObjCRuntime.msgSend(ValueLayout.JAVA_LONG, this.ptr, sel) as Long)
+}
+
+@PlatformAvailability(platform = "ios", unavailable = true)
+@PlatformAvailability(platform = "macos", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+fun NSView.setExclusiveGestureBehavior(exclusiveGestureBehavior: NSViewExclusiveGestureBehavior): Unit {
+    val sel = ObjCRuntime.sel("setExclusiveGestureBehavior:")
+    ObjCRuntime.msgSend(null, this.ptr, sel, exclusiveGestureBehavior.rawValue)
+}
+
 // ── Category: NSTouchBar on NSView ─────────────────────────────────────────
 
 @PlatformAvailability(platform = "ios", unavailable = true)
@@ -3394,6 +3415,36 @@ fun NSView.safeAreaRect(): NSRect {
 @PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
 fun NSView.layoutMarginsGuide(): MemorySegment {
     val sel = ObjCRuntime.sel("layoutMarginsGuide")
+    return ObjCRuntime.msgSend(ValueLayout.ADDRESS, this.ptr, sel) as MemorySegment
+}
+
+// ── Category: NSViewCornerConfigurations on NSView ─────────────────────────────────────────
+
+@PlatformAvailability(platform = "ios", unavailable = true)
+@PlatformAvailability(platform = "macos", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+fun NSView.viewDidChangeEffectiveCornerRadii(): Unit {
+    val sel = ObjCRuntime.sel("viewDidChangeEffectiveCornerRadii")
+    ObjCRuntime.msgSend(null, this.ptr, sel)
+}
+
+@PlatformAvailability(platform = "ios", unavailable = true)
+@PlatformAvailability(platform = "macos", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+fun NSView.invalidateCornerConfiguration(): Unit {
+    val sel = ObjCRuntime.sel("invalidateCornerConfiguration")
+    ObjCRuntime.msgSend(null, this.ptr, sel)
+}
+
+@PlatformAvailability(platform = "ios", unavailable = true)
+@PlatformAvailability(platform = "macos", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+fun NSView.cornerConfiguration(): MemorySegment {
+    val sel = ObjCRuntime.sel("cornerConfiguration")
+    return ObjCRuntime.msgSend(ValueLayout.ADDRESS, this.ptr, sel) as MemorySegment
+}
+
+@PlatformAvailability(platform = "ios", unavailable = true)
+@PlatformAvailability(platform = "macos", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+fun NSView.effectiveCornerRadii(): MemorySegment {
+    val sel = ObjCRuntime.sel("effectiveCornerRadii")
     return ObjCRuntime.msgSend(ValueLayout.ADDRESS, this.ptr, sel) as MemorySegment
 }
 
@@ -4010,6 +4061,22 @@ fun NSView.edgeInsetsForLayoutRegion(layoutRegion: MemorySegment): NSEdgeInsets 
 fun NSView.rectForLayoutRegion(layoutRegion: MemorySegment): NSRect {
     val sel = ObjCRuntime.sel("rectForLayoutRegion:")
     return NSRect(ObjCRuntime.msgSendStruct(NSRect.layout, this.ptr, sel, layoutRegion))
+}
+
+// ── Category: TextSelectionManager on NSView ─────────────────────────────────────────
+
+@PlatformAvailability(platform = "ios", unavailable = true)
+@PlatformAvailability(platform = "macos", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+fun NSView.textSelectionManager(): MemorySegment {
+    val sel = ObjCRuntime.sel("textSelectionManager")
+    return ObjCRuntime.msgSend(ValueLayout.ADDRESS, this.ptr, sel) as MemorySegment
+}
+
+@PlatformAvailability(platform = "ios", unavailable = true)
+@PlatformAvailability(platform = "macos", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+fun NSView.setTextSelectionManager(textSelectionManager: MemorySegment): Unit {
+    val sel = ObjCRuntime.sel("setTextSelectionManager:")
+    ObjCRuntime.msgSend(null, this.ptr, sel, textSelectionManager)
 }
 
 // ── Category: NSRulerMarkerClientViewDelegation on NSView ─────────────────────────────────────────

@@ -7,6 +7,502 @@ import java.lang.foreign.*
 import java.lang.foreign.MemoryLayout.PathElement.*
 
 /**
+ * {@snippet lang=c : GCInputButtonMenu typedef __strong GCInputButtonName = (Void)*
+ */
+private val GCInputButtonMenu_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
+private val GCInputButtonMenu_SEGMENT: MemorySegment by lazy { LOOKUP.find("GCInputButtonMenu").orElseThrow().reinterpret(GCInputButtonMenu_LAYOUT.byteSize()) }
+private val GCInputButtonMenu_VH: VarHandle by lazy { GCInputButtonMenu_LAYOUT.varHandle() }
+
+@PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "tvos", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+var GCInputButtonMenu: MemorySegment
+    get() = GCInputButtonMenu_VH.get(GCInputButtonMenu_SEGMENT, 0L) as MemorySegment
+    set(value) = GCInputButtonMenu_VH.set(GCInputButtonMenu_SEGMENT, 0L, value)
+
+/**
+ * {@snippet lang=c : GCInputButtonOptions typedef __strong GCInputButtonName = (Void)*
+ */
+private val GCInputButtonOptions_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
+private val GCInputButtonOptions_SEGMENT: MemorySegment by lazy { LOOKUP.find("GCInputButtonOptions").orElseThrow().reinterpret(GCInputButtonOptions_LAYOUT.byteSize()) }
+private val GCInputButtonOptions_VH: VarHandle by lazy { GCInputButtonOptions_LAYOUT.varHandle() }
+
+@PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "tvos", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+var GCInputButtonOptions: MemorySegment
+    get() = GCInputButtonOptions_VH.get(GCInputButtonOptions_SEGMENT, 0L) as MemorySegment
+    set(value) = GCInputButtonOptions_VH.set(GCInputButtonOptions_SEGMENT, 0L, value)
+
+/**
+ * {@snippet lang=c : GCInputButtonShare typedef __strong GCInputButtonName = (Void)*
+ */
+private val GCInputButtonShare_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
+private val GCInputButtonShare_SEGMENT: MemorySegment by lazy { LOOKUP.find("GCInputButtonShare").orElseThrow().reinterpret(GCInputButtonShare_LAYOUT.byteSize()) }
+private val GCInputButtonShare_VH: VarHandle by lazy { GCInputButtonShare_LAYOUT.varHandle() }
+
+@PlatformAvailability(platform = "ios", introducedMajor = 15, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 12, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "tvos", introducedMajor = 15, introducedMinor = 0, introducedSubminor = -1)
+var GCInputButtonShare: MemorySegment
+    get() = GCInputButtonShare_VH.get(GCInputButtonShare_SEGMENT, 0L) as MemorySegment
+    set(value) = GCInputButtonShare_VH.set(GCInputButtonShare_SEGMENT, 0L, value)
+
+/**
+ * {@snippet lang=c : GCInputXboxPaddleOne typedef __strong GCInputButtonName = (Void)*
+ */
+private val GCInputXboxPaddleOne_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
+private val GCInputXboxPaddleOne_SEGMENT: MemorySegment by lazy { LOOKUP.find("GCInputXboxPaddleOne").orElseThrow().reinterpret(GCInputXboxPaddleOne_LAYOUT.byteSize()) }
+private val GCInputXboxPaddleOne_VH: VarHandle by lazy { GCInputXboxPaddleOne_LAYOUT.varHandle() }
+
+@PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "tvos", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+var GCInputXboxPaddleOne: MemorySegment
+    get() = GCInputXboxPaddleOne_VH.get(GCInputXboxPaddleOne_SEGMENT, 0L) as MemorySegment
+    set(value) = GCInputXboxPaddleOne_VH.set(GCInputXboxPaddleOne_SEGMENT, 0L, value)
+
+/**
+ * {@snippet lang=c : GCInputXboxPaddleTwo typedef __strong GCInputButtonName = (Void)*
+ */
+private val GCInputXboxPaddleTwo_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
+private val GCInputXboxPaddleTwo_SEGMENT: MemorySegment by lazy { LOOKUP.find("GCInputXboxPaddleTwo").orElseThrow().reinterpret(GCInputXboxPaddleTwo_LAYOUT.byteSize()) }
+private val GCInputXboxPaddleTwo_VH: VarHandle by lazy { GCInputXboxPaddleTwo_LAYOUT.varHandle() }
+
+@PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "tvos", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+var GCInputXboxPaddleTwo: MemorySegment
+    get() = GCInputXboxPaddleTwo_VH.get(GCInputXboxPaddleTwo_SEGMENT, 0L) as MemorySegment
+    set(value) = GCInputXboxPaddleTwo_VH.set(GCInputXboxPaddleTwo_SEGMENT, 0L, value)
+
+/**
+ * {@snippet lang=c : GCInputXboxPaddleThree typedef __strong GCInputButtonName = (Void)*
+ */
+private val GCInputXboxPaddleThree_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
+private val GCInputXboxPaddleThree_SEGMENT: MemorySegment by lazy { LOOKUP.find("GCInputXboxPaddleThree").orElseThrow().reinterpret(GCInputXboxPaddleThree_LAYOUT.byteSize()) }
+private val GCInputXboxPaddleThree_VH: VarHandle by lazy { GCInputXboxPaddleThree_LAYOUT.varHandle() }
+
+@PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "tvos", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+var GCInputXboxPaddleThree: MemorySegment
+    get() = GCInputXboxPaddleThree_VH.get(GCInputXboxPaddleThree_SEGMENT, 0L) as MemorySegment
+    set(value) = GCInputXboxPaddleThree_VH.set(GCInputXboxPaddleThree_SEGMENT, 0L, value)
+
+/**
+ * {@snippet lang=c : GCInputXboxPaddleFour typedef __strong GCInputButtonName = (Void)*
+ */
+private val GCInputXboxPaddleFour_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
+private val GCInputXboxPaddleFour_SEGMENT: MemorySegment by lazy { LOOKUP.find("GCInputXboxPaddleFour").orElseThrow().reinterpret(GCInputXboxPaddleFour_LAYOUT.byteSize()) }
+private val GCInputXboxPaddleFour_VH: VarHandle by lazy { GCInputXboxPaddleFour_LAYOUT.varHandle() }
+
+@PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "tvos", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+var GCInputXboxPaddleFour: MemorySegment
+    get() = GCInputXboxPaddleFour_VH.get(GCInputXboxPaddleFour_SEGMENT, 0L) as MemorySegment
+    set(value) = GCInputXboxPaddleFour_VH.set(GCInputXboxPaddleFour_SEGMENT, 0L, value)
+
+/**
+ * {@snippet lang=c : GCInputDualShockTouchpadOne typedef __strong GCInputDirectionPadName = (Void)*
+ */
+private val GCInputDualShockTouchpadOne_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
+private val GCInputDualShockTouchpadOne_SEGMENT: MemorySegment by lazy { LOOKUP.find("GCInputDualShockTouchpadOne").orElseThrow().reinterpret(GCInputDualShockTouchpadOne_LAYOUT.byteSize()) }
+private val GCInputDualShockTouchpadOne_VH: VarHandle by lazy { GCInputDualShockTouchpadOne_LAYOUT.varHandle() }
+
+@PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "tvos", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+var GCInputDualShockTouchpadOne: MemorySegment
+    get() = GCInputDualShockTouchpadOne_VH.get(GCInputDualShockTouchpadOne_SEGMENT, 0L) as MemorySegment
+    set(value) = GCInputDualShockTouchpadOne_VH.set(GCInputDualShockTouchpadOne_SEGMENT, 0L, value)
+
+/**
+ * {@snippet lang=c : GCInputDualShockTouchpadTwo typedef __strong GCInputDirectionPadName = (Void)*
+ */
+private val GCInputDualShockTouchpadTwo_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
+private val GCInputDualShockTouchpadTwo_SEGMENT: MemorySegment by lazy { LOOKUP.find("GCInputDualShockTouchpadTwo").orElseThrow().reinterpret(GCInputDualShockTouchpadTwo_LAYOUT.byteSize()) }
+private val GCInputDualShockTouchpadTwo_VH: VarHandle by lazy { GCInputDualShockTouchpadTwo_LAYOUT.varHandle() }
+
+@PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "tvos", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+var GCInputDualShockTouchpadTwo: MemorySegment
+    get() = GCInputDualShockTouchpadTwo_VH.get(GCInputDualShockTouchpadTwo_SEGMENT, 0L) as MemorySegment
+    set(value) = GCInputDualShockTouchpadTwo_VH.set(GCInputDualShockTouchpadTwo_SEGMENT, 0L, value)
+
+/**
+ * {@snippet lang=c : GCInputDualShockTouchpadButton typedef __strong GCInputButtonName = (Void)*
+ */
+private val GCInputDualShockTouchpadButton_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
+private val GCInputDualShockTouchpadButton_SEGMENT: MemorySegment by lazy { LOOKUP.find("GCInputDualShockTouchpadButton").orElseThrow().reinterpret(GCInputDualShockTouchpadButton_LAYOUT.byteSize()) }
+private val GCInputDualShockTouchpadButton_VH: VarHandle by lazy { GCInputDualShockTouchpadButton_LAYOUT.varHandle() }
+
+@PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "tvos", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+var GCInputDualShockTouchpadButton: MemorySegment
+    get() = GCInputDualShockTouchpadButton_VH.get(GCInputDualShockTouchpadButton_SEGMENT, 0L) as MemorySegment
+    set(value) = GCInputDualShockTouchpadButton_VH.set(GCInputDualShockTouchpadButton_SEGMENT, 0L, value)
+
+/**
+ * {@snippet lang=c : GCInputSteeringWheel typedef __strong GCInputAxisName = (Void)*
+ */
+private val GCInputSteeringWheel_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
+private val GCInputSteeringWheel_SEGMENT: MemorySegment by lazy { LOOKUP.find("GCInputSteeringWheel").orElseThrow().reinterpret(GCInputSteeringWheel_LAYOUT.byteSize()) }
+private val GCInputSteeringWheel_VH: VarHandle by lazy { GCInputSteeringWheel_LAYOUT.varHandle() }
+
+@PlatformAvailability(platform = "ios", unavailable = true)
+@PlatformAvailability(platform = "maccatalyst", introducedMajor = 16, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "tvos", unavailable = true)
+var GCInputSteeringWheel: MemorySegment
+    get() = GCInputSteeringWheel_VH.get(GCInputSteeringWheel_SEGMENT, 0L) as MemorySegment
+    set(value) = GCInputSteeringWheel_VH.set(GCInputSteeringWheel_SEGMENT, 0L, value)
+
+/**
+ * {@snippet lang=c : GCInputShifter typedef __strong GCInputElementName = (Void)*
+ */
+private val GCInputShifter_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
+private val GCInputShifter_SEGMENT: MemorySegment by lazy { LOOKUP.find("GCInputShifter").orElseThrow().reinterpret(GCInputShifter_LAYOUT.byteSize()) }
+private val GCInputShifter_VH: VarHandle by lazy { GCInputShifter_LAYOUT.varHandle() }
+
+@PlatformAvailability(platform = "ios", unavailable = true)
+@PlatformAvailability(platform = "maccatalyst", introducedMajor = 16, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "tvos", unavailable = true)
+var GCInputShifter: MemorySegment
+    get() = GCInputShifter_VH.get(GCInputShifter_SEGMENT, 0L) as MemorySegment
+    set(value) = GCInputShifter_VH.set(GCInputShifter_SEGMENT, 0L, value)
+
+/**
+ * {@snippet lang=c : GCInputPedalAccelerator typedef __strong GCInputButtonName = (Void)*
+ */
+private val GCInputPedalAccelerator_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
+private val GCInputPedalAccelerator_SEGMENT: MemorySegment by lazy { LOOKUP.find("GCInputPedalAccelerator").orElseThrow().reinterpret(GCInputPedalAccelerator_LAYOUT.byteSize()) }
+private val GCInputPedalAccelerator_VH: VarHandle by lazy { GCInputPedalAccelerator_LAYOUT.varHandle() }
+
+@PlatformAvailability(platform = "ios", unavailable = true)
+@PlatformAvailability(platform = "maccatalyst", introducedMajor = 16, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "tvos", unavailable = true)
+var GCInputPedalAccelerator: MemorySegment
+    get() = GCInputPedalAccelerator_VH.get(GCInputPedalAccelerator_SEGMENT, 0L) as MemorySegment
+    set(value) = GCInputPedalAccelerator_VH.set(GCInputPedalAccelerator_SEGMENT, 0L, value)
+
+/**
+ * {@snippet lang=c : GCInputPedalBrake typedef __strong GCInputButtonName = (Void)*
+ */
+private val GCInputPedalBrake_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
+private val GCInputPedalBrake_SEGMENT: MemorySegment by lazy { LOOKUP.find("GCInputPedalBrake").orElseThrow().reinterpret(GCInputPedalBrake_LAYOUT.byteSize()) }
+private val GCInputPedalBrake_VH: VarHandle by lazy { GCInputPedalBrake_LAYOUT.varHandle() }
+
+@PlatformAvailability(platform = "ios", unavailable = true)
+@PlatformAvailability(platform = "maccatalyst", introducedMajor = 16, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "tvos", unavailable = true)
+var GCInputPedalBrake: MemorySegment
+    get() = GCInputPedalBrake_VH.get(GCInputPedalBrake_SEGMENT, 0L) as MemorySegment
+    set(value) = GCInputPedalBrake_VH.set(GCInputPedalBrake_SEGMENT, 0L, value)
+
+/**
+ * {@snippet lang=c : GCInputPedalClutch typedef __strong GCInputButtonName = (Void)*
+ */
+private val GCInputPedalClutch_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
+private val GCInputPedalClutch_SEGMENT: MemorySegment by lazy { LOOKUP.find("GCInputPedalClutch").orElseThrow().reinterpret(GCInputPedalClutch_LAYOUT.byteSize()) }
+private val GCInputPedalClutch_VH: VarHandle by lazy { GCInputPedalClutch_LAYOUT.varHandle() }
+
+@PlatformAvailability(platform = "ios", unavailable = true)
+@PlatformAvailability(platform = "maccatalyst", introducedMajor = 16, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "tvos", unavailable = true)
+var GCInputPedalClutch: MemorySegment
+    get() = GCInputPedalClutch_VH.get(GCInputPedalClutch_SEGMENT, 0L) as MemorySegment
+    set(value) = GCInputPedalClutch_VH.set(GCInputPedalClutch_SEGMENT, 0L, value)
+
+/**
+ * {@snippet lang=c : GCInputLeftPaddle typedef __strong GCInputButtonName = (Void)*
+ */
+private val GCInputLeftPaddle_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
+private val GCInputLeftPaddle_SEGMENT: MemorySegment by lazy { LOOKUP.find("GCInputLeftPaddle").orElseThrow().reinterpret(GCInputLeftPaddle_LAYOUT.byteSize()) }
+private val GCInputLeftPaddle_VH: VarHandle by lazy { GCInputLeftPaddle_LAYOUT.varHandle() }
+
+@PlatformAvailability(platform = "ios", unavailable = true)
+@PlatformAvailability(platform = "maccatalyst", introducedMajor = 16, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "tvos", unavailable = true)
+var GCInputLeftPaddle: MemorySegment
+    get() = GCInputLeftPaddle_VH.get(GCInputLeftPaddle_SEGMENT, 0L) as MemorySegment
+    set(value) = GCInputLeftPaddle_VH.set(GCInputLeftPaddle_SEGMENT, 0L, value)
+
+/**
+ * {@snippet lang=c : GCInputRightPaddle typedef __strong GCInputButtonName = (Void)*
+ */
+private val GCInputRightPaddle_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
+private val GCInputRightPaddle_SEGMENT: MemorySegment by lazy { LOOKUP.find("GCInputRightPaddle").orElseThrow().reinterpret(GCInputRightPaddle_LAYOUT.byteSize()) }
+private val GCInputRightPaddle_VH: VarHandle by lazy { GCInputRightPaddle_LAYOUT.varHandle() }
+
+@PlatformAvailability(platform = "ios", unavailable = true)
+@PlatformAvailability(platform = "maccatalyst", introducedMajor = 16, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "tvos", unavailable = true)
+var GCInputRightPaddle: MemorySegment
+    get() = GCInputRightPaddle_VH.get(GCInputRightPaddle_SEGMENT, 0L) as MemorySegment
+    set(value) = GCInputRightPaddle_VH.set(GCInputRightPaddle_SEGMENT, 0L, value)
+
+/**
+ * {@snippet lang=c : GCInputArcadeButtonName typedef GCInputButtonName = (Void)*(typedef NSInteger = Long,typedef NSInteger = Long)
+ */
+private val GCInputArcadeButtonName_DESC: FunctionDescriptor = FunctionDescriptor.of(ValueLayout.ADDRESS, ValueLayout.JAVA_LONG, ValueLayout.JAVA_LONG)
+private val GCInputArcadeButtonName_ADDR: MemorySegment by lazy { LOOKUP.find("GCInputArcadeButtonName").orElseThrow() }
+private val GCInputArcadeButtonName_HANDLE: MethodHandle by lazy { Linker.nativeLinker().downcallHandle(GCInputArcadeButtonName_ADDR, GCInputArcadeButtonName_DESC) }
+
+@PlatformAvailability(platform = "ios", introducedMajor = 16, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "tvos", introducedMajor = 16, introducedMinor = 0, introducedSubminor = -1)
+fun GCInputArcadeButtonName(arg0: Long, arg1: Long): MemorySegment {
+    try {
+        return GCInputArcadeButtonName_HANDLE.invokeExact(arg0, arg1) as MemorySegment
+    } catch (ex: Error) {
+        throw ex
+    } catch (ex: RuntimeException) {
+        throw ex
+    } catch (ex: Throwable) {
+        throw AssertionError("should not reach here", ex)
+    }
+}
+
+/**
+ * {@snippet lang=c : GCInputStylusTip typedef __strong GCInputButtonName = (Void)*
+ */
+private val GCInputStylusTip_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
+private val GCInputStylusTip_SEGMENT: MemorySegment by lazy { LOOKUP.find("GCInputStylusTip").orElseThrow().reinterpret(GCInputStylusTip_LAYOUT.byteSize()) }
+private val GCInputStylusTip_VH: VarHandle by lazy { GCInputStylusTip_LAYOUT.varHandle() }
+
+@PlatformAvailability(platform = "ios", unavailable = true)
+@PlatformAvailability(platform = "macos", unavailable = true)
+@PlatformAvailability(platform = "tvos", unavailable = true)
+@PlatformAvailability(platform = "xros", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
+var GCInputStylusTip: MemorySegment
+    get() = GCInputStylusTip_VH.get(GCInputStylusTip_SEGMENT, 0L) as MemorySegment
+    set(value) = GCInputStylusTip_VH.set(GCInputStylusTip_SEGMENT, 0L, value)
+
+/**
+ * {@snippet lang=c : GCInputStylusPrimaryButton typedef __strong GCInputButtonName = (Void)*
+ */
+private val GCInputStylusPrimaryButton_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
+private val GCInputStylusPrimaryButton_SEGMENT: MemorySegment by lazy { LOOKUP.find("GCInputStylusPrimaryButton").orElseThrow().reinterpret(GCInputStylusPrimaryButton_LAYOUT.byteSize()) }
+private val GCInputStylusPrimaryButton_VH: VarHandle by lazy { GCInputStylusPrimaryButton_LAYOUT.varHandle() }
+
+@PlatformAvailability(platform = "ios", unavailable = true)
+@PlatformAvailability(platform = "macos", unavailable = true)
+@PlatformAvailability(platform = "tvos", unavailable = true)
+@PlatformAvailability(platform = "xros", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
+var GCInputStylusPrimaryButton: MemorySegment
+    get() = GCInputStylusPrimaryButton_VH.get(GCInputStylusPrimaryButton_SEGMENT, 0L) as MemorySegment
+    set(value) = GCInputStylusPrimaryButton_VH.set(GCInputStylusPrimaryButton_SEGMENT, 0L, value)
+
+/**
+ * {@snippet lang=c : GCInputStylusSecondaryButton typedef __strong GCInputButtonName = (Void)*
+ */
+private val GCInputStylusSecondaryButton_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
+private val GCInputStylusSecondaryButton_SEGMENT: MemorySegment by lazy { LOOKUP.find("GCInputStylusSecondaryButton").orElseThrow().reinterpret(GCInputStylusSecondaryButton_LAYOUT.byteSize()) }
+private val GCInputStylusSecondaryButton_VH: VarHandle by lazy { GCInputStylusSecondaryButton_LAYOUT.varHandle() }
+
+@PlatformAvailability(platform = "ios", unavailable = true)
+@PlatformAvailability(platform = "macos", unavailable = true)
+@PlatformAvailability(platform = "tvos", unavailable = true)
+@PlatformAvailability(platform = "xros", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
+var GCInputStylusSecondaryButton: MemorySegment
+    get() = GCInputStylusSecondaryButton_VH.get(GCInputStylusSecondaryButton_SEGMENT, 0L) as MemorySegment
+    set(value) = GCInputStylusSecondaryButton_VH.set(GCInputStylusSecondaryButton_SEGMENT, 0L, value)
+
+/**
+ * {@snippet lang=c : GCHapticsLocalityDefault typedef const GCHapticsLocality = (Void)*
+ */
+private val GCHapticsLocalityDefault_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
+private val GCHapticsLocalityDefault_SEGMENT: MemorySegment by lazy { LOOKUP.find("GCHapticsLocalityDefault").orElseThrow().reinterpret(GCHapticsLocalityDefault_LAYOUT.byteSize()) }
+private val GCHapticsLocalityDefault_VH: VarHandle by lazy { GCHapticsLocalityDefault_LAYOUT.varHandle() }
+
+@PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "tvos", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+var GCHapticsLocalityDefault: MemorySegment
+    get() = GCHapticsLocalityDefault_VH.get(GCHapticsLocalityDefault_SEGMENT, 0L) as MemorySegment
+    set(value) = GCHapticsLocalityDefault_VH.set(GCHapticsLocalityDefault_SEGMENT, 0L, value)
+
+/**
+ * {@snippet lang=c : GCHapticsLocalityAll typedef const GCHapticsLocality = (Void)*
+ */
+private val GCHapticsLocalityAll_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
+private val GCHapticsLocalityAll_SEGMENT: MemorySegment by lazy { LOOKUP.find("GCHapticsLocalityAll").orElseThrow().reinterpret(GCHapticsLocalityAll_LAYOUT.byteSize()) }
+private val GCHapticsLocalityAll_VH: VarHandle by lazy { GCHapticsLocalityAll_LAYOUT.varHandle() }
+
+@PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "tvos", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+var GCHapticsLocalityAll: MemorySegment
+    get() = GCHapticsLocalityAll_VH.get(GCHapticsLocalityAll_SEGMENT, 0L) as MemorySegment
+    set(value) = GCHapticsLocalityAll_VH.set(GCHapticsLocalityAll_SEGMENT, 0L, value)
+
+/**
+ * {@snippet lang=c : GCHapticsLocalityHandles typedef const GCHapticsLocality = (Void)*
+ */
+private val GCHapticsLocalityHandles_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
+private val GCHapticsLocalityHandles_SEGMENT: MemorySegment by lazy { LOOKUP.find("GCHapticsLocalityHandles").orElseThrow().reinterpret(GCHapticsLocalityHandles_LAYOUT.byteSize()) }
+private val GCHapticsLocalityHandles_VH: VarHandle by lazy { GCHapticsLocalityHandles_LAYOUT.varHandle() }
+
+@PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "tvos", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+var GCHapticsLocalityHandles: MemorySegment
+    get() = GCHapticsLocalityHandles_VH.get(GCHapticsLocalityHandles_SEGMENT, 0L) as MemorySegment
+    set(value) = GCHapticsLocalityHandles_VH.set(GCHapticsLocalityHandles_SEGMENT, 0L, value)
+
+/**
+ * {@snippet lang=c : GCHapticsLocalityLeftHandle typedef const GCHapticsLocality = (Void)*
+ */
+private val GCHapticsLocalityLeftHandle_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
+private val GCHapticsLocalityLeftHandle_SEGMENT: MemorySegment by lazy { LOOKUP.find("GCHapticsLocalityLeftHandle").orElseThrow().reinterpret(GCHapticsLocalityLeftHandle_LAYOUT.byteSize()) }
+private val GCHapticsLocalityLeftHandle_VH: VarHandle by lazy { GCHapticsLocalityLeftHandle_LAYOUT.varHandle() }
+
+@PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "tvos", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+var GCHapticsLocalityLeftHandle: MemorySegment
+    get() = GCHapticsLocalityLeftHandle_VH.get(GCHapticsLocalityLeftHandle_SEGMENT, 0L) as MemorySegment
+    set(value) = GCHapticsLocalityLeftHandle_VH.set(GCHapticsLocalityLeftHandle_SEGMENT, 0L, value)
+
+/**
+ * {@snippet lang=c : GCHapticsLocalityRightHandle typedef const GCHapticsLocality = (Void)*
+ */
+private val GCHapticsLocalityRightHandle_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
+private val GCHapticsLocalityRightHandle_SEGMENT: MemorySegment by lazy { LOOKUP.find("GCHapticsLocalityRightHandle").orElseThrow().reinterpret(GCHapticsLocalityRightHandle_LAYOUT.byteSize()) }
+private val GCHapticsLocalityRightHandle_VH: VarHandle by lazy { GCHapticsLocalityRightHandle_LAYOUT.varHandle() }
+
+@PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "tvos", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+var GCHapticsLocalityRightHandle: MemorySegment
+    get() = GCHapticsLocalityRightHandle_VH.get(GCHapticsLocalityRightHandle_SEGMENT, 0L) as MemorySegment
+    set(value) = GCHapticsLocalityRightHandle_VH.set(GCHapticsLocalityRightHandle_SEGMENT, 0L, value)
+
+/**
+ * {@snippet lang=c : GCHapticsLocalityTriggers typedef const GCHapticsLocality = (Void)*
+ */
+private val GCHapticsLocalityTriggers_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
+private val GCHapticsLocalityTriggers_SEGMENT: MemorySegment by lazy { LOOKUP.find("GCHapticsLocalityTriggers").orElseThrow().reinterpret(GCHapticsLocalityTriggers_LAYOUT.byteSize()) }
+private val GCHapticsLocalityTriggers_VH: VarHandle by lazy { GCHapticsLocalityTriggers_LAYOUT.varHandle() }
+
+@PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "tvos", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+var GCHapticsLocalityTriggers: MemorySegment
+    get() = GCHapticsLocalityTriggers_VH.get(GCHapticsLocalityTriggers_SEGMENT, 0L) as MemorySegment
+    set(value) = GCHapticsLocalityTriggers_VH.set(GCHapticsLocalityTriggers_SEGMENT, 0L, value)
+
+/**
+ * {@snippet lang=c : GCHapticsLocalityLeftTrigger typedef const GCHapticsLocality = (Void)*
+ */
+private val GCHapticsLocalityLeftTrigger_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
+private val GCHapticsLocalityLeftTrigger_SEGMENT: MemorySegment by lazy { LOOKUP.find("GCHapticsLocalityLeftTrigger").orElseThrow().reinterpret(GCHapticsLocalityLeftTrigger_LAYOUT.byteSize()) }
+private val GCHapticsLocalityLeftTrigger_VH: VarHandle by lazy { GCHapticsLocalityLeftTrigger_LAYOUT.varHandle() }
+
+@PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "tvos", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+var GCHapticsLocalityLeftTrigger: MemorySegment
+    get() = GCHapticsLocalityLeftTrigger_VH.get(GCHapticsLocalityLeftTrigger_SEGMENT, 0L) as MemorySegment
+    set(value) = GCHapticsLocalityLeftTrigger_VH.set(GCHapticsLocalityLeftTrigger_SEGMENT, 0L, value)
+
+/**
+ * {@snippet lang=c : GCHapticsLocalityRightTrigger typedef const GCHapticsLocality = (Void)*
+ */
+private val GCHapticsLocalityRightTrigger_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
+private val GCHapticsLocalityRightTrigger_SEGMENT: MemorySegment by lazy { LOOKUP.find("GCHapticsLocalityRightTrigger").orElseThrow().reinterpret(GCHapticsLocalityRightTrigger_LAYOUT.byteSize()) }
+private val GCHapticsLocalityRightTrigger_VH: VarHandle by lazy { GCHapticsLocalityRightTrigger_LAYOUT.varHandle() }
+
+@PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "tvos", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+var GCHapticsLocalityRightTrigger: MemorySegment
+    get() = GCHapticsLocalityRightTrigger_VH.get(GCHapticsLocalityRightTrigger_SEGMENT, 0L) as MemorySegment
+    set(value) = GCHapticsLocalityRightTrigger_VH.set(GCHapticsLocalityRightTrigger_SEGMENT, 0L, value)
+
+/**
+ * {@snippet lang=c : GCHapticDurationInfinite Float
+ */
+private val GCHapticDurationInfinite_LAYOUT: ValueLayout by lazy { ValueLayout.JAVA_FLOAT }
+private val GCHapticDurationInfinite_SEGMENT: MemorySegment by lazy { LOOKUP.find("GCHapticDurationInfinite").orElseThrow().reinterpret(GCHapticDurationInfinite_LAYOUT.byteSize()) }
+private val GCHapticDurationInfinite_VH: VarHandle by lazy { GCHapticDurationInfinite_LAYOUT.varHandle() }
+
+@PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "tvos", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+var GCHapticDurationInfinite: Float
+    get() = GCHapticDurationInfinite_VH.get(GCHapticDurationInfinite_SEGMENT, 0L) as Float
+    set(value) = GCHapticDurationInfinite_VH.set(GCHapticDurationInfinite_SEGMENT, 0L, value)
+
+/**
+ * {@snippet lang=c : GCGamepadSnapShotDataV100FromNSData typedef BOOL = Bool((typedef GCGamepadSnapShotDataV100 = Declared(GCGamepadSnapShotDataV100))*,typedef NSData = (Void)*)
+ */
+private val GCGamepadSnapShotDataV100FromNSData_DESC: FunctionDescriptor = FunctionDescriptor.of(ValueLayout.JAVA_BOOLEAN, ValueLayout.ADDRESS, ValueLayout.ADDRESS)
+private val GCGamepadSnapShotDataV100FromNSData_ADDR: MemorySegment by lazy { LOOKUP.find("GCGamepadSnapShotDataV100FromNSData").orElseThrow() }
+private val GCGamepadSnapShotDataV100FromNSData_HANDLE: MethodHandle by lazy { Linker.nativeLinker().downcallHandle(GCGamepadSnapShotDataV100FromNSData_ADDR, GCGamepadSnapShotDataV100FromNSData_DESC) }
+
+@PlatformAvailability(platform = "ios", introducedMajor = 7, introducedMinor = 0, introducedSubminor = -1, deprecated = true, deprecatedMajor = 13, deprecatedMinor = 0, deprecatedSubminor = -1, message = "Use GCExtendedGamepad instead")
+@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 9, introducedSubminor = -1, deprecated = true, deprecatedMajor = 10, deprecatedMinor = 15, deprecatedSubminor = -1, message = "Use GCExtendedGamepad instead")
+@PlatformAvailability(platform = "tvos", introducedMajor = 9, introducedMinor = 0, introducedSubminor = -1, deprecated = true, deprecatedMajor = 13, deprecatedMinor = 0, deprecatedSubminor = -1, message = "Use GCExtendedGamepad instead")
+fun GCGamepadSnapShotDataV100FromNSData(arg0: MemorySegment, arg1: MemorySegment): Boolean {
+    try {
+        return GCGamepadSnapShotDataV100FromNSData_HANDLE.invokeExact(arg0, arg1) as Boolean
+    } catch (ex: Error) {
+        throw ex
+    } catch (ex: RuntimeException) {
+        throw ex
+    } catch (ex: Throwable) {
+        throw AssertionError("should not reach here", ex)
+    }
+}
+
+/**
+ * {@snippet lang=c : NSDataFromGCGamepadSnapShotDataV100 typedef NSData = (Void)*((typedef GCGamepadSnapShotDataV100 = Declared(GCGamepadSnapShotDataV100))*)
+ */
+private val NSDataFromGCGamepadSnapShotDataV100_DESC: FunctionDescriptor = FunctionDescriptor.of(ValueLayout.ADDRESS, ValueLayout.ADDRESS)
+private val NSDataFromGCGamepadSnapShotDataV100_ADDR: MemorySegment by lazy { LOOKUP.find("NSDataFromGCGamepadSnapShotDataV100").orElseThrow() }
+private val NSDataFromGCGamepadSnapShotDataV100_HANDLE: MethodHandle by lazy { Linker.nativeLinker().downcallHandle(NSDataFromGCGamepadSnapShotDataV100_ADDR, NSDataFromGCGamepadSnapShotDataV100_DESC) }
+
+@PlatformAvailability(platform = "ios", introducedMajor = 7, introducedMinor = 0, introducedSubminor = -1, deprecated = true, deprecatedMajor = 13, deprecatedMinor = 0, deprecatedSubminor = -1, message = "Use GCExtendedGamepad instead")
+@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 9, introducedSubminor = -1, deprecated = true, deprecatedMajor = 10, deprecatedMinor = 15, deprecatedSubminor = -1, message = "Use GCExtendedGamepad instead")
+@PlatformAvailability(platform = "tvos", introducedMajor = 9, introducedMinor = 0, introducedSubminor = -1, deprecated = true, deprecatedMajor = 13, deprecatedMinor = 0, deprecatedSubminor = -1, message = "Use GCExtendedGamepad instead")
+fun NSDataFromGCGamepadSnapShotDataV100(arg0: MemorySegment): MemorySegment {
+    try {
+        return NSDataFromGCGamepadSnapShotDataV100_HANDLE.invokeExact(arg0) as MemorySegment
+    } catch (ex: Error) {
+        throw ex
+    } catch (ex: RuntimeException) {
+        throw ex
+    } catch (ex: Throwable) {
+        throw AssertionError("should not reach here", ex)
+    }
+}
+
+/**
+ * {@snippet lang=c : GCCurrentExtendedGamepadSnapshotDataVersion typedef const GCExtendedGamepadSnapshotDataVersion = Declared(GCExtendedGamepadSnapshotDataVersion)
+ */
+private val GCCurrentExtendedGamepadSnapshotDataVersion_LAYOUT: ValueLayout by lazy { ValueLayout.JAVA_LONG }
+private val GCCurrentExtendedGamepadSnapshotDataVersion_SEGMENT: MemorySegment by lazy { LOOKUP.find("GCCurrentExtendedGamepadSnapshotDataVersion").orElseThrow().reinterpret(GCCurrentExtendedGamepadSnapshotDataVersion_LAYOUT.byteSize()) }
+private val GCCurrentExtendedGamepadSnapshotDataVersion_VH: VarHandle by lazy { GCCurrentExtendedGamepadSnapshotDataVersion_LAYOUT.varHandle() }
+
+@PlatformAvailability(platform = "ios", introducedMajor = 9, introducedMinor = 0, introducedSubminor = -1, deprecated = true, deprecatedMajor = 13, deprecatedMinor = 0, deprecatedSubminor = -1, message = "Use the -[GCController controllerWithExtendedGamepad] method instead")
+@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1, deprecated = true, deprecatedMajor = 10, deprecatedMinor = 15, deprecatedSubminor = -1, message = "Use the -[GCController controllerWithExtendedGamepad] method instead")
+@PlatformAvailability(platform = "tvos", introducedMajor = 9, introducedMinor = 0, introducedSubminor = -1, deprecated = true, deprecatedMajor = 13, deprecatedMinor = 0, deprecatedSubminor = -1, message = "Use the -[GCController controllerWithExtendedGamepad] method instead")
+var GCCurrentExtendedGamepadSnapshotDataVersion: GCExtendedGamepadSnapshotDataVersion
+    get() = GCExtendedGamepadSnapshotDataVersion.fromValue(GCCurrentExtendedGamepadSnapshotDataVersion_VH.get(GCCurrentExtendedGamepadSnapshotDataVersion_SEGMENT, 0L) as Long)
+    set(value) = GCCurrentExtendedGamepadSnapshotDataVersion_VH.set(GCCurrentExtendedGamepadSnapshotDataVersion_SEGMENT, 0L, value.value)
+
+/**
  * {@snippet lang=c : GCExtendedGamepadSnapshotDataFromNSData typedef BOOL = Bool((typedef GCExtendedGamepadSnapshotData = Declared(GCExtendedGamepadSnapshotData))*,typedef NSData = (Void)*)
  */
 private val GCExtendedGamepadSnapshotDataFromNSData_DESC: FunctionDescriptor = FunctionDescriptor.of(ValueLayout.JAVA_BOOLEAN, ValueLayout.ADDRESS, ValueLayout.ADDRESS)
@@ -3775,497 +4271,3 @@ private val GCKeyLeftAlt_VH: VarHandle by lazy { GCKeyLeftAlt_LAYOUT.varHandle()
 var GCKeyLeftAlt: MemorySegment
     get() = GCKeyLeftAlt_VH.get(GCKeyLeftAlt_SEGMENT, 0L) as MemorySegment
     set(value) = GCKeyLeftAlt_VH.set(GCKeyLeftAlt_SEGMENT, 0L, value)
-
-/**
- * {@snippet lang=c : GCKeyLeftGUI (Void)*
- */
-private val GCKeyLeftGUI_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
-private val GCKeyLeftGUI_SEGMENT: MemorySegment by lazy { LOOKUP.find("GCKeyLeftGUI").orElseThrow().reinterpret(GCKeyLeftGUI_LAYOUT.byteSize()) }
-private val GCKeyLeftGUI_VH: VarHandle by lazy { GCKeyLeftGUI_LAYOUT.varHandle() }
-
-@PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "tvos", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
-var GCKeyLeftGUI: MemorySegment
-    get() = GCKeyLeftGUI_VH.get(GCKeyLeftGUI_SEGMENT, 0L) as MemorySegment
-    set(value) = GCKeyLeftGUI_VH.set(GCKeyLeftGUI_SEGMENT, 0L, value)
-
-/**
- * {@snippet lang=c : GCKeyRightControl (Void)*
- */
-private val GCKeyRightControl_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
-private val GCKeyRightControl_SEGMENT: MemorySegment by lazy { LOOKUP.find("GCKeyRightControl").orElseThrow().reinterpret(GCKeyRightControl_LAYOUT.byteSize()) }
-private val GCKeyRightControl_VH: VarHandle by lazy { GCKeyRightControl_LAYOUT.varHandle() }
-
-@PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "tvos", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
-var GCKeyRightControl: MemorySegment
-    get() = GCKeyRightControl_VH.get(GCKeyRightControl_SEGMENT, 0L) as MemorySegment
-    set(value) = GCKeyRightControl_VH.set(GCKeyRightControl_SEGMENT, 0L, value)
-
-/**
- * {@snippet lang=c : GCKeyRightShift (Void)*
- */
-private val GCKeyRightShift_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
-private val GCKeyRightShift_SEGMENT: MemorySegment by lazy { LOOKUP.find("GCKeyRightShift").orElseThrow().reinterpret(GCKeyRightShift_LAYOUT.byteSize()) }
-private val GCKeyRightShift_VH: VarHandle by lazy { GCKeyRightShift_LAYOUT.varHandle() }
-
-@PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "tvos", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
-var GCKeyRightShift: MemorySegment
-    get() = GCKeyRightShift_VH.get(GCKeyRightShift_SEGMENT, 0L) as MemorySegment
-    set(value) = GCKeyRightShift_VH.set(GCKeyRightShift_SEGMENT, 0L, value)
-
-/**
- * {@snippet lang=c : GCKeyRightAlt (Void)*
- */
-private val GCKeyRightAlt_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
-private val GCKeyRightAlt_SEGMENT: MemorySegment by lazy { LOOKUP.find("GCKeyRightAlt").orElseThrow().reinterpret(GCKeyRightAlt_LAYOUT.byteSize()) }
-private val GCKeyRightAlt_VH: VarHandle by lazy { GCKeyRightAlt_LAYOUT.varHandle() }
-
-@PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "tvos", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
-var GCKeyRightAlt: MemorySegment
-    get() = GCKeyRightAlt_VH.get(GCKeyRightAlt_SEGMENT, 0L) as MemorySegment
-    set(value) = GCKeyRightAlt_VH.set(GCKeyRightAlt_SEGMENT, 0L, value)
-
-/**
- * {@snippet lang=c : GCKeyRightGUI (Void)*
- */
-private val GCKeyRightGUI_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
-private val GCKeyRightGUI_SEGMENT: MemorySegment by lazy { LOOKUP.find("GCKeyRightGUI").orElseThrow().reinterpret(GCKeyRightGUI_LAYOUT.byteSize()) }
-private val GCKeyRightGUI_VH: VarHandle by lazy { GCKeyRightGUI_LAYOUT.varHandle() }
-
-@PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "tvos", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
-var GCKeyRightGUI: MemorySegment
-    get() = GCKeyRightGUI_VH.get(GCKeyRightGUI_SEGMENT, 0L) as MemorySegment
-    set(value) = GCKeyRightGUI_VH.set(GCKeyRightGUI_SEGMENT, 0L, value)
-
-/**
- * {@snippet lang=c : GCInputMicroGamepadDpad (Void)*
- */
-private val GCInputMicroGamepadDpad_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
-private val GCInputMicroGamepadDpad_SEGMENT: MemorySegment by lazy { LOOKUP.find("GCInputMicroGamepadDpad").orElseThrow().reinterpret(GCInputMicroGamepadDpad_LAYOUT.byteSize()) }
-private val GCInputMicroGamepadDpad_VH: VarHandle by lazy { GCInputMicroGamepadDpad_LAYOUT.varHandle() }
-
-@PlatformAvailability(platform = "ios", introducedMajor = 15, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "macos", introducedMajor = 12, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "tvos", introducedMajor = 15, introducedMinor = 0, introducedSubminor = -1)
-var GCInputMicroGamepadDpad: MemorySegment
-    get() = GCInputMicroGamepadDpad_VH.get(GCInputMicroGamepadDpad_SEGMENT, 0L) as MemorySegment
-    set(value) = GCInputMicroGamepadDpad_VH.set(GCInputMicroGamepadDpad_SEGMENT, 0L, value)
-
-/**
- * {@snippet lang=c : GCInputMicroGamepadButtonA (Void)*
- */
-private val GCInputMicroGamepadButtonA_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
-private val GCInputMicroGamepadButtonA_SEGMENT: MemorySegment by lazy { LOOKUP.find("GCInputMicroGamepadButtonA").orElseThrow().reinterpret(GCInputMicroGamepadButtonA_LAYOUT.byteSize()) }
-private val GCInputMicroGamepadButtonA_VH: VarHandle by lazy { GCInputMicroGamepadButtonA_LAYOUT.varHandle() }
-
-@PlatformAvailability(platform = "ios", introducedMajor = 15, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "macos", introducedMajor = 12, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "tvos", introducedMajor = 15, introducedMinor = 0, introducedSubminor = -1)
-var GCInputMicroGamepadButtonA: MemorySegment
-    get() = GCInputMicroGamepadButtonA_VH.get(GCInputMicroGamepadButtonA_SEGMENT, 0L) as MemorySegment
-    set(value) = GCInputMicroGamepadButtonA_VH.set(GCInputMicroGamepadButtonA_SEGMENT, 0L, value)
-
-/**
- * {@snippet lang=c : GCInputMicroGamepadButtonX (Void)*
- */
-private val GCInputMicroGamepadButtonX_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
-private val GCInputMicroGamepadButtonX_SEGMENT: MemorySegment by lazy { LOOKUP.find("GCInputMicroGamepadButtonX").orElseThrow().reinterpret(GCInputMicroGamepadButtonX_LAYOUT.byteSize()) }
-private val GCInputMicroGamepadButtonX_VH: VarHandle by lazy { GCInputMicroGamepadButtonX_LAYOUT.varHandle() }
-
-@PlatformAvailability(platform = "ios", introducedMajor = 15, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "macos", introducedMajor = 12, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "tvos", introducedMajor = 15, introducedMinor = 0, introducedSubminor = -1)
-var GCInputMicroGamepadButtonX: MemorySegment
-    get() = GCInputMicroGamepadButtonX_VH.get(GCInputMicroGamepadButtonX_SEGMENT, 0L) as MemorySegment
-    set(value) = GCInputMicroGamepadButtonX_VH.set(GCInputMicroGamepadButtonX_SEGMENT, 0L, value)
-
-/**
- * {@snippet lang=c : GCInputMicroGamepadButtonMenu (Void)*
- */
-private val GCInputMicroGamepadButtonMenu_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
-private val GCInputMicroGamepadButtonMenu_SEGMENT: MemorySegment by lazy { LOOKUP.find("GCInputMicroGamepadButtonMenu").orElseThrow().reinterpret(GCInputMicroGamepadButtonMenu_LAYOUT.byteSize()) }
-private val GCInputMicroGamepadButtonMenu_VH: VarHandle by lazy { GCInputMicroGamepadButtonMenu_LAYOUT.varHandle() }
-
-@PlatformAvailability(platform = "ios", introducedMajor = 15, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "macos", introducedMajor = 12, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "tvos", introducedMajor = 15, introducedMinor = 0, introducedSubminor = -1)
-var GCInputMicroGamepadButtonMenu: MemorySegment
-    get() = GCInputMicroGamepadButtonMenu_VH.get(GCInputMicroGamepadButtonMenu_SEGMENT, 0L) as MemorySegment
-    set(value) = GCInputMicroGamepadButtonMenu_VH.set(GCInputMicroGamepadButtonMenu_SEGMENT, 0L, value)
-
-/**
- * {@snippet lang=c : GCCurrentMicroGamepadSnapshotDataVersion typedef const GCMicroGamepadSnapshotDataVersion = Declared(GCMicroGamepadSnapshotDataVersion)
- */
-private val GCCurrentMicroGamepadSnapshotDataVersion_LAYOUT: ValueLayout by lazy { ValueLayout.JAVA_LONG }
-private val GCCurrentMicroGamepadSnapshotDataVersion_SEGMENT: MemorySegment by lazy { LOOKUP.find("GCCurrentMicroGamepadSnapshotDataVersion").orElseThrow().reinterpret(GCCurrentMicroGamepadSnapshotDataVersion_LAYOUT.byteSize()) }
-private val GCCurrentMicroGamepadSnapshotDataVersion_VH: VarHandle by lazy { GCCurrentMicroGamepadSnapshotDataVersion_LAYOUT.varHandle() }
-
-@PlatformAvailability(platform = "ios", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1, deprecated = true, deprecatedMajor = 13, deprecatedMinor = 0, deprecatedSubminor = -1, message = "Use the -[GCController controllerWithMicroGamepad] method instead")
-@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 15, introducedSubminor = -1, deprecated = true, deprecatedMajor = 10, deprecatedMinor = 15, deprecatedSubminor = -1, message = "Use the -[GCController controllerWithMicroGamepad] method instead")
-@PlatformAvailability(platform = "tvos", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1, deprecated = true, deprecatedMajor = 13, deprecatedMinor = 0, deprecatedSubminor = -1, message = "Use the -[GCController controllerWithMicroGamepad] method instead")
-var GCCurrentMicroGamepadSnapshotDataVersion: GCMicroGamepadSnapshotDataVersion
-    get() = GCMicroGamepadSnapshotDataVersion.fromValue(GCCurrentMicroGamepadSnapshotDataVersion_VH.get(GCCurrentMicroGamepadSnapshotDataVersion_SEGMENT, 0L) as Long)
-    set(value) = GCCurrentMicroGamepadSnapshotDataVersion_VH.set(GCCurrentMicroGamepadSnapshotDataVersion_SEGMENT, 0L, value.value)
-
-/**
- * {@snippet lang=c : GCMicroGamepadSnapshotDataFromNSData typedef BOOL = Bool((typedef GCMicroGamepadSnapshotData = Declared(GCMicroGamepadSnapshotData))*,typedef NSData = (Void)*)
- */
-private val GCMicroGamepadSnapshotDataFromNSData_DESC: FunctionDescriptor = FunctionDescriptor.of(ValueLayout.JAVA_BOOLEAN, ValueLayout.ADDRESS, ValueLayout.ADDRESS)
-private val GCMicroGamepadSnapshotDataFromNSData_ADDR: MemorySegment by lazy { LOOKUP.find("GCMicroGamepadSnapshotDataFromNSData").orElseThrow() }
-private val GCMicroGamepadSnapshotDataFromNSData_HANDLE: MethodHandle by lazy { Linker.nativeLinker().downcallHandle(GCMicroGamepadSnapshotDataFromNSData_ADDR, GCMicroGamepadSnapshotDataFromNSData_DESC) }
-
-@PlatformAvailability(platform = "ios", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1, deprecated = true, deprecatedMajor = 13, deprecatedMinor = 0, deprecatedSubminor = -1, message = "Use the -[GCController controllerWithMicroGamepad] method instead")
-@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 15, introducedSubminor = -1, deprecated = true, deprecatedMajor = 10, deprecatedMinor = 15, deprecatedSubminor = -1, message = "Use the -[GCController controllerWithMicroGamepad] method instead")
-@PlatformAvailability(platform = "tvos", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1, deprecated = true, deprecatedMajor = 13, deprecatedMinor = 0, deprecatedSubminor = -1, message = "Use the -[GCController controllerWithMicroGamepad] method instead")
-fun GCMicroGamepadSnapshotDataFromNSData(arg0: MemorySegment, arg1: MemorySegment): Boolean {
-    try {
-        return GCMicroGamepadSnapshotDataFromNSData_HANDLE.invokeExact(arg0, arg1) as Boolean
-    } catch (ex: Error) {
-        throw ex
-    } catch (ex: RuntimeException) {
-        throw ex
-    } catch (ex: Throwable) {
-        throw AssertionError("should not reach here", ex)
-    }
-}
-
-/**
- * {@snippet lang=c : NSDataFromGCMicroGamepadSnapshotData typedef NSData = (Void)*((typedef GCMicroGamepadSnapshotData = Declared(GCMicroGamepadSnapshotData))*)
- */
-private val NSDataFromGCMicroGamepadSnapshotData_DESC: FunctionDescriptor = FunctionDescriptor.of(ValueLayout.ADDRESS, ValueLayout.ADDRESS)
-private val NSDataFromGCMicroGamepadSnapshotData_ADDR: MemorySegment by lazy { LOOKUP.find("NSDataFromGCMicroGamepadSnapshotData").orElseThrow() }
-private val NSDataFromGCMicroGamepadSnapshotData_HANDLE: MethodHandle by lazy { Linker.nativeLinker().downcallHandle(NSDataFromGCMicroGamepadSnapshotData_ADDR, NSDataFromGCMicroGamepadSnapshotData_DESC) }
-
-@PlatformAvailability(platform = "ios", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1, deprecated = true, deprecatedMajor = 13, deprecatedMinor = 0, deprecatedSubminor = -1, message = "Use the -[GCController controllerWithMicroGamepad] method instead")
-@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 15, introducedSubminor = -1, deprecated = true, deprecatedMajor = 10, deprecatedMinor = 15, deprecatedSubminor = -1, message = "Use the -[GCController controllerWithMicroGamepad] method instead")
-@PlatformAvailability(platform = "tvos", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1, deprecated = true, deprecatedMajor = 13, deprecatedMinor = 0, deprecatedSubminor = -1, message = "Use the -[GCController controllerWithMicroGamepad] method instead")
-fun NSDataFromGCMicroGamepadSnapshotData(arg0: MemorySegment): MemorySegment {
-    try {
-        return NSDataFromGCMicroGamepadSnapshotData_HANDLE.invokeExact(arg0) as MemorySegment
-    } catch (ex: Error) {
-        throw ex
-    } catch (ex: RuntimeException) {
-        throw ex
-    } catch (ex: Throwable) {
-        throw AssertionError("should not reach here", ex)
-    }
-}
-
-/**
- * {@snippet lang=c : GCMicroGamepadSnapShotDataV100FromNSData typedef BOOL = Bool((typedef GCMicroGamepadSnapShotDataV100 = Declared(GCMicroGamepadSnapShotDataV100))*,typedef NSData = (Void)*)
- */
-private val GCMicroGamepadSnapShotDataV100FromNSData_DESC: FunctionDescriptor = FunctionDescriptor.of(ValueLayout.JAVA_BOOLEAN, ValueLayout.ADDRESS, ValueLayout.ADDRESS)
-private val GCMicroGamepadSnapShotDataV100FromNSData_ADDR: MemorySegment by lazy { LOOKUP.find("GCMicroGamepadSnapShotDataV100FromNSData").orElseThrow() }
-private val GCMicroGamepadSnapShotDataV100FromNSData_HANDLE: MethodHandle by lazy { Linker.nativeLinker().downcallHandle(GCMicroGamepadSnapShotDataV100FromNSData_ADDR, GCMicroGamepadSnapShotDataV100FromNSData_DESC) }
-
-@PlatformAvailability(platform = "ios", introducedMajor = 9, introducedMinor = 0, introducedSubminor = -1, deprecated = true, deprecatedMajor = 13, deprecatedMinor = 0, deprecatedSubminor = -1, message = "Use the -[GCController controllerWithMicroGamepad] method instead")
-@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1, deprecated = true, deprecatedMajor = 10, deprecatedMinor = 15, deprecatedSubminor = -1, message = "Use the -[GCController controllerWithMicroGamepad] method instead")
-@PlatformAvailability(platform = "tvos", introducedMajor = 9, introducedMinor = 0, introducedSubminor = -1, deprecated = true, deprecatedMajor = 13, deprecatedMinor = 0, deprecatedSubminor = -1, message = "Use the -[GCController controllerWithMicroGamepad] method instead")
-fun GCMicroGamepadSnapShotDataV100FromNSData(arg0: MemorySegment, arg1: MemorySegment): Boolean {
-    try {
-        return GCMicroGamepadSnapShotDataV100FromNSData_HANDLE.invokeExact(arg0, arg1) as Boolean
-    } catch (ex: Error) {
-        throw ex
-    } catch (ex: RuntimeException) {
-        throw ex
-    } catch (ex: Throwable) {
-        throw AssertionError("should not reach here", ex)
-    }
-}
-
-/**
- * {@snippet lang=c : NSDataFromGCMicroGamepadSnapShotDataV100 typedef NSData = (Void)*((typedef GCMicroGamepadSnapShotDataV100 = Declared(GCMicroGamepadSnapShotDataV100))*)
- */
-private val NSDataFromGCMicroGamepadSnapShotDataV100_DESC: FunctionDescriptor = FunctionDescriptor.of(ValueLayout.ADDRESS, ValueLayout.ADDRESS)
-private val NSDataFromGCMicroGamepadSnapShotDataV100_ADDR: MemorySegment by lazy { LOOKUP.find("NSDataFromGCMicroGamepadSnapShotDataV100").orElseThrow() }
-private val NSDataFromGCMicroGamepadSnapShotDataV100_HANDLE: MethodHandle by lazy { Linker.nativeLinker().downcallHandle(NSDataFromGCMicroGamepadSnapShotDataV100_ADDR, NSDataFromGCMicroGamepadSnapShotDataV100_DESC) }
-
-@PlatformAvailability(platform = "ios", introducedMajor = 9, introducedMinor = 0, introducedSubminor = -1, deprecated = true, deprecatedMajor = 13, deprecatedMinor = 0, deprecatedSubminor = -1, message = "Use the -[GCController controllerWithMicroGamepad] method instead")
-@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1, deprecated = true, deprecatedMajor = 10, deprecatedMinor = 15, deprecatedSubminor = -1, message = "Use the -[GCController controllerWithMicroGamepad] method instead")
-@PlatformAvailability(platform = "tvos", introducedMajor = 9, introducedMinor = 0, introducedSubminor = -1, deprecated = true, deprecatedMajor = 13, deprecatedMinor = 0, deprecatedSubminor = -1, message = "Use the -[GCController controllerWithMicroGamepad] method instead")
-fun NSDataFromGCMicroGamepadSnapShotDataV100(arg0: MemorySegment): MemorySegment {
-    try {
-        return NSDataFromGCMicroGamepadSnapShotDataV100_HANDLE.invokeExact(arg0) as MemorySegment
-    } catch (ex: Error) {
-        throw ex
-    } catch (ex: RuntimeException) {
-        throw ex
-    } catch (ex: Throwable) {
-        throw AssertionError("should not reach here", ex)
-    }
-}
-
-/**
- * {@snippet lang=c : GCInputDirectionalDpad (Void)*
- */
-private val GCInputDirectionalDpad_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
-private val GCInputDirectionalDpad_SEGMENT: MemorySegment by lazy { LOOKUP.find("GCInputDirectionalDpad").orElseThrow().reinterpret(GCInputDirectionalDpad_LAYOUT.byteSize()) }
-private val GCInputDirectionalDpad_VH: VarHandle by lazy { GCInputDirectionalDpad_LAYOUT.varHandle() }
-
-@PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 5, introducedSubminor = -1)
-@PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 3, introducedSubminor = -1)
-@PlatformAvailability(platform = "tvos", introducedMajor = 14, introducedMinor = 5, introducedSubminor = -1)
-var GCInputDirectionalDpad: MemorySegment
-    get() = GCInputDirectionalDpad_VH.get(GCInputDirectionalDpad_SEGMENT, 0L) as MemorySegment
-    set(value) = GCInputDirectionalDpad_VH.set(GCInputDirectionalDpad_SEGMENT, 0L, value)
-
-/**
- * {@snippet lang=c : GCInputDirectionalTouchSurfaceButton (Void)*
- */
-private val GCInputDirectionalTouchSurfaceButton_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
-private val GCInputDirectionalTouchSurfaceButton_SEGMENT: MemorySegment by lazy { LOOKUP.find("GCInputDirectionalTouchSurfaceButton").orElseThrow().reinterpret(GCInputDirectionalTouchSurfaceButton_LAYOUT.byteSize()) }
-private val GCInputDirectionalTouchSurfaceButton_VH: VarHandle by lazy { GCInputDirectionalTouchSurfaceButton_LAYOUT.varHandle() }
-
-@PlatformAvailability(platform = "ios", introducedMajor = 15, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "macos", introducedMajor = 12, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "tvos", introducedMajor = 15, introducedMinor = 0, introducedSubminor = -1)
-var GCInputDirectionalTouchSurfaceButton: MemorySegment
-    get() = GCInputDirectionalTouchSurfaceButton_VH.get(GCInputDirectionalTouchSurfaceButton_SEGMENT, 0L) as MemorySegment
-    set(value) = GCInputDirectionalTouchSurfaceButton_VH.set(GCInputDirectionalTouchSurfaceButton_SEGMENT, 0L, value)
-
-/**
- * {@snippet lang=c : GCInputDirectionalCardinalDpad (Void)*
- */
-private val GCInputDirectionalCardinalDpad_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
-private val GCInputDirectionalCardinalDpad_SEGMENT: MemorySegment by lazy { LOOKUP.find("GCInputDirectionalCardinalDpad").orElseThrow().reinterpret(GCInputDirectionalCardinalDpad_LAYOUT.byteSize()) }
-private val GCInputDirectionalCardinalDpad_VH: VarHandle by lazy { GCInputDirectionalCardinalDpad_LAYOUT.varHandle() }
-
-@PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 5, introducedSubminor = -1)
-@PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 3, introducedSubminor = -1)
-@PlatformAvailability(platform = "tvos", introducedMajor = 14, introducedMinor = 5, introducedSubminor = -1)
-var GCInputDirectionalCardinalDpad: MemorySegment
-    get() = GCInputDirectionalCardinalDpad_VH.get(GCInputDirectionalCardinalDpad_SEGMENT, 0L) as MemorySegment
-    set(value) = GCInputDirectionalCardinalDpad_VH.set(GCInputDirectionalCardinalDpad_SEGMENT, 0L, value)
-
-/**
- * {@snippet lang=c : GCInputDirectionalCenterButton (Void)*
- */
-private val GCInputDirectionalCenterButton_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
-private val GCInputDirectionalCenterButton_SEGMENT: MemorySegment by lazy { LOOKUP.find("GCInputDirectionalCenterButton").orElseThrow().reinterpret(GCInputDirectionalCenterButton_LAYOUT.byteSize()) }
-private val GCInputDirectionalCenterButton_VH: VarHandle by lazy { GCInputDirectionalCenterButton_LAYOUT.varHandle() }
-
-@PlatformAvailability(platform = "ios", introducedMajor = 15, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "macos", introducedMajor = 12, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "tvos", introducedMajor = 15, introducedMinor = 0, introducedSubminor = -1)
-var GCInputDirectionalCenterButton: MemorySegment
-    get() = GCInputDirectionalCenterButton_VH.get(GCInputDirectionalCenterButton_SEGMENT, 0L) as MemorySegment
-    set(value) = GCInputDirectionalCenterButton_VH.set(GCInputDirectionalCenterButton_SEGMENT, 0L, value)
-
-/**
- * {@snippet lang=c : GCControllerDidConnectNotification (Void)*
- */
-private val GCControllerDidConnectNotification_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
-private val GCControllerDidConnectNotification_SEGMENT: MemorySegment by lazy { LOOKUP.find("GCControllerDidConnectNotification").orElseThrow().reinterpret(GCControllerDidConnectNotification_LAYOUT.byteSize()) }
-private val GCControllerDidConnectNotification_VH: VarHandle by lazy { GCControllerDidConnectNotification_LAYOUT.varHandle() }
-
-@PlatformAvailability(platform = "ios", introducedMajor = 7, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 9, introducedSubminor = -1)
-@PlatformAvailability(platform = "tvos", introducedMajor = 9, introducedMinor = 0, introducedSubminor = -1)
-var GCControllerDidConnectNotification: MemorySegment
-    get() = GCControllerDidConnectNotification_VH.get(GCControllerDidConnectNotification_SEGMENT, 0L) as MemorySegment
-    set(value) = GCControllerDidConnectNotification_VH.set(GCControllerDidConnectNotification_SEGMENT, 0L, value)
-
-/**
- * {@snippet lang=c : GCControllerDidDisconnectNotification (Void)*
- */
-private val GCControllerDidDisconnectNotification_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
-private val GCControllerDidDisconnectNotification_SEGMENT: MemorySegment by lazy { LOOKUP.find("GCControllerDidDisconnectNotification").orElseThrow().reinterpret(GCControllerDidDisconnectNotification_LAYOUT.byteSize()) }
-private val GCControllerDidDisconnectNotification_VH: VarHandle by lazy { GCControllerDidDisconnectNotification_LAYOUT.varHandle() }
-
-@PlatformAvailability(platform = "ios", introducedMajor = 7, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 9, introducedSubminor = -1)
-@PlatformAvailability(platform = "tvos", introducedMajor = 9, introducedMinor = 0, introducedSubminor = -1)
-var GCControllerDidDisconnectNotification: MemorySegment
-    get() = GCControllerDidDisconnectNotification_VH.get(GCControllerDidDisconnectNotification_SEGMENT, 0L) as MemorySegment
-    set(value) = GCControllerDidDisconnectNotification_VH.set(GCControllerDidDisconnectNotification_SEGMENT, 0L, value)
-
-/**
- * {@snippet lang=c : GCControllerDidBecomeCurrentNotification (Void)*
- */
-private val GCControllerDidBecomeCurrentNotification_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
-private val GCControllerDidBecomeCurrentNotification_SEGMENT: MemorySegment by lazy { LOOKUP.find("GCControllerDidBecomeCurrentNotification").orElseThrow().reinterpret(GCControllerDidBecomeCurrentNotification_LAYOUT.byteSize()) }
-private val GCControllerDidBecomeCurrentNotification_VH: VarHandle by lazy { GCControllerDidBecomeCurrentNotification_LAYOUT.varHandle() }
-
-@PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "tvos", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
-var GCControllerDidBecomeCurrentNotification: MemorySegment
-    get() = GCControllerDidBecomeCurrentNotification_VH.get(GCControllerDidBecomeCurrentNotification_SEGMENT, 0L) as MemorySegment
-    set(value) = GCControllerDidBecomeCurrentNotification_VH.set(GCControllerDidBecomeCurrentNotification_SEGMENT, 0L, value)
-
-/**
- * {@snippet lang=c : GCControllerDidStopBeingCurrentNotification (Void)*
- */
-private val GCControllerDidStopBeingCurrentNotification_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
-private val GCControllerDidStopBeingCurrentNotification_SEGMENT: MemorySegment by lazy { LOOKUP.find("GCControllerDidStopBeingCurrentNotification").orElseThrow().reinterpret(GCControllerDidStopBeingCurrentNotification_LAYOUT.byteSize()) }
-private val GCControllerDidStopBeingCurrentNotification_VH: VarHandle by lazy { GCControllerDidStopBeingCurrentNotification_LAYOUT.varHandle() }
-
-@PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "tvos", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
-var GCControllerDidStopBeingCurrentNotification: MemorySegment
-    get() = GCControllerDidStopBeingCurrentNotification_VH.get(GCControllerDidStopBeingCurrentNotification_SEGMENT, 0L) as MemorySegment
-    set(value) = GCControllerDidStopBeingCurrentNotification_VH.set(GCControllerDidStopBeingCurrentNotification_SEGMENT, 0L, value)
-
-/**
- * {@snippet lang=c : GCControllerUserCustomizationsDidChangeNotification (Void)*
- */
-private val GCControllerUserCustomizationsDidChangeNotification_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
-private val GCControllerUserCustomizationsDidChangeNotification_SEGMENT: MemorySegment by lazy { LOOKUP.find("GCControllerUserCustomizationsDidChangeNotification").orElseThrow().reinterpret(GCControllerUserCustomizationsDidChangeNotification_LAYOUT.byteSize()) }
-private val GCControllerUserCustomizationsDidChangeNotification_VH: VarHandle by lazy { GCControllerUserCustomizationsDidChangeNotification_LAYOUT.varHandle() }
-
-@PlatformAvailability(platform = "ios", introducedMajor = 16, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "macos", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "tvos", introducedMajor = 16, introducedMinor = 0, introducedSubminor = -1)
-var GCControllerUserCustomizationsDidChangeNotification: MemorySegment
-    get() = GCControllerUserCustomizationsDidChangeNotification_VH.get(GCControllerUserCustomizationsDidChangeNotification_SEGMENT, 0L) as MemorySegment
-    set(value) = GCControllerUserCustomizationsDidChangeNotification_VH.set(GCControllerUserCustomizationsDidChangeNotification_SEGMENT, 0L, value)
-
-/**
- * {@snippet lang=c : GCStylusDidConnectNotification (Void)*
- */
-private val GCStylusDidConnectNotification_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
-private val GCStylusDidConnectNotification_SEGMENT: MemorySegment by lazy { LOOKUP.find("GCStylusDidConnectNotification").orElseThrow().reinterpret(GCStylusDidConnectNotification_LAYOUT.byteSize()) }
-private val GCStylusDidConnectNotification_VH: VarHandle by lazy { GCStylusDidConnectNotification_LAYOUT.varHandle() }
-
-@PlatformAvailability(platform = "ios", unavailable = true)
-@PlatformAvailability(platform = "macos", unavailable = true)
-@PlatformAvailability(platform = "tvos", unavailable = true)
-@PlatformAvailability(platform = "xros", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
-var GCStylusDidConnectNotification: MemorySegment
-    get() = GCStylusDidConnectNotification_VH.get(GCStylusDidConnectNotification_SEGMENT, 0L) as MemorySegment
-    set(value) = GCStylusDidConnectNotification_VH.set(GCStylusDidConnectNotification_SEGMENT, 0L, value)
-
-/**
- * {@snippet lang=c : GCStylusDidDisconnectNotification (Void)*
- */
-private val GCStylusDidDisconnectNotification_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
-private val GCStylusDidDisconnectNotification_SEGMENT: MemorySegment by lazy { LOOKUP.find("GCStylusDidDisconnectNotification").orElseThrow().reinterpret(GCStylusDidDisconnectNotification_LAYOUT.byteSize()) }
-private val GCStylusDidDisconnectNotification_VH: VarHandle by lazy { GCStylusDidDisconnectNotification_LAYOUT.varHandle() }
-
-@PlatformAvailability(platform = "ios", unavailable = true)
-@PlatformAvailability(platform = "macos", unavailable = true)
-@PlatformAvailability(platform = "tvos", unavailable = true)
-@PlatformAvailability(platform = "xros", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
-var GCStylusDidDisconnectNotification: MemorySegment
-    get() = GCStylusDidDisconnectNotification_VH.get(GCStylusDidDisconnectNotification_SEGMENT, 0L) as MemorySegment
-    set(value) = GCStylusDidDisconnectNotification_VH.set(GCStylusDidDisconnectNotification_SEGMENT, 0L, value)
-
-/**
- * {@snippet lang=c : GCKeyboardDidConnectNotification (Void)*
- */
-private val GCKeyboardDidConnectNotification_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
-private val GCKeyboardDidConnectNotification_SEGMENT: MemorySegment by lazy { LOOKUP.find("GCKeyboardDidConnectNotification").orElseThrow().reinterpret(GCKeyboardDidConnectNotification_LAYOUT.byteSize()) }
-private val GCKeyboardDidConnectNotification_VH: VarHandle by lazy { GCKeyboardDidConnectNotification_LAYOUT.varHandle() }
-
-@PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "tvos", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
-var GCKeyboardDidConnectNotification: MemorySegment
-    get() = GCKeyboardDidConnectNotification_VH.get(GCKeyboardDidConnectNotification_SEGMENT, 0L) as MemorySegment
-    set(value) = GCKeyboardDidConnectNotification_VH.set(GCKeyboardDidConnectNotification_SEGMENT, 0L, value)
-
-/**
- * {@snippet lang=c : GCKeyboardDidDisconnectNotification (Void)*
- */
-private val GCKeyboardDidDisconnectNotification_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
-private val GCKeyboardDidDisconnectNotification_SEGMENT: MemorySegment by lazy { LOOKUP.find("GCKeyboardDidDisconnectNotification").orElseThrow().reinterpret(GCKeyboardDidDisconnectNotification_LAYOUT.byteSize()) }
-private val GCKeyboardDidDisconnectNotification_VH: VarHandle by lazy { GCKeyboardDidDisconnectNotification_LAYOUT.varHandle() }
-
-@PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "tvos", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
-var GCKeyboardDidDisconnectNotification: MemorySegment
-    get() = GCKeyboardDidDisconnectNotification_VH.get(GCKeyboardDidDisconnectNotification_SEGMENT, 0L) as MemorySegment
-    set(value) = GCKeyboardDidDisconnectNotification_VH.set(GCKeyboardDidDisconnectNotification_SEGMENT, 0L, value)
-
-/**
- * {@snippet lang=c : GCMouseDidConnectNotification (Void)*
- */
-private val GCMouseDidConnectNotification_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
-private val GCMouseDidConnectNotification_SEGMENT: MemorySegment by lazy { LOOKUP.find("GCMouseDidConnectNotification").orElseThrow().reinterpret(GCMouseDidConnectNotification_LAYOUT.byteSize()) }
-private val GCMouseDidConnectNotification_VH: VarHandle by lazy { GCMouseDidConnectNotification_LAYOUT.varHandle() }
-
-@PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
-var GCMouseDidConnectNotification: MemorySegment
-    get() = GCMouseDidConnectNotification_VH.get(GCMouseDidConnectNotification_SEGMENT, 0L) as MemorySegment
-    set(value) = GCMouseDidConnectNotification_VH.set(GCMouseDidConnectNotification_SEGMENT, 0L, value)
-
-/**
- * {@snippet lang=c : GCMouseDidDisconnectNotification (Void)*
- */
-private val GCMouseDidDisconnectNotification_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
-private val GCMouseDidDisconnectNotification_SEGMENT: MemorySegment by lazy { LOOKUP.find("GCMouseDidDisconnectNotification").orElseThrow().reinterpret(GCMouseDidDisconnectNotification_LAYOUT.byteSize()) }
-private val GCMouseDidDisconnectNotification_VH: VarHandle by lazy { GCMouseDidDisconnectNotification_LAYOUT.varHandle() }
-
-@PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
-var GCMouseDidDisconnectNotification: MemorySegment
-    get() = GCMouseDidDisconnectNotification_VH.get(GCMouseDidDisconnectNotification_SEGMENT, 0L) as MemorySegment
-    set(value) = GCMouseDidDisconnectNotification_VH.set(GCMouseDidDisconnectNotification_SEGMENT, 0L, value)
-
-/**
- * {@snippet lang=c : GCMouseDidBecomeCurrentNotification (Void)*
- */
-private val GCMouseDidBecomeCurrentNotification_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
-private val GCMouseDidBecomeCurrentNotification_SEGMENT: MemorySegment by lazy { LOOKUP.find("GCMouseDidBecomeCurrentNotification").orElseThrow().reinterpret(GCMouseDidBecomeCurrentNotification_LAYOUT.byteSize()) }
-private val GCMouseDidBecomeCurrentNotification_VH: VarHandle by lazy { GCMouseDidBecomeCurrentNotification_LAYOUT.varHandle() }
-
-@PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
-var GCMouseDidBecomeCurrentNotification: MemorySegment
-    get() = GCMouseDidBecomeCurrentNotification_VH.get(GCMouseDidBecomeCurrentNotification_SEGMENT, 0L) as MemorySegment
-    set(value) = GCMouseDidBecomeCurrentNotification_VH.set(GCMouseDidBecomeCurrentNotification_SEGMENT, 0L, value)
-
-/**
- * {@snippet lang=c : GCMouseDidStopBeingCurrentNotification (Void)*
- */
-private val GCMouseDidStopBeingCurrentNotification_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
-private val GCMouseDidStopBeingCurrentNotification_SEGMENT: MemorySegment by lazy { LOOKUP.find("GCMouseDidStopBeingCurrentNotification").orElseThrow().reinterpret(GCMouseDidStopBeingCurrentNotification_LAYOUT.byteSize()) }
-private val GCMouseDidStopBeingCurrentNotification_VH: VarHandle by lazy { GCMouseDidStopBeingCurrentNotification_LAYOUT.varHandle() }
-
-@PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
-var GCMouseDidStopBeingCurrentNotification: MemorySegment
-    get() = GCMouseDidStopBeingCurrentNotification_VH.get(GCMouseDidStopBeingCurrentNotification_SEGMENT, 0L) as MemorySegment
-    set(value) = GCMouseDidStopBeingCurrentNotification_VH.set(GCMouseDidStopBeingCurrentNotification_SEGMENT, 0L, value)
-
-/**
- * {@snippet lang=c : GCRacingWheelDidConnectNotification (Void)*
- */
-private val GCRacingWheelDidConnectNotification_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
-private val GCRacingWheelDidConnectNotification_SEGMENT: MemorySegment by lazy { LOOKUP.find("GCRacingWheelDidConnectNotification").orElseThrow().reinterpret(GCRacingWheelDidConnectNotification_LAYOUT.byteSize()) }
-private val GCRacingWheelDidConnectNotification_VH: VarHandle by lazy { GCRacingWheelDidConnectNotification_LAYOUT.varHandle() }
-
-@PlatformAvailability(platform = "ios", unavailable = true)
-@PlatformAvailability(platform = "maccatalyst", introducedMajor = 16, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "macos", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "tvos", unavailable = true)
-var GCRacingWheelDidConnectNotification: MemorySegment
-    get() = GCRacingWheelDidConnectNotification_VH.get(GCRacingWheelDidConnectNotification_SEGMENT, 0L) as MemorySegment
-    set(value) = GCRacingWheelDidConnectNotification_VH.set(GCRacingWheelDidConnectNotification_SEGMENT, 0L, value)
-
-/**
- * {@snippet lang=c : GCRacingWheelDidDisconnectNotification (Void)*
- */
-private val GCRacingWheelDidDisconnectNotification_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
-private val GCRacingWheelDidDisconnectNotification_SEGMENT: MemorySegment by lazy { LOOKUP.find("GCRacingWheelDidDisconnectNotification").orElseThrow().reinterpret(GCRacingWheelDidDisconnectNotification_LAYOUT.byteSize()) }
-private val GCRacingWheelDidDisconnectNotification_VH: VarHandle by lazy { GCRacingWheelDidDisconnectNotification_LAYOUT.varHandle() }
-
-@PlatformAvailability(platform = "ios", unavailable = true)
-@PlatformAvailability(platform = "maccatalyst", introducedMajor = 16, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "macos", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "tvos", unavailable = true)
-var GCRacingWheelDidDisconnectNotification: MemorySegment
-    get() = GCRacingWheelDidDisconnectNotification_VH.get(GCRacingWheelDidDisconnectNotification_SEGMENT, 0L) as MemorySegment
-    set(value) = GCRacingWheelDidDisconnectNotification_VH.set(GCRacingWheelDidDisconnectNotification_SEGMENT, 0L, value)

@@ -126,8 +126,27 @@ interface NSBrowserDelegate {
     fun browser_shouldShowCellExpansionForRow_column(browser: MemorySegment, row: Long, column: Long): Boolean =
         throw UnsupportedOperationException("Optional ObjC method 'browser:shouldShowCellExpansionForRow:column:' not implemented")
 
+    /** @return id<NSPasteboardWriting> */
     @PlatformAvailability(platform = "ios", unavailable = true)
-    @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 5, introducedSubminor = -1)
+    @PlatformAvailability(platform = "macos", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+    // @optional
+    fun browser_pasteboardWriterForRow_column(browser: MemorySegment, row: Long, column: Long): MemorySegment =
+        throw UnsupportedOperationException("Optional ObjC method 'browser:pasteboardWriterForRow:column:' not implemented")
+
+    @PlatformAvailability(platform = "ios", unavailable = true)
+    @PlatformAvailability(platform = "macos", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+    // @optional
+    fun browser_draggingSession_willBeginAtPoint_forRowsWithIndexes_column(browser: MemorySegment, session: MemorySegment, screenPoint: NSPoint, rowIndexes: MemorySegment, column: Long): Unit =
+        throw UnsupportedOperationException("Optional ObjC method 'browser:draggingSession:willBeginAtPoint:forRowsWithIndexes:column:' not implemented")
+
+    @PlatformAvailability(platform = "ios", unavailable = true)
+    @PlatformAvailability(platform = "macos", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+    // @optional
+    fun browser_draggingSession_endedAtPoint_operation(browser: MemorySegment, session: MemorySegment, screenPoint: NSPoint, operation: NSDragOperation): Unit =
+        throw UnsupportedOperationException("Optional ObjC method 'browser:draggingSession:endedAtPoint:operation:' not implemented")
+
+    @PlatformAvailability(platform = "ios", unavailable = true)
+    @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 5, introducedSubminor = -1, deprecated = true, deprecatedMajor = 100000, deprecatedMinor = -1, deprecatedSubminor = -1, message = "Use browser:pasteboardWriterForRow:column: instead")
     // @optional
     fun browser_writeRowsWithIndexes_inColumn_toPasteboard(browser: MemorySegment, rowIndexes: MemorySegment, column: Long, pasteboard: MemorySegment): Boolean =
         throw UnsupportedOperationException("Optional ObjC method 'browser:writeRowsWithIndexes:inColumn:toPasteboard:' not implemented")

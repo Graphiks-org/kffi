@@ -51,15 +51,43 @@ open class NSPanGestureRecognizer(override val ptr: MemorySegment) : NSGestureRe
 
     // @property numberOfTouchesRequired
     @PlatformAvailability(platform = "ios", unavailable = true)
-    @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 12, introducedSubminor = 2)
+    @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 12, introducedSubminor = 2, deprecated = true, deprecatedMajor = 27, deprecatedMinor = 0, deprecatedSubminor = -1)
     open fun numberOfTouchesRequired(): Long {
         val sel = ObjCRuntime.sel("numberOfTouchesRequired")
         return ObjCRuntime.msgSend(ValueLayout.JAVA_LONG, ptr, sel) as Long
     }
     @PlatformAvailability(platform = "ios", unavailable = true)
-    @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 12, introducedSubminor = 2)
+    @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 12, introducedSubminor = 2, deprecated = true, deprecatedMajor = 27, deprecatedMinor = 0, deprecatedSubminor = -1)
     open fun setNumberOfTouchesRequired(value: Long) {
         val sel = ObjCRuntime.sel("setNumberOfTouchesRequired:")
+        ObjCRuntime.msgSend(null, ptr, sel, value)
+    }
+
+    // @property minimumNumberOfTouches
+    @PlatformAvailability(platform = "ios", unavailable = true)
+    @PlatformAvailability(platform = "macos", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+    open fun minimumNumberOfTouches(): Long {
+        val sel = ObjCRuntime.sel("minimumNumberOfTouches")
+        return ObjCRuntime.msgSend(ValueLayout.JAVA_LONG, ptr, sel) as Long
+    }
+    @PlatformAvailability(platform = "ios", unavailable = true)
+    @PlatformAvailability(platform = "macos", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+    open fun setMinimumNumberOfTouches(value: Long) {
+        val sel = ObjCRuntime.sel("setMinimumNumberOfTouches:")
+        ObjCRuntime.msgSend(null, ptr, sel, value)
+    }
+
+    // @property maximumNumberOfTouches
+    @PlatformAvailability(platform = "ios", unavailable = true)
+    @PlatformAvailability(platform = "macos", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+    open fun maximumNumberOfTouches(): Long {
+        val sel = ObjCRuntime.sel("maximumNumberOfTouches")
+        return ObjCRuntime.msgSend(ValueLayout.JAVA_LONG, ptr, sel) as Long
+    }
+    @PlatformAvailability(platform = "ios", unavailable = true)
+    @PlatformAvailability(platform = "macos", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+    open fun setMaximumNumberOfTouches(value: Long) {
+        val sel = ObjCRuntime.sel("setMaximumNumberOfTouches:")
         ObjCRuntime.msgSend(null, ptr, sel, value)
     }
 

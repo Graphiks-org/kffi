@@ -9,7 +9,7 @@ import java.lang.foreign.MemoryLayout.PathElement.*
 /**
  * Kotlin/JVM wrapper for Objective-C class: NSTextContainer
  * Superclass: NSObject
- * Protocols: NSSecureCoding
+ * Protocols: NSSecureCoding, NSTextLayoutOrientationProvider
  */
 @PlatformAvailability(platform = "ios", introducedMajor = 7, introducedMinor = 0, introducedSubminor = -1)
 @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
@@ -103,6 +103,27 @@ open class NSTextContainer(override val ptr: MemorySegment) : NSObject(ptr) {
         ObjCRuntime.msgSend(null, ptr, sel, value.rawValue)
     }
 
+    // @property exclusionPaths
+    /** @return NSArray<NSBezierPath *> * */
+    @PlatformAvailability(platform = "ios", introducedMajor = 7, introducedMinor = 0, introducedSubminor = -1)
+    @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+    @PlatformAvailability(platform = "tvos", introducedMajor = 9, introducedMinor = 0, introducedSubminor = -1)
+    @PlatformAvailability(platform = "watchos", unavailable = true)
+    @PlatformAvailability(platform = "xros", introducedMajor = 1, introducedMinor = 0, introducedSubminor = -1)
+    open fun exclusionPaths(): MemorySegment {
+        val sel = ObjCRuntime.sel("exclusionPaths")
+        return ObjCRuntime.msgSend(ValueLayout.ADDRESS, ptr, sel) as MemorySegment
+    }
+    @PlatformAvailability(platform = "ios", introducedMajor = 7, introducedMinor = 0, introducedSubminor = -1)
+    @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+    @PlatformAvailability(platform = "tvos", introducedMajor = 9, introducedMinor = 0, introducedSubminor = -1)
+    @PlatformAvailability(platform = "watchos", unavailable = true)
+    @PlatformAvailability(platform = "xros", introducedMajor = 1, introducedMinor = 0, introducedSubminor = -1)
+    open fun setExclusionPaths(value: MemorySegment) {
+        val sel = ObjCRuntime.sel("setExclusionPaths:")
+        ObjCRuntime.msgSend(null, ptr, sel, value)
+    }
+
     // @property lineFragmentPadding
     @PlatformAvailability(platform = "ios", introducedMajor = 7, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
@@ -194,6 +215,26 @@ open class NSTextContainer(override val ptr: MemorySegment) : NSObject(ptr) {
         ObjCRuntime.msgSend(null, ptr, sel, value)
     }
 
+    // @property textView
+    @PlatformAvailability(platform = "ios", introducedMajor = 7, introducedMinor = 0, introducedSubminor = -1)
+    @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
+    @PlatformAvailability(platform = "tvos", introducedMajor = 9, introducedMinor = 0, introducedSubminor = -1)
+    @PlatformAvailability(platform = "watchos", unavailable = true)
+    @PlatformAvailability(platform = "xros", introducedMajor = 1, introducedMinor = 0, introducedSubminor = -1)
+    open fun textView(): MemorySegment {
+        val sel = ObjCRuntime.sel("textView")
+        return ObjCRuntime.msgSend(ValueLayout.ADDRESS, ptr, sel) as MemorySegment
+    }
+    @PlatformAvailability(platform = "ios", introducedMajor = 7, introducedMinor = 0, introducedSubminor = -1)
+    @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
+    @PlatformAvailability(platform = "tvos", introducedMajor = 9, introducedMinor = 0, introducedSubminor = -1)
+    @PlatformAvailability(platform = "watchos", unavailable = true)
+    @PlatformAvailability(platform = "xros", introducedMajor = 1, introducedMinor = 0, introducedSubminor = -1)
+    open fun setTextView(value: MemorySegment) {
+        val sel = ObjCRuntime.sel("setTextView:")
+        ObjCRuntime.msgSend(null, ptr, sel, value)
+    }
+
 }
 
 /** Required by Objective-C protocol NSCoding. */
@@ -211,7 +252,25 @@ fun NSTextContainer_supportsSecureCoding(): Boolean {
     return ObjCRuntime.msgSend(ValueLayout.JAVA_BOOLEAN, cls, sel) as Boolean
 }
 
-// ── Category:  on NSTextContainer ─────────────────────────────────────────
+/**
+ * Required by Objective-C protocol NSTextLayoutOrientationProvider.
+ */
+fun NSTextContainer.layoutOrientation(): NSTextLayoutOrientation {
+    val sel = ObjCRuntime.sel("layoutOrientation")
+    return NSTextLayoutOrientation(ObjCRuntime.msgSend(ValueLayout.JAVA_LONG, this.ptr, sel) as Long)
+}
+
+// ── Category: NSTextContainer_NSLayoutManagerInterface on NSTextContainer ─────────────────────────────────────────
+
+@PlatformAvailability(platform = "ios", introducedMajor = 9, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "tvos", introducedMajor = 9, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "watchos", unavailable = true)
+@PlatformAvailability(platform = "xros", introducedMajor = 1, introducedMinor = 0, introducedSubminor = -1)
+fun NSTextContainer.replaceLayoutManager(newLayoutManager: MemorySegment): Unit {
+    val sel = ObjCRuntime.sel("replaceLayoutManager:")
+    ObjCRuntime.msgSend(null, this.ptr, sel, newLayoutManager)
+}
 
 @PlatformAvailability(platform = "ios", introducedMajor = 9, introducedMinor = 0, introducedSubminor = -1)
 @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
@@ -233,74 +292,15 @@ fun NSTextContainer.setLayoutManager(layoutManager: MemorySegment): Unit {
     ObjCRuntime.msgSend(null, this.ptr, sel, layoutManager)
 }
 
-@PlatformAvailability(platform = "ios", introducedMajor = 9, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "tvos", introducedMajor = 9, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "watchos", unavailable = true)
-@PlatformAvailability(platform = "xros", introducedMajor = 1, introducedMinor = 0, introducedSubminor = -1)
-fun NSTextContainer.replaceLayoutManager(newLayoutManager: MemorySegment): Unit {
-    val sel = ObjCRuntime.sel("replaceLayoutManager:")
-    ObjCRuntime.msgSend(null, this.ptr, sel, newLayoutManager)
-}
-
-/** @return NSArray<NSBezierPath *> * */
-@PlatformAvailability(platform = "ios", introducedMajor = 7, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
-@PlatformAvailability(platform = "tvos", introducedMajor = 9, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "watchos", unavailable = true)
-@PlatformAvailability(platform = "xros", introducedMajor = 1, introducedMinor = 0, introducedSubminor = -1)
-fun NSTextContainer.exclusionPaths(): MemorySegment {
-    val sel = ObjCRuntime.sel("exclusionPaths")
-    return ObjCRuntime.msgSend(ValueLayout.ADDRESS, this.ptr, sel) as MemorySegment
-}
-
-@PlatformAvailability(platform = "ios", introducedMajor = 7, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
-@PlatformAvailability(platform = "tvos", introducedMajor = 9, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "watchos", unavailable = true)
-@PlatformAvailability(platform = "xros", introducedMajor = 1, introducedMinor = 0, introducedSubminor = -1)
-fun NSTextContainer.setExclusionPaths(exclusionPaths: MemorySegment): Unit {
-    val sel = ObjCRuntime.sel("setExclusionPaths:")
-    ObjCRuntime.msgSend(null, this.ptr, sel, exclusionPaths)
-}
-
-@PlatformAvailability(platform = "ios", introducedMajor = 7, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "tvos", introducedMajor = 9, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "watchos", unavailable = true)
-@PlatformAvailability(platform = "xros", introducedMajor = 1, introducedMinor = 0, introducedSubminor = -1)
-fun NSTextContainer.textView(): MemorySegment {
-    val sel = ObjCRuntime.sel("textView")
-    return ObjCRuntime.msgSend(ValueLayout.ADDRESS, this.ptr, sel) as MemorySegment
-}
-
-@PlatformAvailability(platform = "ios", introducedMajor = 7, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "tvos", introducedMajor = 9, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "watchos", unavailable = true)
-@PlatformAvailability(platform = "xros", introducedMajor = 1, introducedMinor = 0, introducedSubminor = -1)
-fun NSTextContainer.setTextView(textView: MemorySegment): Unit {
-    val sel = ObjCRuntime.sel("setTextView:")
-    ObjCRuntime.msgSend(null, this.ptr, sel, textView)
-}
-
 // ── Category: NSTextContainerDeprecated on NSTextContainer ─────────────────────────────────────────
 
-@PlatformAvailability(platform = "ios", introducedMajor = 7, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "tvos", introducedMajor = 9, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "watchos", unavailable = true)
-@PlatformAvailability(platform = "xros", introducedMajor = 1, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1, deprecated = true, deprecatedMajor = 100000, deprecatedMinor = -1, deprecatedSubminor = -1)
 fun NSTextContainer.initWithContainerSize(aContainerSize: NSSize): MemorySegment {
     val sel = ObjCRuntime.sel("initWithContainerSize:")
     return ObjCRuntime.msgSend(ValueLayout.ADDRESS, this.ptr, sel, ObjCRuntime.ObjCStructArg(aContainerSize.segment, NSSize.layout)) as MemorySegment
 }
 
-@PlatformAvailability(platform = "ios", introducedMajor = 7, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "tvos", introducedMajor = 9, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "watchos", unavailable = true)
-@PlatformAvailability(platform = "xros", introducedMajor = 1, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1, deprecated = true, deprecatedMajor = 100000, deprecatedMinor = -1, deprecatedSubminor = -1)
 fun NSTextContainer.lineFragmentRectForProposedRect_sweepDirection_movementDirection_remainingRect(proposedRect: NSRect, sweepDirection: NSLineSweepDirection, movementDirection: NSLineMovementDirection, remainingRect: NSRectPointer): NSRect {
     val sel = ObjCRuntime.sel("lineFragmentRectForProposedRect:sweepDirection:movementDirection:remainingRect:")
     return NSRect(ObjCRuntime.msgSendStruct(NSRect.layout, this.ptr, sel, ObjCRuntime.ObjCStructArg(proposedRect.segment, NSRect.layout), sweepDirection.rawValue, movementDirection.rawValue, remainingRect.segment))
@@ -312,21 +312,13 @@ fun NSTextContainer.containsPoint(point: NSPoint): Boolean {
     return ObjCRuntime.msgSend(ValueLayout.JAVA_BOOLEAN, this.ptr, sel, ObjCRuntime.ObjCStructArg(point.segment, NSPoint.layout)) as Boolean
 }
 
-@PlatformAvailability(platform = "ios", introducedMajor = 7, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "tvos", introducedMajor = 9, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "watchos", unavailable = true)
-@PlatformAvailability(platform = "xros", introducedMajor = 1, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1, deprecated = true, deprecatedMajor = 100000, deprecatedMinor = -1, deprecatedSubminor = -1)
 fun NSTextContainer.containerSize(): NSSize {
     val sel = ObjCRuntime.sel("containerSize")
     return NSSize(ObjCRuntime.msgSendStruct(NSSize.layout, this.ptr, sel))
 }
 
-@PlatformAvailability(platform = "ios", introducedMajor = 7, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "tvos", introducedMajor = 9, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "watchos", unavailable = true)
-@PlatformAvailability(platform = "xros", introducedMajor = 1, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1, deprecated = true, deprecatedMajor = 100000, deprecatedMinor = -1, deprecatedSubminor = -1)
 fun NSTextContainer.setContainerSize(containerSize: NSSize): Unit {
     val sel = ObjCRuntime.sel("setContainerSize:")
     ObjCRuntime.msgSend(null, this.ptr, sel, ObjCRuntime.ObjCStructArg(containerSize.segment, NSSize.layout))

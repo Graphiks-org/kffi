@@ -84,6 +84,15 @@ interface NSTextSelectionDataSource {
     fun textLayoutOrientationAtLocation(location: MemorySegment): NSTextSelectionNavigationLayoutOrientation =
         throw UnsupportedOperationException("Optional ObjC method 'textLayoutOrientationAtLocation:' not implemented")
 
+    @PlatformAvailability(platform = "ios", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+    @PlatformAvailability(platform = "macos", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+    @PlatformAvailability(platform = "tvos", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+    @PlatformAvailability(platform = "watchos", unavailable = true)
+    @PlatformAvailability(platform = "xros", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+    // @optional
+    fun convertInteractionPoint_toContainerAtLocation(point: CGPoint, containerLocation: MemorySegment): CGPoint =
+        throw UnsupportedOperationException("Optional ObjC method 'convertInteractionPoint:toContainerAtLocation:' not implemented")
+
     @PlatformAvailability(platform = "ios", introducedMajor = 15, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "macos", introducedMajor = 12, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "tvos", introducedMajor = 15, introducedMinor = 0, introducedSubminor = -1)

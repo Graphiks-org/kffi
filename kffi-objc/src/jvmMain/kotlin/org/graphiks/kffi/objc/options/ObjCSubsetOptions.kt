@@ -2414,6 +2414,30 @@ value class SecCSFlags(val rawValue: Long) {
         val kSecCSApplyEmbeddedPolicy = SecCSFlags(33554432L)
         val kSecCSStripDisallowedXattrs = SecCSFlags(16777216L)
         val kSecCSMatchGuestRequirementInKernel = SecCSFlags(8388608L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "tvos", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "watchos", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "xros", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+        val kSecCSUseClassicalSignature = SecCSFlags(4194304L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "tvos", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "watchos", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "xros", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+        val kSecCSUsePostQuantumSignature = SecCSFlags(2097152L)
+        @PlatformAvailability(platform = "ios", unavailable = true)
+        @PlatformAvailability(platform = "macos", unavailable = true)
+        @PlatformAvailability(platform = "tvos", unavailable = true)
+        @PlatformAvailability(platform = "watchos", unavailable = true)
+        @PlatformAvailability(platform = "xros", unavailable = true)
+        val kSecCSUseSignature1 = SecCSFlags(4194304L)
+        @PlatformAvailability(platform = "ios", unavailable = true)
+        @PlatformAvailability(platform = "macos", unavailable = true)
+        @PlatformAvailability(platform = "tvos", unavailable = true)
+        @PlatformAvailability(platform = "watchos", unavailable = true)
+        @PlatformAvailability(platform = "xros", unavailable = true)
+        val kSecCSUseSignature2 = SecCSFlags(2097152L)
     }
 
     operator fun plus(o: SecCSFlags) = SecCSFlags(rawValue or o.rawValue)
@@ -3751,10 +3775,10 @@ value class NSEventMask(val rawValue: Long) {
         @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 5, introducedSubminor = -1)
         val NSEventMaskRotate = NSEventMask(262144L)
         @PlatformAvailability(platform = "ios", unavailable = true)
-        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 5, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 5, introducedSubminor = -1, deprecated = true, deprecatedMajor = 100000, deprecatedMinor = -1, deprecatedSubminor = -1, message = "NSEventMaskBeginGesture is no longer delivered. Use the phase property on NSEvent or NSGestureRecognizer instead.")
         val NSEventMaskBeginGesture = NSEventMask(524288L)
         @PlatformAvailability(platform = "ios", unavailable = true)
-        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 5, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 5, introducedSubminor = -1, deprecated = true, deprecatedMajor = 100000, deprecatedMinor = -1, deprecatedSubminor = -1, message = "NSEventMaskEndGesture is no longer delivered. Use the phase property on NSEvent or NSGestureRecognizer instead.")
         val NSEventMaskEndGesture = NSEventMask(1048576L)
         @PlatformAvailability(platform = "ios", unavailable = true)
         @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 8, introducedSubminor = -1)
@@ -4199,6 +4223,9 @@ value class NSApplicationPresentationOptions(val rawValue: Long) {
         @PlatformAvailability(platform = "ios", unavailable = true)
         @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = 2)
         val NSApplicationPresentationDisableCursorLocationAssistance = NSApplicationPresentationOptions(4096L)
+        @PlatformAvailability(platform = "ios", unavailable = true)
+        @PlatformAvailability(platform = "macos", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+        val NSApplicationPresentationDisableScreenCornerInteractions = NSApplicationPresentationOptions(32768L)
     }
 
     operator fun plus(o: NSApplicationPresentationOptions) = NSApplicationPresentationOptions(rawValue or o.rawValue)
@@ -4260,6 +4287,57 @@ value class NSRemoteNotificationType(val rawValue: Long) {
 
     operator fun plus(o: NSRemoteNotificationType) = NSRemoteNotificationType(rawValue or o.rawValue)
     operator fun contains(o: NSRemoteNotificationType) = (rawValue and o.rawValue) != 0L
+}
+
+/**
+ * NS_OPTIONS: {@snippet lang=c : enum NSControlEvents}
+ */
+@PlatformAvailability(platform = "ios", unavailable = true)
+@PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+@JvmInline
+value class NSControlEvents(val rawValue: Long) {
+    companion object {
+        @PlatformAvailability(platform = "ios", unavailable = true)
+        val NSControlEventTrackingBegan = NSControlEvents(1L)
+        @PlatformAvailability(platform = "ios", unavailable = true)
+        @PlatformAvailability(platform = "macos", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+        val NSControlEventTrackingRepeated = NSControlEvents(2L)
+        @PlatformAvailability(platform = "ios", unavailable = true)
+        val NSControlEventTrackingInside = NSControlEvents(4L)
+        @PlatformAvailability(platform = "ios", unavailable = true)
+        val NSControlEventTrackingOutside = NSControlEvents(8L)
+        @PlatformAvailability(platform = "ios", unavailable = true)
+        val NSControlEventTrackingEntered = NSControlEvents(16L)
+        @PlatformAvailability(platform = "ios", unavailable = true)
+        val NSControlEventTrackingExited = NSControlEvents(32L)
+        @PlatformAvailability(platform = "ios", unavailable = true)
+        val NSControlEventTrackingEndedInside = NSControlEvents(64L)
+        @PlatformAvailability(platform = "ios", unavailable = true)
+        val NSControlEventTrackingEndedOutside = NSControlEvents(128L)
+        @PlatformAvailability(platform = "ios", unavailable = true)
+        val NSControlEventTrackingCancelled = NSControlEvents(256L)
+        @PlatformAvailability(platform = "ios", unavailable = true)
+        @PlatformAvailability(platform = "macos", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+        val NSControlEventValueChanged = NSControlEvents(4096L)
+        @PlatformAvailability(platform = "ios", unavailable = true)
+        @PlatformAvailability(platform = "macos", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+        val NSControlEventPrimaryActionTriggered = NSControlEvents(8192L)
+        @PlatformAvailability(platform = "ios", unavailable = true)
+        @PlatformAvailability(platform = "macos", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+        val NSControlEventMenuActionTriggered = NSControlEvents(16384L)
+        @PlatformAvailability(platform = "ios", unavailable = true)
+        val NSControlEventAllTrackingEvents = NSControlEvents(4095L)
+        @PlatformAvailability(platform = "ios", unavailable = true)
+        @PlatformAvailability(platform = "macos", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+        val NSControlEventApplicationReserved = NSControlEvents(251658240L)
+        @PlatformAvailability(platform = "ios", unavailable = true)
+        val NSControlEventSystemReserved = NSControlEvents(4026531840L)
+        @PlatformAvailability(platform = "ios", unavailable = true)
+        val NSControlEventAllEvents = NSControlEvents(4294967295L)
+    }
+
+    operator fun plus(o: NSControlEvents) = NSControlEvents(rawValue or o.rawValue)
+    operator fun contains(o: NSControlEvents) = (rawValue and o.rawValue) != 0L
 }
 
 /**
@@ -5092,6 +5170,24 @@ value class NSMediaLibrary(val rawValue: Long) {
 }
 
 /**
+ * NS_OPTIONS: {@snippet lang=c : enum NSScreenTouchCapabilities}
+ */
+@PlatformAvailability(platform = "ios", unavailable = true)
+@PlatformAvailability(platform = "macos", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+@JvmInline
+value class NSScreenTouchCapabilities(val rawValue: Long) {
+    companion object {
+        @PlatformAvailability(platform = "ios", unavailable = true)
+        val NSScreenTouchCapabilitiesNone = NSScreenTouchCapabilities(0L)
+        @PlatformAvailability(platform = "ios", unavailable = true)
+        val NSScreenTouchCapabilitiesMultiTouch = NSScreenTouchCapabilities(1L)
+    }
+
+    operator fun plus(o: NSScreenTouchCapabilities) = NSScreenTouchCapabilities(rawValue or o.rawValue)
+    operator fun contains(o: NSScreenTouchCapabilities) = (rawValue and o.rawValue) != 0L
+}
+
+/**
  * NS_OPTIONS: {@snippet lang=c : enum NSWritingToolsResultOptions}
  */
 @PlatformAvailability(platform = "ios", unavailable = true)
@@ -5219,16 +5315,22 @@ value class NSUnderlineStyle(val rawValue: Long) {
 @PlatformAvailability(platform = "ios", introducedMajor = 7, introducedMinor = 0, introducedSubminor = -1)
 @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
 @PlatformAvailability(platform = "tvos", introducedMajor = 9, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "watchos", unavailable = true)
+@PlatformAvailability(platform = "xros", introducedMajor = 1, introducedMinor = 0, introducedSubminor = -1)
 @JvmInline
 value class NSTextStorageEditActions(val rawValue: Long) {
     companion object {
         @PlatformAvailability(platform = "ios", introducedMajor = 7, introducedMinor = 0, introducedSubminor = -1)
         @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
         @PlatformAvailability(platform = "tvos", introducedMajor = 9, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "watchos", unavailable = true)
+        @PlatformAvailability(platform = "xros", introducedMajor = 1, introducedMinor = 0, introducedSubminor = -1)
         val NSTextStorageEditedAttributes = NSTextStorageEditActions(1L)
         @PlatformAvailability(platform = "ios", introducedMajor = 7, introducedMinor = 0, introducedSubminor = -1)
         @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
         @PlatformAvailability(platform = "tvos", introducedMajor = 9, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "watchos", unavailable = true)
+        @PlatformAvailability(platform = "xros", introducedMajor = 1, introducedMinor = 0, introducedSubminor = -1)
         val NSTextStorageEditedCharacters = NSTextStorageEditActions(2L)
     }
 
@@ -5340,6 +5442,23 @@ value class NSTrackingAreaOptions(val rawValue: Long) {
 }
 
 /**
+ * NS_OPTIONS: {@snippet lang=c : enum NSTextAttachmentViewProviderReusePolicy}
+ */
+@PlatformAvailability(platform = "ios", unavailable = true)
+@JvmInline
+value class NSTextAttachmentViewProviderReusePolicy(val rawValue: Long) {
+    companion object {
+        @PlatformAvailability(platform = "ios", unavailable = true)
+        val NSTextAttachmentViewProviderReusePolicyOnScrollingOutOfViewport = NSTextAttachmentViewProviderReusePolicy(1L)
+        @PlatformAvailability(platform = "ios", unavailable = true)
+        val NSTextAttachmentViewProviderReusePolicyOnEditingInlineParagraphs = NSTextAttachmentViewProviderReusePolicy(2L)
+    }
+
+    operator fun plus(o: NSTextAttachmentViewProviderReusePolicy) = NSTextAttachmentViewProviderReusePolicy(rawValue or o.rawValue)
+    operator fun contains(o: NSTextAttachmentViewProviderReusePolicy) = (rawValue and o.rawValue) != 0L
+}
+
+/**
  * NS_OPTIONS: {@snippet lang=c : enum NSTableViewGridLineStyle}
  */
 @PlatformAvailability(platform = "ios", unavailable = true)
@@ -5406,6 +5525,41 @@ value class NSTableColumnResizingOptions(val rawValue: Long) {
 
     operator fun plus(o: NSTableColumnResizingOptions) = NSTableColumnResizingOptions(rawValue or o.rawValue)
     operator fun contains(o: NSTableColumnResizingOptions) = (rawValue and o.rawValue) != 0L
+}
+
+/**
+ * NS_OPTIONS: {@snippet lang=c : enum NSTextSelectionNavigationModifier}
+ */
+@PlatformAvailability(platform = "ios", introducedMajor = 15, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 12, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "tvos", introducedMajor = 15, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "watchos", unavailable = true)
+@PlatformAvailability(platform = "xros", introducedMajor = 1, introducedMinor = 0, introducedSubminor = -1)
+@JvmInline
+value class NSTextSelectionNavigationModifier(val rawValue: Long) {
+    companion object {
+        @PlatformAvailability(platform = "ios", introducedMajor = 15, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 12, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "tvos", introducedMajor = 15, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "watchos", unavailable = true)
+        @PlatformAvailability(platform = "xros", introducedMajor = 1, introducedMinor = 0, introducedSubminor = -1)
+        val NSTextSelectionNavigationModifierExtend = NSTextSelectionNavigationModifier(1L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 15, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 12, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "tvos", introducedMajor = 15, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "watchos", unavailable = true)
+        @PlatformAvailability(platform = "xros", introducedMajor = 1, introducedMinor = 0, introducedSubminor = -1)
+        val NSTextSelectionNavigationModifierVisual = NSTextSelectionNavigationModifier(2L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 15, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 12, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "tvos", introducedMajor = 15, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "watchos", unavailable = true)
+        @PlatformAvailability(platform = "xros", introducedMajor = 1, introducedMinor = 0, introducedSubminor = -1)
+        val NSTextSelectionNavigationModifierMultiple = NSTextSelectionNavigationModifier(4L)
+    }
+
+    operator fun plus(o: NSTextSelectionNavigationModifier) = NSTextSelectionNavigationModifier(rawValue or o.rawValue)
+    operator fun contains(o: NSTextSelectionNavigationModifier) = (rawValue and o.rawValue) != 0L
 }
 
 /**
@@ -5672,41 +5826,6 @@ value class NSDatePickerElementFlags(val rawValue: Long) {
 
     operator fun plus(o: NSDatePickerElementFlags) = NSDatePickerElementFlags(rawValue or o.rawValue)
     operator fun contains(o: NSDatePickerElementFlags) = (rawValue and o.rawValue) != 0L
-}
-
-/**
- * NS_OPTIONS: {@snippet lang=c : enum NSTextSelectionNavigationModifier}
- */
-@PlatformAvailability(platform = "ios", introducedMajor = 15, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "macos", introducedMajor = 12, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "tvos", introducedMajor = 15, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "watchos", unavailable = true)
-@PlatformAvailability(platform = "xros", introducedMajor = 1, introducedMinor = 0, introducedSubminor = -1)
-@JvmInline
-value class NSTextSelectionNavigationModifier(val rawValue: Long) {
-    companion object {
-        @PlatformAvailability(platform = "ios", introducedMajor = 15, introducedMinor = 0, introducedSubminor = -1)
-        @PlatformAvailability(platform = "macos", introducedMajor = 12, introducedMinor = 0, introducedSubminor = -1)
-        @PlatformAvailability(platform = "tvos", introducedMajor = 15, introducedMinor = 0, introducedSubminor = -1)
-        @PlatformAvailability(platform = "watchos", unavailable = true)
-        @PlatformAvailability(platform = "xros", introducedMajor = 1, introducedMinor = 0, introducedSubminor = -1)
-        val NSTextSelectionNavigationModifierExtend = NSTextSelectionNavigationModifier(1L)
-        @PlatformAvailability(platform = "ios", introducedMajor = 15, introducedMinor = 0, introducedSubminor = -1)
-        @PlatformAvailability(platform = "macos", introducedMajor = 12, introducedMinor = 0, introducedSubminor = -1)
-        @PlatformAvailability(platform = "tvos", introducedMajor = 15, introducedMinor = 0, introducedSubminor = -1)
-        @PlatformAvailability(platform = "watchos", unavailable = true)
-        @PlatformAvailability(platform = "xros", introducedMajor = 1, introducedMinor = 0, introducedSubminor = -1)
-        val NSTextSelectionNavigationModifierVisual = NSTextSelectionNavigationModifier(2L)
-        @PlatformAvailability(platform = "ios", introducedMajor = 15, introducedMinor = 0, introducedSubminor = -1)
-        @PlatformAvailability(platform = "macos", introducedMajor = 12, introducedMinor = 0, introducedSubminor = -1)
-        @PlatformAvailability(platform = "tvos", introducedMajor = 15, introducedMinor = 0, introducedSubminor = -1)
-        @PlatformAvailability(platform = "watchos", unavailable = true)
-        @PlatformAvailability(platform = "xros", introducedMajor = 1, introducedMinor = 0, introducedSubminor = -1)
-        val NSTextSelectionNavigationModifierMultiple = NSTextSelectionNavigationModifier(4L)
-    }
-
-    operator fun plus(o: NSTextSelectionNavigationModifier) = NSTextSelectionNavigationModifier(rawValue or o.rawValue)
-    operator fun contains(o: NSTextSelectionNavigationModifier) = (rawValue and o.rawValue) != 0L
 }
 
 /**
@@ -6049,25 +6168,43 @@ value class AudioChannelFlags(val rawValue: Long) {
 /**
  * NS_OPTIONS: {@snippet lang=c : enum SCContentSharingPickerMode}
  */
+@PlatformAvailability(platform = "ios", unavailable = true)
 @PlatformAvailability(platform = "maccatalyst", introducedMajor = 18, introducedMinor = 2, introducedSubminor = -1)
 @PlatformAvailability(platform = "macos", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "tvos", unavailable = true)
+@PlatformAvailability(platform = "xros", unavailable = true)
 @JvmInline
 value class SCContentSharingPickerMode(val rawValue: Long) {
     companion object {
+        @PlatformAvailability(platform = "ios", unavailable = true)
         @PlatformAvailability(platform = "maccatalyst", introducedMajor = 18, introducedMinor = 2, introducedSubminor = -1)
         @PlatformAvailability(platform = "macos", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "tvos", unavailable = true)
+        @PlatformAvailability(platform = "xros", unavailable = true)
         val SCContentSharingPickerModeSingleWindow = SCContentSharingPickerMode(1L)
+        @PlatformAvailability(platform = "ios", unavailable = true)
         @PlatformAvailability(platform = "maccatalyst", introducedMajor = 18, introducedMinor = 2, introducedSubminor = -1)
         @PlatformAvailability(platform = "macos", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "tvos", unavailable = true)
+        @PlatformAvailability(platform = "xros", unavailable = true)
         val SCContentSharingPickerModeMultipleWindows = SCContentSharingPickerMode(2L)
+        @PlatformAvailability(platform = "ios", unavailable = true)
         @PlatformAvailability(platform = "maccatalyst", introducedMajor = 18, introducedMinor = 2, introducedSubminor = -1)
         @PlatformAvailability(platform = "macos", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "tvos", unavailable = true)
+        @PlatformAvailability(platform = "xros", unavailable = true)
         val SCContentSharingPickerModeSingleApplication = SCContentSharingPickerMode(4L)
+        @PlatformAvailability(platform = "ios", unavailable = true)
         @PlatformAvailability(platform = "maccatalyst", introducedMajor = 18, introducedMinor = 2, introducedSubminor = -1)
         @PlatformAvailability(platform = "macos", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "tvos", unavailable = true)
+        @PlatformAvailability(platform = "xros", unavailable = true)
         val SCContentSharingPickerModeMultipleApplications = SCContentSharingPickerMode(8L)
+        @PlatformAvailability(platform = "ios", unavailable = true)
         @PlatformAvailability(platform = "maccatalyst", introducedMajor = 18, introducedMinor = 2, introducedSubminor = -1)
         @PlatformAvailability(platform = "macos", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "tvos", unavailable = true)
+        @PlatformAvailability(platform = "xros", unavailable = true)
         val SCContentSharingPickerModeSingleDisplay = SCContentSharingPickerMode(16L)
     }
 

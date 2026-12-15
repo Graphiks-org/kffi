@@ -48,6 +48,27 @@ open class NSWritingToolsCoordinator(override val ptr: MemorySegment) : NSObject
         ObjCRuntime.msgSend(null, ptr, sel, contextID)
     }
 
+    @PlatformAvailability(platform = "ios", unavailable = true)
+    @PlatformAvailability(platform = "macos", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+    open fun startTextAnimation_forRange_inContext_writingDirection(textAnimation: NSWritingToolsCoordinatorTextAnimation, range: NSRange, context: MemorySegment, writingDirection: NSWritingDirection): MemorySegment {
+        val sel = ObjCRuntime.sel("startTextAnimation:forRange:inContext:writingDirection:")
+        return ObjCRuntime.msgSend(ValueLayout.ADDRESS, ptr, sel, textAnimation.rawValue, ObjCRuntime.ObjCStructArg(range.segment, NSRange.layout), context, writingDirection.rawValue) as MemorySegment
+    }
+
+    @PlatformAvailability(platform = "ios", unavailable = true)
+    @PlatformAvailability(platform = "macos", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+    open fun cancelTextAnimationsWithIdentifiers(identifiers: MemorySegment): Unit {
+        val sel = ObjCRuntime.sel("cancelTextAnimationsWithIdentifiers:")
+        ObjCRuntime.msgSend(null, ptr, sel, identifiers)
+    }
+
+    @PlatformAvailability(platform = "ios", unavailable = true)
+    @PlatformAvailability(platform = "macos", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+    open fun showGrammarPresentationForRange_inContext(range: NSRange, context: MemorySegment): Boolean {
+        val sel = ObjCRuntime.sel("showGrammarPresentationForRange:inContext:")
+        return ObjCRuntime.msgSend(ValueLayout.JAVA_BOOLEAN, ptr, sel, ObjCRuntime.ObjCStructArg(range.segment, NSRange.layout), context) as Boolean
+    }
+
     // @property delegate
     /** @return id<NSWritingToolsCoordinatorDelegate> */
     @PlatformAvailability(platform = "ios", unavailable = true)

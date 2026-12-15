@@ -66,4 +66,18 @@ open class NSGlassEffectView(override val ptr: MemorySegment) : NSView(ptr) {
         ObjCRuntime.msgSend(null, ptr, sel, value.rawValue)
     }
 
+    // @property effectIsInteractive
+    @PlatformAvailability(platform = "ios", unavailable = true)
+    @PlatformAvailability(platform = "macos", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+    open fun effectIsInteractive(): Boolean {
+        val sel = ObjCRuntime.sel("effectIsInteractive")
+        return ObjCRuntime.msgSend(ValueLayout.JAVA_BOOLEAN, ptr, sel) as Boolean
+    }
+    @PlatformAvailability(platform = "ios", unavailable = true)
+    @PlatformAvailability(platform = "macos", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+    open fun setEffectIsInteractive(value: Boolean) {
+        val sel = ObjCRuntime.sel("setEffectIsInteractive:")
+        ObjCRuntime.msgSend(null, ptr, sel, value)
+    }
+
 }

@@ -56,6 +56,24 @@ interface NSWritingToolsCoordinatorDelegate {
         throw UnsupportedOperationException("Optional ObjC method 'writingToolsCoordinator:willChangeToState:completion:' not implemented")
 
     @PlatformAvailability(platform = "ios", unavailable = true)
+    @PlatformAvailability(platform = "macos", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+    // @optional
+    fun writingToolsCoordinator_requestsPreviewForTextAnimation_ofRange_inContext_textDecoration_completion(writingToolsCoordinator: MemorySegment, textAnimation: NSWritingToolsCoordinatorTextAnimation, range: NSRange, context: MemorySegment, textDecoration: NSWritingToolsCoordinatorTextDecoration, completion: MemorySegment): Unit =
+        throw UnsupportedOperationException("Optional ObjC method 'writingToolsCoordinator:requestsPreviewForTextAnimation:ofRange:inContext:textDecoration:completion:' not implemented")
+
+    @PlatformAvailability(platform = "ios", unavailable = true)
+    @PlatformAvailability(platform = "macos", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+    // @optional
+    fun writingToolsCoordinator_requestsGrammarResultsForContext_completion(writingToolsCoordinator: MemorySegment, context: MemorySegment, completion: MemorySegment): Unit =
+        throw UnsupportedOperationException("Optional ObjC method 'writingToolsCoordinator:requestsGrammarResultsForContext:completion:' not implemented")
+
+    @PlatformAvailability(platform = "ios", unavailable = true)
+    @PlatformAvailability(platform = "macos", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+    // @optional
+    fun writingToolsCoordinator_setGrammarCheckingEnabled(writingToolsCoordinator: MemorySegment, enabled: Boolean): Unit =
+        throw UnsupportedOperationException("Optional ObjC method 'writingToolsCoordinator:setGrammarCheckingEnabled:' not implemented")
+
+    @PlatformAvailability(platform = "ios", unavailable = true)
     @PlatformAvailability(platform = "macos", introducedMajor = 15, introducedMinor = 2, introducedSubminor = -1, deprecated = true, deprecatedMajor = 15, deprecatedMinor = 4, deprecatedSubminor = -1, message = "In macOS 15.4 and later, NSWritingToolsCoordinator automatically determines the location of the character at the specified point in your view's coordinate system and no longer calls this method.")
     // @optional
     fun writingToolsCoordinator_requestsRangeInContextWithIdentifierForPoint_completion(writingToolsCoordinator: MemorySegment, point: NSPoint, completion: MemorySegment): Unit =

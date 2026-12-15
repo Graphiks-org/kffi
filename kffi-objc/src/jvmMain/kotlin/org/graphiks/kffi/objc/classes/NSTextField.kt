@@ -208,6 +208,20 @@ open class NSTextField(override val ptr: MemorySegment) : NSControl(ptr) {
         ObjCRuntime.msgSend(null, ptr, sel, value.rawValue)
     }
 
+    // @property borderShape
+    @PlatformAvailability(platform = "ios", unavailable = true)
+    @PlatformAvailability(platform = "macos", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
+    open fun borderShape(): NSControlBorderShape {
+        val sel = ObjCRuntime.sel("borderShape")
+        return NSControlBorderShape(ObjCRuntime.msgSend(ValueLayout.JAVA_LONG, ptr, sel) as Long)
+    }
+    @PlatformAvailability(platform = "ios", unavailable = true)
+    @PlatformAvailability(platform = "macos", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
+    open fun setBorderShape(value: NSControlBorderShape) {
+        val sel = ObjCRuntime.sel("setBorderShape:")
+        ObjCRuntime.msgSend(null, ptr, sel, value.rawValue)
+    }
+
     // @property preferredMaxLayoutWidth
     @PlatformAvailability(platform = "ios", unavailable = true)
     @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 8, introducedSubminor = -1)

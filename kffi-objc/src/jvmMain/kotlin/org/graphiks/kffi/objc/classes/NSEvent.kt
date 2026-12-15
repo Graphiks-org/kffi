@@ -106,6 +106,13 @@ open class NSEvent(override val ptr: MemorySegment) : NSObject(ptr) {
         }
 
         @PlatformAvailability(platform = "ios", unavailable = true)
+        @PlatformAvailability(platform = "macos", introducedMajor = 27, introducedMinor = -1, introducedSubminor = -1)
+        fun isTouchSwipeNavigationEnabled(): Boolean {
+            val sel = ObjCRuntime.sel("isTouchSwipeNavigationEnabled")
+            return ObjCRuntime.msgSend(ValueLayout.JAVA_BOOLEAN, _class, sel) as Boolean
+        }
+
+        @PlatformAvailability(platform = "ios", unavailable = true)
         @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 7, introducedSubminor = -1)
         fun isSwipeTrackingFromScrollEventsEnabled(): Boolean {
             val sel = ObjCRuntime.sel("isSwipeTrackingFromScrollEventsEnabled")

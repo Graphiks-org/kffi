@@ -15,6 +15,16 @@ open class NSError(override val ptr: MemorySegment) : NSObject(ptr) {
     companion object {
         private val _class: MemorySegment by lazy { LOOKUP.let { ObjCRuntime.getClass("NSError") } }
 
+        @PlatformAvailability(platform = "ios", introducedMajor = 2, introducedMinor = 0, introducedSubminor = -1, deprecated = true, deprecatedMajor = 27, deprecatedMinor = 0, deprecatedSubminor = -1, message = "Use +[NSError errorWithDomain:code:userInfo:] to specify an error domain and code instead")
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1, deprecated = true, deprecatedMajor = 27, deprecatedMinor = 0, deprecatedSubminor = -1, message = "Use +[NSError errorWithDomain:code:userInfo:] to specify an error domain and code instead")
+        @PlatformAvailability(platform = "tvos", introducedMajor = 9, introducedMinor = 0, introducedSubminor = -1, deprecated = true, deprecatedMajor = 27, deprecatedMinor = 0, deprecatedSubminor = -1, message = "Use +[NSError errorWithDomain:code:userInfo:] to specify an error domain and code instead")
+        @PlatformAvailability(platform = "watchos", introducedMajor = 2, introducedMinor = 0, introducedSubminor = -1, deprecated = true, deprecatedMajor = 27, deprecatedMinor = 0, deprecatedSubminor = -1, message = "Use +[NSError errorWithDomain:code:userInfo:] to specify an error domain and code instead")
+        @PlatformAvailability(platform = "xros", introducedMajor = 1, introducedMinor = 0, introducedSubminor = -1, deprecated = true, deprecatedMajor = 27, deprecatedMinor = 0, deprecatedSubminor = -1, message = "Use +[NSError errorWithDomain:code:userInfo:] to specify an error domain and code instead")
+        fun new(): MemorySegment {
+            val sel = ObjCRuntime.sel("new")
+            return ObjCRuntime.msgSend(ValueLayout.ADDRESS, _class, sel) as MemorySegment
+        }
+
         fun errorWithDomain_code_userInfo(domain: MemorySegment, code: Long, dict: MemorySegment): MemorySegment {
             val sel = ObjCRuntime.sel("errorWithDomain:code:userInfo:")
             return ObjCRuntime.msgSend(ValueLayout.ADDRESS, _class, sel, domain, code, dict) as MemorySegment
@@ -38,6 +48,16 @@ open class NSError(override val ptr: MemorySegment) : NSObject(ptr) {
             return ObjCRuntime.msgSend(ValueLayout.ADDRESS, _class, sel, errorDomain) as MemorySegment
         }
 
+    }
+
+    @PlatformAvailability(platform = "ios", introducedMajor = 2, introducedMinor = 0, introducedSubminor = -1, deprecated = true, deprecatedMajor = 27, deprecatedMinor = 0, deprecatedSubminor = -1, message = "Use -[NSError initWithDomain:code:userInfo:] to specify an error domain and code instead.")
+    @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1, deprecated = true, deprecatedMajor = 27, deprecatedMinor = 0, deprecatedSubminor = -1, message = "Use -[NSError initWithDomain:code:userInfo:] to specify an error domain and code instead.")
+    @PlatformAvailability(platform = "tvos", introducedMajor = 9, introducedMinor = 0, introducedSubminor = -1, deprecated = true, deprecatedMajor = 27, deprecatedMinor = 0, deprecatedSubminor = -1, message = "Use -[NSError initWithDomain:code:userInfo:] to specify an error domain and code instead.")
+    @PlatformAvailability(platform = "watchos", introducedMajor = 2, introducedMinor = 0, introducedSubminor = -1, deprecated = true, deprecatedMajor = 27, deprecatedMinor = 0, deprecatedSubminor = -1, message = "Use -[NSError initWithDomain:code:userInfo:] to specify an error domain and code instead.")
+    @PlatformAvailability(platform = "xros", introducedMajor = 1, introducedMinor = 0, introducedSubminor = -1, deprecated = true, deprecatedMajor = 27, deprecatedMinor = 0, deprecatedSubminor = -1, message = "Use -[NSError initWithDomain:code:userInfo:] to specify an error domain and code instead.")
+    open fun init(): MemorySegment {
+        val sel = ObjCRuntime.sel("init")
+        return ObjCRuntime.msgSend(ValueLayout.ADDRESS, ptr, sel) as MemorySegment
     }
 
     open fun initWithDomain_code_userInfo(domain: MemorySegment, code: Long, dict: MemorySegment): MemorySegment {

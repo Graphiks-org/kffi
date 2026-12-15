@@ -192,14 +192,14 @@ open class NSResponder(override val ptr: MemorySegment) : NSObject(ptr) {
     }
 
     @PlatformAvailability(platform = "ios", unavailable = true)
-    @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 5, introducedSubminor = -1)
+    @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 5, introducedSubminor = -1, deprecated = true, deprecatedMajor = 100000, deprecatedMinor = -1, deprecatedSubminor = -1, message = "Begin/end gesture events are no longer delivered. Use the phase property on NSEvent or NSGestureRecognizer instead.")
     open fun beginGestureWithEvent(event: MemorySegment): Unit {
         val sel = ObjCRuntime.sel("beginGestureWithEvent:")
         ObjCRuntime.msgSend(null, ptr, sel, event)
     }
 
     @PlatformAvailability(platform = "ios", unavailable = true)
-    @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 5, introducedSubminor = -1)
+    @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 5, introducedSubminor = -1, deprecated = true, deprecatedMajor = 100000, deprecatedMinor = -1, deprecatedSubminor = -1, message = "Begin/end gesture events are no longer delivered. Use the phase property on NSEvent or NSGestureRecognizer instead.")
     open fun endGestureWithEvent(event: MemorySegment): Unit {
         val sel = ObjCRuntime.sel("endGestureWithEvent:")
         ObjCRuntime.msgSend(null, ptr, sel, event)

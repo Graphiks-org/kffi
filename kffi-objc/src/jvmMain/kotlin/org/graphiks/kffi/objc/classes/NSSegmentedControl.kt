@@ -236,6 +236,20 @@ open class NSSegmentedControl(override val ptr: MemorySegment) : NSControl(ptr) 
         ObjCRuntime.msgSend(null, ptr, sel, value.rawValue)
     }
 
+    // @property role
+    @PlatformAvailability(platform = "ios", unavailable = true)
+    @PlatformAvailability(platform = "macos", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+    open fun role(): NSSegmentedControlRole {
+        val sel = ObjCRuntime.sel("role")
+        return NSSegmentedControlRole(ObjCRuntime.msgSend(ValueLayout.JAVA_LONG, ptr, sel) as Long)
+    }
+    @PlatformAvailability(platform = "ios", unavailable = true)
+    @PlatformAvailability(platform = "macos", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+    open fun setRole(value: NSSegmentedControlRole) {
+        val sel = ObjCRuntime.sel("setRole:")
+        ObjCRuntime.msgSend(null, ptr, sel, value.rawValue)
+    }
+
     // @property springLoaded
     @PlatformAvailability(platform = "ios", unavailable = true)
     @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 10, introducedSubminor = 3)

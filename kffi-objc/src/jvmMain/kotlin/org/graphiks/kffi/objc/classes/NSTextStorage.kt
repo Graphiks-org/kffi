@@ -14,6 +14,8 @@ import java.lang.foreign.MemoryLayout.PathElement.*
 @PlatformAvailability(platform = "ios", introducedMajor = 7, introducedMinor = 0, introducedSubminor = -1)
 @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
 @PlatformAvailability(platform = "tvos", introducedMajor = 9, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "watchos", unavailable = true)
+@PlatformAvailability(platform = "xros", introducedMajor = 1, introducedMinor = 0, introducedSubminor = -1)
 open class NSTextStorage(override val ptr: MemorySegment) : NSMutableAttributedString(ptr) {
     companion object {
         private val _class: MemorySegment by lazy { LOOKUP.let { ObjCRuntime.getClass("NSTextStorage") } }
@@ -23,22 +25,8 @@ open class NSTextStorage(override val ptr: MemorySegment) : NSMutableAttributedS
     @PlatformAvailability(platform = "ios", introducedMajor = 7, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "tvos", introducedMajor = 9, introducedMinor = 0, introducedSubminor = -1)
-    open fun addLayoutManager(aLayoutManager: MemorySegment): Unit {
-        val sel = ObjCRuntime.sel("addLayoutManager:")
-        ObjCRuntime.msgSend(null, ptr, sel, aLayoutManager)
-    }
-
-    @PlatformAvailability(platform = "ios", introducedMajor = 7, introducedMinor = 0, introducedSubminor = -1)
-    @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
-    @PlatformAvailability(platform = "tvos", introducedMajor = 9, introducedMinor = 0, introducedSubminor = -1)
-    open fun removeLayoutManager(aLayoutManager: MemorySegment): Unit {
-        val sel = ObjCRuntime.sel("removeLayoutManager:")
-        ObjCRuntime.msgSend(null, ptr, sel, aLayoutManager)
-    }
-
-    @PlatformAvailability(platform = "ios", introducedMajor = 7, introducedMinor = 0, introducedSubminor = -1)
-    @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
-    @PlatformAvailability(platform = "tvos", introducedMajor = 9, introducedMinor = 0, introducedSubminor = -1)
+    @PlatformAvailability(platform = "watchos", unavailable = true)
+    @PlatformAvailability(platform = "xros", introducedMajor = 1, introducedMinor = 0, introducedSubminor = -1)
     open fun edited_range_changeInLength(editedMask: NSTextStorageEditActions, editedRange: NSRange, delta: Long): Unit {
         val sel = ObjCRuntime.sel("edited:range:changeInLength:")
         ObjCRuntime.msgSend(null, ptr, sel, editedMask.rawValue, ObjCRuntime.ObjCStructArg(editedRange.segment, NSRange.layout), delta)
@@ -47,6 +35,8 @@ open class NSTextStorage(override val ptr: MemorySegment) : NSMutableAttributedS
     @PlatformAvailability(platform = "ios", introducedMajor = 7, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "tvos", introducedMajor = 9, introducedMinor = 0, introducedSubminor = -1)
+    @PlatformAvailability(platform = "watchos", unavailable = true)
+    @PlatformAvailability(platform = "xros", introducedMajor = 1, introducedMinor = 0, introducedSubminor = -1)
     open fun processEditing(): Unit {
         val sel = ObjCRuntime.sel("processEditing")
         ObjCRuntime.msgSend(null, ptr, sel)
@@ -55,6 +45,8 @@ open class NSTextStorage(override val ptr: MemorySegment) : NSMutableAttributedS
     @PlatformAvailability(platform = "ios", introducedMajor = 7, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "tvos", introducedMajor = 9, introducedMinor = 0, introducedSubminor = -1)
+    @PlatformAvailability(platform = "watchos", unavailable = true)
+    @PlatformAvailability(platform = "xros", introducedMajor = 1, introducedMinor = 0, introducedSubminor = -1)
     open fun invalidateAttributesInRange(range: NSRange): Unit {
         val sel = ObjCRuntime.sel("invalidateAttributesInRange:")
         ObjCRuntime.msgSend(null, ptr, sel, ObjCRuntime.ObjCStructArg(range.segment, NSRange.layout))
@@ -63,25 +55,19 @@ open class NSTextStorage(override val ptr: MemorySegment) : NSMutableAttributedS
     @PlatformAvailability(platform = "ios", introducedMajor = 7, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "tvos", introducedMajor = 9, introducedMinor = 0, introducedSubminor = -1)
+    @PlatformAvailability(platform = "watchos", unavailable = true)
+    @PlatformAvailability(platform = "xros", introducedMajor = 1, introducedMinor = 0, introducedSubminor = -1)
     open fun ensureAttributesAreFixedInRange(range: NSRange): Unit {
         val sel = ObjCRuntime.sel("ensureAttributesAreFixedInRange:")
         ObjCRuntime.msgSend(null, ptr, sel, ObjCRuntime.ObjCStructArg(range.segment, NSRange.layout))
-    }
-
-    // @property layoutManagers
-    /** @return NSArray<NSLayoutManager *> * */
-    @PlatformAvailability(platform = "ios", introducedMajor = 7, introducedMinor = 0, introducedSubminor = -1)
-    @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
-    @PlatformAvailability(platform = "tvos", introducedMajor = 9, introducedMinor = 0, introducedSubminor = -1)
-    open fun layoutManagers(): MemorySegment {
-        val sel = ObjCRuntime.sel("layoutManagers")
-        return ObjCRuntime.msgSend(ValueLayout.ADDRESS, ptr, sel) as MemorySegment
     }
 
     // @property editedMask
     @PlatformAvailability(platform = "ios", introducedMajor = 7, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "tvos", introducedMajor = 9, introducedMinor = 0, introducedSubminor = -1)
+    @PlatformAvailability(platform = "watchos", unavailable = true)
+    @PlatformAvailability(platform = "xros", introducedMajor = 1, introducedMinor = 0, introducedSubminor = -1)
     open fun editedMask(): NSTextStorageEditActions {
         val sel = ObjCRuntime.sel("editedMask")
         return NSTextStorageEditActions(ObjCRuntime.msgSend(ValueLayout.JAVA_LONG, ptr, sel) as Long)
@@ -91,6 +77,8 @@ open class NSTextStorage(override val ptr: MemorySegment) : NSMutableAttributedS
     @PlatformAvailability(platform = "ios", introducedMajor = 7, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "tvos", introducedMajor = 9, introducedMinor = 0, introducedSubminor = -1)
+    @PlatformAvailability(platform = "watchos", unavailable = true)
+    @PlatformAvailability(platform = "xros", introducedMajor = 1, introducedMinor = 0, introducedSubminor = -1)
     open fun editedRange(): NSRange {
         val sel = ObjCRuntime.sel("editedRange")
         return NSRange(ObjCRuntime.msgSendStruct(NSRange.layout, ptr, sel))
@@ -100,6 +88,8 @@ open class NSTextStorage(override val ptr: MemorySegment) : NSMutableAttributedS
     @PlatformAvailability(platform = "ios", introducedMajor = 7, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "tvos", introducedMajor = 9, introducedMinor = 0, introducedSubminor = -1)
+    @PlatformAvailability(platform = "watchos", unavailable = true)
+    @PlatformAvailability(platform = "xros", introducedMajor = 1, introducedMinor = 0, introducedSubminor = -1)
     open fun changeInLength(): Long {
         val sel = ObjCRuntime.sel("changeInLength")
         return ObjCRuntime.msgSend(ValueLayout.JAVA_LONG, ptr, sel) as Long
@@ -110,6 +100,8 @@ open class NSTextStorage(override val ptr: MemorySegment) : NSMutableAttributedS
     @PlatformAvailability(platform = "ios", introducedMajor = 7, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "tvos", introducedMajor = 9, introducedMinor = 0, introducedSubminor = -1)
+    @PlatformAvailability(platform = "watchos", unavailable = true)
+    @PlatformAvailability(platform = "xros", introducedMajor = 1, introducedMinor = 0, introducedSubminor = -1)
     open fun delegate(): MemorySegment {
         val sel = ObjCRuntime.sel("delegate")
         return ObjCRuntime.msgSend(ValueLayout.ADDRESS, ptr, sel) as MemorySegment
@@ -117,6 +109,8 @@ open class NSTextStorage(override val ptr: MemorySegment) : NSMutableAttributedS
     @PlatformAvailability(platform = "ios", introducedMajor = 7, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "tvos", introducedMajor = 9, introducedMinor = 0, introducedSubminor = -1)
+    @PlatformAvailability(platform = "watchos", unavailable = true)
+    @PlatformAvailability(platform = "xros", introducedMajor = 1, introducedMinor = 0, introducedSubminor = -1)
     open fun setDelegate(value: MemorySegment) {
         val sel = ObjCRuntime.sel("setDelegate:")
         ObjCRuntime.msgSend(null, ptr, sel, value)
@@ -126,6 +120,8 @@ open class NSTextStorage(override val ptr: MemorySegment) : NSMutableAttributedS
     @PlatformAvailability(platform = "ios", introducedMajor = 7, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "tvos", introducedMajor = 9, introducedMinor = 0, introducedSubminor = -1)
+    @PlatformAvailability(platform = "watchos", unavailable = true)
+    @PlatformAvailability(platform = "xros", introducedMajor = 1, introducedMinor = 0, introducedSubminor = -1)
     open fun fixesAttributesLazily(): Boolean {
         val sel = ObjCRuntime.sel("fixesAttributesLazily")
         return ObjCRuntime.msgSend(ValueLayout.JAVA_BOOLEAN, ptr, sel) as Boolean
@@ -161,12 +157,47 @@ fun NSTextStorage_supportsSecureCoding(): Boolean {
     return ObjCRuntime.msgSend(ValueLayout.JAVA_BOOLEAN, cls, sel) as Boolean
 }
 
+// ── Category: NSTextStorage_NSLayoutManagerInterface on NSTextStorage ─────────────────────────────────────────
+
+@PlatformAvailability(platform = "ios", introducedMajor = 7, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "tvos", introducedMajor = 9, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "watchos", unavailable = true)
+@PlatformAvailability(platform = "xros", introducedMajor = 1, introducedMinor = 0, introducedSubminor = -1)
+fun NSTextStorage.addLayoutManager(aLayoutManager: MemorySegment): Unit {
+    val sel = ObjCRuntime.sel("addLayoutManager:")
+    ObjCRuntime.msgSend(null, this.ptr, sel, aLayoutManager)
+}
+
+@PlatformAvailability(platform = "ios", introducedMajor = 7, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "tvos", introducedMajor = 9, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "watchos", unavailable = true)
+@PlatformAvailability(platform = "xros", introducedMajor = 1, introducedMinor = 0, introducedSubminor = -1)
+fun NSTextStorage.removeLayoutManager(aLayoutManager: MemorySegment): Unit {
+    val sel = ObjCRuntime.sel("removeLayoutManager:")
+    ObjCRuntime.msgSend(null, this.ptr, sel, aLayoutManager)
+}
+
+/** @return NSArray<NSLayoutManager *> * */
+@PlatformAvailability(platform = "ios", introducedMajor = 7, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "tvos", introducedMajor = 9, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "watchos", unavailable = true)
+@PlatformAvailability(platform = "xros", introducedMajor = 1, introducedMinor = 0, introducedSubminor = -1)
+fun NSTextStorage.layoutManagers(): MemorySegment {
+    val sel = ObjCRuntime.sel("layoutManagers")
+    return ObjCRuntime.msgSend(ValueLayout.ADDRESS, this.ptr, sel) as MemorySegment
+}
+
 // ── Category: Scripting on NSTextStorage ─────────────────────────────────────────
 
 /** @return NSArray<NSTextStorage *> * */
 @PlatformAvailability(platform = "ios", introducedMajor = 7, introducedMinor = 0, introducedSubminor = -1)
 @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
 @PlatformAvailability(platform = "tvos", introducedMajor = 9, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "watchos", unavailable = true)
+@PlatformAvailability(platform = "xros", introducedMajor = 1, introducedMinor = 0, introducedSubminor = -1)
 fun NSTextStorage.attributeRuns(): MemorySegment {
     val sel = ObjCRuntime.sel("attributeRuns")
     return ObjCRuntime.msgSend(ValueLayout.ADDRESS, this.ptr, sel) as MemorySegment
@@ -175,6 +206,8 @@ fun NSTextStorage.attributeRuns(): MemorySegment {
 @PlatformAvailability(platform = "ios", introducedMajor = 7, introducedMinor = 0, introducedSubminor = -1)
 @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
 @PlatformAvailability(platform = "tvos", introducedMajor = 9, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "watchos", unavailable = true)
+@PlatformAvailability(platform = "xros", introducedMajor = 1, introducedMinor = 0, introducedSubminor = -1)
 fun NSTextStorage.setAttributeRuns(attributeRuns: MemorySegment): Unit {
     val sel = ObjCRuntime.sel("setAttributeRuns:")
     ObjCRuntime.msgSend(null, this.ptr, sel, attributeRuns)
@@ -184,6 +217,8 @@ fun NSTextStorage.setAttributeRuns(attributeRuns: MemorySegment): Unit {
 @PlatformAvailability(platform = "ios", introducedMajor = 7, introducedMinor = 0, introducedSubminor = -1)
 @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
 @PlatformAvailability(platform = "tvos", introducedMajor = 9, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "watchos", unavailable = true)
+@PlatformAvailability(platform = "xros", introducedMajor = 1, introducedMinor = 0, introducedSubminor = -1)
 fun NSTextStorage.paragraphs(): MemorySegment {
     val sel = ObjCRuntime.sel("paragraphs")
     return ObjCRuntime.msgSend(ValueLayout.ADDRESS, this.ptr, sel) as MemorySegment
@@ -192,6 +227,8 @@ fun NSTextStorage.paragraphs(): MemorySegment {
 @PlatformAvailability(platform = "ios", introducedMajor = 7, introducedMinor = 0, introducedSubminor = -1)
 @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
 @PlatformAvailability(platform = "tvos", introducedMajor = 9, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "watchos", unavailable = true)
+@PlatformAvailability(platform = "xros", introducedMajor = 1, introducedMinor = 0, introducedSubminor = -1)
 fun NSTextStorage.setParagraphs(paragraphs: MemorySegment): Unit {
     val sel = ObjCRuntime.sel("setParagraphs:")
     ObjCRuntime.msgSend(null, this.ptr, sel, paragraphs)
@@ -201,6 +238,8 @@ fun NSTextStorage.setParagraphs(paragraphs: MemorySegment): Unit {
 @PlatformAvailability(platform = "ios", introducedMajor = 7, introducedMinor = 0, introducedSubminor = -1)
 @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
 @PlatformAvailability(platform = "tvos", introducedMajor = 9, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "watchos", unavailable = true)
+@PlatformAvailability(platform = "xros", introducedMajor = 1, introducedMinor = 0, introducedSubminor = -1)
 fun NSTextStorage.words(): MemorySegment {
     val sel = ObjCRuntime.sel("words")
     return ObjCRuntime.msgSend(ValueLayout.ADDRESS, this.ptr, sel) as MemorySegment
@@ -209,6 +248,8 @@ fun NSTextStorage.words(): MemorySegment {
 @PlatformAvailability(platform = "ios", introducedMajor = 7, introducedMinor = 0, introducedSubminor = -1)
 @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
 @PlatformAvailability(platform = "tvos", introducedMajor = 9, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "watchos", unavailable = true)
+@PlatformAvailability(platform = "xros", introducedMajor = 1, introducedMinor = 0, introducedSubminor = -1)
 fun NSTextStorage.setWords(words: MemorySegment): Unit {
     val sel = ObjCRuntime.sel("setWords:")
     ObjCRuntime.msgSend(null, this.ptr, sel, words)
@@ -218,6 +259,8 @@ fun NSTextStorage.setWords(words: MemorySegment): Unit {
 @PlatformAvailability(platform = "ios", introducedMajor = 7, introducedMinor = 0, introducedSubminor = -1)
 @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
 @PlatformAvailability(platform = "tvos", introducedMajor = 9, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "watchos", unavailable = true)
+@PlatformAvailability(platform = "xros", introducedMajor = 1, introducedMinor = 0, introducedSubminor = -1)
 fun NSTextStorage.characters(): MemorySegment {
     val sel = ObjCRuntime.sel("characters")
     return ObjCRuntime.msgSend(ValueLayout.ADDRESS, this.ptr, sel) as MemorySegment
@@ -226,6 +269,8 @@ fun NSTextStorage.characters(): MemorySegment {
 @PlatformAvailability(platform = "ios", introducedMajor = 7, introducedMinor = 0, introducedSubminor = -1)
 @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
 @PlatformAvailability(platform = "tvos", introducedMajor = 9, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "watchos", unavailable = true)
+@PlatformAvailability(platform = "xros", introducedMajor = 1, introducedMinor = 0, introducedSubminor = -1)
 fun NSTextStorage.setCharacters(characters: MemorySegment): Unit {
     val sel = ObjCRuntime.sel("setCharacters:")
     ObjCRuntime.msgSend(null, this.ptr, sel, characters)
@@ -234,6 +279,8 @@ fun NSTextStorage.setCharacters(characters: MemorySegment): Unit {
 @PlatformAvailability(platform = "ios", introducedMajor = 7, introducedMinor = 0, introducedSubminor = -1)
 @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
 @PlatformAvailability(platform = "tvos", introducedMajor = 9, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "watchos", unavailable = true)
+@PlatformAvailability(platform = "xros", introducedMajor = 1, introducedMinor = 0, introducedSubminor = -1)
 fun NSTextStorage.font(): MemorySegment {
     val sel = ObjCRuntime.sel("font")
     return ObjCRuntime.msgSend(ValueLayout.ADDRESS, this.ptr, sel) as MemorySegment
@@ -242,6 +289,8 @@ fun NSTextStorage.font(): MemorySegment {
 @PlatformAvailability(platform = "ios", introducedMajor = 7, introducedMinor = 0, introducedSubminor = -1)
 @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
 @PlatformAvailability(platform = "tvos", introducedMajor = 9, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "watchos", unavailable = true)
+@PlatformAvailability(platform = "xros", introducedMajor = 1, introducedMinor = 0, introducedSubminor = -1)
 fun NSTextStorage.setFont(font: MemorySegment): Unit {
     val sel = ObjCRuntime.sel("setFont:")
     ObjCRuntime.msgSend(null, this.ptr, sel, font)
@@ -250,6 +299,8 @@ fun NSTextStorage.setFont(font: MemorySegment): Unit {
 @PlatformAvailability(platform = "ios", introducedMajor = 7, introducedMinor = 0, introducedSubminor = -1)
 @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
 @PlatformAvailability(platform = "tvos", introducedMajor = 9, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "watchos", unavailable = true)
+@PlatformAvailability(platform = "xros", introducedMajor = 1, introducedMinor = 0, introducedSubminor = -1)
 fun NSTextStorage.foregroundColor(): MemorySegment {
     val sel = ObjCRuntime.sel("foregroundColor")
     return ObjCRuntime.msgSend(ValueLayout.ADDRESS, this.ptr, sel) as MemorySegment
@@ -258,6 +309,8 @@ fun NSTextStorage.foregroundColor(): MemorySegment {
 @PlatformAvailability(platform = "ios", introducedMajor = 7, introducedMinor = 0, introducedSubminor = -1)
 @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
 @PlatformAvailability(platform = "tvos", introducedMajor = 9, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "watchos", unavailable = true)
+@PlatformAvailability(platform = "xros", introducedMajor = 1, introducedMinor = 0, introducedSubminor = -1)
 fun NSTextStorage.setForegroundColor(foregroundColor: MemorySegment): Unit {
     val sel = ObjCRuntime.sel("setForegroundColor:")
     ObjCRuntime.msgSend(null, this.ptr, sel, foregroundColor)

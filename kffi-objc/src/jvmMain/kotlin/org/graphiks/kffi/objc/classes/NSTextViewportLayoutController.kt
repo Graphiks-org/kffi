@@ -83,6 +83,17 @@ open class NSTextViewportLayoutController(override val ptr: MemorySegment) : NSO
         ObjCRuntime.msgSend(null, ptr, sel, verticalOffset)
     }
 
+    /** @return id<NSTextViewportRenderingSurface> */
+    @PlatformAvailability(platform = "ios", unavailable = true)
+    @PlatformAvailability(platform = "macos", unavailable = true)
+    @PlatformAvailability(platform = "tvos", unavailable = true)
+    @PlatformAvailability(platform = "watchos", unavailable = true)
+    @PlatformAvailability(platform = "xros", unavailable = true)
+    open fun renderingSurfaceForKey(key: MemorySegment): MemorySegment {
+        val sel = ObjCRuntime.sel("renderingSurfaceForKey:")
+        return ObjCRuntime.msgSend(ValueLayout.ADDRESS, ptr, sel, key) as MemorySegment
+    }
+
     // @property delegate
     /** @return id<NSTextViewportLayoutControllerDelegate> */
     @PlatformAvailability(platform = "ios", introducedMajor = 15, introducedMinor = 0, introducedSubminor = -1)

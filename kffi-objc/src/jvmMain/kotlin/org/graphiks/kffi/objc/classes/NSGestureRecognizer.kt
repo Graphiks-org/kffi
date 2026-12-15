@@ -186,6 +186,20 @@ open class NSGestureRecognizer(override val ptr: MemorySegment) : NSObject(ptr) 
         ObjCRuntime.msgSend(null, ptr, sel, value)
     }
 
+    // @property cancellableByScrollGesture
+    @PlatformAvailability(platform = "ios", unavailable = true)
+    @PlatformAvailability(platform = "macos", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+    open fun isCancellableByScrollGesture(): Boolean {
+        val sel = ObjCRuntime.sel("isCancellableByScrollGesture")
+        return ObjCRuntime.msgSend(ValueLayout.JAVA_BOOLEAN, ptr, sel) as Boolean
+    }
+    @PlatformAvailability(platform = "ios", unavailable = true)
+    @PlatformAvailability(platform = "macos", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+    open fun setCancellableByScrollGesture(value: Boolean) {
+        val sel = ObjCRuntime.sel("setCancellableByScrollGesture:")
+        ObjCRuntime.msgSend(null, ptr, sel, value)
+    }
+
     // @property name
     @PlatformAvailability(platform = "ios", unavailable = true)
     @PlatformAvailability(platform = "macos", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)

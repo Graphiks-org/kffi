@@ -279,6 +279,20 @@ open class NSMenuItem(override val ptr: MemorySegment) : NSObject(ptr) {
         ObjCRuntime.msgSend(null, ptr, sel, value)
     }
 
+    // @property preferredImageVisibility
+    @PlatformAvailability(platform = "ios", unavailable = true)
+    @PlatformAvailability(platform = "macos", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+    open fun preferredImageVisibility(): NSMenuItemImageVisibility {
+        val sel = ObjCRuntime.sel("preferredImageVisibility")
+        return NSMenuItemImageVisibility(ObjCRuntime.msgSend(ValueLayout.JAVA_LONG, ptr, sel) as Long)
+    }
+    @PlatformAvailability(platform = "ios", unavailable = true)
+    @PlatformAvailability(platform = "macos", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+    open fun setPreferredImageVisibility(value: NSMenuItemImageVisibility) {
+        val sel = ObjCRuntime.sel("setPreferredImageVisibility:")
+        ObjCRuntime.msgSend(null, ptr, sel, value.rawValue)
+    }
+
     // @property state
     @PlatformAvailability(platform = "ios", unavailable = true)
     open fun state(): Long {

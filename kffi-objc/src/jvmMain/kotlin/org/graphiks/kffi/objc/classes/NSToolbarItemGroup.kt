@@ -81,6 +81,18 @@ open class NSToolbarItemGroup(override val ptr: MemorySegment) : NSToolbarItem(p
         ObjCRuntime.msgSend(null, ptr, sel, value.rawValue)
     }
 
+    // @property role
+    @PlatformAvailability(platform = "macos", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+    open fun role(): NSToolbarItemGroupRole {
+        val sel = ObjCRuntime.sel("role")
+        return NSToolbarItemGroupRole(ObjCRuntime.msgSend(ValueLayout.JAVA_LONG, ptr, sel) as Long)
+    }
+    @PlatformAvailability(platform = "macos", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+    open fun setRole(value: NSToolbarItemGroupRole) {
+        val sel = ObjCRuntime.sel("setRole:")
+        ObjCRuntime.msgSend(null, ptr, sel, value.rawValue)
+    }
+
     // @property selectedIndex
     @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 15, introducedSubminor = -1)
     open fun selectedIndex(): Long {

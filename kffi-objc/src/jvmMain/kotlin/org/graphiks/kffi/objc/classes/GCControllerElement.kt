@@ -37,31 +37,6 @@ open class GCControllerElement(override val ptr: MemorySegment) : NSObject(ptr) 
         return ObjCRuntime.msgSend(ValueLayout.JAVA_BOOLEAN, ptr, sel) as Boolean
     }
 
-    // @property boundToSystemGesture
-    @PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
-    @PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
-    @PlatformAvailability(platform = "tvos", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
-    open fun isBoundToSystemGesture(): Boolean {
-        val sel = ObjCRuntime.sel("isBoundToSystemGesture")
-        return ObjCRuntime.msgSend(ValueLayout.JAVA_BOOLEAN, ptr, sel) as Boolean
-    }
-
-    // @property preferredSystemGestureState
-    @PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
-    @PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
-    @PlatformAvailability(platform = "tvos", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
-    open fun preferredSystemGestureState(): GCSystemGestureState {
-        val sel = ObjCRuntime.sel("preferredSystemGestureState")
-        return GCSystemGestureState(ObjCRuntime.msgSend(ValueLayout.JAVA_LONG, ptr, sel) as Long)
-    }
-    @PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
-    @PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
-    @PlatformAvailability(platform = "tvos", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
-    open fun setPreferredSystemGestureState(value: GCSystemGestureState) {
-        val sel = ObjCRuntime.sel("setPreferredSystemGestureState:")
-        ObjCRuntime.msgSend(null, ptr, sel, value.rawValue)
-    }
-
     // @property sfSymbolsName
     @PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
@@ -182,6 +157,31 @@ open class GCControllerElement(override val ptr: MemorySegment) : NSObject(ptr) 
     open fun aliases(): MemorySegment {
         val sel = ObjCRuntime.sel("aliases")
         return ObjCRuntime.msgSend(ValueLayout.ADDRESS, ptr, sel) as MemorySegment
+    }
+
+    // @property boundToSystemGesture
+    @PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+    @PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+    @PlatformAvailability(platform = "tvos", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+    open fun isBoundToSystemGesture(): Boolean {
+        val sel = ObjCRuntime.sel("isBoundToSystemGesture")
+        return ObjCRuntime.msgSend(ValueLayout.JAVA_BOOLEAN, ptr, sel) as Boolean
+    }
+
+    // @property preferredSystemGestureState
+    @PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+    @PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+    @PlatformAvailability(platform = "tvos", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+    open fun preferredSystemGestureState(): GCSystemGestureState {
+        val sel = ObjCRuntime.sel("preferredSystemGestureState")
+        return GCSystemGestureState(ObjCRuntime.msgSend(ValueLayout.JAVA_LONG, ptr, sel) as Long)
+    }
+    @PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+    @PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+    @PlatformAvailability(platform = "tvos", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+    open fun setPreferredSystemGestureState(value: GCSystemGestureState) {
+        val sel = ObjCRuntime.sel("setPreferredSystemGestureState:")
+        ObjCRuntime.msgSend(null, ptr, sel, value.rawValue)
     }
 
 }

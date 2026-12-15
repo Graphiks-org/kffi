@@ -9,7 +9,7 @@ import java.lang.foreign.MemoryLayout.PathElement.*
 /**
  * Kotlin/JVM wrapper for Objective-C class: NSTextView
  * Superclass: NSText
- * Protocols: NSColorChanging, NSMenuItemValidation, NSUserInterfaceValidations, NSTextInputClient, NSTextLayoutOrientationProvider, NSDraggingSource, NSStandardKeyBindingResponding, NSTextInput, NSAccessibilityNavigableStaticText, NSTextContent
+ * Protocols: NSColorChanging, NSMenuItemValidation, NSUserInterfaceValidations, NSTextInputClient, NSTextLayoutOrientationProvider, NSDraggingSource, NSStandardKeyBindingResponding, NSTextInput, NSAccessibilityNavigableStaticText, NSTextContent, NSTextViewportLayoutControllerDelegate
  */
 @PlatformAvailability(platform = "ios", unavailable = true)
 open class NSTextView(override val ptr: MemorySegment) : NSText(ptr) {
@@ -554,6 +554,18 @@ fun NSTextView.contentType(): MemorySegment {
 fun NSTextView.setContentType(value: MemorySegment) {
     val sel = ObjCRuntime.sel("setContentType:")
     ObjCRuntime.msgSend(null, this.ptr, sel, value)
+}
+
+/** Required by Objective-C protocol NSTextViewportLayoutControllerDelegate. */
+fun NSTextView.viewportBoundsForTextViewportLayoutController(textViewportLayoutController: MemorySegment): CGRect {
+    val sel = ObjCRuntime.sel("viewportBoundsForTextViewportLayoutController:")
+    return CGRect(ObjCRuntime.msgSendStruct(CGRect.layout, this.ptr, sel, textViewportLayoutController))
+}
+
+/** Required by Objective-C protocol NSTextViewportLayoutControllerDelegate. */
+fun NSTextView.textViewportLayoutController_configureRenderingSurfaceForTextLayoutFragment(textViewportLayoutController: MemorySegment, textLayoutFragment: MemorySegment): Unit {
+    val sel = ObjCRuntime.sel("textViewportLayoutController:configureRenderingSurfaceForTextLayoutFragment:")
+    ObjCRuntime.msgSend(null, this.ptr, sel, textViewportLayoutController, textLayoutFragment)
 }
 
 // ── Category: NSCompletion on NSTextView ─────────────────────────────────────────
@@ -1205,6 +1217,34 @@ fun NSTextView.checkTextInSelection(sender: MemorySegment): Unit {
 fun NSTextView.checkTextInDocument(sender: MemorySegment): Unit {
     val sel = ObjCRuntime.sel("checkTextInDocument:")
     ObjCRuntime.msgSend(null, this.ptr, sel, sender)
+}
+
+@PlatformAvailability(platform = "ios", unavailable = true)
+@PlatformAvailability(platform = "macos", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+fun NSTextView.registerTextAttachmentViewProviderReusePolicy_forTextAttachmentViewProviderType(policy: NSTextAttachmentViewProviderReusePolicy, viewProviderType: MemorySegment): Unit {
+    val sel = ObjCRuntime.sel("registerTextAttachmentViewProviderReusePolicy:forTextAttachmentViewProviderType:")
+    ObjCRuntime.msgSend(null, this.ptr, sel, policy.rawValue, viewProviderType)
+}
+
+@PlatformAvailability(platform = "ios", unavailable = true)
+@PlatformAvailability(platform = "macos", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+fun NSTextView.textViewportLayoutControllerWillLayout(textViewportLayoutController: MemorySegment): Unit {
+    val sel = ObjCRuntime.sel("textViewportLayoutControllerWillLayout:")
+    ObjCRuntime.msgSend(null, this.ptr, sel, textViewportLayoutController)
+}
+
+@PlatformAvailability(platform = "ios", unavailable = true)
+@PlatformAvailability(platform = "macos", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+fun NSTextView.textViewportLayoutControllerDidLayout(textViewportLayoutController: MemorySegment): Unit {
+    val sel = ObjCRuntime.sel("textViewportLayoutControllerDidLayout:")
+    ObjCRuntime.msgSend(null, this.ptr, sel, textViewportLayoutController)
+}
+
+@PlatformAvailability(platform = "ios", unavailable = true)
+@PlatformAvailability(platform = "macos", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+fun NSTextView.textViewportLayoutControllerReceivedSetNeedsLayout(textViewportLayoutController: MemorySegment): Unit {
+    val sel = ObjCRuntime.sel("textViewportLayoutControllerReceivedSetNeedsLayout:")
+    ObjCRuntime.msgSend(null, this.ptr, sel, textViewportLayoutController)
 }
 
 @PlatformAvailability(platform = "ios", unavailable = true)

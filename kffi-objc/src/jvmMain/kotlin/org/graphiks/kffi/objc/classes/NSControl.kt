@@ -541,6 +541,22 @@ fun NSControl_setCellClass(cellClass: MemorySegment): Unit {
     ObjCRuntime.msgSend(null, cls, sel, cellClass)
 }
 
+// ── Category: NSControlEvents on NSControl ─────────────────────────────────────────
+
+@PlatformAvailability(platform = "ios", unavailable = true)
+@PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+fun NSControl.addTarget_action_forControlEvents(target: MemorySegment, action: MemorySegment, controlEvents: NSControlEvents): Unit {
+    val sel = ObjCRuntime.sel("addTarget:action:forControlEvents:")
+    ObjCRuntime.msgSend(null, this.ptr, sel, target, action, controlEvents.rawValue)
+}
+
+@PlatformAvailability(platform = "ios", unavailable = true)
+@PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+fun NSControl.removeTarget_action_forControlEvents(target: MemorySegment, action: MemorySegment, controlEvents: NSControlEvents): Unit {
+    val sel = ObjCRuntime.sel("removeTarget:action:forControlEvents:")
+    ObjCRuntime.msgSend(null, this.ptr, sel, target, action, controlEvents.rawValue)
+}
+
 // ── Category: NSConstraintBasedLayoutLayering on NSControl ─────────────────────────────────────────
 
 @PlatformAvailability(platform = "ios", unavailable = true)
