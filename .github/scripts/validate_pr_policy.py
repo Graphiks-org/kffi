@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import argparse
 import re
+import subprocess
 import sys
 from pathlib import Path
 from typing import Iterable
@@ -171,6 +172,75 @@ def validate_documentation_selection(body: str, changed_files: Iterable[str]) ->
     return []
 
 
+EMAIL_RE = re.compile(r"[^<>\s,]+@[^<>\s,]+")
+
+
+def matches_blocked_identity(email: str, patterns: Iterable[str]) -> bool:
+    normalized = email.strip().lower()
+    for pattern in patterns:
+        candidate = pattern.strip().lower()
+        if "*" in candidate:
+            expression = "^" + re.escape(candidate).replace(r"\*", ".*") + "$"
+            if re.match(expression, normalized):
+                return True
+        elif normalized == candidate:
+            return True
+    return False
+
+
+def git_log_lines(revision_range: str, format_spec: str) -> list[str]:
+    result = subprocess.run(
+        ["git", "log", revision_range, f"--format={format_spec}"],
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    return [line for line in result.stdout.splitlines() if line.strip()]
+
+
+def validate_commit_identities(
+    *,
+    base_sha: str | None,
+    head_sha: str | None,
+    policy: dict[str, object],
+) -> list[str]:
+    blocked = list(policy.get("blocked_commit_emails", []))
+    if not blocked or not base_sha or not head_sha:
+        return []
+
+    revision_range = f"{base_sha}..{head_sha}"
+    try:
+        authors = set(git_log_lines(revision_range, "%ae"))
+        trailer_lines = git_log_lines(revision_range, "%(trailers:key=Co-authored-by,valueonly)")
+    except subprocess.CalledProcessError as error:
+        detail = error.stderr.strip() or str(error)
+        return [f"Commit identities could not be inspected for {revision_range}: {detail}"]
+
+    errors: list[str] = []
+
+    offending_authors = sorted(email for email in authors if matches_blocked_identity(email, blocked))
+    if offending_authors:
+        errors.append(
+            "Commits must not be authored by an agent identity: "
+            f"{', '.join(offending_authors)}. Rewrite them with `git commit --amend --reset-author`."
+        )
+
+    co_authors = set()
+    for trailer in trailer_lines:
+        co_authors.update(EMAIL_RE.findall(trailer))
+
+    offending_co_authors = sorted(
+        email for email in co_authors if matches_blocked_identity(email, blocked)
+    )
+    if offending_co_authors:
+        errors.append(
+            "Commits must not credit an agent as co-author: "
+            f"{', '.join(offending_co_authors)}. Drop the `Co-authored-by` trailer."
+        )
+
+    return errors
+
+
 def validate_policy(
     *,
     policy_path: str | Path,
@@ -179,6 +249,8 @@ def validate_policy(
     branch: str,
     changed_files_file: str | Path,
     base_ancestor: bool,
+    base_sha: str | None = None,
+    head_sha: str | None = None,
 ) -> list[str]:
     policy = load_policy(policy_path)
     body = read_text(body_file)
@@ -191,6 +263,7 @@ def validate_policy(
     errors.extend(validate_type_selection(body, policy))
     errors.extend(validate_changelog_selection(body, changed_files, policy))
     errors.extend(validate_documentation_selection(body, changed_files))
+    errors.extend(validate_commit_identities(base_sha=base_sha, head_sha=head_sha, policy=policy))
 
     if not base_ancestor:
         errors.append("Base commit is not an ancestor of the head commit")
@@ -215,6 +288,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--branch", required=True)
     parser.add_argument("--changed-files-file", required=True)
     parser.add_argument("--base-ancestor", required=True, type=parse_bool)
+    parser.add_argument("--base-sha")
+    parser.add_argument("--head-sha")
     parser.add_argument("--comment-file")
     args = parser.parse_args(argv)
 
@@ -225,6 +300,8 @@ def main(argv: list[str] | None = None) -> int:
         branch=args.branch,
         changed_files_file=args.changed_files_file,
         base_ancestor=args.base_ancestor,
+        base_sha=args.base_sha,
+        head_sha=args.head_sha,
     )
     if errors:
         for error in errors:
