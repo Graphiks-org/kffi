@@ -54,9 +54,10 @@ JVM-only project: `implementation("org.graphiks.kffi:kffi-jvm:1.0.0-SNAPSHOT")`
 Android project: `implementation("org.graphiks.kffi:kffi-android:1.0.0-SNAPSHOT")`
 (minSdk 28).
 
-Native project: the root artifact `org.graphiks.kffi:kffi` is sufficient; Gradle
-resolves the `kffi-<target>` variant (for example, `kffi-macosarm64`). There is
-no aggregate `kffi-native` artifact.
+Native project: the root artifact `org.graphiks.kffi:kffi` is sufficient. Since
+Kotlin 2.5.0 the klibs of every Native target travel inside the
+`kffi-<version>.kar.xz` Kotlin archive attached to that publication, so there is
+neither a `kffi-<target>` coordinate nor an aggregate `kffi-native` artifact.
 
 ## 2. `memoryScope`, allocation, write/read
 

@@ -103,19 +103,19 @@ Multiplatform naming scheme:
 
 | Context | Artifact | Notes |
 |---------|----------|-------|
-| KMP consumer | `org.graphiks.kffi:kffi` | Root artifact (metadata); Gradle resolves the platform variant automatically |
+| KMP consumer | `org.graphiks.kffi:kffi` | Root artifact (metadata) plus `kffi-<version>.kar.xz`, the Kotlin archive holding the klib of every Native target; Gradle resolves the variant from the archive automatically |
 | JVM-only project | `org.graphiks.kffi:kffi-jvm` | Requires a JDK with `java.lang.foreign` (25+) |
 | Android project | `org.graphiks.kffi:kffi-android` | AAR with `release`/`debug` variants; minSdk 28 |
-| Native project | `org.graphiks.kffi:kffi-<target>` | One artifact per Native target (see the list below) |
 
-There is no aggregate `kffi-native` artifact: each Native target is published
-separately. For a KMP consumer, declare the root `org.graphiks.kffi:kffi` artifact;
-Gradle selects the variant for the target being compiled.
+There is no aggregate `kffi-native` artifact and no `kffi-<target>` coordinate:
+since Kotlin 2.5.0 the Native targets publish their klibs inside the single
+Kotlin archive attached to the root publication, so a KMP consumer declares only
+`org.graphiks.kffi:kffi`.
 
-Published Native targets:
-`kffi-iosx64`, `kffi-iosarm64`, `kffi-iossimulatorarm64`,
-`kffi-macosx64`, `kffi-macosarm64`, `kffi-linuxx64`, `kffi-linuxarm64`,
-`kffi-mingwx64`, `kffi-androidnativearm64`, `kffi-androidnativex64`.
+Targets carried by the archive:
+`iosX64`, `iosArm64`, `iosSimulatorArm64`, `tvosArm64`, `tvosSimulatorArm64`,
+`macosArm64`, `linuxX64`, `linuxArm64`, `mingwX64`, `androidNativeArm64`,
+`androidNativeX64`.
 
 ### Dependency declaration
 
@@ -565,9 +565,8 @@ the Windows-only `./gradlew :kffi-win32:jvmTest` plus the
 It also performs these
 platform-specific checks:
 
-- macOS compiles the iOS and macOS callback token codecs, then runs either
-  `./gradlew :kffi:macosArm64Test` or `./gradlew :kffi:macosX64Test` according to
-  the host architecture.
+- macOS compiles the iOS and macOS callback token codecs, then runs
+  `./gradlew :kffi:macosArm64Test`.
 - Ubuntu compiles the Linux callback token codecs and runs
   `./gradlew :kffi:linuxX64Test`.
 - Windows activates MSVC, compiles the MinGW callback token codec, and runs
@@ -597,14 +596,9 @@ with dispatch/tag version selection.
   :kffi:compileKotlinIosX64 \
   :kffi:compileKotlinIosArm64 \
   :kffi:compileKotlinIosSimulatorArm64 \
-  :kffi:compileKotlinMacosArm64 \
-  :kffi:compileKotlinMacosX64
+  :kffi:compileKotlinMacosArm64
 
-if [[ "$(uname -m)" == "arm64" ]]; then
-  ./gradlew :kffi:macosArm64Test
-else
-  ./gradlew :kffi:macosX64Test
-fi
+./gradlew :kffi:macosArm64Test
 ```
 
 ### Linux Native compile and test checks
