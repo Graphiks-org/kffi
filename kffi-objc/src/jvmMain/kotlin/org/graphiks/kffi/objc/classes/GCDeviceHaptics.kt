@@ -22,15 +22,6 @@ open class GCDeviceHaptics(override val ptr: MemorySegment) : NSObject(ptr) {
     @PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "tvos", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
-    @PlatformAvailability(platform = "all", unavailable = true)
-    open fun init(): MemorySegment {
-        val sel = ObjCRuntime.sel("init")
-        return ObjCRuntime.msgSend(ValueLayout.ADDRESS, ptr, sel) as MemorySegment
-    }
-
-    @PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
-    @PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
-    @PlatformAvailability(platform = "tvos", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
     open fun createEngineWithLocality(locality: MemorySegment): MemorySegment {
         val sel = ObjCRuntime.sel("createEngineWithLocality:")
         return ObjCRuntime.msgSend(ValueLayout.ADDRESS, ptr, sel, locality) as MemorySegment

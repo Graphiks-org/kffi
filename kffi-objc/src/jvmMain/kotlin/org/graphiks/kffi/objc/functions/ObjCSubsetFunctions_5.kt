@@ -3543,7 +3543,7 @@ private val CGRectDivide_HANDLE: MethodHandle by lazy { Linker.nativeLinker().do
 @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
 fun CGRectDivide(arg0: MemorySegment, arg1: MemorySegment, arg2: MemorySegment, arg3: Double, arg4: CGRectEdge): Unit {
     try {
-        CGRectDivide_HANDLE.invokeExact(arg0, arg1, arg2, arg3, arg4.value.toInt())
+        CGRectDivide_HANDLE.invokeExact(arg0, arg1, arg2, arg3, arg4.rawValue.toInt())
     } catch (ex: Error) {
         throw ex
     } catch (ex: RuntimeException) {

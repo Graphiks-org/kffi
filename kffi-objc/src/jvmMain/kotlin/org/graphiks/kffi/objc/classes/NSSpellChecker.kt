@@ -247,6 +247,18 @@ open class NSSpellChecker(override val ptr: MemorySegment) : NSObject(ptr) {
         ObjCRuntime.msgSend(null, ptr, sel, words, tag)
     }
 
+    @PlatformAvailability(platform = "ios", unavailable = true)
+    @PlatformAvailability(platform = "macos", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+    open fun ignoreGrammarRange_inSentence_inSpellDocumentWithTag(grammarRange: NSRange, sentence: MemorySegment, tag: Long): Unit {
+        val sel = ObjCRuntime.sel("ignoreGrammarRange:inSentence:inSpellDocumentWithTag:")
+        ObjCRuntime.msgSend(null, ptr, sel, ObjCRuntime.ObjCStructArg(grammarRange.segment, NSRange.layout), sentence, tag)
+    }
+
+    /** Convenience overload — accepts Kotlin [String] for NSString parameters. */
+    @PlatformAvailability(platform = "ios", unavailable = true)
+    @PlatformAvailability(platform = "macos", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+    fun ignoreGrammarRange_inSentence_inSpellDocumentWithTag(grammarRange: NSRange, sentence: String, tag: Long): Unit = ignoreGrammarRange_inSentence_inSpellDocumentWithTag(grammarRange, ObjCRuntime.newNSString(Arena.global(), sentence), tag)
+
     /** @return NSArray<NSString *> * */
     @PlatformAvailability(platform = "ios", unavailable = true)
     @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 6, introducedSubminor = -1)

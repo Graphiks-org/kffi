@@ -16,12 +16,6 @@ open class NSColorPanel(override val ptr: MemorySegment) : NSPanel(ptr) {
         private val _class: MemorySegment by lazy { LOOKUP.let { ObjCRuntime.getClass("NSColorPanel") } }
 
         @PlatformAvailability(platform = "ios", unavailable = true)
-        fun dragColor_withEvent_fromView(color: MemorySegment, event: MemorySegment, sourceView: MemorySegment): Boolean {
-            val sel = ObjCRuntime.sel("dragColor:withEvent:fromView:")
-            return ObjCRuntime.msgSend(ValueLayout.JAVA_BOOLEAN, _class, sel, color, event, sourceView) as Boolean
-        }
-
-        @PlatformAvailability(platform = "ios", unavailable = true)
         fun setPickerMask(mask: NSColorPanelOptions): Unit {
             val sel = ObjCRuntime.sel("setPickerMask:")
             ObjCRuntime.msgSend(null, _class, sel, mask.rawValue)
@@ -31,6 +25,12 @@ open class NSColorPanel(override val ptr: MemorySegment) : NSPanel(ptr) {
         fun setPickerMode(mode: NSColorPanelMode): Unit {
             val sel = ObjCRuntime.sel("setPickerMode:")
             ObjCRuntime.msgSend(null, _class, sel, mode.rawValue)
+        }
+
+        @PlatformAvailability(platform = "ios", unavailable = true)
+        fun dragColor_withEvent_fromView(color: MemorySegment, event: MemorySegment, sourceView: MemorySegment): Boolean {
+            val sel = ObjCRuntime.sel("dragColor:withEvent:fromView:")
+            return ObjCRuntime.msgSend(ValueLayout.JAVA_BOOLEAN, _class, sel, color, event, sourceView) as Boolean
         }
 
         @PlatformAvailability(platform = "ios", unavailable = true)
@@ -69,18 +69,6 @@ open class NSColorPanel(override val ptr: MemorySegment) : NSPanel(ptr) {
     open fun detachColorList(colorList: MemorySegment): Unit {
         val sel = ObjCRuntime.sel("detachColorList:")
         ObjCRuntime.msgSend(null, ptr, sel, colorList)
-    }
-
-    // @property accessoryView
-    @PlatformAvailability(platform = "ios", unavailable = true)
-    open fun accessoryView(): MemorySegment {
-        val sel = ObjCRuntime.sel("accessoryView")
-        return ObjCRuntime.msgSend(ValueLayout.ADDRESS, ptr, sel) as MemorySegment
-    }
-    @PlatformAvailability(platform = "ios", unavailable = true)
-    open fun setAccessoryView(value: MemorySegment) {
-        val sel = ObjCRuntime.sel("setAccessoryView:")
-        ObjCRuntime.msgSend(null, ptr, sel, value)
     }
 
     // @property continuous
@@ -149,6 +137,18 @@ open class NSColorPanel(override val ptr: MemorySegment) : NSPanel(ptr) {
     @PlatformAvailability(platform = "macos", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
     open fun setMaximumLinearExposure(value: Double) {
         val sel = ObjCRuntime.sel("setMaximumLinearExposure:")
+        ObjCRuntime.msgSend(null, ptr, sel, value)
+    }
+
+    // @property accessoryView
+    @PlatformAvailability(platform = "ios", unavailable = true)
+    open fun accessoryView(): MemorySegment {
+        val sel = ObjCRuntime.sel("accessoryView")
+        return ObjCRuntime.msgSend(ValueLayout.ADDRESS, ptr, sel) as MemorySegment
+    }
+    @PlatformAvailability(platform = "ios", unavailable = true)
+    open fun setAccessoryView(value: MemorySegment) {
+        val sel = ObjCRuntime.sel("setAccessoryView:")
         ObjCRuntime.msgSend(null, ptr, sel, value)
     }
 

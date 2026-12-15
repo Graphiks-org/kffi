@@ -98,6 +98,71 @@ open class NSStatusItem(override val ptr: MemorySegment) : NSObject(ptr) {
         ObjCRuntime.msgSend(null, ptr, sel, value)
     }
 
+    // @property expandedInterfaceDelegate
+    /** @return id<NSStatusItemExpandedInterfaceDelegate> */
+    @PlatformAvailability(platform = "ios", unavailable = true)
+    @PlatformAvailability(platform = "macos", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+    open fun expandedInterfaceDelegate(): MemorySegment {
+        val sel = ObjCRuntime.sel("expandedInterfaceDelegate")
+        return ObjCRuntime.msgSend(ValueLayout.ADDRESS, ptr, sel) as MemorySegment
+    }
+    @PlatformAvailability(platform = "ios", unavailable = true)
+    @PlatformAvailability(platform = "macos", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+    open fun setExpandedInterfaceDelegate(value: MemorySegment) {
+        val sel = ObjCRuntime.sel("setExpandedInterfaceDelegate:")
+        ObjCRuntime.msgSend(null, ptr, sel, value)
+    }
+
+    // @property expandedInterfaceSession
+    @PlatformAvailability(platform = "ios", unavailable = true)
+    @PlatformAvailability(platform = "macos", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+    open fun expandedInterfaceSession(): MemorySegment {
+        val sel = ObjCRuntime.sel("expandedInterfaceSession")
+        return ObjCRuntime.msgSend(ValueLayout.ADDRESS, ptr, sel) as MemorySegment
+    }
+
+    // @property view
+    @PlatformAvailability(platform = "ios", unavailable = true)
+    @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
+    open fun view(): MemorySegment {
+        val sel = ObjCRuntime.sel("view")
+        return ObjCRuntime.msgSend(ValueLayout.ADDRESS, ptr, sel) as MemorySegment
+    }
+    @PlatformAvailability(platform = "ios", unavailable = true)
+    @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
+    open fun setView(value: MemorySegment) {
+        val sel = ObjCRuntime.sel("setView:")
+        ObjCRuntime.msgSend(null, ptr, sel, value)
+    }
+
+    // @property target
+    @PlatformAvailability(platform = "ios", unavailable = true)
+    @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
+    open fun target(): MemorySegment {
+        val sel = ObjCRuntime.sel("target")
+        return ObjCRuntime.msgSend(ValueLayout.ADDRESS, ptr, sel) as MemorySegment
+    }
+    @PlatformAvailability(platform = "ios", unavailable = true)
+    @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
+    open fun setTarget(value: MemorySegment) {
+        val sel = ObjCRuntime.sel("setTarget:")
+        ObjCRuntime.msgSend(null, ptr, sel, value)
+    }
+
+    // @property action
+    @PlatformAvailability(platform = "ios", unavailable = true)
+    @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
+    open fun action(): MemorySegment {
+        val sel = ObjCRuntime.sel("action")
+        return ObjCRuntime.msgSend(ValueLayout.ADDRESS, ptr, sel) as MemorySegment
+    }
+    @PlatformAvailability(platform = "ios", unavailable = true)
+    @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
+    open fun setAction(value: MemorySegment) {
+        val sel = ObjCRuntime.sel("setAction:")
+        ObjCRuntime.msgSend(null, ptr, sel, value)
+    }
+
 }
 
 // ── Category: NSStatusItemDeprecated on NSStatusItem ─────────────────────────────────────────
@@ -124,20 +189,6 @@ fun NSStatusItem.popUpStatusItemMenu(menu: MemorySegment): Unit {
 }
 
 @PlatformAvailability(platform = "ios", unavailable = true)
-@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1, deprecated = true, deprecatedMajor = 10, deprecatedMinor = 14, deprecatedSubminor = -1, message = "Use the receiver's button.action instead")
-fun NSStatusItem.action(): MemorySegment {
-    val sel = ObjCRuntime.sel("action")
-    return ObjCRuntime.msgSend(ValueLayout.ADDRESS, this.ptr, sel) as MemorySegment
-}
-
-@PlatformAvailability(platform = "ios", unavailable = true)
-@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1, deprecated = true, deprecatedMajor = 10, deprecatedMinor = 14, deprecatedSubminor = -1, message = "Use the receiver's button.action instead")
-fun NSStatusItem.setAction(action: MemorySegment): Unit {
-    val sel = ObjCRuntime.sel("setAction:")
-    ObjCRuntime.msgSend(null, this.ptr, sel, action)
-}
-
-@PlatformAvailability(platform = "ios", unavailable = true)
 @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1, deprecated = true, deprecatedMajor = 10, deprecatedMinor = 14, deprecatedSubminor = -1, message = "Use the receiver's button.doubleAction instead")
 fun NSStatusItem.doubleAction(): MemorySegment {
     val sel = ObjCRuntime.sel("doubleAction")
@@ -149,20 +200,6 @@ fun NSStatusItem.doubleAction(): MemorySegment {
 fun NSStatusItem.setDoubleAction(doubleAction: MemorySegment): Unit {
     val sel = ObjCRuntime.sel("setDoubleAction:")
     ObjCRuntime.msgSend(null, this.ptr, sel, doubleAction)
-}
-
-@PlatformAvailability(platform = "ios", unavailable = true)
-@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1, deprecated = true, deprecatedMajor = 10, deprecatedMinor = 14, deprecatedSubminor = -1, message = "Use the receiver's button.target instead")
-fun NSStatusItem.target(): MemorySegment {
-    val sel = ObjCRuntime.sel("target")
-    return ObjCRuntime.msgSend(ValueLayout.ADDRESS, this.ptr, sel) as MemorySegment
-}
-
-@PlatformAvailability(platform = "ios", unavailable = true)
-@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1, deprecated = true, deprecatedMajor = 10, deprecatedMinor = 14, deprecatedSubminor = -1, message = "Use the receiver's button.target instead")
-fun NSStatusItem.setTarget(target: MemorySegment): Unit {
-    val sel = ObjCRuntime.sel("setTarget:")
-    ObjCRuntime.msgSend(null, this.ptr, sel, target)
 }
 
 @PlatformAvailability(platform = "ios", unavailable = true)
@@ -261,18 +298,4 @@ fun NSStatusItem.toolTip(): MemorySegment {
 fun NSStatusItem.setToolTip(toolTip: MemorySegment): Unit {
     val sel = ObjCRuntime.sel("setToolTip:")
     ObjCRuntime.msgSend(null, this.ptr, sel, toolTip)
-}
-
-@PlatformAvailability(platform = "ios", unavailable = true)
-@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1, deprecated = true, deprecatedMajor = 10, deprecatedMinor = 14, deprecatedSubminor = -1, message = "Use the standard button property instead")
-fun NSStatusItem.view(): MemorySegment {
-    val sel = ObjCRuntime.sel("view")
-    return ObjCRuntime.msgSend(ValueLayout.ADDRESS, this.ptr, sel) as MemorySegment
-}
-
-@PlatformAvailability(platform = "ios", unavailable = true)
-@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1, deprecated = true, deprecatedMajor = 10, deprecatedMinor = 14, deprecatedSubminor = -1, message = "Use the standard button property instead")
-fun NSStatusItem.setView(view: MemorySegment): Unit {
-    val sel = ObjCRuntime.sel("setView:")
-    ObjCRuntime.msgSend(null, this.ptr, sel, view)
 }

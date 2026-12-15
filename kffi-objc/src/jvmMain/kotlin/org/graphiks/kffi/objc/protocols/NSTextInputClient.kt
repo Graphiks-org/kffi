@@ -8,6 +8,7 @@ import java.lang.foreign.MemoryLayout.PathElement.*
 
 /**
  * Kotlin/JVM interface for Objective-C protocol: NSTextInputClient
+ * Inherits protocols: NSObject
  */
 @PlatformAvailability(platform = "ios", unavailable = true)
 interface NSTextInputClient {

@@ -161,12 +161,6 @@ open class NSFont(override val ptr: MemorySegment) : NSObject(ptr) {
         }
 
         @PlatformAvailability(platform = "ios", unavailable = true)
-        fun systemFontSizeForControlSize(controlSize: NSControlSize): Double {
-            val sel = ObjCRuntime.sel("systemFontSizeForControlSize:")
-            return ObjCRuntime.msgSend(ValueLayout.JAVA_DOUBLE, _class, sel, controlSize.rawValue) as Double
-        }
-
-        @PlatformAvailability(platform = "ios", unavailable = true)
         fun systemFontSize(): Double {
             val sel = ObjCRuntime.sel("systemFontSize")
             return ObjCRuntime.msgSend(ValueLayout.JAVA_DOUBLE, _class, sel) as Double
@@ -508,4 +502,14 @@ fun NSFont_preferredFontForTextStyle_options(style: MemorySegment, options: Memo
     val sel = ObjCRuntime.sel("preferredFontForTextStyle:options:")
     val cls = ObjCRuntime.getClass("NSFont")
     return ObjCRuntime.msgSend(ValueLayout.ADDRESS, cls, sel, style, options) as MemorySegment
+}
+
+// ── Category: NSFont_AppKitAdditions on NSFont ─────────────────────────────────────────
+
+// Class method: +[NSFont systemFontSizeForControlSize:]
+@PlatformAvailability(platform = "ios", unavailable = true)
+fun NSFont_systemFontSizeForControlSize(controlSize: NSControlSize): Double {
+    val sel = ObjCRuntime.sel("systemFontSizeForControlSize:")
+    val cls = ObjCRuntime.getClass("NSFont")
+    return ObjCRuntime.msgSend(ValueLayout.JAVA_DOUBLE, cls, sel, controlSize.rawValue) as Double
 }

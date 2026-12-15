@@ -44,4 +44,22 @@ interface NSTextLayoutManagerDelegate {
     fun textLayoutManager_renderingAttributesForLink_atLocation_defaultAttributes(textLayoutManager: MemorySegment, link: MemorySegment, location: MemorySegment, renderingAttributes: MemorySegment): MemorySegment =
         throw UnsupportedOperationException("Optional ObjC method 'textLayoutManager:renderingAttributesForLink:atLocation:defaultAttributes:' not implemented")
 
+    @PlatformAvailability(platform = "ios", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+    @PlatformAvailability(platform = "macos", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+    @PlatformAvailability(platform = "tvos", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+    @PlatformAvailability(platform = "watchos", unavailable = true)
+    @PlatformAvailability(platform = "xros", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+    // @optional
+    fun textLayoutManager_cacheTextAttachmentViewProvider_forTextAttachment(textLayoutManager: MemorySegment, viewProvider: MemorySegment, textAttachment: MemorySegment): Unit =
+        throw UnsupportedOperationException("Optional ObjC method 'textLayoutManager:cacheTextAttachmentViewProvider:forTextAttachment:' not implemented")
+
+    @PlatformAvailability(platform = "ios", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+    @PlatformAvailability(platform = "macos", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+    @PlatformAvailability(platform = "tvos", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+    @PlatformAvailability(platform = "watchos", unavailable = true)
+    @PlatformAvailability(platform = "xros", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+    // @optional
+    fun textLayoutManager_retrieveCachedTextAttachmentViewProviderForTextAttachment(textLayoutManager: MemorySegment, attachment: MemorySegment): MemorySegment =
+        throw UnsupportedOperationException("Optional ObjC method 'textLayoutManager:retrieveCachedTextAttachmentViewProviderForTextAttachment:' not implemented")
+
 }

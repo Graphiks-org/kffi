@@ -229,6 +229,54 @@ fun CGPDFContentStreamGetResource(arg0: MemorySegment, arg1: MemorySegment, arg2
 }
 
 /**
+ * {@snippet lang=c : CGPDFMarkedContentItemRetain typedef CGPDFMarkedContentItemRef = (Declared(CGPDFMarkedContentItem))*(typedef CGPDFMarkedContentItemRef = (Declared(CGPDFMarkedContentItem))*)
+ */
+private val CGPDFMarkedContentItemRetain_DESC: FunctionDescriptor = FunctionDescriptor.of(ValueLayout.ADDRESS, ValueLayout.ADDRESS)
+private val CGPDFMarkedContentItemRetain_ADDR: MemorySegment by lazy { LOOKUP.find("CGPDFMarkedContentItemRetain").orElseThrow() }
+private val CGPDFMarkedContentItemRetain_HANDLE: MethodHandle by lazy { Linker.nativeLinker().downcallHandle(CGPDFMarkedContentItemRetain_ADDR, CGPDFMarkedContentItemRetain_DESC) }
+
+@PlatformAvailability(platform = "ios", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "tvos", unavailable = true)
+@PlatformAvailability(platform = "watchos", unavailable = true)
+@PlatformAvailability(platform = "xros", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+fun CGPDFMarkedContentItemRetain(arg0: MemorySegment): MemorySegment {
+    try {
+        return CGPDFMarkedContentItemRetain_HANDLE.invokeExact(arg0) as MemorySegment
+    } catch (ex: Error) {
+        throw ex
+    } catch (ex: RuntimeException) {
+        throw ex
+    } catch (ex: Throwable) {
+        throw AssertionError("should not reach here", ex)
+    }
+}
+
+/**
+ * {@snippet lang=c : CGPDFMarkedContentItemRelease Void(typedef CGPDFMarkedContentItemRef = (Declared(CGPDFMarkedContentItem))*)
+ */
+private val CGPDFMarkedContentItemRelease_DESC: FunctionDescriptor = FunctionDescriptor.ofVoid(ValueLayout.ADDRESS)
+private val CGPDFMarkedContentItemRelease_ADDR: MemorySegment by lazy { LOOKUP.find("CGPDFMarkedContentItemRelease").orElseThrow() }
+private val CGPDFMarkedContentItemRelease_HANDLE: MethodHandle by lazy { Linker.nativeLinker().downcallHandle(CGPDFMarkedContentItemRelease_ADDR, CGPDFMarkedContentItemRelease_DESC) }
+
+@PlatformAvailability(platform = "ios", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "tvos", unavailable = true)
+@PlatformAvailability(platform = "watchos", unavailable = true)
+@PlatformAvailability(platform = "xros", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+fun CGPDFMarkedContentItemRelease(arg0: MemorySegment): Unit {
+    try {
+        CGPDFMarkedContentItemRelease_HANDLE.invokeExact(arg0)
+    } catch (ex: Error) {
+        throw ex
+    } catch (ex: RuntimeException) {
+        throw ex
+    } catch (ex: Throwable) {
+        throw AssertionError("should not reach here", ex)
+    }
+}
+
+/**
  * {@snippet lang=c : CGPDFContextCreate typedef CGContextRef = (Declared(CGContext))*(typedef CGDataConsumerRef = (Declared(CGDataConsumer))*,(typedef CGRect = Declared(CGRect))*,typedef CFDictionaryRef = (Declared(__CFDictionary))*)
  */
 private val CGPDFContextCreate_DESC: FunctionDescriptor = FunctionDescriptor.of(ValueLayout.ADDRESS, ValueLayout.ADDRESS, ValueLayout.ADDRESS, ValueLayout.ADDRESS)
@@ -957,6 +1005,390 @@ private val CGPDFContextEndTag_HANDLE: MethodHandle by lazy { Linker.nativeLinke
 fun CGPDFContextEndTag(arg0: MemorySegment): Unit {
     try {
         CGPDFContextEndTag_HANDLE.invokeExact(arg0)
+    } catch (ex: Error) {
+        throw ex
+    } catch (ex: RuntimeException) {
+        throw ex
+    } catch (ex: Throwable) {
+        throw AssertionError("should not reach here", ex)
+    }
+}
+
+/**
+ * {@snippet lang=c : CGPDFContextBeginMarkedContentSequence typedef CGPDFMarkedContentItemRef = (Declared(CGPDFMarkedContentItem))*(typedef CGContextRef = (Declared(CGContext))*,typedef CGPDFTagType = Declared(CGPDFTagType))
+ */
+private val CGPDFContextBeginMarkedContentSequence_DESC: FunctionDescriptor = FunctionDescriptor.of(ValueLayout.ADDRESS, ValueLayout.ADDRESS, ValueLayout.JAVA_INT)
+private val CGPDFContextBeginMarkedContentSequence_ADDR: MemorySegment by lazy { LOOKUP.find("CGPDFContextBeginMarkedContentSequence").orElseThrow() }
+private val CGPDFContextBeginMarkedContentSequence_HANDLE: MethodHandle by lazy { Linker.nativeLinker().downcallHandle(CGPDFContextBeginMarkedContentSequence_ADDR, CGPDFContextBeginMarkedContentSequence_DESC) }
+
+@PlatformAvailability(platform = "ios", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "tvos", unavailable = true)
+@PlatformAvailability(platform = "watchos", unavailable = true)
+@PlatformAvailability(platform = "xros", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+fun CGPDFContextBeginMarkedContentSequence(arg0: MemorySegment, arg1: CGPDFTagType): MemorySegment {
+    try {
+        return CGPDFContextBeginMarkedContentSequence_HANDLE.invokeExact(arg0, arg1.value.toInt()) as MemorySegment
+    } catch (ex: Error) {
+        throw ex
+    } catch (ex: RuntimeException) {
+        throw ex
+    } catch (ex: Throwable) {
+        throw AssertionError("should not reach here", ex)
+    }
+}
+
+/**
+ * {@snippet lang=c : CGPDFContextBeginNonStructuralMarkedContentSequence Void(typedef CGContextRef = (Declared(CGContext))*,typedef CGPDFTagType = Declared(CGPDFTagType))
+ */
+private val CGPDFContextBeginNonStructuralMarkedContentSequence_DESC: FunctionDescriptor = FunctionDescriptor.ofVoid(ValueLayout.ADDRESS, ValueLayout.JAVA_INT)
+private val CGPDFContextBeginNonStructuralMarkedContentSequence_ADDR: MemorySegment by lazy { LOOKUP.find("CGPDFContextBeginNonStructuralMarkedContentSequence").orElseThrow() }
+private val CGPDFContextBeginNonStructuralMarkedContentSequence_HANDLE: MethodHandle by lazy { Linker.nativeLinker().downcallHandle(CGPDFContextBeginNonStructuralMarkedContentSequence_ADDR, CGPDFContextBeginNonStructuralMarkedContentSequence_DESC) }
+
+@PlatformAvailability(platform = "ios", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "tvos", unavailable = true)
+@PlatformAvailability(platform = "watchos", unavailable = true)
+@PlatformAvailability(platform = "xros", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+fun CGPDFContextBeginNonStructuralMarkedContentSequence(arg0: MemorySegment, arg1: CGPDFTagType): Unit {
+    try {
+        CGPDFContextBeginNonStructuralMarkedContentSequence_HANDLE.invokeExact(arg0, arg1.value.toInt())
+    } catch (ex: Error) {
+        throw ex
+    } catch (ex: RuntimeException) {
+        throw ex
+    } catch (ex: Throwable) {
+        throw AssertionError("should not reach here", ex)
+    }
+}
+
+/**
+ * {@snippet lang=c : CGPDFContextEndMarkedContentSequence Void(typedef CGContextRef = (Declared(CGContext))*)
+ */
+private val CGPDFContextEndMarkedContentSequence_DESC: FunctionDescriptor = FunctionDescriptor.ofVoid(ValueLayout.ADDRESS)
+private val CGPDFContextEndMarkedContentSequence_ADDR: MemorySegment by lazy { LOOKUP.find("CGPDFContextEndMarkedContentSequence").orElseThrow() }
+private val CGPDFContextEndMarkedContentSequence_HANDLE: MethodHandle by lazy { Linker.nativeLinker().downcallHandle(CGPDFContextEndMarkedContentSequence_ADDR, CGPDFContextEndMarkedContentSequence_DESC) }
+
+@PlatformAvailability(platform = "ios", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "tvos", unavailable = true)
+@PlatformAvailability(platform = "watchos", unavailable = true)
+@PlatformAvailability(platform = "xros", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+fun CGPDFContextEndMarkedContentSequence(arg0: MemorySegment): Unit {
+    try {
+        CGPDFContextEndMarkedContentSequence_HANDLE.invokeExact(arg0)
+    } catch (ex: Error) {
+        throw ex
+    } catch (ex: RuntimeException) {
+        throw ex
+    } catch (ex: Throwable) {
+        throw AssertionError("should not reach here", ex)
+    }
+}
+
+/**
+ * {@snippet lang=c : CGPDFContextBeginObjectReference typedef CGPDFMarkedContentItemRef = (Declared(CGPDFMarkedContentItem))*(typedef CGContextRef = (Declared(CGContext))*)
+ */
+private val CGPDFContextBeginObjectReference_DESC: FunctionDescriptor = FunctionDescriptor.of(ValueLayout.ADDRESS, ValueLayout.ADDRESS)
+private val CGPDFContextBeginObjectReference_ADDR: MemorySegment by lazy { LOOKUP.find("CGPDFContextBeginObjectReference").orElseThrow() }
+private val CGPDFContextBeginObjectReference_HANDLE: MethodHandle by lazy { Linker.nativeLinker().downcallHandle(CGPDFContextBeginObjectReference_ADDR, CGPDFContextBeginObjectReference_DESC) }
+
+@PlatformAvailability(platform = "ios", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "tvos", unavailable = true)
+@PlatformAvailability(platform = "watchos", unavailable = true)
+@PlatformAvailability(platform = "xros", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+fun CGPDFContextBeginObjectReference(arg0: MemorySegment): MemorySegment {
+    try {
+        return CGPDFContextBeginObjectReference_HANDLE.invokeExact(arg0) as MemorySegment
+    } catch (ex: Error) {
+        throw ex
+    } catch (ex: RuntimeException) {
+        throw ex
+    } catch (ex: Throwable) {
+        throw AssertionError("should not reach here", ex)
+    }
+}
+
+/**
+ * {@snippet lang=c : CGPDFContextEndObjectReference Void(typedef CGContextRef = (Declared(CGContext))*)
+ */
+private val CGPDFContextEndObjectReference_DESC: FunctionDescriptor = FunctionDescriptor.ofVoid(ValueLayout.ADDRESS)
+private val CGPDFContextEndObjectReference_ADDR: MemorySegment by lazy { LOOKUP.find("CGPDFContextEndObjectReference").orElseThrow() }
+private val CGPDFContextEndObjectReference_HANDLE: MethodHandle by lazy { Linker.nativeLinker().downcallHandle(CGPDFContextEndObjectReference_ADDR, CGPDFContextEndObjectReference_DESC) }
+
+@PlatformAvailability(platform = "ios", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "tvos", unavailable = true)
+@PlatformAvailability(platform = "watchos", unavailable = true)
+@PlatformAvailability(platform = "xros", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+fun CGPDFContextEndObjectReference(arg0: MemorySegment): Unit {
+    try {
+        CGPDFContextEndObjectReference_HANDLE.invokeExact(arg0)
+    } catch (ex: Error) {
+        throw ex
+    } catch (ex: RuntimeException) {
+        throw ex
+    } catch (ex: Throwable) {
+        throw AssertionError("should not reach here", ex)
+    }
+}
+
+/**
+ * {@snippet lang=c : CGPDFContextAddStructureTreeRootChild typedef OSStatus = Int(typedef CGContextRef = (Declared(CGContext))*,typedef CGPDFStructureElementRef = (Declared(CGPDFStructureElement))*)
+ */
+private val CGPDFContextAddStructureTreeRootChild_DESC: FunctionDescriptor = FunctionDescriptor.of(ValueLayout.JAVA_INT, ValueLayout.ADDRESS, ValueLayout.ADDRESS)
+private val CGPDFContextAddStructureTreeRootChild_ADDR: MemorySegment by lazy { LOOKUP.find("CGPDFContextAddStructureTreeRootChild").orElseThrow() }
+private val CGPDFContextAddStructureTreeRootChild_HANDLE: MethodHandle by lazy { Linker.nativeLinker().downcallHandle(CGPDFContextAddStructureTreeRootChild_ADDR, CGPDFContextAddStructureTreeRootChild_DESC) }
+
+@PlatformAvailability(platform = "ios", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "tvos", unavailable = true)
+@PlatformAvailability(platform = "watchos", unavailable = true)
+@PlatformAvailability(platform = "xros", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+fun CGPDFContextAddStructureTreeRootChild(arg0: MemorySegment, arg1: MemorySegment): Int {
+    try {
+        return CGPDFContextAddStructureTreeRootChild_HANDLE.invokeExact(arg0, arg1) as Int
+    } catch (ex: Error) {
+        throw ex
+    } catch (ex: RuntimeException) {
+        throw ex
+    } catch (ex: Throwable) {
+        throw AssertionError("should not reach here", ex)
+    }
+}
+
+/**
+ * {@snippet lang=c : CGPDFStructureElementCreate typedef CGPDFStructureElementRef = (Declared(CGPDFStructureElement))*(typedef CGPDFTagType = Declared(CGPDFTagType))
+ */
+private val CGPDFStructureElementCreate_DESC: FunctionDescriptor = FunctionDescriptor.of(ValueLayout.ADDRESS, ValueLayout.JAVA_INT)
+private val CGPDFStructureElementCreate_ADDR: MemorySegment by lazy { LOOKUP.find("CGPDFStructureElementCreate").orElseThrow() }
+private val CGPDFStructureElementCreate_HANDLE: MethodHandle by lazy { Linker.nativeLinker().downcallHandle(CGPDFStructureElementCreate_ADDR, CGPDFStructureElementCreate_DESC) }
+
+@PlatformAvailability(platform = "ios", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "tvos", unavailable = true)
+@PlatformAvailability(platform = "watchos", unavailable = true)
+@PlatformAvailability(platform = "xros", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+fun CGPDFStructureElementCreate(arg0: CGPDFTagType): MemorySegment {
+    try {
+        return CGPDFStructureElementCreate_HANDLE.invokeExact(arg0.value.toInt()) as MemorySegment
+    } catch (ex: Error) {
+        throw ex
+    } catch (ex: RuntimeException) {
+        throw ex
+    } catch (ex: Throwable) {
+        throw AssertionError("should not reach here", ex)
+    }
+}
+
+/**
+ * {@snippet lang=c : CGPDFStructureElementRetain typedef CGPDFStructureElementRef = (Declared(CGPDFStructureElement))*(typedef CGPDFStructureElementRef = (Declared(CGPDFStructureElement))*)
+ */
+private val CGPDFStructureElementRetain_DESC: FunctionDescriptor = FunctionDescriptor.of(ValueLayout.ADDRESS, ValueLayout.ADDRESS)
+private val CGPDFStructureElementRetain_ADDR: MemorySegment by lazy { LOOKUP.find("CGPDFStructureElementRetain").orElseThrow() }
+private val CGPDFStructureElementRetain_HANDLE: MethodHandle by lazy { Linker.nativeLinker().downcallHandle(CGPDFStructureElementRetain_ADDR, CGPDFStructureElementRetain_DESC) }
+
+@PlatformAvailability(platform = "ios", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "tvos", unavailable = true)
+@PlatformAvailability(platform = "watchos", unavailable = true)
+@PlatformAvailability(platform = "xros", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+fun CGPDFStructureElementRetain(arg0: MemorySegment): MemorySegment {
+    try {
+        return CGPDFStructureElementRetain_HANDLE.invokeExact(arg0) as MemorySegment
+    } catch (ex: Error) {
+        throw ex
+    } catch (ex: RuntimeException) {
+        throw ex
+    } catch (ex: Throwable) {
+        throw AssertionError("should not reach here", ex)
+    }
+}
+
+/**
+ * {@snippet lang=c : CGPDFStructureElementRelease Void(typedef CGPDFStructureElementRef = (Declared(CGPDFStructureElement))*)
+ */
+private val CGPDFStructureElementRelease_DESC: FunctionDescriptor = FunctionDescriptor.ofVoid(ValueLayout.ADDRESS)
+private val CGPDFStructureElementRelease_ADDR: MemorySegment by lazy { LOOKUP.find("CGPDFStructureElementRelease").orElseThrow() }
+private val CGPDFStructureElementRelease_HANDLE: MethodHandle by lazy { Linker.nativeLinker().downcallHandle(CGPDFStructureElementRelease_ADDR, CGPDFStructureElementRelease_DESC) }
+
+@PlatformAvailability(platform = "ios", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "tvos", unavailable = true)
+@PlatformAvailability(platform = "watchos", unavailable = true)
+@PlatformAvailability(platform = "xros", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+fun CGPDFStructureElementRelease(arg0: MemorySegment): Unit {
+    try {
+        CGPDFStructureElementRelease_HANDLE.invokeExact(arg0)
+    } catch (ex: Error) {
+        throw ex
+    } catch (ex: RuntimeException) {
+        throw ex
+    } catch (ex: Throwable) {
+        throw AssertionError("should not reach here", ex)
+    }
+}
+
+/**
+ * {@snippet lang=c : CGPDFStructureElementSetTitle Void(typedef CGPDFStructureElementRef = (Declared(CGPDFStructureElement))*,typedef CFStringRef = (Declared(__CFString))*)
+ */
+private val CGPDFStructureElementSetTitle_DESC: FunctionDescriptor = FunctionDescriptor.ofVoid(ValueLayout.ADDRESS, ValueLayout.ADDRESS)
+private val CGPDFStructureElementSetTitle_ADDR: MemorySegment by lazy { LOOKUP.find("CGPDFStructureElementSetTitle").orElseThrow() }
+private val CGPDFStructureElementSetTitle_HANDLE: MethodHandle by lazy { Linker.nativeLinker().downcallHandle(CGPDFStructureElementSetTitle_ADDR, CGPDFStructureElementSetTitle_DESC) }
+
+@PlatformAvailability(platform = "ios", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "tvos", unavailable = true)
+@PlatformAvailability(platform = "watchos", unavailable = true)
+@PlatformAvailability(platform = "xros", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+fun CGPDFStructureElementSetTitle(arg0: MemorySegment, arg1: MemorySegment): Unit {
+    try {
+        CGPDFStructureElementSetTitle_HANDLE.invokeExact(arg0, arg1)
+    } catch (ex: Error) {
+        throw ex
+    } catch (ex: RuntimeException) {
+        throw ex
+    } catch (ex: Throwable) {
+        throw AssertionError("should not reach here", ex)
+    }
+}
+
+/**
+ * {@snippet lang=c : CGPDFStructureElementSetLanguageIdentifier Void(typedef CGPDFStructureElementRef = (Declared(CGPDFStructureElement))*,typedef CFStringRef = (Declared(__CFString))*)
+ */
+private val CGPDFStructureElementSetLanguageIdentifier_DESC: FunctionDescriptor = FunctionDescriptor.ofVoid(ValueLayout.ADDRESS, ValueLayout.ADDRESS)
+private val CGPDFStructureElementSetLanguageIdentifier_ADDR: MemorySegment by lazy { LOOKUP.find("CGPDFStructureElementSetLanguageIdentifier").orElseThrow() }
+private val CGPDFStructureElementSetLanguageIdentifier_HANDLE: MethodHandle by lazy { Linker.nativeLinker().downcallHandle(CGPDFStructureElementSetLanguageIdentifier_ADDR, CGPDFStructureElementSetLanguageIdentifier_DESC) }
+
+@PlatformAvailability(platform = "ios", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "tvos", unavailable = true)
+@PlatformAvailability(platform = "watchos", unavailable = true)
+@PlatformAvailability(platform = "xros", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+fun CGPDFStructureElementSetLanguageIdentifier(arg0: MemorySegment, arg1: MemorySegment): Unit {
+    try {
+        CGPDFStructureElementSetLanguageIdentifier_HANDLE.invokeExact(arg0, arg1)
+    } catch (ex: Error) {
+        throw ex
+    } catch (ex: RuntimeException) {
+        throw ex
+    } catch (ex: Throwable) {
+        throw AssertionError("should not reach here", ex)
+    }
+}
+
+/**
+ * {@snippet lang=c : CGPDFStructureElementSetAlternativeText Void(typedef CGPDFStructureElementRef = (Declared(CGPDFStructureElement))*,typedef CFStringRef = (Declared(__CFString))*)
+ */
+private val CGPDFStructureElementSetAlternativeText_DESC: FunctionDescriptor = FunctionDescriptor.ofVoid(ValueLayout.ADDRESS, ValueLayout.ADDRESS)
+private val CGPDFStructureElementSetAlternativeText_ADDR: MemorySegment by lazy { LOOKUP.find("CGPDFStructureElementSetAlternativeText").orElseThrow() }
+private val CGPDFStructureElementSetAlternativeText_HANDLE: MethodHandle by lazy { Linker.nativeLinker().downcallHandle(CGPDFStructureElementSetAlternativeText_ADDR, CGPDFStructureElementSetAlternativeText_DESC) }
+
+@PlatformAvailability(platform = "ios", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "tvos", unavailable = true)
+@PlatformAvailability(platform = "watchos", unavailable = true)
+@PlatformAvailability(platform = "xros", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+fun CGPDFStructureElementSetAlternativeText(arg0: MemorySegment, arg1: MemorySegment): Unit {
+    try {
+        CGPDFStructureElementSetAlternativeText_HANDLE.invokeExact(arg0, arg1)
+    } catch (ex: Error) {
+        throw ex
+    } catch (ex: RuntimeException) {
+        throw ex
+    } catch (ex: Throwable) {
+        throw AssertionError("should not reach here", ex)
+    }
+}
+
+/**
+ * {@snippet lang=c : CGPDFStructureElementSetExpansionText Void(typedef CGPDFStructureElementRef = (Declared(CGPDFStructureElement))*,typedef CFStringRef = (Declared(__CFString))*)
+ */
+private val CGPDFStructureElementSetExpansionText_DESC: FunctionDescriptor = FunctionDescriptor.ofVoid(ValueLayout.ADDRESS, ValueLayout.ADDRESS)
+private val CGPDFStructureElementSetExpansionText_ADDR: MemorySegment by lazy { LOOKUP.find("CGPDFStructureElementSetExpansionText").orElseThrow() }
+private val CGPDFStructureElementSetExpansionText_HANDLE: MethodHandle by lazy { Linker.nativeLinker().downcallHandle(CGPDFStructureElementSetExpansionText_ADDR, CGPDFStructureElementSetExpansionText_DESC) }
+
+@PlatformAvailability(platform = "ios", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "tvos", unavailable = true)
+@PlatformAvailability(platform = "watchos", unavailable = true)
+@PlatformAvailability(platform = "xros", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+fun CGPDFStructureElementSetExpansionText(arg0: MemorySegment, arg1: MemorySegment): Unit {
+    try {
+        CGPDFStructureElementSetExpansionText_HANDLE.invokeExact(arg0, arg1)
+    } catch (ex: Error) {
+        throw ex
+    } catch (ex: RuntimeException) {
+        throw ex
+    } catch (ex: Throwable) {
+        throw AssertionError("should not reach here", ex)
+    }
+}
+
+/**
+ * {@snippet lang=c : CGPDFStructureElementSetActualText Void(typedef CGPDFStructureElementRef = (Declared(CGPDFStructureElement))*,typedef CFStringRef = (Declared(__CFString))*)
+ */
+private val CGPDFStructureElementSetActualText_DESC: FunctionDescriptor = FunctionDescriptor.ofVoid(ValueLayout.ADDRESS, ValueLayout.ADDRESS)
+private val CGPDFStructureElementSetActualText_ADDR: MemorySegment by lazy { LOOKUP.find("CGPDFStructureElementSetActualText").orElseThrow() }
+private val CGPDFStructureElementSetActualText_HANDLE: MethodHandle by lazy { Linker.nativeLinker().downcallHandle(CGPDFStructureElementSetActualText_ADDR, CGPDFStructureElementSetActualText_DESC) }
+
+@PlatformAvailability(platform = "ios", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "tvos", unavailable = true)
+@PlatformAvailability(platform = "watchos", unavailable = true)
+@PlatformAvailability(platform = "xros", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+fun CGPDFStructureElementSetActualText(arg0: MemorySegment, arg1: MemorySegment): Unit {
+    try {
+        CGPDFStructureElementSetActualText_HANDLE.invokeExact(arg0, arg1)
+    } catch (ex: Error) {
+        throw ex
+    } catch (ex: RuntimeException) {
+        throw ex
+    } catch (ex: Throwable) {
+        throw AssertionError("should not reach here", ex)
+    }
+}
+
+/**
+ * {@snippet lang=c : CGPDFStructureElementAddStructureElement typedef OSStatus = Int(typedef CGPDFStructureElementRef = (Declared(CGPDFStructureElement))*,typedef CGPDFStructureElementRef = (Declared(CGPDFStructureElement))*)
+ */
+private val CGPDFStructureElementAddStructureElement_DESC: FunctionDescriptor = FunctionDescriptor.of(ValueLayout.JAVA_INT, ValueLayout.ADDRESS, ValueLayout.ADDRESS)
+private val CGPDFStructureElementAddStructureElement_ADDR: MemorySegment by lazy { LOOKUP.find("CGPDFStructureElementAddStructureElement").orElseThrow() }
+private val CGPDFStructureElementAddStructureElement_HANDLE: MethodHandle by lazy { Linker.nativeLinker().downcallHandle(CGPDFStructureElementAddStructureElement_ADDR, CGPDFStructureElementAddStructureElement_DESC) }
+
+@PlatformAvailability(platform = "ios", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "tvos", unavailable = true)
+@PlatformAvailability(platform = "watchos", unavailable = true)
+@PlatformAvailability(platform = "xros", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+fun CGPDFStructureElementAddStructureElement(arg0: MemorySegment, arg1: MemorySegment): Int {
+    try {
+        return CGPDFStructureElementAddStructureElement_HANDLE.invokeExact(arg0, arg1) as Int
+    } catch (ex: Error) {
+        throw ex
+    } catch (ex: RuntimeException) {
+        throw ex
+    } catch (ex: Throwable) {
+        throw AssertionError("should not reach here", ex)
+    }
+}
+
+/**
+ * {@snippet lang=c : CGPDFStructureElementAddMarkedContentItem typedef OSStatus = Int(typedef CGPDFStructureElementRef = (Declared(CGPDFStructureElement))*,typedef CGPDFMarkedContentItemRef = (Declared(CGPDFMarkedContentItem))*)
+ */
+private val CGPDFStructureElementAddMarkedContentItem_DESC: FunctionDescriptor = FunctionDescriptor.of(ValueLayout.JAVA_INT, ValueLayout.ADDRESS, ValueLayout.ADDRESS)
+private val CGPDFStructureElementAddMarkedContentItem_ADDR: MemorySegment by lazy { LOOKUP.find("CGPDFStructureElementAddMarkedContentItem").orElseThrow() }
+private val CGPDFStructureElementAddMarkedContentItem_HANDLE: MethodHandle by lazy { Linker.nativeLinker().downcallHandle(CGPDFStructureElementAddMarkedContentItem_ADDR, CGPDFStructureElementAddMarkedContentItem_DESC) }
+
+@PlatformAvailability(platform = "ios", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "tvos", unavailable = true)
+@PlatformAvailability(platform = "watchos", unavailable = true)
+@PlatformAvailability(platform = "xros", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+fun CGPDFStructureElementAddMarkedContentItem(arg0: MemorySegment, arg1: MemorySegment): Int {
+    try {
+        return CGPDFStructureElementAddMarkedContentItem_HANDLE.invokeExact(arg0, arg1) as Int
     } catch (ex: Error) {
         throw ex
     } catch (ex: RuntimeException) {
@@ -5365,328 +5797,3 @@ fun CGEventSourceCounterForEventType(arg0: CGEventSourceStateID, arg1: CGEventTy
         throw AssertionError("should not reach here", ex)
     }
 }
-
-/**
- * {@snippet lang=c : CGEventSourceSetUserData Void(typedef CGEventSourceRef = (Declared(__CGEventSource))*,typedef int64_t = LongLong)
- */
-private val CGEventSourceSetUserData_DESC: FunctionDescriptor = FunctionDescriptor.ofVoid(ValueLayout.ADDRESS, ValueLayout.JAVA_LONG)
-private val CGEventSourceSetUserData_ADDR: MemorySegment by lazy { LOOKUP.find("CGEventSourceSetUserData").orElseThrow() }
-private val CGEventSourceSetUserData_HANDLE: MethodHandle by lazy { Linker.nativeLinker().downcallHandle(CGEventSourceSetUserData_ADDR, CGEventSourceSetUserData_DESC) }
-
-@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 4, introducedSubminor = -1)
-fun CGEventSourceSetUserData(arg0: MemorySegment, arg1: Long): Unit {
-    try {
-        CGEventSourceSetUserData_HANDLE.invokeExact(arg0, arg1)
-    } catch (ex: Error) {
-        throw ex
-    } catch (ex: RuntimeException) {
-        throw ex
-    } catch (ex: Throwable) {
-        throw AssertionError("should not reach here", ex)
-    }
-}
-
-/**
- * {@snippet lang=c : CGEventSourceGetUserData typedef int64_t = LongLong(typedef CGEventSourceRef = (Declared(__CGEventSource))*)
- */
-private val CGEventSourceGetUserData_DESC: FunctionDescriptor = FunctionDescriptor.of(ValueLayout.JAVA_LONG, ValueLayout.ADDRESS)
-private val CGEventSourceGetUserData_ADDR: MemorySegment by lazy { LOOKUP.find("CGEventSourceGetUserData").orElseThrow() }
-private val CGEventSourceGetUserData_HANDLE: MethodHandle by lazy { Linker.nativeLinker().downcallHandle(CGEventSourceGetUserData_ADDR, CGEventSourceGetUserData_DESC) }
-
-@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 4, introducedSubminor = -1)
-fun CGEventSourceGetUserData(arg0: MemorySegment): Long {
-    try {
-        return CGEventSourceGetUserData_HANDLE.invokeExact(arg0) as Long
-    } catch (ex: Error) {
-        throw ex
-    } catch (ex: RuntimeException) {
-        throw ex
-    } catch (ex: Throwable) {
-        throw AssertionError("should not reach here", ex)
-    }
-}
-
-/**
- * {@snippet lang=c : CGEventSourceSetLocalEventsFilterDuringSuppressionState Void(typedef CGEventSourceRef = (Declared(__CGEventSource))*,typedef CGEventFilterMask = Declared(CGEventFilterMask),typedef CGEventSuppressionState = Declared(CGEventSuppressionState))
- */
-private val CGEventSourceSetLocalEventsFilterDuringSuppressionState_DESC: FunctionDescriptor = FunctionDescriptor.ofVoid(ValueLayout.ADDRESS, ValueLayout.JAVA_INT, ValueLayout.JAVA_INT)
-private val CGEventSourceSetLocalEventsFilterDuringSuppressionState_ADDR: MemorySegment by lazy { LOOKUP.find("CGEventSourceSetLocalEventsFilterDuringSuppressionState").orElseThrow() }
-private val CGEventSourceSetLocalEventsFilterDuringSuppressionState_HANDLE: MethodHandle by lazy { Linker.nativeLinker().downcallHandle(CGEventSourceSetLocalEventsFilterDuringSuppressionState_ADDR, CGEventSourceSetLocalEventsFilterDuringSuppressionState_DESC) }
-
-@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 4, introducedSubminor = -1)
-fun CGEventSourceSetLocalEventsFilterDuringSuppressionState(arg0: MemorySegment, arg1: CGEventFilterMask, arg2: CGEventSuppressionState): Unit {
-    try {
-        CGEventSourceSetLocalEventsFilterDuringSuppressionState_HANDLE.invokeExact(arg0, arg1.rawValue.toInt(), arg2.value.toInt())
-    } catch (ex: Error) {
-        throw ex
-    } catch (ex: RuntimeException) {
-        throw ex
-    } catch (ex: Throwable) {
-        throw AssertionError("should not reach here", ex)
-    }
-}
-
-/**
- * {@snippet lang=c : CGEventSourceGetLocalEventsFilterDuringSuppressionState typedef CGEventFilterMask = Declared(CGEventFilterMask)(typedef CGEventSourceRef = (Declared(__CGEventSource))*,typedef CGEventSuppressionState = Declared(CGEventSuppressionState))
- */
-private val CGEventSourceGetLocalEventsFilterDuringSuppressionState_DESC: FunctionDescriptor = FunctionDescriptor.of(ValueLayout.JAVA_INT, ValueLayout.ADDRESS, ValueLayout.JAVA_INT)
-private val CGEventSourceGetLocalEventsFilterDuringSuppressionState_ADDR: MemorySegment by lazy { LOOKUP.find("CGEventSourceGetLocalEventsFilterDuringSuppressionState").orElseThrow() }
-private val CGEventSourceGetLocalEventsFilterDuringSuppressionState_HANDLE: MethodHandle by lazy { Linker.nativeLinker().downcallHandle(CGEventSourceGetLocalEventsFilterDuringSuppressionState_ADDR, CGEventSourceGetLocalEventsFilterDuringSuppressionState_DESC) }
-
-@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 4, introducedSubminor = -1)
-fun CGEventSourceGetLocalEventsFilterDuringSuppressionState(arg0: MemorySegment, arg1: CGEventSuppressionState): CGEventFilterMask {
-    try {
-        return CGEventFilterMask(Integer.toUnsignedLong(CGEventSourceGetLocalEventsFilterDuringSuppressionState_HANDLE.invokeExact(arg0, arg1.value.toInt()) as Int))
-    } catch (ex: Error) {
-        throw ex
-    } catch (ex: RuntimeException) {
-        throw ex
-    } catch (ex: Throwable) {
-        throw AssertionError("should not reach here", ex)
-    }
-}
-
-/**
- * {@snippet lang=c : CGEventSourceSetLocalEventsSuppressionInterval Void(typedef CGEventSourceRef = (Declared(__CGEventSource))*,typedef CFTimeInterval = Double)
- */
-private val CGEventSourceSetLocalEventsSuppressionInterval_DESC: FunctionDescriptor = FunctionDescriptor.ofVoid(ValueLayout.ADDRESS, ValueLayout.JAVA_DOUBLE)
-private val CGEventSourceSetLocalEventsSuppressionInterval_ADDR: MemorySegment by lazy { LOOKUP.find("CGEventSourceSetLocalEventsSuppressionInterval").orElseThrow() }
-private val CGEventSourceSetLocalEventsSuppressionInterval_HANDLE: MethodHandle by lazy { Linker.nativeLinker().downcallHandle(CGEventSourceSetLocalEventsSuppressionInterval_ADDR, CGEventSourceSetLocalEventsSuppressionInterval_DESC) }
-
-@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 4, introducedSubminor = -1)
-fun CGEventSourceSetLocalEventsSuppressionInterval(arg0: MemorySegment, arg1: Double): Unit {
-    try {
-        CGEventSourceSetLocalEventsSuppressionInterval_HANDLE.invokeExact(arg0, arg1)
-    } catch (ex: Error) {
-        throw ex
-    } catch (ex: RuntimeException) {
-        throw ex
-    } catch (ex: Throwable) {
-        throw AssertionError("should not reach here", ex)
-    }
-}
-
-/**
- * {@snippet lang=c : CGEventSourceGetLocalEventsSuppressionInterval typedef CFTimeInterval = Double(typedef CGEventSourceRef = (Declared(__CGEventSource))*)
- */
-private val CGEventSourceGetLocalEventsSuppressionInterval_DESC: FunctionDescriptor = FunctionDescriptor.of(ValueLayout.JAVA_DOUBLE, ValueLayout.ADDRESS)
-private val CGEventSourceGetLocalEventsSuppressionInterval_ADDR: MemorySegment by lazy { LOOKUP.find("CGEventSourceGetLocalEventsSuppressionInterval").orElseThrow() }
-private val CGEventSourceGetLocalEventsSuppressionInterval_HANDLE: MethodHandle by lazy { Linker.nativeLinker().downcallHandle(CGEventSourceGetLocalEventsSuppressionInterval_ADDR, CGEventSourceGetLocalEventsSuppressionInterval_DESC) }
-
-@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 4, introducedSubminor = -1)
-fun CGEventSourceGetLocalEventsSuppressionInterval(arg0: MemorySegment): Double {
-    try {
-        return CGEventSourceGetLocalEventsSuppressionInterval_HANDLE.invokeExact(arg0) as Double
-    } catch (ex: Error) {
-        throw ex
-    } catch (ex: RuntimeException) {
-        throw ex
-    } catch (ex: Throwable) {
-        throw AssertionError("should not reach here", ex)
-    }
-}
-
-/**
- * {@snippet lang=c : CGPSConverterCreate typedef CGPSConverterRef = (Declared(CGPSConverter))*((Void)*,(typedef CGPSConverterCallbacks = Declared(CGPSConverterCallbacks))*,typedef CFDictionaryRef = (Declared(__CFDictionary))*)
- */
-private val CGPSConverterCreate_DESC: FunctionDescriptor = FunctionDescriptor.of(ValueLayout.ADDRESS, ValueLayout.ADDRESS, ValueLayout.ADDRESS, ValueLayout.ADDRESS)
-private val CGPSConverterCreate_ADDR: MemorySegment by lazy { LOOKUP.find("CGPSConverterCreate").orElseThrow() }
-private val CGPSConverterCreate_HANDLE: MethodHandle by lazy { Linker.nativeLinker().downcallHandle(CGPSConverterCreate_ADDR, CGPSConverterCreate_DESC) }
-
-@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 3, introducedSubminor = -1)
-fun CGPSConverterCreate(arg0: MemorySegment, arg1: MemorySegment, arg2: MemorySegment): MemorySegment {
-    try {
-        return CGPSConverterCreate_HANDLE.invokeExact(arg0, arg1, arg2) as MemorySegment
-    } catch (ex: Error) {
-        throw ex
-    } catch (ex: RuntimeException) {
-        throw ex
-    } catch (ex: Throwable) {
-        throw AssertionError("should not reach here", ex)
-    }
-}
-
-/**
- * {@snippet lang=c : CGPSConverterConvert Bool(typedef CGPSConverterRef = (Declared(CGPSConverter))*,typedef CGDataProviderRef = (Declared(CGDataProvider))*,typedef CGDataConsumerRef = (Declared(CGDataConsumer))*,typedef CFDictionaryRef = (Declared(__CFDictionary))*)
- */
-private val CGPSConverterConvert_DESC: FunctionDescriptor = FunctionDescriptor.of(ValueLayout.JAVA_BOOLEAN, ValueLayout.ADDRESS, ValueLayout.ADDRESS, ValueLayout.ADDRESS, ValueLayout.ADDRESS)
-private val CGPSConverterConvert_ADDR: MemorySegment by lazy { LOOKUP.find("CGPSConverterConvert").orElseThrow() }
-private val CGPSConverterConvert_HANDLE: MethodHandle by lazy { Linker.nativeLinker().downcallHandle(CGPSConverterConvert_ADDR, CGPSConverterConvert_DESC) }
-
-@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 3, introducedSubminor = -1)
-fun CGPSConverterConvert(arg0: MemorySegment, arg1: MemorySegment, arg2: MemorySegment, arg3: MemorySegment): Boolean {
-    try {
-        return CGPSConverterConvert_HANDLE.invokeExact(arg0, arg1, arg2, arg3) as Boolean
-    } catch (ex: Error) {
-        throw ex
-    } catch (ex: RuntimeException) {
-        throw ex
-    } catch (ex: Throwable) {
-        throw AssertionError("should not reach here", ex)
-    }
-}
-
-/**
- * {@snippet lang=c : CGPSConverterAbort Bool(typedef CGPSConverterRef = (Declared(CGPSConverter))*)
- */
-private val CGPSConverterAbort_DESC: FunctionDescriptor = FunctionDescriptor.of(ValueLayout.JAVA_BOOLEAN, ValueLayout.ADDRESS)
-private val CGPSConverterAbort_ADDR: MemorySegment by lazy { LOOKUP.find("CGPSConverterAbort").orElseThrow() }
-private val CGPSConverterAbort_HANDLE: MethodHandle by lazy { Linker.nativeLinker().downcallHandle(CGPSConverterAbort_ADDR, CGPSConverterAbort_DESC) }
-
-@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 3, introducedSubminor = -1)
-fun CGPSConverterAbort(arg0: MemorySegment): Boolean {
-    try {
-        return CGPSConverterAbort_HANDLE.invokeExact(arg0) as Boolean
-    } catch (ex: Error) {
-        throw ex
-    } catch (ex: RuntimeException) {
-        throw ex
-    } catch (ex: Throwable) {
-        throw AssertionError("should not reach here", ex)
-    }
-}
-
-/**
- * {@snippet lang=c : CGPSConverterIsConverting Bool(typedef CGPSConverterRef = (Declared(CGPSConverter))*)
- */
-private val CGPSConverterIsConverting_DESC: FunctionDescriptor = FunctionDescriptor.of(ValueLayout.JAVA_BOOLEAN, ValueLayout.ADDRESS)
-private val CGPSConverterIsConverting_ADDR: MemorySegment by lazy { LOOKUP.find("CGPSConverterIsConverting").orElseThrow() }
-private val CGPSConverterIsConverting_HANDLE: MethodHandle by lazy { Linker.nativeLinker().downcallHandle(CGPSConverterIsConverting_ADDR, CGPSConverterIsConverting_DESC) }
-
-@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 3, introducedSubminor = -1)
-fun CGPSConverterIsConverting(arg0: MemorySegment): Boolean {
-    try {
-        return CGPSConverterIsConverting_HANDLE.invokeExact(arg0) as Boolean
-    } catch (ex: Error) {
-        throw ex
-    } catch (ex: RuntimeException) {
-        throw ex
-    } catch (ex: Throwable) {
-        throw AssertionError("should not reach here", ex)
-    }
-}
-
-/**
- * {@snippet lang=c : CGPSConverterGetTypeID typedef CFTypeID = UNSIGNED = Long()
- */
-private val CGPSConverterGetTypeID_DESC: FunctionDescriptor = FunctionDescriptor.of(ValueLayout.JAVA_LONG)
-private val CGPSConverterGetTypeID_ADDR: MemorySegment by lazy { LOOKUP.find("CGPSConverterGetTypeID").orElseThrow() }
-private val CGPSConverterGetTypeID_HANDLE: MethodHandle by lazy { Linker.nativeLinker().downcallHandle(CGPSConverterGetTypeID_ADDR, CGPSConverterGetTypeID_DESC) }
-
-@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 3, introducedSubminor = -1)
-fun CGPSConverterGetTypeID(): Long {
-    try {
-        return CGPSConverterGetTypeID_HANDLE.invokeExact() as Long
-    } catch (ex: Error) {
-        throw ex
-    } catch (ex: RuntimeException) {
-        throw ex
-    } catch (ex: Throwable) {
-        throw AssertionError("should not reach here", ex)
-    }
-}
-
-/**
- * {@snippet lang=c : CGSessionCopyCurrentDictionary typedef CFDictionaryRef = (Declared(__CFDictionary))*()
- */
-private val CGSessionCopyCurrentDictionary_DESC: FunctionDescriptor = FunctionDescriptor.of(ValueLayout.ADDRESS)
-private val CGSessionCopyCurrentDictionary_ADDR: MemorySegment by lazy { LOOKUP.find("CGSessionCopyCurrentDictionary").orElseThrow() }
-private val CGSessionCopyCurrentDictionary_HANDLE: MethodHandle by lazy { Linker.nativeLinker().downcallHandle(CGSessionCopyCurrentDictionary_ADDR, CGSessionCopyCurrentDictionary_DESC) }
-
-@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 3, introducedSubminor = -1)
-fun CGSessionCopyCurrentDictionary(): MemorySegment {
-    try {
-        return CGSessionCopyCurrentDictionary_HANDLE.invokeExact() as MemorySegment
-    } catch (ex: Error) {
-        throw ex
-    } catch (ex: RuntimeException) {
-        throw ex
-    } catch (ex: Throwable) {
-        throw AssertionError("should not reach here", ex)
-    }
-}
-
-/**
- * {@snippet lang=c : CGDirectDisplayCopyCurrentMetalDevice (Void)*(typedef CGDirectDisplayID = UNSIGNED = Int)
- */
-private val CGDirectDisplayCopyCurrentMetalDevice_DESC: FunctionDescriptor = FunctionDescriptor.of(ValueLayout.ADDRESS, ValueLayout.JAVA_INT)
-private val CGDirectDisplayCopyCurrentMetalDevice_ADDR: MemorySegment by lazy { LOOKUP.find("CGDirectDisplayCopyCurrentMetalDevice").orElseThrow() }
-private val CGDirectDisplayCopyCurrentMetalDevice_HANDLE: MethodHandle by lazy { Linker.nativeLinker().downcallHandle(CGDirectDisplayCopyCurrentMetalDevice_ADDR, CGDirectDisplayCopyCurrentMetalDevice_DESC) }
-
-@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
-fun CGDirectDisplayCopyCurrentMetalDevice(arg0: Int): MemorySegment {
-    try {
-        return CGDirectDisplayCopyCurrentMetalDevice_HANDLE.invokeExact(arg0) as MemorySegment
-    } catch (ex: Error) {
-        throw ex
-    } catch (ex: RuntimeException) {
-        throw ex
-    } catch (ex: Throwable) {
-        throw AssertionError("should not reach here", ex)
-    }
-}
-
-/**
- * {@snippet lang=c : NSPasteboardTypeString typedef const NSPasteboardType = (Void)*
- */
-private val NSPasteboardTypeString_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
-private val NSPasteboardTypeString_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSPasteboardTypeString").orElseThrow().reinterpret(NSPasteboardTypeString_LAYOUT.byteSize()) }
-private val NSPasteboardTypeString_VH: VarHandle by lazy { NSPasteboardTypeString_LAYOUT.varHandle() }
-
-@PlatformAvailability(platform = "ios", unavailable = true)
-@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 6, introducedSubminor = -1)
-var NSPasteboardTypeString: MemorySegment
-    get() = NSPasteboardTypeString_VH.get(NSPasteboardTypeString_SEGMENT, 0L) as MemorySegment
-    set(value) = NSPasteboardTypeString_VH.set(NSPasteboardTypeString_SEGMENT, 0L, value)
-
-/**
- * {@snippet lang=c : NSPasteboardTypePDF typedef const NSPasteboardType = (Void)*
- */
-private val NSPasteboardTypePDF_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
-private val NSPasteboardTypePDF_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSPasteboardTypePDF").orElseThrow().reinterpret(NSPasteboardTypePDF_LAYOUT.byteSize()) }
-private val NSPasteboardTypePDF_VH: VarHandle by lazy { NSPasteboardTypePDF_LAYOUT.varHandle() }
-
-@PlatformAvailability(platform = "ios", unavailable = true)
-@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 6, introducedSubminor = -1)
-var NSPasteboardTypePDF: MemorySegment
-    get() = NSPasteboardTypePDF_VH.get(NSPasteboardTypePDF_SEGMENT, 0L) as MemorySegment
-    set(value) = NSPasteboardTypePDF_VH.set(NSPasteboardTypePDF_SEGMENT, 0L, value)
-
-/**
- * {@snippet lang=c : NSPasteboardTypeTIFF typedef const NSPasteboardType = (Void)*
- */
-private val NSPasteboardTypeTIFF_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
-private val NSPasteboardTypeTIFF_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSPasteboardTypeTIFF").orElseThrow().reinterpret(NSPasteboardTypeTIFF_LAYOUT.byteSize()) }
-private val NSPasteboardTypeTIFF_VH: VarHandle by lazy { NSPasteboardTypeTIFF_LAYOUT.varHandle() }
-
-@PlatformAvailability(platform = "ios", unavailable = true)
-@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 6, introducedSubminor = -1)
-var NSPasteboardTypeTIFF: MemorySegment
-    get() = NSPasteboardTypeTIFF_VH.get(NSPasteboardTypeTIFF_SEGMENT, 0L) as MemorySegment
-    set(value) = NSPasteboardTypeTIFF_VH.set(NSPasteboardTypeTIFF_SEGMENT, 0L, value)
-
-/**
- * {@snippet lang=c : NSPasteboardTypePNG typedef const NSPasteboardType = (Void)*
- */
-private val NSPasteboardTypePNG_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
-private val NSPasteboardTypePNG_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSPasteboardTypePNG").orElseThrow().reinterpret(NSPasteboardTypePNG_LAYOUT.byteSize()) }
-private val NSPasteboardTypePNG_VH: VarHandle by lazy { NSPasteboardTypePNG_LAYOUT.varHandle() }
-
-@PlatformAvailability(platform = "ios", unavailable = true)
-@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 6, introducedSubminor = -1)
-var NSPasteboardTypePNG: MemorySegment
-    get() = NSPasteboardTypePNG_VH.get(NSPasteboardTypePNG_SEGMENT, 0L) as MemorySegment
-    set(value) = NSPasteboardTypePNG_VH.set(NSPasteboardTypePNG_SEGMENT, 0L, value)
-
-/**
- * {@snippet lang=c : NSPasteboardTypeRTF typedef const NSPasteboardType = (Void)*
- */
-private val NSPasteboardTypeRTF_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
-private val NSPasteboardTypeRTF_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSPasteboardTypeRTF").orElseThrow().reinterpret(NSPasteboardTypeRTF_LAYOUT.byteSize()) }
-private val NSPasteboardTypeRTF_VH: VarHandle by lazy { NSPasteboardTypeRTF_LAYOUT.varHandle() }
-
-@PlatformAvailability(platform = "ios", unavailable = true)
-@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 6, introducedSubminor = -1)
-var NSPasteboardTypeRTF: MemorySegment
-    get() = NSPasteboardTypeRTF_VH.get(NSPasteboardTypeRTF_SEGMENT, 0L) as MemorySegment
-    set(value) = NSPasteboardTypeRTF_VH.set(NSPasteboardTypeRTF_SEGMENT, 0L, value)

@@ -43,18 +43,6 @@ open class NSOpenPanel(override val ptr: MemorySegment) : NSSavePanel(ptr) {
         ObjCRuntime.msgSend(null, ptr, sel, value)
     }
 
-    // @property canChooseDirectories
-    @PlatformAvailability(platform = "ios", unavailable = true)
-    open fun canChooseDirectories(): Boolean {
-        val sel = ObjCRuntime.sel("canChooseDirectories")
-        return ObjCRuntime.msgSend(ValueLayout.JAVA_BOOLEAN, ptr, sel) as Boolean
-    }
-    @PlatformAvailability(platform = "ios", unavailable = true)
-    open fun setCanChooseDirectories(value: Boolean) {
-        val sel = ObjCRuntime.sel("setCanChooseDirectories:")
-        ObjCRuntime.msgSend(null, ptr, sel, value)
-    }
-
     // @property allowsMultipleSelection
     @PlatformAvailability(platform = "ios", unavailable = true)
     open fun allowsMultipleSelection(): Boolean {
@@ -76,6 +64,18 @@ open class NSOpenPanel(override val ptr: MemorySegment) : NSSavePanel(ptr) {
     @PlatformAvailability(platform = "ios", unavailable = true)
     open fun setCanChooseFiles(value: Boolean) {
         val sel = ObjCRuntime.sel("setCanChooseFiles:")
+        ObjCRuntime.msgSend(null, ptr, sel, value)
+    }
+
+    // @property canChooseDirectories
+    @PlatformAvailability(platform = "ios", unavailable = true)
+    open fun canChooseDirectories(): Boolean {
+        val sel = ObjCRuntime.sel("canChooseDirectories")
+        return ObjCRuntime.msgSend(ValueLayout.JAVA_BOOLEAN, ptr, sel) as Boolean
+    }
+    @PlatformAvailability(platform = "ios", unavailable = true)
+    open fun setCanChooseDirectories(value: Boolean) {
+        val sel = ObjCRuntime.sel("setCanChooseDirectories:")
         ObjCRuntime.msgSend(null, ptr, sel, value)
     }
 

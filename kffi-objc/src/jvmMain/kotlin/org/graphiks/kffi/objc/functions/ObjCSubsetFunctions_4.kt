@@ -1629,10 +1629,10 @@ private val NSBundleResourceRequestLowDiskSpaceNotification_LAYOUT: ValueLayout 
 private val NSBundleResourceRequestLowDiskSpaceNotification_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSBundleResourceRequestLowDiskSpaceNotification").orElseThrow().reinterpret(NSBundleResourceRequestLowDiskSpaceNotification_LAYOUT.byteSize()) }
 private val NSBundleResourceRequestLowDiskSpaceNotification_VH: VarHandle by lazy { NSBundleResourceRequestLowDiskSpaceNotification_LAYOUT.varHandle() }
 
-@PlatformAvailability(platform = "ios", introducedMajor = 9, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "ios", introducedMajor = 9, introducedMinor = 0, introducedSubminor = -1, deprecated = true, deprecatedMajor = 27, deprecatedMinor = 0, deprecatedSubminor = -1, message = "Use Background Assets instead.")
 @PlatformAvailability(platform = "macos", unavailable = true)
-@PlatformAvailability(platform = "tvos", introducedMajor = 9, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "watchos", introducedMajor = 2, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "tvos", introducedMajor = 9, introducedMinor = 0, introducedSubminor = -1, deprecated = true, deprecatedMajor = 27, deprecatedMinor = 0, deprecatedSubminor = -1, message = "Use Background Assets instead.")
+@PlatformAvailability(platform = "watchos", introducedMajor = 2, introducedMinor = 0, introducedSubminor = -1, deprecated = true, deprecatedMajor = 27, deprecatedMinor = 0, deprecatedSubminor = -1, message = "Use Background Assets instead.")
 var NSBundleResourceRequestLowDiskSpaceNotification: MemorySegment
     get() = NSBundleResourceRequestLowDiskSpaceNotification_VH.get(NSBundleResourceRequestLowDiskSpaceNotification_SEGMENT, 0L) as MemorySegment
     set(value) = NSBundleResourceRequestLowDiskSpaceNotification_VH.set(NSBundleResourceRequestLowDiskSpaceNotification_SEGMENT, 0L, value)
@@ -1644,10 +1644,10 @@ private val NSBundleResourceRequestLoadingPriorityUrgent_LAYOUT: ValueLayout by 
 private val NSBundleResourceRequestLoadingPriorityUrgent_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSBundleResourceRequestLoadingPriorityUrgent").orElseThrow().reinterpret(NSBundleResourceRequestLoadingPriorityUrgent_LAYOUT.byteSize()) }
 private val NSBundleResourceRequestLoadingPriorityUrgent_VH: VarHandle by lazy { NSBundleResourceRequestLoadingPriorityUrgent_LAYOUT.varHandle() }
 
-@PlatformAvailability(platform = "ios", introducedMajor = 9, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "ios", introducedMajor = 9, introducedMinor = 0, introducedSubminor = -1, deprecated = true, deprecatedMajor = 27, deprecatedMinor = 0, deprecatedSubminor = -1, message = "Use Background Assets instead.")
 @PlatformAvailability(platform = "macos", unavailable = true)
-@PlatformAvailability(platform = "tvos", introducedMajor = 9, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "watchos", introducedMajor = 2, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "tvos", introducedMajor = 9, introducedMinor = 0, introducedSubminor = -1, deprecated = true, deprecatedMajor = 27, deprecatedMinor = 0, deprecatedSubminor = -1, message = "Use Background Assets instead.")
+@PlatformAvailability(platform = "watchos", introducedMajor = 2, introducedMinor = 0, introducedSubminor = -1, deprecated = true, deprecatedMajor = 27, deprecatedMinor = 0, deprecatedSubminor = -1, message = "Use Background Assets instead.")
 var NSBundleResourceRequestLoadingPriorityUrgent: Double
     get() = NSBundleResourceRequestLoadingPriorityUrgent_VH.get(NSBundleResourceRequestLoadingPriorityUrgent_SEGMENT, 0L) as Double
     set(value) = NSBundleResourceRequestLoadingPriorityUrgent_VH.set(NSBundleResourceRequestLoadingPriorityUrgent_SEGMENT, 0L, value)

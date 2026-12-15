@@ -9,7 +9,7 @@ import java.lang.foreign.MemoryLayout.PathElement.*
 /**
  * Kotlin/JVM wrapper for Objective-C class: NSTextLayoutFragment
  * Superclass: NSObject
- * Protocols: NSSecureCoding
+ * Protocols: NSSecureCoding, NSTextViewportRenderingSurfaceKey
  */
 @PlatformAvailability(platform = "ios", introducedMajor = 15, introducedMinor = 0, introducedSubminor = -1)
 @PlatformAvailability(platform = "macos", introducedMajor = 12, introducedMinor = 0, introducedSubminor = -1)

@@ -26,6 +26,13 @@ interface GCDevicePhysicalInput : GCDevicePhysicalInputState {
     @PlatformAvailability(platform = "tvos", introducedMajor = 16, introducedMinor = 0, introducedSubminor = -1)
     fun nextInputState(): MemorySegment
 
+    /** @return __kindof id<GCDevicePhysicalInputState> */
+    @PlatformAvailability(platform = "ios", unavailable = true)
+    @PlatformAvailability(platform = "macos", unavailable = true)
+    @PlatformAvailability(platform = "tvos", unavailable = true)
+    @PlatformAvailability(platform = "xros", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+    fun inputStateForSpatialAccessoryAnchorTimestamp(timestamp: Double): MemorySegment
+
     /** @return id<GCDevice> */
     @PlatformAvailability(platform = "ios", introducedMajor = 16, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "macos", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1)

@@ -15,6 +15,7 @@ import java.lang.foreign.MemoryLayout.PathElement.*
 @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
 @PlatformAvailability(platform = "tvos", introducedMajor = 9, introducedMinor = 0, introducedSubminor = -1)
 @PlatformAvailability(platform = "watchos", introducedMajor = 2, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "xros", introducedMajor = 1, introducedMinor = 0, introducedSubminor = -1)
 open class NSShadow(override val ptr: MemorySegment) : NSObject(ptr) {
     companion object {
         private val _class: MemorySegment by lazy { LOOKUP.let { ObjCRuntime.getClass("NSShadow") } }
@@ -25,6 +26,7 @@ open class NSShadow(override val ptr: MemorySegment) : NSObject(ptr) {
     @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "tvos", introducedMajor = 9, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "watchos", introducedMajor = 2, introducedMinor = 0, introducedSubminor = -1)
+    @PlatformAvailability(platform = "xros", introducedMajor = 1, introducedMinor = 0, introducedSubminor = -1)
     open fun init(): MemorySegment {
         val sel = ObjCRuntime.sel("init")
         return ObjCRuntime.msgSend(ValueLayout.ADDRESS, ptr, sel) as MemorySegment
@@ -34,6 +36,17 @@ open class NSShadow(override val ptr: MemorySegment) : NSObject(ptr) {
     @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "tvos", introducedMajor = 9, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "watchos", introducedMajor = 2, introducedMinor = 0, introducedSubminor = -1)
+    @PlatformAvailability(platform = "xros", introducedMajor = 1, introducedMinor = 0, introducedSubminor = -1)
+    open fun initWithCoder(coder: MemorySegment): MemorySegment {
+        val sel = ObjCRuntime.sel("initWithCoder:")
+        return ObjCRuntime.msgSend(ValueLayout.ADDRESS, ptr, sel, coder) as MemorySegment
+    }
+
+    @PlatformAvailability(platform = "ios", introducedMajor = 6, introducedMinor = 0, introducedSubminor = -1)
+    @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
+    @PlatformAvailability(platform = "tvos", introducedMajor = 9, introducedMinor = 0, introducedSubminor = -1)
+    @PlatformAvailability(platform = "watchos", introducedMajor = 2, introducedMinor = 0, introducedSubminor = -1)
+    @PlatformAvailability(platform = "xros", introducedMajor = 1, introducedMinor = 0, introducedSubminor = -1)
     open fun `set`(): Unit {
         val sel = ObjCRuntime.sel("set")
         ObjCRuntime.msgSend(null, ptr, sel)
@@ -44,17 +57,19 @@ open class NSShadow(override val ptr: MemorySegment) : NSObject(ptr) {
     @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "tvos", introducedMajor = 9, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "watchos", introducedMajor = 2, introducedMinor = 0, introducedSubminor = -1)
-    open fun shadowOffset(): NSSize {
+    @PlatformAvailability(platform = "xros", introducedMajor = 1, introducedMinor = 0, introducedSubminor = -1)
+    open fun shadowOffset(): CGSize {
         val sel = ObjCRuntime.sel("shadowOffset")
-        return NSSize(ObjCRuntime.msgSendStruct(NSSize.layout, ptr, sel))
+        return CGSize(ObjCRuntime.msgSendStruct(CGSize.layout, ptr, sel))
     }
     @PlatformAvailability(platform = "ios", introducedMajor = 6, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "tvos", introducedMajor = 9, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "watchos", introducedMajor = 2, introducedMinor = 0, introducedSubminor = -1)
-    open fun setShadowOffset(value: NSSize) {
+    @PlatformAvailability(platform = "xros", introducedMajor = 1, introducedMinor = 0, introducedSubminor = -1)
+    open fun setShadowOffset(value: CGSize) {
         val sel = ObjCRuntime.sel("setShadowOffset:")
-        ObjCRuntime.msgSend(null, ptr, sel, ObjCRuntime.ObjCStructArg(value.segment, NSSize.layout))
+        ObjCRuntime.msgSend(null, ptr, sel, ObjCRuntime.ObjCStructArg(value.segment, CGSize.layout))
     }
 
     // @property shadowBlurRadius
@@ -62,6 +77,7 @@ open class NSShadow(override val ptr: MemorySegment) : NSObject(ptr) {
     @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "tvos", introducedMajor = 9, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "watchos", introducedMajor = 2, introducedMinor = 0, introducedSubminor = -1)
+    @PlatformAvailability(platform = "xros", introducedMajor = 1, introducedMinor = 0, introducedSubminor = -1)
     open fun shadowBlurRadius(): Double {
         val sel = ObjCRuntime.sel("shadowBlurRadius")
         return ObjCRuntime.msgSend(ValueLayout.JAVA_DOUBLE, ptr, sel) as Double
@@ -70,6 +86,7 @@ open class NSShadow(override val ptr: MemorySegment) : NSObject(ptr) {
     @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "tvos", introducedMajor = 9, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "watchos", introducedMajor = 2, introducedMinor = 0, introducedSubminor = -1)
+    @PlatformAvailability(platform = "xros", introducedMajor = 1, introducedMinor = 0, introducedSubminor = -1)
     open fun setShadowBlurRadius(value: Double) {
         val sel = ObjCRuntime.sel("setShadowBlurRadius:")
         ObjCRuntime.msgSend(null, ptr, sel, value)
@@ -80,6 +97,7 @@ open class NSShadow(override val ptr: MemorySegment) : NSObject(ptr) {
     @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "tvos", introducedMajor = 9, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "watchos", introducedMajor = 2, introducedMinor = 0, introducedSubminor = -1)
+    @PlatformAvailability(platform = "xros", introducedMajor = 1, introducedMinor = 0, introducedSubminor = -1)
     open fun shadowColor(): MemorySegment {
         val sel = ObjCRuntime.sel("shadowColor")
         return ObjCRuntime.msgSend(ValueLayout.ADDRESS, ptr, sel) as MemorySegment
@@ -88,6 +106,7 @@ open class NSShadow(override val ptr: MemorySegment) : NSObject(ptr) {
     @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "tvos", introducedMajor = 9, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "watchos", introducedMajor = 2, introducedMinor = 0, introducedSubminor = -1)
+    @PlatformAvailability(platform = "xros", introducedMajor = 1, introducedMinor = 0, introducedSubminor = -1)
     open fun setShadowColor(value: MemorySegment) {
         val sel = ObjCRuntime.sel("setShadowColor:")
         ObjCRuntime.msgSend(null, ptr, sel, value)
@@ -105,12 +124,6 @@ fun NSShadow.copyWithZone(zone: NSZonePointer): MemorySegment {
 fun NSShadow.encodeWithCoder(coder: MemorySegment): Unit {
     val sel = ObjCRuntime.sel("encodeWithCoder:")
     ObjCRuntime.msgSend(null, this.ptr, sel, coder)
-}
-
-/** Required by Objective-C protocol NSCoding. */
-fun NSShadow.initWithCoder(coder: MemorySegment): MemorySegment {
-    val sel = ObjCRuntime.sel("initWithCoder:")
-    return ObjCRuntime.msgSend(ValueLayout.ADDRESS, this.ptr, sel, coder) as MemorySegment
 }
 
 /**

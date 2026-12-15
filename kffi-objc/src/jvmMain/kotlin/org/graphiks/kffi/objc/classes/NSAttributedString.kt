@@ -727,19 +727,13 @@ fun NSAttributedString.boundingRectWithSize_options_context(size: CGSize, option
 
 // ── Category: NSStringDrawingDeprecated on NSAttributedString ─────────────────────────────────────────
 
-@PlatformAvailability(platform = "ios", introducedMajor = 3, introducedMinor = 2, introducedSubminor = -1)
-@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "tvos", introducedMajor = 9, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "watchos", introducedMajor = 2, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1, deprecated = true, deprecatedMajor = 100000, deprecatedMinor = -1, deprecatedSubminor = -1)
 fun NSAttributedString.drawWithRect_options(rect: NSRect, options: NSStringDrawingOptions): Unit {
     val sel = ObjCRuntime.sel("drawWithRect:options:")
     ObjCRuntime.msgSend(null, this.ptr, sel, ObjCRuntime.ObjCStructArg(rect.segment, NSRect.layout), options.rawValue)
 }
 
-@PlatformAvailability(platform = "ios", introducedMajor = 3, introducedMinor = 2, introducedSubminor = -1)
-@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "tvos", introducedMajor = 9, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "watchos", introducedMajor = 2, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1, deprecated = true, deprecatedMajor = 100000, deprecatedMinor = -1, deprecatedSubminor = -1)
 fun NSAttributedString.boundingRectWithSize_options(size: NSSize, options: NSStringDrawingOptions): NSRect {
     val sel = ObjCRuntime.sel("boundingRectWithSize:options:")
     return NSRect(ObjCRuntime.msgSendStruct(NSRect.layout, this.ptr, sel, ObjCRuntime.ObjCStructArg(size.segment, NSSize.layout), options.rawValue))

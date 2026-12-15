@@ -502,6 +502,56 @@ open class NSScrollView(override val ptr: MemorySegment) : NSView(ptr) {
         ObjCRuntime.msgSend(null, ptr, sel, ObjCRuntime.ObjCStructArg(value.segment, NSEdgeInsets.layout))
     }
 
+    // @property touchScrollingEnabled
+    @PlatformAvailability(platform = "ios", unavailable = true)
+    @PlatformAvailability(platform = "macos", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+    open fun isTouchScrollingEnabled(): Boolean {
+        val sel = ObjCRuntime.sel("isTouchScrollingEnabled")
+        return ObjCRuntime.msgSend(ValueLayout.JAVA_BOOLEAN, ptr, sel) as Boolean
+    }
+    @PlatformAvailability(platform = "ios", unavailable = true)
+    @PlatformAvailability(platform = "macos", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+    open fun setTouchScrollingEnabled(value: Boolean) {
+        val sel = ObjCRuntime.sel("setTouchScrollingEnabled:")
+        ObjCRuntime.msgSend(null, ptr, sel, value)
+    }
+
+    // @property minimumNumberOfTouchesForScrolling
+    @PlatformAvailability(platform = "ios", unavailable = true)
+    @PlatformAvailability(platform = "macos", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+    open fun minimumNumberOfTouchesForScrolling(): Long {
+        val sel = ObjCRuntime.sel("minimumNumberOfTouchesForScrolling")
+        return ObjCRuntime.msgSend(ValueLayout.JAVA_LONG, ptr, sel) as Long
+    }
+    @PlatformAvailability(platform = "ios", unavailable = true)
+    @PlatformAvailability(platform = "macos", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+    open fun setMinimumNumberOfTouchesForScrolling(value: Long) {
+        val sel = ObjCRuntime.sel("setMinimumNumberOfTouchesForScrolling:")
+        ObjCRuntime.msgSend(null, ptr, sel, value)
+    }
+
+    // @property maximumNumberOfTouchesForScrolling
+    @PlatformAvailability(platform = "ios", unavailable = true)
+    @PlatformAvailability(platform = "macos", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+    open fun maximumNumberOfTouchesForScrolling(): Long {
+        val sel = ObjCRuntime.sel("maximumNumberOfTouchesForScrolling")
+        return ObjCRuntime.msgSend(ValueLayout.JAVA_LONG, ptr, sel) as Long
+    }
+    @PlatformAvailability(platform = "ios", unavailable = true)
+    @PlatformAvailability(platform = "macos", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+    open fun setMaximumNumberOfTouchesForScrolling(value: Long) {
+        val sel = ObjCRuntime.sel("setMaximumNumberOfTouchesForScrolling:")
+        ObjCRuntime.msgSend(null, ptr, sel, value)
+    }
+
+    // @property scrollGestureForRelationships
+    @PlatformAvailability(platform = "ios", unavailable = true)
+    @PlatformAvailability(platform = "macos", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+    open fun scrollGestureForRelationships(): MemorySegment {
+        val sel = ObjCRuntime.sel("scrollGestureForRelationships")
+        return ObjCRuntime.msgSend(ValueLayout.ADDRESS, ptr, sel) as MemorySegment
+    }
+
 }
 
 /**
@@ -533,6 +583,22 @@ fun NSScrollView.setFindBarVisible(value: Boolean) {
 fun NSScrollView.findBarViewDidChangeHeight(): Unit {
     val sel = ObjCRuntime.sel("findBarViewDidChangeHeight")
     ObjCRuntime.msgSend(null, this.ptr, sel)
+}
+
+// ── Category: NSRefreshControllerSupport on NSScrollView ─────────────────────────────────────────
+
+@PlatformAvailability(platform = "ios", unavailable = true)
+@PlatformAvailability(platform = "macos", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+fun NSScrollView.refreshController(): MemorySegment {
+    val sel = ObjCRuntime.sel("refreshController")
+    return ObjCRuntime.msgSend(ValueLayout.ADDRESS, this.ptr, sel) as MemorySegment
+}
+
+@PlatformAvailability(platform = "ios", unavailable = true)
+@PlatformAvailability(platform = "macos", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+fun NSScrollView.setRefreshController(refreshController: MemorySegment): Unit {
+    val sel = ObjCRuntime.sel("setRefreshController:")
+    ObjCRuntime.msgSend(null, this.ptr, sel, refreshController)
 }
 
 // ── Category: NSRulerSupport on NSScrollView ─────────────────────────────────────────

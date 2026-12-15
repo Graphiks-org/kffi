@@ -7,6 +7,279 @@ import java.lang.foreign.*
 import java.lang.foreign.MemoryLayout.PathElement.*
 
 /**
+ * {@snippet lang=c : NSImageNameMobileMe typedef const NSImageName = (Void)*
+ */
+private val NSImageNameMobileMe_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
+private val NSImageNameMobileMe_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSImageNameMobileMe").orElseThrow().reinterpret(NSImageNameMobileMe_LAYOUT.byteSize()) }
+private val NSImageNameMobileMe_VH: VarHandle by lazy { NSImageNameMobileMe_LAYOUT.varHandle() }
+
+@PlatformAvailability(platform = "ios", unavailable = true)
+@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 6, introducedSubminor = -1)
+var NSImageNameMobileMe: MemorySegment
+    get() = NSImageNameMobileMe_VH.get(NSImageNameMobileMe_SEGMENT, 0L) as MemorySegment
+    set(value) = NSImageNameMobileMe_VH.set(NSImageNameMobileMe_SEGMENT, 0L, value)
+
+/**
+ * {@snippet lang=c : NSImageNameMultipleDocuments typedef const NSImageName = (Void)*
+ */
+private val NSImageNameMultipleDocuments_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
+private val NSImageNameMultipleDocuments_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSImageNameMultipleDocuments").orElseThrow().reinterpret(NSImageNameMultipleDocuments_LAYOUT.byteSize()) }
+private val NSImageNameMultipleDocuments_VH: VarHandle by lazy { NSImageNameMultipleDocuments_LAYOUT.varHandle() }
+
+@PlatformAvailability(platform = "ios", unavailable = true)
+@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 5, introducedSubminor = -1)
+var NSImageNameMultipleDocuments: MemorySegment
+    get() = NSImageNameMultipleDocuments_VH.get(NSImageNameMultipleDocuments_SEGMENT, 0L) as MemorySegment
+    set(value) = NSImageNameMultipleDocuments_VH.set(NSImageNameMultipleDocuments_SEGMENT, 0L, value)
+
+/**
+ * {@snippet lang=c : NSImageNameUserAccounts typedef const NSImageName = (Void)*
+ */
+private val NSImageNameUserAccounts_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
+private val NSImageNameUserAccounts_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSImageNameUserAccounts").orElseThrow().reinterpret(NSImageNameUserAccounts_LAYOUT.byteSize()) }
+private val NSImageNameUserAccounts_VH: VarHandle by lazy { NSImageNameUserAccounts_LAYOUT.varHandle() }
+
+@PlatformAvailability(platform = "ios", unavailable = true)
+@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 5, introducedSubminor = -1)
+var NSImageNameUserAccounts: MemorySegment
+    get() = NSImageNameUserAccounts_VH.get(NSImageNameUserAccounts_SEGMENT, 0L) as MemorySegment
+    set(value) = NSImageNameUserAccounts_VH.set(NSImageNameUserAccounts_SEGMENT, 0L, value)
+
+/**
+ * {@snippet lang=c : NSImageNamePreferencesGeneral typedef const NSImageName = (Void)*
+ */
+private val NSImageNamePreferencesGeneral_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
+private val NSImageNamePreferencesGeneral_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSImageNamePreferencesGeneral").orElseThrow().reinterpret(NSImageNamePreferencesGeneral_LAYOUT.byteSize()) }
+private val NSImageNamePreferencesGeneral_VH: VarHandle by lazy { NSImageNamePreferencesGeneral_LAYOUT.varHandle() }
+
+@PlatformAvailability(platform = "ios", unavailable = true)
+@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 5, introducedSubminor = -1)
+var NSImageNamePreferencesGeneral: MemorySegment
+    get() = NSImageNamePreferencesGeneral_VH.get(NSImageNamePreferencesGeneral_SEGMENT, 0L) as MemorySegment
+    set(value) = NSImageNamePreferencesGeneral_VH.set(NSImageNamePreferencesGeneral_SEGMENT, 0L, value)
+
+/**
+ * {@snippet lang=c : NSImageNameAdvanced typedef const NSImageName = (Void)*
+ */
+private val NSImageNameAdvanced_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
+private val NSImageNameAdvanced_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSImageNameAdvanced").orElseThrow().reinterpret(NSImageNameAdvanced_LAYOUT.byteSize()) }
+private val NSImageNameAdvanced_VH: VarHandle by lazy { NSImageNameAdvanced_LAYOUT.varHandle() }
+
+@PlatformAvailability(platform = "ios", unavailable = true)
+@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 5, introducedSubminor = -1)
+var NSImageNameAdvanced: MemorySegment
+    get() = NSImageNameAdvanced_VH.get(NSImageNameAdvanced_SEGMENT, 0L) as MemorySegment
+    set(value) = NSImageNameAdvanced_VH.set(NSImageNameAdvanced_SEGMENT, 0L, value)
+
+/**
+ * {@snippet lang=c : NSImageNameInfo typedef const NSImageName = (Void)*
+ */
+private val NSImageNameInfo_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
+private val NSImageNameInfo_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSImageNameInfo").orElseThrow().reinterpret(NSImageNameInfo_LAYOUT.byteSize()) }
+private val NSImageNameInfo_VH: VarHandle by lazy { NSImageNameInfo_LAYOUT.varHandle() }
+
+@PlatformAvailability(platform = "ios", unavailable = true)
+@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 5, introducedSubminor = -1)
+var NSImageNameInfo: MemorySegment
+    get() = NSImageNameInfo_VH.get(NSImageNameInfo_SEGMENT, 0L) as MemorySegment
+    set(value) = NSImageNameInfo_VH.set(NSImageNameInfo_SEGMENT, 0L, value)
+
+/**
+ * {@snippet lang=c : NSImageNameFontPanel typedef const NSImageName = (Void)*
+ */
+private val NSImageNameFontPanel_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
+private val NSImageNameFontPanel_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSImageNameFontPanel").orElseThrow().reinterpret(NSImageNameFontPanel_LAYOUT.byteSize()) }
+private val NSImageNameFontPanel_VH: VarHandle by lazy { NSImageNameFontPanel_LAYOUT.varHandle() }
+
+@PlatformAvailability(platform = "ios", unavailable = true)
+@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 5, introducedSubminor = -1)
+var NSImageNameFontPanel: MemorySegment
+    get() = NSImageNameFontPanel_VH.get(NSImageNameFontPanel_SEGMENT, 0L) as MemorySegment
+    set(value) = NSImageNameFontPanel_VH.set(NSImageNameFontPanel_SEGMENT, 0L, value)
+
+/**
+ * {@snippet lang=c : NSImageNameColorPanel typedef const NSImageName = (Void)*
+ */
+private val NSImageNameColorPanel_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
+private val NSImageNameColorPanel_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSImageNameColorPanel").orElseThrow().reinterpret(NSImageNameColorPanel_LAYOUT.byteSize()) }
+private val NSImageNameColorPanel_VH: VarHandle by lazy { NSImageNameColorPanel_LAYOUT.varHandle() }
+
+@PlatformAvailability(platform = "ios", unavailable = true)
+@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 5, introducedSubminor = -1)
+var NSImageNameColorPanel: MemorySegment
+    get() = NSImageNameColorPanel_VH.get(NSImageNameColorPanel_SEGMENT, 0L) as MemorySegment
+    set(value) = NSImageNameColorPanel_VH.set(NSImageNameColorPanel_SEGMENT, 0L, value)
+
+/**
+ * {@snippet lang=c : NSImageNameUser typedef const NSImageName = (Void)*
+ */
+private val NSImageNameUser_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
+private val NSImageNameUser_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSImageNameUser").orElseThrow().reinterpret(NSImageNameUser_LAYOUT.byteSize()) }
+private val NSImageNameUser_VH: VarHandle by lazy { NSImageNameUser_LAYOUT.varHandle() }
+
+@PlatformAvailability(platform = "ios", unavailable = true)
+@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 5, introducedSubminor = -1)
+var NSImageNameUser: MemorySegment
+    get() = NSImageNameUser_VH.get(NSImageNameUser_SEGMENT, 0L) as MemorySegment
+    set(value) = NSImageNameUser_VH.set(NSImageNameUser_SEGMENT, 0L, value)
+
+/**
+ * {@snippet lang=c : NSImageNameUserGroup typedef const NSImageName = (Void)*
+ */
+private val NSImageNameUserGroup_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
+private val NSImageNameUserGroup_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSImageNameUserGroup").orElseThrow().reinterpret(NSImageNameUserGroup_LAYOUT.byteSize()) }
+private val NSImageNameUserGroup_VH: VarHandle by lazy { NSImageNameUserGroup_LAYOUT.varHandle() }
+
+@PlatformAvailability(platform = "ios", unavailable = true)
+@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 5, introducedSubminor = -1)
+var NSImageNameUserGroup: MemorySegment
+    get() = NSImageNameUserGroup_VH.get(NSImageNameUserGroup_SEGMENT, 0L) as MemorySegment
+    set(value) = NSImageNameUserGroup_VH.set(NSImageNameUserGroup_SEGMENT, 0L, value)
+
+/**
+ * {@snippet lang=c : NSImageNameEveryone typedef const NSImageName = (Void)*
+ */
+private val NSImageNameEveryone_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
+private val NSImageNameEveryone_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSImageNameEveryone").orElseThrow().reinterpret(NSImageNameEveryone_LAYOUT.byteSize()) }
+private val NSImageNameEveryone_VH: VarHandle by lazy { NSImageNameEveryone_LAYOUT.varHandle() }
+
+@PlatformAvailability(platform = "ios", unavailable = true)
+@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 5, introducedSubminor = -1)
+var NSImageNameEveryone: MemorySegment
+    get() = NSImageNameEveryone_VH.get(NSImageNameEveryone_SEGMENT, 0L) as MemorySegment
+    set(value) = NSImageNameEveryone_VH.set(NSImageNameEveryone_SEGMENT, 0L, value)
+
+/**
+ * {@snippet lang=c : NSImageNameUserGuest typedef const NSImageName = (Void)*
+ */
+private val NSImageNameUserGuest_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
+private val NSImageNameUserGuest_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSImageNameUserGuest").orElseThrow().reinterpret(NSImageNameUserGuest_LAYOUT.byteSize()) }
+private val NSImageNameUserGuest_VH: VarHandle by lazy { NSImageNameUserGuest_LAYOUT.varHandle() }
+
+@PlatformAvailability(platform = "ios", unavailable = true)
+@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 6, introducedSubminor = -1)
+var NSImageNameUserGuest: MemorySegment
+    get() = NSImageNameUserGuest_VH.get(NSImageNameUserGuest_SEGMENT, 0L) as MemorySegment
+    set(value) = NSImageNameUserGuest_VH.set(NSImageNameUserGuest_SEGMENT, 0L, value)
+
+/**
+ * {@snippet lang=c : NSImageNameMenuOnStateTemplate typedef const NSImageName = (Void)*
+ */
+private val NSImageNameMenuOnStateTemplate_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
+private val NSImageNameMenuOnStateTemplate_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSImageNameMenuOnStateTemplate").orElseThrow().reinterpret(NSImageNameMenuOnStateTemplate_LAYOUT.byteSize()) }
+private val NSImageNameMenuOnStateTemplate_VH: VarHandle by lazy { NSImageNameMenuOnStateTemplate_LAYOUT.varHandle() }
+
+@PlatformAvailability(platform = "ios", unavailable = true)
+@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 6, introducedSubminor = -1)
+var NSImageNameMenuOnStateTemplate: MemorySegment
+    get() = NSImageNameMenuOnStateTemplate_VH.get(NSImageNameMenuOnStateTemplate_SEGMENT, 0L) as MemorySegment
+    set(value) = NSImageNameMenuOnStateTemplate_VH.set(NSImageNameMenuOnStateTemplate_SEGMENT, 0L, value)
+
+/**
+ * {@snippet lang=c : NSImageNameMenuMixedStateTemplate typedef const NSImageName = (Void)*
+ */
+private val NSImageNameMenuMixedStateTemplate_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
+private val NSImageNameMenuMixedStateTemplate_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSImageNameMenuMixedStateTemplate").orElseThrow().reinterpret(NSImageNameMenuMixedStateTemplate_LAYOUT.byteSize()) }
+private val NSImageNameMenuMixedStateTemplate_VH: VarHandle by lazy { NSImageNameMenuMixedStateTemplate_LAYOUT.varHandle() }
+
+@PlatformAvailability(platform = "ios", unavailable = true)
+@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 6, introducedSubminor = -1)
+var NSImageNameMenuMixedStateTemplate: MemorySegment
+    get() = NSImageNameMenuMixedStateTemplate_VH.get(NSImageNameMenuMixedStateTemplate_SEGMENT, 0L) as MemorySegment
+    set(value) = NSImageNameMenuMixedStateTemplate_VH.set(NSImageNameMenuMixedStateTemplate_SEGMENT, 0L, value)
+
+/**
+ * {@snippet lang=c : NSImageNameApplicationIcon typedef const NSImageName = (Void)*
+ */
+private val NSImageNameApplicationIcon_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
+private val NSImageNameApplicationIcon_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSImageNameApplicationIcon").orElseThrow().reinterpret(NSImageNameApplicationIcon_LAYOUT.byteSize()) }
+private val NSImageNameApplicationIcon_VH: VarHandle by lazy { NSImageNameApplicationIcon_LAYOUT.varHandle() }
+
+@PlatformAvailability(platform = "ios", unavailable = true)
+@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 6, introducedSubminor = -1)
+var NSImageNameApplicationIcon: MemorySegment
+    get() = NSImageNameApplicationIcon_VH.get(NSImageNameApplicationIcon_SEGMENT, 0L) as MemorySegment
+    set(value) = NSImageNameApplicationIcon_VH.set(NSImageNameApplicationIcon_SEGMENT, 0L, value)
+
+/**
+ * {@snippet lang=c : NSImageNameTouchBarAddDetailTemplate typedef const NSImageName = (Void)*
+ */
+private val NSImageNameTouchBarAddDetailTemplate_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
+private val NSImageNameTouchBarAddDetailTemplate_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSImageNameTouchBarAddDetailTemplate").orElseThrow().reinterpret(NSImageNameTouchBarAddDetailTemplate_LAYOUT.byteSize()) }
+private val NSImageNameTouchBarAddDetailTemplate_VH: VarHandle by lazy { NSImageNameTouchBarAddDetailTemplate_LAYOUT.varHandle() }
+
+@PlatformAvailability(platform = "ios", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 12, introducedSubminor = 2)
+var NSImageNameTouchBarAddDetailTemplate: MemorySegment
+    get() = NSImageNameTouchBarAddDetailTemplate_VH.get(NSImageNameTouchBarAddDetailTemplate_SEGMENT, 0L) as MemorySegment
+    set(value) = NSImageNameTouchBarAddDetailTemplate_VH.set(NSImageNameTouchBarAddDetailTemplate_SEGMENT, 0L, value)
+
+/**
+ * {@snippet lang=c : NSImageNameTouchBarAddTemplate typedef const NSImageName = (Void)*
+ */
+private val NSImageNameTouchBarAddTemplate_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
+private val NSImageNameTouchBarAddTemplate_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSImageNameTouchBarAddTemplate").orElseThrow().reinterpret(NSImageNameTouchBarAddTemplate_LAYOUT.byteSize()) }
+private val NSImageNameTouchBarAddTemplate_VH: VarHandle by lazy { NSImageNameTouchBarAddTemplate_LAYOUT.varHandle() }
+
+@PlatformAvailability(platform = "ios", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 12, introducedSubminor = 2)
+var NSImageNameTouchBarAddTemplate: MemorySegment
+    get() = NSImageNameTouchBarAddTemplate_VH.get(NSImageNameTouchBarAddTemplate_SEGMENT, 0L) as MemorySegment
+    set(value) = NSImageNameTouchBarAddTemplate_VH.set(NSImageNameTouchBarAddTemplate_SEGMENT, 0L, value)
+
+/**
+ * {@snippet lang=c : NSImageNameTouchBarAlarmTemplate typedef const NSImageName = (Void)*
+ */
+private val NSImageNameTouchBarAlarmTemplate_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
+private val NSImageNameTouchBarAlarmTemplate_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSImageNameTouchBarAlarmTemplate").orElseThrow().reinterpret(NSImageNameTouchBarAlarmTemplate_LAYOUT.byteSize()) }
+private val NSImageNameTouchBarAlarmTemplate_VH: VarHandle by lazy { NSImageNameTouchBarAlarmTemplate_LAYOUT.varHandle() }
+
+@PlatformAvailability(platform = "ios", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 12, introducedSubminor = 2)
+var NSImageNameTouchBarAlarmTemplate: MemorySegment
+    get() = NSImageNameTouchBarAlarmTemplate_VH.get(NSImageNameTouchBarAlarmTemplate_SEGMENT, 0L) as MemorySegment
+    set(value) = NSImageNameTouchBarAlarmTemplate_VH.set(NSImageNameTouchBarAlarmTemplate_SEGMENT, 0L, value)
+
+/**
+ * {@snippet lang=c : NSImageNameTouchBarAudioInputMuteTemplate typedef const NSImageName = (Void)*
+ */
+private val NSImageNameTouchBarAudioInputMuteTemplate_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
+private val NSImageNameTouchBarAudioInputMuteTemplate_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSImageNameTouchBarAudioInputMuteTemplate").orElseThrow().reinterpret(NSImageNameTouchBarAudioInputMuteTemplate_LAYOUT.byteSize()) }
+private val NSImageNameTouchBarAudioInputMuteTemplate_VH: VarHandle by lazy { NSImageNameTouchBarAudioInputMuteTemplate_LAYOUT.varHandle() }
+
+@PlatformAvailability(platform = "ios", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 12, introducedSubminor = 2)
+var NSImageNameTouchBarAudioInputMuteTemplate: MemorySegment
+    get() = NSImageNameTouchBarAudioInputMuteTemplate_VH.get(NSImageNameTouchBarAudioInputMuteTemplate_SEGMENT, 0L) as MemorySegment
+    set(value) = NSImageNameTouchBarAudioInputMuteTemplate_VH.set(NSImageNameTouchBarAudioInputMuteTemplate_SEGMENT, 0L, value)
+
+/**
+ * {@snippet lang=c : NSImageNameTouchBarAudioInputTemplate typedef const NSImageName = (Void)*
+ */
+private val NSImageNameTouchBarAudioInputTemplate_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
+private val NSImageNameTouchBarAudioInputTemplate_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSImageNameTouchBarAudioInputTemplate").orElseThrow().reinterpret(NSImageNameTouchBarAudioInputTemplate_LAYOUT.byteSize()) }
+private val NSImageNameTouchBarAudioInputTemplate_VH: VarHandle by lazy { NSImageNameTouchBarAudioInputTemplate_LAYOUT.varHandle() }
+
+@PlatformAvailability(platform = "ios", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 12, introducedSubminor = 2)
+var NSImageNameTouchBarAudioInputTemplate: MemorySegment
+    get() = NSImageNameTouchBarAudioInputTemplate_VH.get(NSImageNameTouchBarAudioInputTemplate_SEGMENT, 0L) as MemorySegment
+    set(value) = NSImageNameTouchBarAudioInputTemplate_VH.set(NSImageNameTouchBarAudioInputTemplate_SEGMENT, 0L, value)
+
+/**
+ * {@snippet lang=c : NSImageNameTouchBarAudioOutputMuteTemplate typedef const NSImageName = (Void)*
+ */
+private val NSImageNameTouchBarAudioOutputMuteTemplate_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
+private val NSImageNameTouchBarAudioOutputMuteTemplate_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSImageNameTouchBarAudioOutputMuteTemplate").orElseThrow().reinterpret(NSImageNameTouchBarAudioOutputMuteTemplate_LAYOUT.byteSize()) }
+private val NSImageNameTouchBarAudioOutputMuteTemplate_VH: VarHandle by lazy { NSImageNameTouchBarAudioOutputMuteTemplate_LAYOUT.varHandle() }
+
+@PlatformAvailability(platform = "ios", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 12, introducedSubminor = 2)
+var NSImageNameTouchBarAudioOutputMuteTemplate: MemorySegment
+    get() = NSImageNameTouchBarAudioOutputMuteTemplate_VH.get(NSImageNameTouchBarAudioOutputMuteTemplate_SEGMENT, 0L) as MemorySegment
+    set(value) = NSImageNameTouchBarAudioOutputMuteTemplate_VH.set(NSImageNameTouchBarAudioOutputMuteTemplate_SEGMENT, 0L, value)
+
+/**
  * {@snippet lang=c : NSImageNameTouchBarAudioOutputVolumeHighTemplate typedef const NSImageName = (Void)*
  */
 private val NSImageNameTouchBarAudioOutputVolumeHighTemplate_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
@@ -2100,6 +2373,32 @@ var NSTextCheckingGenerateInlinePredictionsKey: MemorySegment
     set(value) = NSTextCheckingGenerateInlinePredictionsKey_VH.set(NSTextCheckingGenerateInlinePredictionsKey_SEGMENT, 0L, value)
 
 /**
+ * {@snippet lang=c : NSTextCheckingAutomaticCapitalizationEnabledKey typedef NSTextCheckingOptionKey = typedef NSString = (Void)*
+ */
+private val NSTextCheckingAutomaticCapitalizationEnabledKey_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
+private val NSTextCheckingAutomaticCapitalizationEnabledKey_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSTextCheckingAutomaticCapitalizationEnabledKey").orElseThrow().reinterpret(NSTextCheckingAutomaticCapitalizationEnabledKey_LAYOUT.byteSize()) }
+private val NSTextCheckingAutomaticCapitalizationEnabledKey_VH: VarHandle by lazy { NSTextCheckingAutomaticCapitalizationEnabledKey_LAYOUT.varHandle() }
+
+@PlatformAvailability(platform = "ios", unavailable = true)
+@PlatformAvailability(platform = "macos", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
+var NSTextCheckingAutomaticCapitalizationEnabledKey: MemorySegment
+    get() = NSTextCheckingAutomaticCapitalizationEnabledKey_VH.get(NSTextCheckingAutomaticCapitalizationEnabledKey_SEGMENT, 0L) as MemorySegment
+    set(value) = NSTextCheckingAutomaticCapitalizationEnabledKey_VH.set(NSTextCheckingAutomaticCapitalizationEnabledKey_SEGMENT, 0L, value)
+
+/**
+ * {@snippet lang=c : NSTextCheckingWaitForAllGrammarCheckingResultsKey typedef NSTextCheckingOptionKey = typedef NSString = (Void)*
+ */
+private val NSTextCheckingWaitForAllGrammarCheckingResultsKey_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
+private val NSTextCheckingWaitForAllGrammarCheckingResultsKey_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSTextCheckingWaitForAllGrammarCheckingResultsKey").orElseThrow().reinterpret(NSTextCheckingWaitForAllGrammarCheckingResultsKey_LAYOUT.byteSize()) }
+private val NSTextCheckingWaitForAllGrammarCheckingResultsKey_VH: VarHandle by lazy { NSTextCheckingWaitForAllGrammarCheckingResultsKey_LAYOUT.varHandle() }
+
+@PlatformAvailability(platform = "ios", unavailable = true)
+@PlatformAvailability(platform = "macos", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+var NSTextCheckingWaitForAllGrammarCheckingResultsKey: MemorySegment
+    get() = NSTextCheckingWaitForAllGrammarCheckingResultsKey_VH.get(NSTextCheckingWaitForAllGrammarCheckingResultsKey_SEGMENT, 0L) as MemorySegment
+    set(value) = NSTextCheckingWaitForAllGrammarCheckingResultsKey_VH.set(NSTextCheckingWaitForAllGrammarCheckingResultsKey_SEGMENT, 0L, value)
+
+/**
  * {@snippet lang=c : NSSpellCheckerDidChangeAutomaticSpellingCorrectionNotification typedef const NSNotificationName = (Void)*
  */
 private val NSSpellCheckerDidChangeAutomaticSpellingCorrectionNotification_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
@@ -3729,337 +4028,3 @@ private val NSViewZoomDocumentAttribute_VH: VarHandle by lazy { NSViewZoomDocume
 var NSViewZoomDocumentAttribute: MemorySegment
     get() = NSViewZoomDocumentAttribute_VH.get(NSViewZoomDocumentAttribute_SEGMENT, 0L) as MemorySegment
     set(value) = NSViewZoomDocumentAttribute_VH.set(NSViewZoomDocumentAttribute_SEGMENT, 0L, value)
-
-/**
- * {@snippet lang=c : NSViewModeDocumentAttribute typedef NSAttributedStringDocumentAttributeKey = typedef NSString = (Void)*
- */
-private val NSViewModeDocumentAttribute_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
-private val NSViewModeDocumentAttribute_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSViewModeDocumentAttribute").orElseThrow().reinterpret(NSViewModeDocumentAttribute_LAYOUT.byteSize()) }
-private val NSViewModeDocumentAttribute_VH: VarHandle by lazy { NSViewModeDocumentAttribute_LAYOUT.varHandle() }
-
-@PlatformAvailability(platform = "ios", introducedMajor = 7, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "tvos", introducedMajor = 9, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "watchos", introducedMajor = 2, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "xros", introducedMajor = 1, introducedMinor = 0, introducedSubminor = -1)
-var NSViewModeDocumentAttribute: MemorySegment
-    get() = NSViewModeDocumentAttribute_VH.get(NSViewModeDocumentAttribute_SEGMENT, 0L) as MemorySegment
-    set(value) = NSViewModeDocumentAttribute_VH.set(NSViewModeDocumentAttribute_SEGMENT, 0L, value)
-
-/**
- * {@snippet lang=c : NSDefaultFontExcludedDocumentAttribute typedef const NSAttributedStringDocumentAttributeKey = (Void)*
- */
-private val NSDefaultFontExcludedDocumentAttribute_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
-private val NSDefaultFontExcludedDocumentAttribute_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSDefaultFontExcludedDocumentAttribute").orElseThrow().reinterpret(NSDefaultFontExcludedDocumentAttribute_LAYOUT.byteSize()) }
-private val NSDefaultFontExcludedDocumentAttribute_VH: VarHandle by lazy { NSDefaultFontExcludedDocumentAttribute_LAYOUT.varHandle() }
-
-@PlatformAvailability(platform = "ios", introducedMajor = 17, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "macos", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "tvos", introducedMajor = 17, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "watchos", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "xros", introducedMajor = 1, introducedMinor = 0, introducedSubminor = -1)
-var NSDefaultFontExcludedDocumentAttribute: MemorySegment
-    get() = NSDefaultFontExcludedDocumentAttribute_VH.get(NSDefaultFontExcludedDocumentAttribute_SEGMENT, 0L) as MemorySegment
-    set(value) = NSDefaultFontExcludedDocumentAttribute_VH.set(NSDefaultFontExcludedDocumentAttribute_SEGMENT, 0L, value)
-
-/**
- * {@snippet lang=c : NSReadOnlyDocumentAttribute typedef NSAttributedStringDocumentAttributeKey = typedef NSString = (Void)*
- */
-private val NSReadOnlyDocumentAttribute_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
-private val NSReadOnlyDocumentAttribute_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSReadOnlyDocumentAttribute").orElseThrow().reinterpret(NSReadOnlyDocumentAttribute_LAYOUT.byteSize()) }
-private val NSReadOnlyDocumentAttribute_VH: VarHandle by lazy { NSReadOnlyDocumentAttribute_LAYOUT.varHandle() }
-
-@PlatformAvailability(platform = "ios", introducedMajor = 7, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "tvos", introducedMajor = 9, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "watchos", introducedMajor = 2, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "xros", introducedMajor = 1, introducedMinor = 0, introducedSubminor = -1)
-var NSReadOnlyDocumentAttribute: MemorySegment
-    get() = NSReadOnlyDocumentAttribute_VH.get(NSReadOnlyDocumentAttribute_SEGMENT, 0L) as MemorySegment
-    set(value) = NSReadOnlyDocumentAttribute_VH.set(NSReadOnlyDocumentAttribute_SEGMENT, 0L, value)
-
-/**
- * {@snippet lang=c : NSBackgroundColorDocumentAttribute typedef NSAttributedStringDocumentAttributeKey = typedef NSString = (Void)*
- */
-private val NSBackgroundColorDocumentAttribute_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
-private val NSBackgroundColorDocumentAttribute_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSBackgroundColorDocumentAttribute").orElseThrow().reinterpret(NSBackgroundColorDocumentAttribute_LAYOUT.byteSize()) }
-private val NSBackgroundColorDocumentAttribute_VH: VarHandle by lazy { NSBackgroundColorDocumentAttribute_LAYOUT.varHandle() }
-
-@PlatformAvailability(platform = "ios", introducedMajor = 7, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "tvos", introducedMajor = 9, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "watchos", introducedMajor = 2, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "xros", introducedMajor = 1, introducedMinor = 0, introducedSubminor = -1)
-var NSBackgroundColorDocumentAttribute: MemorySegment
-    get() = NSBackgroundColorDocumentAttribute_VH.get(NSBackgroundColorDocumentAttribute_SEGMENT, 0L) as MemorySegment
-    set(value) = NSBackgroundColorDocumentAttribute_VH.set(NSBackgroundColorDocumentAttribute_SEGMENT, 0L, value)
-
-/**
- * {@snippet lang=c : NSHyphenationFactorDocumentAttribute typedef NSAttributedStringDocumentAttributeKey = typedef NSString = (Void)*
- */
-private val NSHyphenationFactorDocumentAttribute_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
-private val NSHyphenationFactorDocumentAttribute_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSHyphenationFactorDocumentAttribute").orElseThrow().reinterpret(NSHyphenationFactorDocumentAttribute_LAYOUT.byteSize()) }
-private val NSHyphenationFactorDocumentAttribute_VH: VarHandle by lazy { NSHyphenationFactorDocumentAttribute_LAYOUT.varHandle() }
-
-@PlatformAvailability(platform = "ios", introducedMajor = 7, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "tvos", introducedMajor = 9, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "watchos", introducedMajor = 2, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "xros", introducedMajor = 1, introducedMinor = 0, introducedSubminor = -1)
-var NSHyphenationFactorDocumentAttribute: MemorySegment
-    get() = NSHyphenationFactorDocumentAttribute_VH.get(NSHyphenationFactorDocumentAttribute_SEGMENT, 0L) as MemorySegment
-    set(value) = NSHyphenationFactorDocumentAttribute_VH.set(NSHyphenationFactorDocumentAttribute_SEGMENT, 0L, value)
-
-/**
- * {@snippet lang=c : NSDefaultTabIntervalDocumentAttribute typedef NSAttributedStringDocumentAttributeKey = typedef NSString = (Void)*
- */
-private val NSDefaultTabIntervalDocumentAttribute_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
-private val NSDefaultTabIntervalDocumentAttribute_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSDefaultTabIntervalDocumentAttribute").orElseThrow().reinterpret(NSDefaultTabIntervalDocumentAttribute_LAYOUT.byteSize()) }
-private val NSDefaultTabIntervalDocumentAttribute_VH: VarHandle by lazy { NSDefaultTabIntervalDocumentAttribute_LAYOUT.varHandle() }
-
-@PlatformAvailability(platform = "ios", introducedMajor = 7, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "tvos", introducedMajor = 9, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "watchos", introducedMajor = 2, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "xros", introducedMajor = 1, introducedMinor = 0, introducedSubminor = -1)
-var NSDefaultTabIntervalDocumentAttribute: MemorySegment
-    get() = NSDefaultTabIntervalDocumentAttribute_VH.get(NSDefaultTabIntervalDocumentAttribute_SEGMENT, 0L) as MemorySegment
-    set(value) = NSDefaultTabIntervalDocumentAttribute_VH.set(NSDefaultTabIntervalDocumentAttribute_SEGMENT, 0L, value)
-
-/**
- * {@snippet lang=c : NSTextLayoutSectionsAttribute typedef NSAttributedStringDocumentAttributeKey = typedef NSString = (Void)*
- */
-private val NSTextLayoutSectionsAttribute_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
-private val NSTextLayoutSectionsAttribute_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSTextLayoutSectionsAttribute").orElseThrow().reinterpret(NSTextLayoutSectionsAttribute_LAYOUT.byteSize()) }
-private val NSTextLayoutSectionsAttribute_VH: VarHandle by lazy { NSTextLayoutSectionsAttribute_LAYOUT.varHandle() }
-
-@PlatformAvailability(platform = "ios", introducedMajor = 6, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 7, introducedSubminor = -1)
-@PlatformAvailability(platform = "tvos", introducedMajor = 9, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "watchos", introducedMajor = 2, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "xros", introducedMajor = 1, introducedMinor = 0, introducedSubminor = -1)
-var NSTextLayoutSectionsAttribute: MemorySegment
-    get() = NSTextLayoutSectionsAttribute_VH.get(NSTextLayoutSectionsAttribute_SEGMENT, 0L) as MemorySegment
-    set(value) = NSTextLayoutSectionsAttribute_VH.set(NSTextLayoutSectionsAttribute_SEGMENT, 0L, value)
-
-/**
- * {@snippet lang=c : NSTextScalingDocumentAttribute typedef const NSAttributedStringDocumentAttributeKey = (Void)*
- */
-private val NSTextScalingDocumentAttribute_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
-private val NSTextScalingDocumentAttribute_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSTextScalingDocumentAttribute").orElseThrow().reinterpret(NSTextScalingDocumentAttribute_LAYOUT.byteSize()) }
-private val NSTextScalingDocumentAttribute_VH: VarHandle by lazy { NSTextScalingDocumentAttribute_LAYOUT.varHandle() }
-
-@PlatformAvailability(platform = "ios", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 15, introducedSubminor = -1)
-@PlatformAvailability(platform = "tvos", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "watchos", introducedMajor = 6, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "xros", introducedMajor = 1, introducedMinor = 0, introducedSubminor = -1)
-var NSTextScalingDocumentAttribute: MemorySegment
-    get() = NSTextScalingDocumentAttribute_VH.get(NSTextScalingDocumentAttribute_SEGMENT, 0L) as MemorySegment
-    set(value) = NSTextScalingDocumentAttribute_VH.set(NSTextScalingDocumentAttribute_SEGMENT, 0L, value)
-
-/**
- * {@snippet lang=c : NSSourceTextScalingDocumentAttribute typedef const NSAttributedStringDocumentAttributeKey = (Void)*
- */
-private val NSSourceTextScalingDocumentAttribute_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
-private val NSSourceTextScalingDocumentAttribute_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSSourceTextScalingDocumentAttribute").orElseThrow().reinterpret(NSSourceTextScalingDocumentAttribute_LAYOUT.byteSize()) }
-private val NSSourceTextScalingDocumentAttribute_VH: VarHandle by lazy { NSSourceTextScalingDocumentAttribute_LAYOUT.varHandle() }
-
-@PlatformAvailability(platform = "ios", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 15, introducedSubminor = -1)
-@PlatformAvailability(platform = "tvos", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "watchos", introducedMajor = 6, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "xros", introducedMajor = 1, introducedMinor = 0, introducedSubminor = -1)
-var NSSourceTextScalingDocumentAttribute: MemorySegment
-    get() = NSSourceTextScalingDocumentAttribute_VH.get(NSSourceTextScalingDocumentAttribute_SEGMENT, 0L) as MemorySegment
-    set(value) = NSSourceTextScalingDocumentAttribute_VH.set(NSSourceTextScalingDocumentAttribute_SEGMENT, 0L, value)
-
-/**
- * {@snippet lang=c : NSCocoaVersionDocumentAttribute typedef NSAttributedStringDocumentAttributeKey = typedef NSString = (Void)*
- */
-private val NSCocoaVersionDocumentAttribute_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
-private val NSCocoaVersionDocumentAttribute_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSCocoaVersionDocumentAttribute").orElseThrow().reinterpret(NSCocoaVersionDocumentAttribute_LAYOUT.byteSize()) }
-private val NSCocoaVersionDocumentAttribute_VH: VarHandle by lazy { NSCocoaVersionDocumentAttribute_LAYOUT.varHandle() }
-
-@PlatformAvailability(platform = "ios", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 4, introducedSubminor = -1)
-@PlatformAvailability(platform = "tvos", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "watchos", introducedMajor = 6, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "xros", introducedMajor = 1, introducedMinor = 0, introducedSubminor = -1)
-var NSCocoaVersionDocumentAttribute: MemorySegment
-    get() = NSCocoaVersionDocumentAttribute_VH.get(NSCocoaVersionDocumentAttribute_SEGMENT, 0L) as MemorySegment
-    set(value) = NSCocoaVersionDocumentAttribute_VH.set(NSCocoaVersionDocumentAttribute_SEGMENT, 0L, value)
-
-/**
- * {@snippet lang=c : NSDocumentTypeDocumentOption typedef NSAttributedStringDocumentReadingOptionKey = typedef NSString = (Void)*
- */
-private val NSDocumentTypeDocumentOption_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
-private val NSDocumentTypeDocumentOption_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSDocumentTypeDocumentOption").orElseThrow().reinterpret(NSDocumentTypeDocumentOption_LAYOUT.byteSize()) }
-private val NSDocumentTypeDocumentOption_VH: VarHandle by lazy { NSDocumentTypeDocumentOption_LAYOUT.varHandle() }
-
-@PlatformAvailability(platform = "ios", introducedMajor = 6, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "tvos", introducedMajor = 9, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "watchos", introducedMajor = 2, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "xros", introducedMajor = 1, introducedMinor = 0, introducedSubminor = -1)
-var NSDocumentTypeDocumentOption: MemorySegment
-    get() = NSDocumentTypeDocumentOption_VH.get(NSDocumentTypeDocumentOption_SEGMENT, 0L) as MemorySegment
-    set(value) = NSDocumentTypeDocumentOption_VH.set(NSDocumentTypeDocumentOption_SEGMENT, 0L, value)
-
-/**
- * {@snippet lang=c : NSDefaultAttributesDocumentOption typedef NSAttributedStringDocumentReadingOptionKey = typedef NSString = (Void)*
- */
-private val NSDefaultAttributesDocumentOption_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
-private val NSDefaultAttributesDocumentOption_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSDefaultAttributesDocumentOption").orElseThrow().reinterpret(NSDefaultAttributesDocumentOption_LAYOUT.byteSize()) }
-private val NSDefaultAttributesDocumentOption_VH: VarHandle by lazy { NSDefaultAttributesDocumentOption_LAYOUT.varHandle() }
-
-@PlatformAvailability(platform = "ios", introducedMajor = 6, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "tvos", introducedMajor = 9, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "watchos", introducedMajor = 2, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "xros", introducedMajor = 1, introducedMinor = 0, introducedSubminor = -1)
-var NSDefaultAttributesDocumentOption: MemorySegment
-    get() = NSDefaultAttributesDocumentOption_VH.get(NSDefaultAttributesDocumentOption_SEGMENT, 0L) as MemorySegment
-    set(value) = NSDefaultAttributesDocumentOption_VH.set(NSDefaultAttributesDocumentOption_SEGMENT, 0L, value)
-
-/**
- * {@snippet lang=c : NSCharacterEncodingDocumentOption typedef NSAttributedStringDocumentReadingOptionKey = typedef NSString = (Void)*
- */
-private val NSCharacterEncodingDocumentOption_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
-private val NSCharacterEncodingDocumentOption_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSCharacterEncodingDocumentOption").orElseThrow().reinterpret(NSCharacterEncodingDocumentOption_LAYOUT.byteSize()) }
-private val NSCharacterEncodingDocumentOption_VH: VarHandle by lazy { NSCharacterEncodingDocumentOption_LAYOUT.varHandle() }
-
-@PlatformAvailability(platform = "ios", introducedMajor = 6, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "tvos", introducedMajor = 9, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "watchos", introducedMajor = 2, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "xros", introducedMajor = 1, introducedMinor = 0, introducedSubminor = -1)
-var NSCharacterEncodingDocumentOption: MemorySegment
-    get() = NSCharacterEncodingDocumentOption_VH.get(NSCharacterEncodingDocumentOption_SEGMENT, 0L) as MemorySegment
-    set(value) = NSCharacterEncodingDocumentOption_VH.set(NSCharacterEncodingDocumentOption_SEGMENT, 0L, value)
-
-/**
- * {@snippet lang=c : NSTargetTextScalingDocumentOption typedef const NSAttributedStringDocumentReadingOptionKey = (Void)*
- */
-private val NSTargetTextScalingDocumentOption_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
-private val NSTargetTextScalingDocumentOption_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSTargetTextScalingDocumentOption").orElseThrow().reinterpret(NSTargetTextScalingDocumentOption_LAYOUT.byteSize()) }
-private val NSTargetTextScalingDocumentOption_VH: VarHandle by lazy { NSTargetTextScalingDocumentOption_LAYOUT.varHandle() }
-
-@PlatformAvailability(platform = "ios", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 15, introducedSubminor = -1)
-@PlatformAvailability(platform = "tvos", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "watchos", introducedMajor = 6, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "xros", introducedMajor = 1, introducedMinor = 0, introducedSubminor = -1)
-var NSTargetTextScalingDocumentOption: MemorySegment
-    get() = NSTargetTextScalingDocumentOption_VH.get(NSTargetTextScalingDocumentOption_SEGMENT, 0L) as MemorySegment
-    set(value) = NSTargetTextScalingDocumentOption_VH.set(NSTargetTextScalingDocumentOption_SEGMENT, 0L, value)
-
-/**
- * {@snippet lang=c : NSSourceTextScalingDocumentOption typedef const NSAttributedStringDocumentReadingOptionKey = (Void)*
- */
-private val NSSourceTextScalingDocumentOption_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
-private val NSSourceTextScalingDocumentOption_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSSourceTextScalingDocumentOption").orElseThrow().reinterpret(NSSourceTextScalingDocumentOption_LAYOUT.byteSize()) }
-private val NSSourceTextScalingDocumentOption_VH: VarHandle by lazy { NSSourceTextScalingDocumentOption_LAYOUT.varHandle() }
-
-@PlatformAvailability(platform = "ios", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 15, introducedSubminor = -1)
-@PlatformAvailability(platform = "tvos", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "watchos", introducedMajor = 6, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "xros", introducedMajor = 1, introducedMinor = 0, introducedSubminor = -1)
-var NSSourceTextScalingDocumentOption: MemorySegment
-    get() = NSSourceTextScalingDocumentOption_VH.get(NSSourceTextScalingDocumentOption_SEGMENT, 0L) as MemorySegment
-    set(value) = NSSourceTextScalingDocumentOption_VH.set(NSSourceTextScalingDocumentOption_SEGMENT, 0L, value)
-
-/**
- * {@snippet lang=c : NSTextKit1ListMarkerFormatDocumentOption typedef const NSAttributedStringDocumentReadingOptionKey = (Void)*
- */
-private val NSTextKit1ListMarkerFormatDocumentOption_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
-private val NSTextKit1ListMarkerFormatDocumentOption_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSTextKit1ListMarkerFormatDocumentOption").orElseThrow().reinterpret(NSTextKit1ListMarkerFormatDocumentOption_LAYOUT.byteSize()) }
-private val NSTextKit1ListMarkerFormatDocumentOption_VH: VarHandle by lazy { NSTextKit1ListMarkerFormatDocumentOption_LAYOUT.varHandle() }
-
-@PlatformAvailability(platform = "ios", introducedMajor = 18, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "macos", introducedMajor = 15, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "tvos", introducedMajor = 18, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "watchos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "xros", introducedMajor = 2, introducedMinor = 0, introducedSubminor = -1)
-var NSTextKit1ListMarkerFormatDocumentOption: MemorySegment
-    get() = NSTextKit1ListMarkerFormatDocumentOption_VH.get(NSTextKit1ListMarkerFormatDocumentOption_SEGMENT, 0L) as MemorySegment
-    set(value) = NSTextKit1ListMarkerFormatDocumentOption_VH.set(NSTextKit1ListMarkerFormatDocumentOption_SEGMENT, 0L, value)
-
-/**
- * {@snippet lang=c : NSCursorAttributeName typedef NSAttributedStringKey = typedef NSString = (Void)*
- */
-private val NSCursorAttributeName_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
-private val NSCursorAttributeName_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSCursorAttributeName").orElseThrow().reinterpret(NSCursorAttributeName_LAYOUT.byteSize()) }
-private val NSCursorAttributeName_VH: VarHandle by lazy { NSCursorAttributeName_LAYOUT.varHandle() }
-
-var NSCursorAttributeName: MemorySegment
-    get() = NSCursorAttributeName_VH.get(NSCursorAttributeName_SEGMENT, 0L) as MemorySegment
-    set(value) = NSCursorAttributeName_VH.set(NSCursorAttributeName_SEGMENT, 0L, value)
-
-/**
- * {@snippet lang=c : NSToolTipAttributeName typedef NSAttributedStringKey = typedef NSString = (Void)*
- */
-private val NSToolTipAttributeName_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
-private val NSToolTipAttributeName_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSToolTipAttributeName").orElseThrow().reinterpret(NSToolTipAttributeName_LAYOUT.byteSize()) }
-private val NSToolTipAttributeName_VH: VarHandle by lazy { NSToolTipAttributeName_LAYOUT.varHandle() }
-
-var NSToolTipAttributeName: MemorySegment
-    get() = NSToolTipAttributeName_VH.get(NSToolTipAttributeName_SEGMENT, 0L) as MemorySegment
-    set(value) = NSToolTipAttributeName_VH.set(NSToolTipAttributeName_SEGMENT, 0L, value)
-
-/**
- * {@snippet lang=c : NSMarkedClauseSegmentAttributeName typedef NSAttributedStringKey = typedef NSString = (Void)*
- */
-private val NSMarkedClauseSegmentAttributeName_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
-private val NSMarkedClauseSegmentAttributeName_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSMarkedClauseSegmentAttributeName").orElseThrow().reinterpret(NSMarkedClauseSegmentAttributeName_LAYOUT.byteSize()) }
-private val NSMarkedClauseSegmentAttributeName_VH: VarHandle by lazy { NSMarkedClauseSegmentAttributeName_LAYOUT.varHandle() }
-
-var NSMarkedClauseSegmentAttributeName: MemorySegment
-    get() = NSMarkedClauseSegmentAttributeName_VH.get(NSMarkedClauseSegmentAttributeName_SEGMENT, 0L) as MemorySegment
-    set(value) = NSMarkedClauseSegmentAttributeName_VH.set(NSMarkedClauseSegmentAttributeName_SEGMENT, 0L, value)
-
-/**
- * {@snippet lang=c : NSTextAlternativesAttributeName typedef NSAttributedStringKey = typedef NSString = (Void)*
- */
-private val NSTextAlternativesAttributeName_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
-private val NSTextAlternativesAttributeName_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSTextAlternativesAttributeName").orElseThrow().reinterpret(NSTextAlternativesAttributeName_LAYOUT.byteSize()) }
-private val NSTextAlternativesAttributeName_VH: VarHandle by lazy { NSTextAlternativesAttributeName_LAYOUT.varHandle() }
-
-@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 8, introducedSubminor = -1)
-var NSTextAlternativesAttributeName: MemorySegment
-    get() = NSTextAlternativesAttributeName_VH.get(NSTextAlternativesAttributeName_SEGMENT, 0L) as MemorySegment
-    set(value) = NSTextAlternativesAttributeName_VH.set(NSTextAlternativesAttributeName_SEGMENT, 0L, value)
-
-/**
- * {@snippet lang=c : NSSpellingStateAttributeName typedef NSAttributedStringKey = typedef NSString = (Void)*
- */
-private val NSSpellingStateAttributeName_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
-private val NSSpellingStateAttributeName_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSSpellingStateAttributeName").orElseThrow().reinterpret(NSSpellingStateAttributeName_LAYOUT.byteSize()) }
-private val NSSpellingStateAttributeName_VH: VarHandle by lazy { NSSpellingStateAttributeName_LAYOUT.varHandle() }
-
-var NSSpellingStateAttributeName: MemorySegment
-    get() = NSSpellingStateAttributeName_VH.get(NSSpellingStateAttributeName_SEGMENT, 0L) as MemorySegment
-    set(value) = NSSpellingStateAttributeName_VH.set(NSSpellingStateAttributeName_SEGMENT, 0L, value)
-
-/**
- * {@snippet lang=c : NSSuperscriptAttributeName typedef NSAttributedStringKey = typedef NSString = (Void)*
- */
-private val NSSuperscriptAttributeName_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
-private val NSSuperscriptAttributeName_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSSuperscriptAttributeName").orElseThrow().reinterpret(NSSuperscriptAttributeName_LAYOUT.byteSize()) }
-private val NSSuperscriptAttributeName_VH: VarHandle by lazy { NSSuperscriptAttributeName_LAYOUT.varHandle() }
-
-var NSSuperscriptAttributeName: MemorySegment
-    get() = NSSuperscriptAttributeName_VH.get(NSSuperscriptAttributeName_SEGMENT, 0L) as MemorySegment
-    set(value) = NSSuperscriptAttributeName_VH.set(NSSuperscriptAttributeName_SEGMENT, 0L, value)
-
-/**
- * {@snippet lang=c : NSGlyphInfoAttributeName typedef NSAttributedStringKey = typedef NSString = (Void)*
- */
-private val NSGlyphInfoAttributeName_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
-private val NSGlyphInfoAttributeName_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSGlyphInfoAttributeName").orElseThrow().reinterpret(NSGlyphInfoAttributeName_LAYOUT.byteSize()) }
-private val NSGlyphInfoAttributeName_VH: VarHandle by lazy { NSGlyphInfoAttributeName_LAYOUT.varHandle() }
-
-var NSGlyphInfoAttributeName: MemorySegment
-    get() = NSGlyphInfoAttributeName_VH.get(NSGlyphInfoAttributeName_SEGMENT, 0L) as MemorySegment
-    set(value) = NSGlyphInfoAttributeName_VH.set(NSGlyphInfoAttributeName_SEGMENT, 0L, value)

@@ -1233,11 +1233,13 @@ fun NSString.boundingRectWithSize_options_attributes_context(size: CGSize, optio
 
 // ── Category: NSStringDrawingDeprecated on NSString ─────────────────────────────────────────
 
+@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1, deprecated = true, deprecatedMajor = 100000, deprecatedMinor = -1, deprecatedSubminor = -1)
 fun NSString.drawWithRect_options_attributes(rect: NSRect, options: NSStringDrawingOptions, attributes: MemorySegment): Unit {
     val sel = ObjCRuntime.sel("drawWithRect:options:attributes:")
     ObjCRuntime.msgSend(null, this.ptr, sel, ObjCRuntime.ObjCStructArg(rect.segment, NSRect.layout), options.rawValue, attributes)
 }
 
+@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1, deprecated = true, deprecatedMajor = 100000, deprecatedMinor = -1, deprecatedSubminor = -1)
 fun NSString.boundingRectWithSize_options_attributes(size: NSSize, options: NSStringDrawingOptions, attributes: MemorySegment): NSRect {
     val sel = ObjCRuntime.sel("boundingRectWithSize:options:attributes:")
     return NSRect(ObjCRuntime.msgSendStruct(NSRect.layout, this.ptr, sel, ObjCRuntime.ObjCStructArg(size.segment, NSSize.layout), options.rawValue, attributes))

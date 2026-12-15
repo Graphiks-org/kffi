@@ -3135,6 +3135,10 @@ private val CFPlugInInstanceGetInterfaceFunctionTable_DESC: FunctionDescriptor =
 private val CFPlugInInstanceGetInterfaceFunctionTable_ADDR: MemorySegment by lazy { LOOKUP.find("CFPlugInInstanceGetInterfaceFunctionTable").orElseThrow() }
 private val CFPlugInInstanceGetInterfaceFunctionTable_HANDLE: MethodHandle by lazy { Linker.nativeLinker().downcallHandle(CFPlugInInstanceGetInterfaceFunctionTable_ADDR, CFPlugInInstanceGetInterfaceFunctionTable_DESC) }
 
+@PlatformAvailability(platform = "ios", introducedMajor = 2, introducedMinor = 0, introducedSubminor = -1, deprecated = true, deprecatedMajor = 27, deprecatedMinor = 0, deprecatedSubminor = -1, message = "Use UUID-based plugins instead")
+@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1, deprecated = true, deprecatedMajor = 27, deprecatedMinor = 0, deprecatedSubminor = -1, message = "Use UUID-based plugins instead")
+@PlatformAvailability(platform = "tvos", introducedMajor = 9, introducedMinor = 0, introducedSubminor = -1, deprecated = true, deprecatedMajor = 27, deprecatedMinor = 0, deprecatedSubminor = -1, message = "Use UUID-based plugins instead")
+@PlatformAvailability(platform = "watchos", introducedMajor = 2, introducedMinor = 0, introducedSubminor = -1, deprecated = true, deprecatedMajor = 27, deprecatedMinor = 0, deprecatedSubminor = -1, message = "Use UUID-based plugins instead")
 fun CFPlugInInstanceGetInterfaceFunctionTable(arg0: MemorySegment, arg1: MemorySegment, arg2: MemorySegment): Byte {
     try {
         return CFPlugInInstanceGetInterfaceFunctionTable_HANDLE.invokeExact(arg0, arg1, arg2) as Byte
@@ -3154,6 +3158,10 @@ private val CFPlugInInstanceGetFactoryName_DESC: FunctionDescriptor = FunctionDe
 private val CFPlugInInstanceGetFactoryName_ADDR: MemorySegment by lazy { LOOKUP.find("CFPlugInInstanceGetFactoryName").orElseThrow() }
 private val CFPlugInInstanceGetFactoryName_HANDLE: MethodHandle by lazy { Linker.nativeLinker().downcallHandle(CFPlugInInstanceGetFactoryName_ADDR, CFPlugInInstanceGetFactoryName_DESC) }
 
+@PlatformAvailability(platform = "ios", introducedMajor = 2, introducedMinor = 0, introducedSubminor = -1, deprecated = true, deprecatedMajor = 27, deprecatedMinor = 0, deprecatedSubminor = -1, message = "Use UUID-based plugins instead")
+@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1, deprecated = true, deprecatedMajor = 27, deprecatedMinor = 0, deprecatedSubminor = -1, message = "Use UUID-based plugins instead")
+@PlatformAvailability(platform = "tvos", introducedMajor = 9, introducedMinor = 0, introducedSubminor = -1, deprecated = true, deprecatedMajor = 27, deprecatedMinor = 0, deprecatedSubminor = -1, message = "Use UUID-based plugins instead")
+@PlatformAvailability(platform = "watchos", introducedMajor = 2, introducedMinor = 0, introducedSubminor = -1, deprecated = true, deprecatedMajor = 27, deprecatedMinor = 0, deprecatedSubminor = -1, message = "Use UUID-based plugins instead")
 fun CFPlugInInstanceGetFactoryName(arg0: MemorySegment): MemorySegment {
     try {
         return CFPlugInInstanceGetFactoryName_HANDLE.invokeExact(arg0) as MemorySegment
@@ -3173,6 +3181,10 @@ private val CFPlugInInstanceGetInstanceData_DESC: FunctionDescriptor = FunctionD
 private val CFPlugInInstanceGetInstanceData_ADDR: MemorySegment by lazy { LOOKUP.find("CFPlugInInstanceGetInstanceData").orElseThrow() }
 private val CFPlugInInstanceGetInstanceData_HANDLE: MethodHandle by lazy { Linker.nativeLinker().downcallHandle(CFPlugInInstanceGetInstanceData_ADDR, CFPlugInInstanceGetInstanceData_DESC) }
 
+@PlatformAvailability(platform = "ios", introducedMajor = 2, introducedMinor = 0, introducedSubminor = -1, deprecated = true, deprecatedMajor = 27, deprecatedMinor = 0, deprecatedSubminor = -1, message = "Use UUID-based plugins instead")
+@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1, deprecated = true, deprecatedMajor = 27, deprecatedMinor = 0, deprecatedSubminor = -1, message = "Use UUID-based plugins instead")
+@PlatformAvailability(platform = "tvos", introducedMajor = 9, introducedMinor = 0, introducedSubminor = -1, deprecated = true, deprecatedMajor = 27, deprecatedMinor = 0, deprecatedSubminor = -1, message = "Use UUID-based plugins instead")
+@PlatformAvailability(platform = "watchos", introducedMajor = 2, introducedMinor = 0, introducedSubminor = -1, deprecated = true, deprecatedMajor = 27, deprecatedMinor = 0, deprecatedSubminor = -1, message = "Use UUID-based plugins instead")
 fun CFPlugInInstanceGetInstanceData(arg0: MemorySegment): MemorySegment {
     try {
         return CFPlugInInstanceGetInstanceData_HANDLE.invokeExact(arg0) as MemorySegment
@@ -3192,6 +3204,10 @@ private val CFPlugInInstanceGetTypeID_DESC: FunctionDescriptor = FunctionDescrip
 private val CFPlugInInstanceGetTypeID_ADDR: MemorySegment by lazy { LOOKUP.find("CFPlugInInstanceGetTypeID").orElseThrow() }
 private val CFPlugInInstanceGetTypeID_HANDLE: MethodHandle by lazy { Linker.nativeLinker().downcallHandle(CFPlugInInstanceGetTypeID_ADDR, CFPlugInInstanceGetTypeID_DESC) }
 
+@PlatformAvailability(platform = "ios", introducedMajor = 2, introducedMinor = 0, introducedSubminor = -1, deprecated = true, deprecatedMajor = 27, deprecatedMinor = 0, deprecatedSubminor = -1, message = "Use UUID-based plugins instead")
+@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1, deprecated = true, deprecatedMajor = 27, deprecatedMinor = 0, deprecatedSubminor = -1, message = "Use UUID-based plugins instead")
+@PlatformAvailability(platform = "tvos", introducedMajor = 9, introducedMinor = 0, introducedSubminor = -1, deprecated = true, deprecatedMajor = 27, deprecatedMinor = 0, deprecatedSubminor = -1, message = "Use UUID-based plugins instead")
+@PlatformAvailability(platform = "watchos", introducedMajor = 2, introducedMinor = 0, introducedSubminor = -1, deprecated = true, deprecatedMajor = 27, deprecatedMinor = 0, deprecatedSubminor = -1, message = "Use UUID-based plugins instead")
 fun CFPlugInInstanceGetTypeID(): Long {
     try {
         return CFPlugInInstanceGetTypeID_HANDLE.invokeExact() as Long
@@ -3211,6 +3227,10 @@ private val CFPlugInInstanceCreateWithInstanceDataSize_DESC: FunctionDescriptor 
 private val CFPlugInInstanceCreateWithInstanceDataSize_ADDR: MemorySegment by lazy { LOOKUP.find("CFPlugInInstanceCreateWithInstanceDataSize").orElseThrow() }
 private val CFPlugInInstanceCreateWithInstanceDataSize_HANDLE: MethodHandle by lazy { Linker.nativeLinker().downcallHandle(CFPlugInInstanceCreateWithInstanceDataSize_ADDR, CFPlugInInstanceCreateWithInstanceDataSize_DESC) }
 
+@PlatformAvailability(platform = "ios", introducedMajor = 2, introducedMinor = 0, introducedSubminor = -1, deprecated = true, deprecatedMajor = 27, deprecatedMinor = 0, deprecatedSubminor = -1, message = "Use UUID-based plugins instead")
+@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1, deprecated = true, deprecatedMajor = 27, deprecatedMinor = 0, deprecatedSubminor = -1, message = "Use UUID-based plugins instead")
+@PlatformAvailability(platform = "tvos", introducedMajor = 9, introducedMinor = 0, introducedSubminor = -1, deprecated = true, deprecatedMajor = 27, deprecatedMinor = 0, deprecatedSubminor = -1, message = "Use UUID-based plugins instead")
+@PlatformAvailability(platform = "watchos", introducedMajor = 2, introducedMinor = 0, introducedSubminor = -1, deprecated = true, deprecatedMajor = 27, deprecatedMinor = 0, deprecatedSubminor = -1, message = "Use UUID-based plugins instead")
 fun CFPlugInInstanceCreateWithInstanceDataSize(arg0: MemorySegment, arg1: Long, arg2: MemorySegment, arg3: MemorySegment, arg4: MemorySegment): MemorySegment {
     try {
         return CFPlugInInstanceCreateWithInstanceDataSize_HANDLE.invokeExact(arg0, arg1, arg2, arg3, arg4) as MemorySegment

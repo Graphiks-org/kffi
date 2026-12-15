@@ -168,6 +168,14 @@ open class NSScreen(override val ptr: MemorySegment) : NSObject(ptr) {
         return ObjCRuntime.msgSend(ValueLayout.JAVA_INT, ptr, sel) as Int
     }
 
+    // @property touchCapabilities
+    @PlatformAvailability(platform = "ios", unavailable = true)
+    @PlatformAvailability(platform = "macos", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+    open fun touchCapabilities(): NSScreenTouchCapabilities {
+        val sel = ObjCRuntime.sel("touchCapabilities")
+        return NSScreenTouchCapabilities(ObjCRuntime.msgSend(ValueLayout.JAVA_LONG, ptr, sel) as Long)
+    }
+
 }
 
 // ── Category:  on NSScreen ─────────────────────────────────────────

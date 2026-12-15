@@ -90,3 +90,9 @@ fun GCRacingWheelInput.setInputStateQueueDepth(value: Long) {
     val sel = ObjCRuntime.sel("setInputStateQueueDepth:")
     ObjCRuntime.msgSend(null, this.ptr, sel, value)
 }
+
+/** Required by Objective-C protocol GCDevicePhysicalInput. */
+fun GCRacingWheelInput.inputStateForSpatialAccessoryAnchorTimestamp(timestamp: Double): MemorySegment {
+    val sel = ObjCRuntime.sel("inputStateForSpatialAccessoryAnchorTimestamp:")
+    return ObjCRuntime.msgSend(ValueLayout.ADDRESS, this.ptr, sel, timestamp) as MemorySegment
+}

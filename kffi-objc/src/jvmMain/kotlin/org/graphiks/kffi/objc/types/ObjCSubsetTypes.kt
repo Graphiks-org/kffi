@@ -10548,6 +10548,21 @@ typealias CGLayerRef = CGLayerPointer
 typealias CGPDFContentStreamRef = MemorySegment
 
 /**
+ * {@snippet lang=c : typedef (Declared(CGPDFMarkedContentItem))* CGPDFMarkedContentItemRef;}
+ */
+@PlatformAvailability(platform = "ios", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "tvos", unavailable = true)
+@PlatformAvailability(platform = "watchos", unavailable = true)
+@PlatformAvailability(platform = "xros", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+typealias CGPDFMarkedContentItemRef = MemorySegment
+
+/**
+ * {@snippet lang=c : typedef (Declared(CGPDFStructureElement))* CGPDFStructureElementRef;}
+ */
+typealias CGPDFStructureElementRef = MemorySegment
+
+/**
  * {@snippet lang=c : typedef (Declared(__CFString))* CGPDFTagProperty;}
  */
 typealias CGPDFTagProperty = _CFStringPointer
@@ -12100,7 +12115,6 @@ typealias NSFontTextStyleOptionKey = MemorySegment
 /**
  * {@snippet lang=c : typedef UNSIGNED = Int NSFontFamilyClass;}
  */
-@PlatformAvailability(platform = "ios", unavailable = true)
 typealias NSFontFamilyClass = Int
 
 /**
@@ -12735,6 +12749,7 @@ typealias NSAttributedStringDocumentReadingOptionKey = MemorySegment
 /**
  * {@snippet lang=c : typedef UNSIGNED = Long NSTextStorageEditedOptions;}
  */
+@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1, deprecated = true, deprecatedMajor = 100000, deprecatedMinor = -1, deprecatedSubminor = -1)
 typealias NSTextStorageEditedOptions = Long
 
 /**
@@ -13345,6 +13360,14 @@ typealias GCInputSwitchName = MemorySegment
  * {@snippet lang=c : typedef (Void)* GCInputDirectionPadName;}
  */
 typealias GCInputDirectionPadName = MemorySegment
+
+/**
+ * {@snippet lang=c : typedef typedef NSString = (Void)* GCHapticsLocality;}
+ */
+@PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "tvos", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+typealias GCHapticsLocality = MemorySegment
 
 /**
  * {@snippet lang=c : typedef (Void)* GCControllerAxisValueChangedHandler;}
@@ -14649,12 +14672,9 @@ class _IOHIDDevicePointer internal constructor(internal val segment: MemorySegme
 typealias IOHIDDeviceRef = _IOHIDDevicePointer
 
 /**
- * {@snippet lang=c : typedef typedef NSString = (Void)* GCHapticsLocality;}
+ * {@snippet lang=c : typedef (Void)* GCControllerHomeButtonSettingsDidChangeHandler;}
  */
-@PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "tvos", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
-typealias GCHapticsLocality = MemorySegment
+typealias GCControllerHomeButtonSettingsDidChangeHandler = MemorySegment
 
 /**
  * {@snippet lang=c : typedef Int HRESULT;}
@@ -14744,6 +14764,11 @@ class IUnknownVTbl {
     fun Release(segment: MemorySegment, value: MemorySegment) =
         Release_VH.set(segment, 0L, value)
 } // End class
+
+/**
+ * {@snippet lang=c : typedef (Void)* MTLDrawablePresentedHandler;}
+ */
+typealias MTLDrawablePresentedHandler = MemorySegment
 
 /**
  * {@snippet lang=c : typedef Long CMItemCount;}
@@ -15162,6 +15187,9 @@ typealias AVFileTypeProfile = MemorySegment
 /**
  * {@snippet lang=c : typedef typedef NSString = (Void)* SCStreamFrameInfo;}
  */
+@PlatformAvailability(platform = "ios", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
 @PlatformAvailability(platform = "maccatalyst", introducedMajor = 18, introducedMinor = 2, introducedSubminor = -1)
 @PlatformAvailability(platform = "macos", introducedMajor = 12, introducedMinor = 3, introducedSubminor = -1)
+@PlatformAvailability(platform = "tvos", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "xros", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
 typealias SCStreamFrameInfo = MemorySegment
