@@ -58,13 +58,9 @@ internal object ObjCManagedRuntime {
         }
     }
 
-    fun retain(receiver: MemorySegment): MemorySegment = ObjCRuntime.msgSend(
-        ValueLayout.ADDRESS,
-        receiver,
-        ObjCRuntime.sel("retain"),
-    ) as MemorySegment
+    fun retain(receiver: MemorySegment): MemorySegment = ObjCRuntime.retain(receiver)
 
     fun release(receiver: MemorySegment) {
-        ObjCRuntime.msgSend(null, receiver, ObjCRuntime.sel("release"))
+        ObjCRuntime.release(receiver)
     }
 }

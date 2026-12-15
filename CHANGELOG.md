@@ -9,8 +9,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `ObjCRuntime.allocate`, `ObjCRuntime.retain`, `ObjCRuntime.release` and
+  `takeOwnership()`: the public half of Objective-C's creation rule. Generated
+  bindings never expose `alloc`, so every caller spelled the selector by hand and
+  had no way to give back the retain it returns. `retainStrong()` still manages an
+  extra retain, while `takeOwnership()` spends an existing one.
+- Core Animation layer surface in the generated bindings: `CAMetalLayer`,
+  `CATransaction`, `CAEDRMetadata`, `CAMetalDrawable` and `MTLDrawable`, plus 19
+  other classes and protocols the previous SDK did not declare.
+
 ### Changed
 
+- Objective-C bindings regenerated with `kextract` from the Xcode 27.0 / macOS 27.0
+  SDK, so `scripts/gen-kffi-objc.sh --check` is green again on that toolchain.
+- `GCHapticsLocality` was removed by the regeneration: macOS 27 no longer declares
+  it.
 - Maven Central publication uses `com.vanniktech.maven.publish` 0.37.0, which stops uploading the checksums of `.asc` signature files and the `sha256`/`sha512` checksums that neither Gradle nor Maven Central reads. Only `md5` and `sha1` are published, cutting the number of files uploaded per release.
 - `kffi-benchmark-spi` is no longer published. It is internal benchmark tooling consumed as a Gradle project by `kffi-benchmark-jvm`, `kffi-benchmark-native`, and `kffi-benchmark-android`, none of which publish either.
 

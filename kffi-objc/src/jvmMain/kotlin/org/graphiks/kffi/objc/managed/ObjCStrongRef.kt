@@ -24,6 +24,15 @@ fun <T : NSObject> T.retainStrong(): ObjCStrongRef<T> {
     return ObjCStrongRef(this)
 }
 
+/**
+ * Takes ownership of an object that already carries the caller's +1.
+ *
+ * Use this for what `alloc`, `new`, `copy` or `mutableCopy` returned: [retainStrong] would add a
+ * second retain and leave the original one to leak. Closing the returned owner spends that +1
+ * exactly once, and closing it again does nothing.
+ */
+fun <T : NSObject> T.takeOwnership(): ObjCStrongRef<T> = ObjCStrongRef(this)
+
 /** Queries the receiver through Objective-C's real `respondsToSelector:` dispatch. */
 fun NSObject.respondsToSelector(selectorName: String): Boolean = ObjCRuntime.msgSend(
     ValueLayout.JAVA_BOOLEAN,
