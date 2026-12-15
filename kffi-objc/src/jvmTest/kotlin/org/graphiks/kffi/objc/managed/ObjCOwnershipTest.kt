@@ -1,5 +1,6 @@
 package org.graphiks.kffi.objc.managed
 
+import org.junit.jupiter.api.Assumptions.assumeTrue
 import java.lang.foreign.MemorySegment
 import java.lang.foreign.ValueLayout
 import kotlin.test.Test
@@ -14,6 +15,10 @@ import org.graphiks.kffi.objc.ObjCRuntime
 class ObjCOwnershipTest {
     @Test
     fun allocateReturnsAnObjectWithExactlyOneRetain() {
+        assumeTrue(
+            System.getProperty("os.name")?.startsWith("Mac OS") == true,
+            "Objective-C ownership tests require macOS",
+        )
         val allocated = ObjCRuntime.allocate("NSObject")
         try {
             assertEquals(1L, retainCount(allocated))
@@ -24,6 +29,10 @@ class ObjCOwnershipTest {
 
     @Test
     fun retainThenReleaseBalancesBackToTheInitialRetain() {
+        assumeTrue(
+            System.getProperty("os.name")?.startsWith("Mac OS") == true,
+            "Objective-C ownership tests require macOS",
+        )
         val allocated = ObjCRuntime.allocate("NSObject")
         try {
             assertEquals(allocated, ObjCRuntime.retain(allocated))
@@ -37,6 +46,10 @@ class ObjCOwnershipTest {
 
     @Test
     fun takeOwnershipSpendsTheInitialRetainExactlyOnce() {
+        assumeTrue(
+            System.getProperty("os.name")?.startsWith("Mac OS") == true,
+            "Objective-C ownership tests require macOS",
+        )
         val owner = NSObject(ObjCRuntime.allocate("NSObject")).takeOwnership()
         assertEquals(1L, retainCount(owner.value.ptr))
         owner.close()
@@ -46,6 +59,10 @@ class ObjCOwnershipTest {
 
     @Test
     fun releaseToleratesANullReference() {
+        assumeTrue(
+            System.getProperty("os.name")?.startsWith("Mac OS") == true,
+            "Objective-C ownership tests require macOS",
+        )
         ObjCRuntime.release(MemorySegment.NULL)
     }
 
