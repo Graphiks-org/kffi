@@ -288,12 +288,8 @@ public class WaylandSeat internal constructor(
 
             fun enter(d: MemorySegment, p: MemorySegment, serial: Int, surface: MemorySegment, keys: MemorySegment) {
                 // copy immediately: the array is only valid inside the upcall
-                val count = countArrayElements(keys)
-                val copied = IntArray(count)
-                for (index in 0 until count) {
-                    copied[index] = keys.get(ValueLayout.JAVA_INT, index * 4L)
-                }
-                deliverKeyboard(WaylandKeyboardEvent(WaylandKeyboardEvent.Kind.Enter, serial, 0, surface.address(), 0, 0, 0, copied, 0, 0, 0, 0, 0, 0, 0, 0))
+                val pressed = copyWlArrayInts(keys).toIntArray()
+                deliverKeyboard(WaylandKeyboardEvent(WaylandKeyboardEvent.Kind.Enter, serial, 0, surface.address(), 0, 0, 0, pressed, 0, 0, 0, 0, 0, 0, 0, 0))
             }
 
             fun leave(d: MemorySegment, p: MemorySegment, serial: Int, surface: MemorySegment) =
@@ -319,12 +315,6 @@ public class WaylandSeat internal constructor(
                 stub(dispatcher, "repeatInfo", FunctionDescriptor.ofVoid(ValueLayout.ADDRESS, ValueLayout.ADDRESS, ValueLayout.JAVA_INT, ValueLayout.JAVA_INT)),
             ),
         )
-    }
-
-    private fun countArrayElements(array: MemorySegment): Int {
-        // wl_array: size_t size; void *data  (16 bytes on LP64)
-        val size = array.get(ValueLayout.JAVA_LONG, 0)
-        return (size / 4L).toInt()
     }
 
     private fun addListener(proxy: MemorySegment, stubs: Array<MemorySegment>) {

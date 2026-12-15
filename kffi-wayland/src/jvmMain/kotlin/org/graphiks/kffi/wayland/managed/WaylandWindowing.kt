@@ -466,15 +466,7 @@ public class WaylandToplevel internal constructor(
                 }
                 try {
                     // copy the states array immediately: it is only valid inside the upcall
-                    val size = states.get(ValueLayout.JAVA_LONG, 0)
-                    val data = states.get(ValueLayout.ADDRESS, 16)
-                    val count = (size / 4).toInt()
-                    val copied = ArrayList<Int>(count)
-                    val segment = data.reinterpret((count * 4).toLong())
-                    for (index in 0 until count) {
-                        copied.add(segment.get(ValueLayout.JAVA_INT, (index * 4).toLong()))
-                    }
-                    onConfigure(width, height, copied)
+                    onConfigure(width, height, copyWlArrayInts(states))
                 } catch (throwable: Throwable) {
                     runCatching { onFailure(throwable) }
                 }
