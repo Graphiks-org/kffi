@@ -2,7 +2,8 @@
 
 `kffi-posix` is a JVM-only, Linux-only set of low-level bindings for `kffi`,
 built on the Java Foreign Function & Memory API (Panama FFM). Its public
-surface is `org.graphiks.kffi.posix`.
+surface is `org.graphiks.kffi.posix`, with one Darwin-only member,
+`DarwinProcess.isMainThread()`, documented under [Public API](#public-api).
 
 The generated bindings target the Linux LP64 ABI and load `libc.so.6`. They
 are not a portable POSIX abstraction: do not call them on macOS, Windows, or a
@@ -53,6 +54,11 @@ generation platform, including on `arm64` hosts, and produces bindings that use
   generated source does not expose raw `fcntl`.
 - System V shared memory: `shmget`, `shmat`, `shmdt`, and `shmctl`, with
   `IPC_PRIVATE`, `IPC_CREAT`, and `IPC_RMID`.
+- Darwin main-thread query: `DarwinProcess.isMainThread()` reports whether the
+  calling thread is the process's first thread, the one AppKit requires to
+  create an `NSWindow`. The JVM thread named `main` is not that thread, so JVM
+  code sees `false`. The symbol is resolved on first use from
+  `libSystem.B.dylib`, and a host without it gets an `IllegalStateException`.
 
 `PollFd` represents the Linux `struct pollfd` layout. Use `allocate`, `set`,
 `poll`, and `revents` to poll one or more descriptors and inspect every result;

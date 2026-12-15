@@ -11,6 +11,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- `DarwinProcess.isMainThread()` in `kffi-posix` exposes Darwin's
+  `pthread_main_np()`, the only way to tell whether the calling thread is the
+  process's first thread — the thread AppKit requires for `NSApplication` and
+  `NSWindow` creation. The JVM thread named `main` is not that thread: every
+  launcher runs Java `main` on a thread of its own, so from JVM code the call
+  reports `false` and AppKit refuses the window. The symbol is resolved on first
+  use and the call throws `IllegalStateException` where it does not exist.
 - `ObjCRuntime.allocate`, `ObjCRuntime.retain`, `ObjCRuntime.release` and
   `takeOwnership()`: the public half of Objective-C's creation rule. Generated
   bindings never expose `alloc`, so every caller spelled the selector by hand and
