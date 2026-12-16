@@ -45,6 +45,7 @@ These are the checks that must pass before merge. They are enforced by the PR po
   - check `CHANGELOG.md has been updated`, or
   - check `No changelog update needed:` and provide a justification.
 - Record the documentation decision explicitly by checking or leaving unchecked `Documentation updated if needed`.
+- Keep tool identities out of the contributor list: commits must not be authored by an agent address (Codex, Copilot, Cursor, Devin, and similar) and must not carry a `Co-authored-by` trailer that credits one. `git commit --amend --reset-author` fixes both.
 - The blocking GitHub checks are `PR policy` and the required CI jobs shown on
   the pull request.
 - The `master` branch ruleset requires no direct pushes, one approval, resolved review conversations, branches up to date with `master`, linear history, and squash-only merges.
@@ -73,6 +74,7 @@ Before submitting a PR, make sure:
 - [ ] PR body uses the required template headings and exactly one change type
 - [ ] `CHANGELOG.md` is updated, or the PR body justifies why no changelog update is needed
 - [ ] Documentation decision is recorded in the PR body
+- [ ] Commits are authored by you, without agent authorship or `Co-authored-by` agent trailers
 - [ ] Branch is rebased on `master` with no merge commits
 - [ ] Branch uses a permitted prefix: `feat/`, `fix/`, or `chore/`
 - [ ] The PR targets a branch that satisfies the protected `master` ruleset

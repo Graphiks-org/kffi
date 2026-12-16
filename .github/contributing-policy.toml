@@ -3,3 +3,14 @@ allowed_scopes = ["shared", "buildSrc", "docs", "release"]
 branch_prefixes = ["feat/", "fix/", "chore/"]
 changelog_files = ["CHANGELOG.md"]
 required_sections = ["Description", "Type of Change", "Checklist", "Screenshots (if applicable)", "Additional Notes"]
+
+# Refused both as commit author and as `Co-authored-by` trailer. `*` matches any run of characters.
+blocked_commit_emails = [
+  "codex@users.noreply.github.com",
+  "codex@openai.com",
+  "copilot@github.com",
+  "copilot-swe-agent[bot]@users.noreply.github.com",
+  "noreply@anthropic.com",
+  "cursoragent@cursor.com",
+  "devin-ai-integration[bot]@users.noreply.github.com",
+]

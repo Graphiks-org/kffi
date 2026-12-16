@@ -75,6 +75,8 @@ jobs:
             --branch "$PR_BRANCH" \
             --changed-files-file "$changed_files_file" \
             --base-ancestor "$base_ancestor" \
+            --base-sha "$PR_BASE_SHA" \
+            --head-sha "$PR_HEAD_SHA" \
             --comment-file "$COMMENT_FILE"
           status=$?
           set -e
