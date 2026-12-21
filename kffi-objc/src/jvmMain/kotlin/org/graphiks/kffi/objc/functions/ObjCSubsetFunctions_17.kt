@@ -7,20 +7,6 @@ import java.lang.foreign.*
 import java.lang.foreign.MemoryLayout.PathElement.*
 
 /**
- * {@snippet lang=c : GCKeyLeftAlt (Void)*
- */
-private val GCKeyLeftAlt_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
-private val GCKeyLeftAlt_SEGMENT: MemorySegment by lazy { LOOKUP.find("GCKeyLeftAlt").orElseThrow().reinterpret(GCKeyLeftAlt_LAYOUT.byteSize()) }
-private val GCKeyLeftAlt_VH: VarHandle by lazy { GCKeyLeftAlt_LAYOUT.varHandle() }
-
-@PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "tvos", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
-var GCKeyLeftAlt: MemorySegment
-    get() = GCKeyLeftAlt_VH.get(GCKeyLeftAlt_SEGMENT, 0L) as MemorySegment
-    set(value) = GCKeyLeftAlt_VH.set(GCKeyLeftAlt_SEGMENT, 0L, value)
-
-/**
  * {@snippet lang=c : GCKeyLeftGUI (Void)*
  */
 private val GCKeyLeftGUI_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }

@@ -7,20 +7,6 @@ import java.lang.foreign.*
 import java.lang.foreign.MemoryLayout.PathElement.*
 
 /**
- * {@snippet lang=c : GCInputButtonHome typedef __strong GCInputButtonName = (Void)*
- */
-private val GCInputButtonHome_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
-private val GCInputButtonHome_SEGMENT: MemorySegment by lazy { LOOKUP.find("GCInputButtonHome").orElseThrow().reinterpret(GCInputButtonHome_LAYOUT.byteSize()) }
-private val GCInputButtonHome_VH: VarHandle by lazy { GCInputButtonHome_LAYOUT.varHandle() }
-
-@PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "tvos", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
-var GCInputButtonHome: MemorySegment
-    get() = GCInputButtonHome_VH.get(GCInputButtonHome_SEGMENT, 0L) as MemorySegment
-    set(value) = GCInputButtonHome_VH.set(GCInputButtonHome_SEGMENT, 0L, value)
-
-/**
  * {@snippet lang=c : GCInputButtonMenu typedef __strong GCInputButtonName = (Void)*
  */
 private val GCInputButtonMenu_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
@@ -4271,3 +4257,17 @@ private val GCKeyLeftShift_VH: VarHandle by lazy { GCKeyLeftShift_LAYOUT.varHand
 var GCKeyLeftShift: MemorySegment
     get() = GCKeyLeftShift_VH.get(GCKeyLeftShift_SEGMENT, 0L) as MemorySegment
     set(value) = GCKeyLeftShift_VH.set(GCKeyLeftShift_SEGMENT, 0L, value)
+
+/**
+ * {@snippet lang=c : GCKeyLeftAlt (Void)*
+ */
+private val GCKeyLeftAlt_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
+private val GCKeyLeftAlt_SEGMENT: MemorySegment by lazy { LOOKUP.find("GCKeyLeftAlt").orElseThrow().reinterpret(GCKeyLeftAlt_LAYOUT.byteSize()) }
+private val GCKeyLeftAlt_VH: VarHandle by lazy { GCKeyLeftAlt_LAYOUT.varHandle() }
+
+@PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "tvos", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+var GCKeyLeftAlt: MemorySegment
+    get() = GCKeyLeftAlt_VH.get(GCKeyLeftAlt_SEGMENT, 0L) as MemorySegment
+    set(value) = GCKeyLeftAlt_VH.set(GCKeyLeftAlt_SEGMENT, 0L, value)

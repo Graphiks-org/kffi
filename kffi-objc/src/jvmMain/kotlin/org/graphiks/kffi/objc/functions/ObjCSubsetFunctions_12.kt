@@ -267,26 +267,6 @@ fun CGDirectDisplayCopyCurrentMetalDevice(arg0: Int): MemorySegment {
 }
 
 /**
- * {@snippet lang=c : TransformProcessType typedef OSStatus = Int((typedef ProcessSerialNumber = Declared(ProcessSerialNumber))*,typedef ProcessApplicationTransformState = UNSIGNED = Int)
- */
-private val TransformProcessType_DESC: FunctionDescriptor = FunctionDescriptor.of(ValueLayout.JAVA_INT, ValueLayout.ADDRESS, ValueLayout.JAVA_INT)
-private val TransformProcessType_ADDR: MemorySegment by lazy { LOOKUP.find("TransformProcessType").orElseThrow() }
-private val TransformProcessType_HANDLE: MethodHandle by lazy { Linker.nativeLinker().downcallHandle(TransformProcessType_ADDR, TransformProcessType_DESC) }
-
-@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 3, introducedSubminor = -1)
-fun TransformProcessType(arg0: MemorySegment, arg1: Int): Int {
-    try {
-        return TransformProcessType_HANDLE.invokeExact(arg0, arg1) as Int
-    } catch (ex: Error) {
-        throw ex
-    } catch (ex: RuntimeException) {
-        throw ex
-    } catch (ex: Throwable) {
-        throw AssertionError("should not reach here", ex)
-    }
-}
-
-/**
  * {@snippet lang=c : NSPasteboardTypeString typedef const NSPasteboardType = (Void)*
  */
 private val NSPasteboardTypeString_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
@@ -3963,3 +3943,15 @@ private val NSApplicationDidFinishLaunchingNotification_VH: VarHandle by lazy { 
 var NSApplicationDidFinishLaunchingNotification: MemorySegment
     get() = NSApplicationDidFinishLaunchingNotification_VH.get(NSApplicationDidFinishLaunchingNotification_SEGMENT, 0L) as MemorySegment
     set(value) = NSApplicationDidFinishLaunchingNotification_VH.set(NSApplicationDidFinishLaunchingNotification_SEGMENT, 0L, value)
+
+/**
+ * {@snippet lang=c : NSApplicationDidResignActiveNotification typedef NSNotificationName = typedef NSString = (Void)*
+ */
+private val NSApplicationDidResignActiveNotification_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
+private val NSApplicationDidResignActiveNotification_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSApplicationDidResignActiveNotification").orElseThrow().reinterpret(NSApplicationDidResignActiveNotification_LAYOUT.byteSize()) }
+private val NSApplicationDidResignActiveNotification_VH: VarHandle by lazy { NSApplicationDidResignActiveNotification_LAYOUT.varHandle() }
+
+@PlatformAvailability(platform = "ios", unavailable = true)
+var NSApplicationDidResignActiveNotification: MemorySegment
+    get() = NSApplicationDidResignActiveNotification_VH.get(NSApplicationDidResignActiveNotification_SEGMENT, 0L) as MemorySegment
+    set(value) = NSApplicationDidResignActiveNotification_VH.set(NSApplicationDidResignActiveNotification_SEGMENT, 0L, value)

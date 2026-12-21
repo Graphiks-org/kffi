@@ -128,6 +128,7 @@ for function in "${IOKIT_FUNCTIONS[@]}" "${FRAME_DELIVERY_FUNCTIONS[@]}"; do
     INCLUDE_FUNCTION_ARGS+=(--include-function "$function")
 done
 INCLUDE_FUNCTION_ARGS+=(--include-function TransformProcessType)
+APPEND_FUNCTION_ARGS=(--append-function TransformProcessType)
 INCLUDE_STRUCT_ARGS=(--include-struct ProcessSerialNumber)
 LIBRARY_ARGS=()
 for library in "${NATIVE_LIBRARIES[@]}"; do
@@ -146,6 +147,7 @@ mkdir -p "$STAGING"
     "${LIBRARY_ARGS[@]}" \
     "${INCLUDE_FRAMEWORK_ARGS[@]}" \
     "${INCLUDE_FUNCTION_ARGS[@]}" \
+    "${APPEND_FUNCTION_ARGS[@]}" \
     "${INCLUDE_STRUCT_ARGS[@]}" \
     --output "$STAGING" \
     --target-package org.graphiks.kffi.objc \

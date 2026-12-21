@@ -7,22 +7,6 @@ import java.lang.foreign.*
 import java.lang.foreign.MemoryLayout.PathElement.*
 
 /**
- * {@snippet lang=c : NSViewZoomDocumentAttribute typedef NSAttributedStringDocumentAttributeKey = typedef NSString = (Void)*
- */
-private val NSViewZoomDocumentAttribute_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
-private val NSViewZoomDocumentAttribute_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSViewZoomDocumentAttribute").orElseThrow().reinterpret(NSViewZoomDocumentAttribute_LAYOUT.byteSize()) }
-private val NSViewZoomDocumentAttribute_VH: VarHandle by lazy { NSViewZoomDocumentAttribute_LAYOUT.varHandle() }
-
-@PlatformAvailability(platform = "ios", introducedMajor = 7, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "tvos", introducedMajor = 9, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "watchos", introducedMajor = 2, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "xros", introducedMajor = 1, introducedMinor = 0, introducedSubminor = -1)
-var NSViewZoomDocumentAttribute: MemorySegment
-    get() = NSViewZoomDocumentAttribute_VH.get(NSViewZoomDocumentAttribute_SEGMENT, 0L) as MemorySegment
-    set(value) = NSViewZoomDocumentAttribute_VH.set(NSViewZoomDocumentAttribute_SEGMENT, 0L, value)
-
-/**
  * {@snippet lang=c : NSViewModeDocumentAttribute typedef NSAttributedStringDocumentAttributeKey = typedef NSString = (Void)*
  */
 private val NSViewModeDocumentAttribute_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
@@ -4468,3 +4452,17 @@ fun GCInputBackRightButton(arg0: Long): MemorySegment {
         throw AssertionError("should not reach here", ex)
     }
 }
+
+/**
+ * {@snippet lang=c : GCInputButtonHome typedef __strong GCInputButtonName = (Void)*
+ */
+private val GCInputButtonHome_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
+private val GCInputButtonHome_SEGMENT: MemorySegment by lazy { LOOKUP.find("GCInputButtonHome").orElseThrow().reinterpret(GCInputButtonHome_LAYOUT.byteSize()) }
+private val GCInputButtonHome_VH: VarHandle by lazy { GCInputButtonHome_LAYOUT.varHandle() }
+
+@PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "tvos", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+var GCInputButtonHome: MemorySegment
+    get() = GCInputButtonHome_VH.get(GCInputButtonHome_SEGMENT, 0L) as MemorySegment
+    set(value) = GCInputButtonHome_VH.set(GCInputButtonHome_SEGMENT, 0L, value)
