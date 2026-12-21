@@ -1,3 +1,4 @@
+import java.io.File
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
@@ -66,5 +67,11 @@ tasks.register<Test>("waylandIntegrationTest") {
     )
     onlyIf("KFFI_WAYLAND_INTEGRATION must equal 1") {
         waylandIntegrationEnabled.get()
+    }
+    doFirst {
+        systemProperty(
+            "kffi.wayland.testClasspath",
+            (testClassesDirs + classpath).joinToString(File.pathSeparator),
+        )
     }
 }
