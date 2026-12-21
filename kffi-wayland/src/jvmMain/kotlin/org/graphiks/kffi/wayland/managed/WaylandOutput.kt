@@ -10,6 +10,7 @@ import java.lang.invoke.MethodHandle
 import java.lang.invoke.MethodHandles
 import java.lang.invoke.MethodType
 import java.util.concurrent.atomic.AtomicBoolean
+import org.graphiks.kffi.wayland.WL_OUTPUT_RELEASE
 
 /** Immutable snapshot of one output's state, rebuilt and delivered at every `done`. */
 public data class WaylandOutputState(
@@ -268,7 +269,7 @@ public class WaylandOutput internal constructor(
             return
         }
         synchronized(lock) { consumers.clear() }
-        WaylandClientAccess.outputRelease(proxy)
+        WaylandProxyLifecycle.destroy(proxy, WL_OUTPUT_RELEASE, sinceVersion = 3)
     }
 }
 
@@ -277,18 +278,4 @@ internal object WaylandClientAccess {
     fun proxyAddListener(): MethodHandle =
         org.graphiks.kffi.wayland.wlProxyAddListener
             ?: error("required libwayland symbol 'wl_proxy_add_listener' is unavailable")
-
-    fun outputRelease(proxy: MemorySegment) {
-        val release = org.graphiks.kffi.wayland.wlOutputRelease ?: return
-        try {
-            release.invokeExact(
-                proxy,
-                0,
-                MemorySegment.NULL,
-                0,
-                0,
-            ) as MemorySegment
-        } catch (_: Throwable) {
-        }
-    }
 }

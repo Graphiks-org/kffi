@@ -8,6 +8,7 @@ import java.lang.invoke.MethodHandle
 import java.lang.invoke.MethodHandles
 import java.lang.invoke.MethodType
 import java.util.concurrent.atomic.AtomicBoolean
+import org.graphiks.kffi.wayland.TEXT_INPUT_DESTROY
 
 /** One IME state change accumulated until the done batching point. */
 public data class WaylandImeEvent(
@@ -198,7 +199,7 @@ public class WaylandTextInput internal constructor(
             return
         }
         synchronized(lock) { consumers.clear() }
-        TextAccess.marshalVoid(proxy, 0)
+        WaylandProxyLifecycle.destroy(proxy, TEXT_INPUT_DESTROY)
     }
 }
 

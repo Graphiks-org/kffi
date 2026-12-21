@@ -103,8 +103,7 @@ public class WaylandDataOffer internal constructor(
     override fun close() {
         if (!closed.compareAndSet(false, true)) return
         synchronized(lock) { consumers.clear() }
-        val handle = DataAccess.voidHandle() ?: return
-        handle.invoke(proxy, WL_DATA_OFFER_DESTROY, MemorySegment.NULL, 1, 0)
+        WaylandProxyLifecycle.destroy(proxy, WL_DATA_OFFER_DESTROY)
     }
 
     private fun deliver(event: WaylandDataOfferEvent) {
@@ -234,8 +233,7 @@ public class WaylandDataDevice internal constructor(
     override fun close() {
         if (!closed.compareAndSet(false, true)) return
         synchronized(lock) { consumers.clear() }
-        val handle = DataAccess.voidHandle() ?: return
-        handle.invoke(proxy, WL_DATA_DEVICE_RELEASE, MemorySegment.NULL, 1, 0)
+        WaylandProxyLifecycle.destroy(proxy, WL_DATA_DEVICE_RELEASE, sinceVersion = 2)
     }
 }
 

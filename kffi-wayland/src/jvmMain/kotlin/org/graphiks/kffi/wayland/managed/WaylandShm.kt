@@ -5,14 +5,15 @@ import java.lang.foreign.FunctionDescriptor
 import java.lang.foreign.MemorySegment
 import java.lang.foreign.ValueLayout
 import java.util.concurrent.atomic.AtomicBoolean
+import org.graphiks.kffi.wayland.WL_BUFFER_DESTROY
 import org.graphiks.kffi.wayland.WL_SHM_FORMAT_ARGB8888
+import org.graphiks.kffi.wayland.WL_SHM_POOL_DESTROY
 import org.graphiks.kffi.wayland.createMemFd
 import org.graphiks.kffi.wayland.createShmBuffer
 import org.graphiks.kffi.wayland.createShmPool
 import org.graphiks.kffi.wayland.closeFd
 import org.graphiks.kffi.wayland.mmapFd
 import org.graphiks.kffi.wayland.munmap
-import org.graphiks.kffi.wayland.wlProxyDestroy
 
 /**
  * Managed shm-backed `wl_buffer` (ARGB8888, `width` × `height`). The backing
@@ -20,7 +21,9 @@ import org.graphiks.kffi.wayland.wlProxyDestroy
  * owns the file descriptor, the mapping, the pool and the buffer proxy. The
  * release listener observes the compositor's `wl_buffer.release`; revocation
  * follows the managed listener contract. The buffer must be [close]d before
- * its owning [WaylandClient] is closed.
+ * its owning [WaylandClient] is closed. After a buffer is attached and
+ * committed, its pixels must not be modified before `release`. The [content]
+ * segment becomes invalid when [close] unmaps it and must not be retained.
  */
 public class WaylandShmBuffer internal constructor(
     internal val proxy: MemorySegment,
@@ -77,8 +80,8 @@ public class WaylandShmBuffer internal constructor(
             return
         }
         synchronized(lock) { listeners.forEach(WaylandSurfaceListener::revoke) }
-        runCatching { wlProxyDestroy?.invoke(proxy) }
-        runCatching { wlProxyDestroy?.invoke(poolProxy) }
+        WaylandProxyLifecycle.destroy(proxy, WL_BUFFER_DESTROY)
+        WaylandProxyLifecycle.destroy(poolProxy, WL_SHM_POOL_DESTROY)
         runCatching { munmap(mapping, byteSize) }
         runCatching { closeFd(fd) }
     }
@@ -112,9 +115,7 @@ internal object ShmFactory {
         val poolProxy = MemorySegment.ofAddress(poolAddress)
         val bufferAddress = org.graphiks.kffi.wayland.createShmBuffer(shm.proxy.address(), poolAddress, 0, width, height, stride, WL_SHM_FORMAT_ARGB8888)
         if (bufferAddress == 0L) {
-            org.graphiks.kffi.wayland.wlProxyDestroy?.let { destroy ->
-                runCatching { destroy.invoke(poolProxy) }
-            }
+            WaylandProxyLifecycle.destroy(poolProxy, WL_SHM_POOL_DESTROY)
             munmap(mapping, byteSize)
             closeFd(fd)
             throw WaylandWindowingException("wl_shm_pool.create_buffer failed")

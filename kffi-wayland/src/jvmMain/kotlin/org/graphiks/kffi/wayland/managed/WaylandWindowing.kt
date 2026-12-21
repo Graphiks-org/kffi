@@ -10,7 +10,9 @@ import java.lang.invoke.MethodHandles
 import java.lang.invoke.MethodType
 import java.util.concurrent.atomic.AtomicBoolean
 import org.graphiks.kffi.wayland.XDG_SURFACE_ACK_CONFIGURE
+import org.graphiks.kffi.wayland.XDG_SURFACE_DESTROY
 import org.graphiks.kffi.wayland.XDG_SURFACE_GET_TOPLEVEL
+import org.graphiks.kffi.wayland.XDG_TOPLEVEL_DESTROY
 import org.graphiks.kffi.wayland.XDG_TOPLEVEL_MOVE
 import org.graphiks.kffi.wayland.XDG_TOPLEVEL_RESIZE
 import org.graphiks.kffi.wayland.XDG_TOPLEVEL_SET_APP_ID
@@ -22,12 +24,12 @@ import org.graphiks.kffi.wayland.XDG_TOPLEVEL_UNSET_FULLSCREEN
 import org.graphiks.kffi.wayland.WL_COMPOSITOR_CREATE_SURFACE
 import org.graphiks.kffi.wayland.WL_SURFACE_ATTACH
 import org.graphiks.kffi.wayland.WL_SURFACE_COMMIT
+import org.graphiks.kffi.wayland.WL_SURFACE_DESTROY
 import org.graphiks.kffi.wayland.WL_SURFACE_SET_BUFFER_SCALE
 import org.graphiks.kffi.wayland.WL_SURFACE_DAMAGE_BUFFER
 import org.graphiks.kffi.wayland.WL_SURFACE_FRAME
 import org.graphiks.kffi.wayland.generated.wl_callback_interface
 import org.graphiks.kffi.wayland.wlProxyAddListener
-import org.graphiks.kffi.wayland.wlProxyDestroy
 import org.graphiks.kffi.wayland.wlCompositorInterface
 import org.graphiks.kffi.wayland.wlProxyGetVersion
 import org.graphiks.kffi.wayland.wlProxyMarshalFlagsFourInt
@@ -181,7 +183,8 @@ internal object WindowingFactory {
  * buffer-space damage, one-shot frame callbacks and enter/leave observers.
  * Listeners are revocable with quiescence; payloads are consumed inside the
  * upcall; consumer exceptions never cross the native upcall. The surface must
- * be [close]d before its owning [WaylandClient] is closed.
+ * be [close]d before its owning [WaylandClient] is closed. Close its xdg role
+ * objects before the surface itself.
  */
 public class WaylandSurface internal constructor(
     private val client: WaylandClient,
@@ -342,7 +345,7 @@ public class WaylandSurface internal constructor(
             return
         }
         synchronized(lock) { listeners.forEach(WaylandSurfaceListener::revoke) }
-        runCatching { wlProxyDestroy?.invoke(proxy) }
+        WaylandProxyLifecycle.destroy(proxy, WL_SURFACE_DESTROY)
     }
 
     private fun proxyVersion(): Int =
@@ -352,7 +355,8 @@ public class WaylandSurface internal constructor(
 /**
  * Managed `xdg_surface`: per-serial configure observation and acknowledgement.
  * `ackConfigure` must only be called for the latest observed serial; stale
- * serials must never be acknowledged twice.
+ * serials must never be acknowledged twice. Close the role object (for example
+ * [WaylandToplevel]) before this xdg_surface.
  */
 public class WaylandXdgSurface internal constructor(
     private val arena: Arena,
@@ -423,7 +427,7 @@ public class WaylandXdgSurface internal constructor(
             return
         }
         synchronized(lock) { listeners.forEach(WaylandSurfaceListener::revoke) }
-        runCatching { wlProxyDestroy?.invoke(proxy) }
+        WaylandProxyLifecycle.destroy(proxy, XDG_SURFACE_DESTROY)
     }
 
     private fun proxyVersion(): Int =
@@ -584,7 +588,7 @@ public class WaylandToplevel internal constructor(
             return
         }
         synchronized(lock) { listeners.forEach(WaylandSurfaceListener::revoke) }
-        runCatching { wlProxyDestroy?.invoke(proxy) }
+        WaylandProxyLifecycle.destroy(proxy, XDG_TOPLEVEL_DESTROY)
     }
 
     private fun proxyVersion(): Int =

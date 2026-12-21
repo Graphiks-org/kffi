@@ -446,6 +446,156 @@ class WaylandClientIntegrationTest {
     }
 
     @Test
+    fun managedXdgRoleCanBeRecreatedAfterProtocolClose() {
+        requireCompositorEnvironment()
+        val client = assertNotNull(WaylandClient.connect())
+        client.use {
+            val surface = it.createSurface()
+            val xdg = it.createXdgSurface(surface)
+            val toplevel = it.createToplevel(xdg)
+            assertTrue(it.roundtrip())
+
+            toplevel.close()
+            toplevel.close()
+            xdg.close()
+            xdg.close()
+            assertTrue(it.roundtrip())
+
+            val replacement = it.createXdgSurface(surface)
+            val recreated = it.roundtrip()
+            val hasError = it.hasError()
+            assertTrue(recreated, "the previous xdg role still exists server-side")
+            assertFalse(hasError)
+
+            replacement.close()
+            replacement.close()
+            surface.close()
+            surface.close()
+            assertTrue(it.roundtrip())
+            assertFalse(it.hasError())
+        }
+    }
+
+    @Test
+    fun managedOutputCloseBelowReleaseVersionKeepsDisplayHealthy() {
+        requireCompositorEnvironment()
+        val client = assertNotNull(WaylandClient.connect())
+        client.use {
+            var outputName: Int? = null
+            var advertisedVersion: Int? = null
+            it.registry.addGlobalsListener(
+                onGlobal = { name, interfaceName, version ->
+                    if (interfaceName == "wl_output" && outputName == null) {
+                        outputName = name
+                        advertisedVersion = version
+                    }
+                },
+            )
+            assertTrue(it.roundtrip())
+            val requested = minOf(2, assertNotNull(advertisedVersion))
+            val output = assertNotNull(it.bindOutput(assertNotNull(outputName), maxVersion = requested))
+            val negotiated = assertNotNull(wlProxyGetVersion).invoke(output.rawProxy) as Int
+            assertEquals(requested, negotiated)
+
+            output.close()
+            output.close()
+            val roundtrip = it.roundtrip()
+            assertTrue(roundtrip, "wl_output.release must not be sent below v3")
+            assertFalse(it.hasError())
+        }
+    }
+
+    @Test
+    fun managedDataDeviceUsesManagerVersionAndReleasesCleanly() {
+        requireCompositorEnvironment()
+        val client = assertNotNull(WaylandClient.connect())
+        client.use {
+            var seatName: Int? = null
+            var managerVersion: Int? = null
+            it.registry.addGlobalsListener(
+                onGlobal = { name, interfaceName, version ->
+                    if (interfaceName == "wl_seat" && seatName == null) seatName = name
+                    if (interfaceName == "wl_data_device_manager") managerVersion = version
+                },
+            )
+            assertTrue(it.roundtrip())
+            val seat = assertNotNull(it.bindSeat(assertNotNull(seatName)))
+            val device = assertNotNull(it.createDataDevice(seat))
+            val expected = minOf(assertNotNull(managerVersion), 3)
+            val negotiated = assertNotNull(wlProxyGetVersion).invoke(device.proxy) as Int
+
+            device.close()
+            device.close()
+            val roundtrip = it.roundtrip()
+            val hasError = it.hasError()
+            assertEquals(
+                expected,
+                negotiated,
+                "get_data_device must inherit the manager version; roundtrip=$roundtrip hasError=$hasError",
+            )
+            assertTrue(roundtrip, "wl_data_device.release must be valid on the negotiated proxy")
+            assertFalse(hasError)
+
+            seat.close()
+            seat.close()
+            assertTrue(it.roundtrip())
+            assertFalse(it.hasError())
+        }
+    }
+
+    @Test
+    fun managedClosersEmitProtocolDestructorRequests() {
+        requireCompositorEnvironment()
+        val classpath = System.getProperty("kffi.wayland.testClasspath")
+        val artifactDir = System.getProperty("kffi.wayland.defaultArtifactDir")
+        assumeTrue(!classpath.isNullOrBlank(), "kffi.wayland.testClasspath is missing")
+        assumeTrue(!artifactDir.isNullOrBlank(), "kffi.wayland.defaultArtifactDir is missing")
+        val directory = java.nio.file.Paths.get(artifactDir.orEmpty())
+        java.nio.file.Files.createDirectories(directory)
+        val log = java.nio.file.Files.createTempFile(directory, "managed-destruction-", ".log")
+        val javaExecutable = java.nio.file.Paths.get(System.getProperty("java.home"), "bin", "java").toString()
+        val builder = ProcessBuilder(
+            javaExecutable,
+            "--enable-native-access=ALL-UNNAMED",
+            "-cp",
+            classpath.orEmpty(),
+            "org.graphiks.kffi.wayland.WaylandDestructionWireProbe",
+        )
+        builder.environment()["WAYLAND_DEBUG"] = "1"
+        builder.redirectErrorStream(true)
+        builder.redirectOutput(log.toFile())
+        val process = builder.start()
+        val finished = process.waitFor(30, java.util.concurrent.TimeUnit.SECONDS)
+        if (!finished) {
+            process.destroyForcibly()
+            process.waitFor(5, java.util.concurrent.TimeUnit.SECONDS)
+        }
+        val output = java.nio.file.Files.readString(log)
+        assertTrue(finished, "wire probe timed out; log=$log\n$output")
+        assertEquals(0, process.exitValue(), "wire probe failed; classpath=$classpath log=$log\n$output")
+
+        val requests = listOf(
+            "wl_buffer@" to ".destroy",
+            "wl_shm_pool@" to ".destroy",
+            "xdg_toplevel@" to ".destroy",
+            "xdg_surface@" to ".destroy",
+            "wl_surface@" to ".destroy",
+            "wl_pointer@" to ".release",
+            "wl_seat@" to ".release",
+        )
+        val lines = output.lines()
+        val positions = requests.map { (owner, request) ->
+            lines.indexOfFirst { line -> line.contains(owner) && line.contains(request) }
+        }
+        val missing = requests.filterIndexed { index, _ -> positions[index] < 0 }
+        assertTrue(missing.isEmpty(), "missing destructor requests $missing; log=$log\n$output")
+        assertTrue(
+            positions.zipWithNext().all { (first, second) -> first < second },
+            "destructor requests are out of order: $positions; log=$log",
+        )
+    }
+
+    @Test
     fun managedClientConnectsAndCollectsRegistryGlobals() {
         requireCompositorEnvironment()
         val client = WaylandClient.connect()

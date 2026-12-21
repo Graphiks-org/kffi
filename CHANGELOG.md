@@ -57,6 +57,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   sources jar, which made `sourcesJar` read `build/generated/harfbuzzIosDigest*` without a declared
   dependency, and `publishToMavenCentral` failed on `Property has implicit dependency`: no snapshot
   has been published since the format changed.
+- `kffi-wayland` managed closers now send protocol destructors and releases with each proxy's
+  negotiated version, then destroy the local proxy. Surfaces, xdg roles, shm buffers and pools,
+  seats and their input children, outputs, data devices and offers, and text inputs no longer leave
+  server-side objects behind; requests unavailable on an older negotiated version fall back to
+  local-only destruction. Seat subobjects and data devices also inherit the correct `new_id`
+  version. The authored virtual-input metadata now carries its event table, preventing a native
+  crash when text-input destruction prepares the proxy zombie. Factory-owned globals remain
+  reclaimed when the client disconnects.
 
 ### Removed
 
