@@ -101,7 +101,7 @@ while read -r constant; do args+=(--include-constant "$constant"); done < <(
     cpp -dM -include "$HEADER_INPUT" - </dev/null |
         awk '$1 == "#define" && $2 !~ /\(/ &&
             ($2 ~ /^(_IOC|_NONE|_WRITE|_READ)/ ||
-             $2 ~ /^(EV|BTN|ABS|FF|BUS|SYN|UI|KFFI|LIBUDEV)_/ ||
+             $2 ~ /^(KEY|EV|BTN|ABS|FF|BUS|SYN|UI|KFFI|LIBUDEV)_/ ||
              $2 ~ /^EVIOC[A-Z]+$/ ||
              $2 ~ /^(O_RDONLY|O_WRONLY|O_RDWR|O_NONBLOCK|O_CLOEXEC)$/ ||
              $2 ~ /^F_(GETFD|SETFD|GETFL|SETFL)$/) { print $2 }' |

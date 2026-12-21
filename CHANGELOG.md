@@ -26,6 +26,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Core Animation layer surface in the generated bindings: `CAMetalLayer`,
   `CATransaction`, `CAEDRMetadata`, `CAMetalDrawable` and `MTLDrawable`, plus 19
   other classes and protocols the previous SDK did not declare.
+- The generated evdev bindings now expose the keyboard `KEY_*` constants
+  (`KEY_ESC` … `KEY_MAX`, `KEY_CNT`) next to the existing `BTN_*` and `EV_*`
+  ones. The codegen filter in `docker/kffi-evdev-codegen/generate.sh` selected
+  macros by name prefix and omitted `KEY`, so every keyboard code was filtered
+  out while button codes were kept: consumers of `Evdev` event codes and of
+  `Uinput` button lists had to hardcode kernel numbers.
 
 ### Changed
 

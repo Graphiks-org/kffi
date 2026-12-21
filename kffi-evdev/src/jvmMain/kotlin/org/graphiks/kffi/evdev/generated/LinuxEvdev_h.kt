@@ -179,6 +179,1221 @@ fun SYN_DROPPED(): Int = (3).toInt()
 fun SYN_MAX(): Int = (15).toInt()
 
 /**
+ * {@snippet lang=c : #define KEY_RESERVED 0
+ */
+fun KEY_RESERVED(): Int = (0).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_ESC 1
+ */
+fun KEY_ESC(): Int = (1).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_1 2
+ */
+fun KEY_1(): Int = (2).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_2 3
+ */
+fun KEY_2(): Int = (3).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_3 4
+ */
+fun KEY_3(): Int = (4).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_4 5
+ */
+fun KEY_4(): Int = (5).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_5 6
+ */
+fun KEY_5(): Int = (6).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_6 7
+ */
+fun KEY_6(): Int = (7).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_7 8
+ */
+fun KEY_7(): Int = (8).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_8 9
+ */
+fun KEY_8(): Int = (9).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_9 10
+ */
+fun KEY_9(): Int = (10).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_0 11
+ */
+fun KEY_0(): Int = (11).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_MINUS 12
+ */
+fun KEY_MINUS(): Int = (12).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_EQUAL 13
+ */
+fun KEY_EQUAL(): Int = (13).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_BACKSPACE 14
+ */
+fun KEY_BACKSPACE(): Int = (14).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_TAB 15
+ */
+fun KEY_TAB(): Int = (15).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_Q 16
+ */
+fun KEY_Q(): Int = (16).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_W 17
+ */
+fun KEY_W(): Int = (17).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_E 18
+ */
+fun KEY_E(): Int = (18).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_R 19
+ */
+fun KEY_R(): Int = (19).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_T 20
+ */
+fun KEY_T(): Int = (20).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_Y 21
+ */
+fun KEY_Y(): Int = (21).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_U 22
+ */
+fun KEY_U(): Int = (22).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_I 23
+ */
+fun KEY_I(): Int = (23).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_O 24
+ */
+fun KEY_O(): Int = (24).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_P 25
+ */
+fun KEY_P(): Int = (25).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_LEFTBRACE 26
+ */
+fun KEY_LEFTBRACE(): Int = (26).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_RIGHTBRACE 27
+ */
+fun KEY_RIGHTBRACE(): Int = (27).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_ENTER 28
+ */
+fun KEY_ENTER(): Int = (28).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_LEFTCTRL 29
+ */
+fun KEY_LEFTCTRL(): Int = (29).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_A 30
+ */
+fun KEY_A(): Int = (30).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_S 31
+ */
+fun KEY_S(): Int = (31).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_D 32
+ */
+fun KEY_D(): Int = (32).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_F 33
+ */
+fun KEY_F(): Int = (33).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_G 34
+ */
+fun KEY_G(): Int = (34).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_H 35
+ */
+fun KEY_H(): Int = (35).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_J 36
+ */
+fun KEY_J(): Int = (36).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_K 37
+ */
+fun KEY_K(): Int = (37).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_L 38
+ */
+fun KEY_L(): Int = (38).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_SEMICOLON 39
+ */
+fun KEY_SEMICOLON(): Int = (39).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_APOSTROPHE 40
+ */
+fun KEY_APOSTROPHE(): Int = (40).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_GRAVE 41
+ */
+fun KEY_GRAVE(): Int = (41).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_LEFTSHIFT 42
+ */
+fun KEY_LEFTSHIFT(): Int = (42).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_BACKSLASH 43
+ */
+fun KEY_BACKSLASH(): Int = (43).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_Z 44
+ */
+fun KEY_Z(): Int = (44).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_X 45
+ */
+fun KEY_X(): Int = (45).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_C 46
+ */
+fun KEY_C(): Int = (46).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_V 47
+ */
+fun KEY_V(): Int = (47).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_B 48
+ */
+fun KEY_B(): Int = (48).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_N 49
+ */
+fun KEY_N(): Int = (49).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_M 50
+ */
+fun KEY_M(): Int = (50).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_COMMA 51
+ */
+fun KEY_COMMA(): Int = (51).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_DOT 52
+ */
+fun KEY_DOT(): Int = (52).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_SLASH 53
+ */
+fun KEY_SLASH(): Int = (53).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_RIGHTSHIFT 54
+ */
+fun KEY_RIGHTSHIFT(): Int = (54).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_KPASTERISK 55
+ */
+fun KEY_KPASTERISK(): Int = (55).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_LEFTALT 56
+ */
+fun KEY_LEFTALT(): Int = (56).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_SPACE 57
+ */
+fun KEY_SPACE(): Int = (57).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_CAPSLOCK 58
+ */
+fun KEY_CAPSLOCK(): Int = (58).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_F1 59
+ */
+fun KEY_F1(): Int = (59).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_F2 60
+ */
+fun KEY_F2(): Int = (60).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_F3 61
+ */
+fun KEY_F3(): Int = (61).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_F4 62
+ */
+fun KEY_F4(): Int = (62).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_F5 63
+ */
+fun KEY_F5(): Int = (63).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_F6 64
+ */
+fun KEY_F6(): Int = (64).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_F7 65
+ */
+fun KEY_F7(): Int = (65).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_F8 66
+ */
+fun KEY_F8(): Int = (66).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_F9 67
+ */
+fun KEY_F9(): Int = (67).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_F10 68
+ */
+fun KEY_F10(): Int = (68).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_NUMLOCK 69
+ */
+fun KEY_NUMLOCK(): Int = (69).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_SCROLLLOCK 70
+ */
+fun KEY_SCROLLLOCK(): Int = (70).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_KP7 71
+ */
+fun KEY_KP7(): Int = (71).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_KP8 72
+ */
+fun KEY_KP8(): Int = (72).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_KP9 73
+ */
+fun KEY_KP9(): Int = (73).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_KPMINUS 74
+ */
+fun KEY_KPMINUS(): Int = (74).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_KP4 75
+ */
+fun KEY_KP4(): Int = (75).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_KP5 76
+ */
+fun KEY_KP5(): Int = (76).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_KP6 77
+ */
+fun KEY_KP6(): Int = (77).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_KPPLUS 78
+ */
+fun KEY_KPPLUS(): Int = (78).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_KP1 79
+ */
+fun KEY_KP1(): Int = (79).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_KP2 80
+ */
+fun KEY_KP2(): Int = (80).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_KP3 81
+ */
+fun KEY_KP3(): Int = (81).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_KP0 82
+ */
+fun KEY_KP0(): Int = (82).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_KPDOT 83
+ */
+fun KEY_KPDOT(): Int = (83).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_ZENKAKUHANKAKU 85
+ */
+fun KEY_ZENKAKUHANKAKU(): Int = (85).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_102ND 86
+ */
+fun KEY_102ND(): Int = (86).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_F11 87
+ */
+fun KEY_F11(): Int = (87).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_F12 88
+ */
+fun KEY_F12(): Int = (88).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_RO 89
+ */
+fun KEY_RO(): Int = (89).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_KATAKANA 90
+ */
+fun KEY_KATAKANA(): Int = (90).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_HIRAGANA 91
+ */
+fun KEY_HIRAGANA(): Int = (91).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_HENKAN 92
+ */
+fun KEY_HENKAN(): Int = (92).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_KATAKANAHIRAGANA 93
+ */
+fun KEY_KATAKANAHIRAGANA(): Int = (93).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_MUHENKAN 94
+ */
+fun KEY_MUHENKAN(): Int = (94).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_KPJPCOMMA 95
+ */
+fun KEY_KPJPCOMMA(): Int = (95).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_KPENTER 96
+ */
+fun KEY_KPENTER(): Int = (96).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_RIGHTCTRL 97
+ */
+fun KEY_RIGHTCTRL(): Int = (97).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_KPSLASH 98
+ */
+fun KEY_KPSLASH(): Int = (98).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_SYSRQ 99
+ */
+fun KEY_SYSRQ(): Int = (99).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_RIGHTALT 100
+ */
+fun KEY_RIGHTALT(): Int = (100).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_LINEFEED 101
+ */
+fun KEY_LINEFEED(): Int = (101).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_HOME 102
+ */
+fun KEY_HOME(): Int = (102).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_UP 103
+ */
+fun KEY_UP(): Int = (103).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_PAGEUP 104
+ */
+fun KEY_PAGEUP(): Int = (104).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_LEFT 105
+ */
+fun KEY_LEFT(): Int = (105).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_RIGHT 106
+ */
+fun KEY_RIGHT(): Int = (106).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_END 107
+ */
+fun KEY_END(): Int = (107).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_DOWN 108
+ */
+fun KEY_DOWN(): Int = (108).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_PAGEDOWN 109
+ */
+fun KEY_PAGEDOWN(): Int = (109).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_INSERT 110
+ */
+fun KEY_INSERT(): Int = (110).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_DELETE 111
+ */
+fun KEY_DELETE(): Int = (111).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_MACRO 112
+ */
+fun KEY_MACRO(): Int = (112).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_MUTE 113
+ */
+fun KEY_MUTE(): Int = (113).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_VOLUMEDOWN 114
+ */
+fun KEY_VOLUMEDOWN(): Int = (114).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_VOLUMEUP 115
+ */
+fun KEY_VOLUMEUP(): Int = (115).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_POWER 116
+ */
+fun KEY_POWER(): Int = (116).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_KPEQUAL 117
+ */
+fun KEY_KPEQUAL(): Int = (117).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_KPPLUSMINUS 118
+ */
+fun KEY_KPPLUSMINUS(): Int = (118).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_PAUSE 119
+ */
+fun KEY_PAUSE(): Int = (119).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_SCALE 120
+ */
+fun KEY_SCALE(): Int = (120).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_KPCOMMA 121
+ */
+fun KEY_KPCOMMA(): Int = (121).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_HANGEUL 122
+ */
+fun KEY_HANGEUL(): Int = (122).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_HANJA 123
+ */
+fun KEY_HANJA(): Int = (123).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_YEN 124
+ */
+fun KEY_YEN(): Int = (124).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_LEFTMETA 125
+ */
+fun KEY_LEFTMETA(): Int = (125).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_RIGHTMETA 126
+ */
+fun KEY_RIGHTMETA(): Int = (126).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_COMPOSE 127
+ */
+fun KEY_COMPOSE(): Int = (127).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_STOP 128
+ */
+fun KEY_STOP(): Int = (128).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_AGAIN 129
+ */
+fun KEY_AGAIN(): Int = (129).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_PROPS 130
+ */
+fun KEY_PROPS(): Int = (130).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_UNDO 131
+ */
+fun KEY_UNDO(): Int = (131).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_FRONT 132
+ */
+fun KEY_FRONT(): Int = (132).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_COPY 133
+ */
+fun KEY_COPY(): Int = (133).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_OPEN 134
+ */
+fun KEY_OPEN(): Int = (134).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_PASTE 135
+ */
+fun KEY_PASTE(): Int = (135).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_FIND 136
+ */
+fun KEY_FIND(): Int = (136).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_CUT 137
+ */
+fun KEY_CUT(): Int = (137).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_HELP 138
+ */
+fun KEY_HELP(): Int = (138).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_MENU 139
+ */
+fun KEY_MENU(): Int = (139).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_CALC 140
+ */
+fun KEY_CALC(): Int = (140).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_SETUP 141
+ */
+fun KEY_SETUP(): Int = (141).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_SLEEP 142
+ */
+fun KEY_SLEEP(): Int = (142).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_WAKEUP 143
+ */
+fun KEY_WAKEUP(): Int = (143).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_FILE 144
+ */
+fun KEY_FILE(): Int = (144).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_SENDFILE 145
+ */
+fun KEY_SENDFILE(): Int = (145).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_DELETEFILE 146
+ */
+fun KEY_DELETEFILE(): Int = (146).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_XFER 147
+ */
+fun KEY_XFER(): Int = (147).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_PROG1 148
+ */
+fun KEY_PROG1(): Int = (148).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_PROG2 149
+ */
+fun KEY_PROG2(): Int = (149).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_WWW 150
+ */
+fun KEY_WWW(): Int = (150).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_MSDOS 151
+ */
+fun KEY_MSDOS(): Int = (151).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_COFFEE 152
+ */
+fun KEY_COFFEE(): Int = (152).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_ROTATE_DISPLAY 153
+ */
+fun KEY_ROTATE_DISPLAY(): Int = (153).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_CYCLEWINDOWS 154
+ */
+fun KEY_CYCLEWINDOWS(): Int = (154).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_MAIL 155
+ */
+fun KEY_MAIL(): Int = (155).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_BOOKMARKS 156
+ */
+fun KEY_BOOKMARKS(): Int = (156).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_COMPUTER 157
+ */
+fun KEY_COMPUTER(): Int = (157).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_BACK 158
+ */
+fun KEY_BACK(): Int = (158).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_FORWARD 159
+ */
+fun KEY_FORWARD(): Int = (159).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_CLOSECD 160
+ */
+fun KEY_CLOSECD(): Int = (160).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_EJECTCD 161
+ */
+fun KEY_EJECTCD(): Int = (161).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_EJECTCLOSECD 162
+ */
+fun KEY_EJECTCLOSECD(): Int = (162).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_NEXTSONG 163
+ */
+fun KEY_NEXTSONG(): Int = (163).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_PLAYPAUSE 164
+ */
+fun KEY_PLAYPAUSE(): Int = (164).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_PREVIOUSSONG 165
+ */
+fun KEY_PREVIOUSSONG(): Int = (165).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_STOPCD 166
+ */
+fun KEY_STOPCD(): Int = (166).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_RECORD 167
+ */
+fun KEY_RECORD(): Int = (167).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_REWIND 168
+ */
+fun KEY_REWIND(): Int = (168).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_PHONE 169
+ */
+fun KEY_PHONE(): Int = (169).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_ISO 170
+ */
+fun KEY_ISO(): Int = (170).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_CONFIG 171
+ */
+fun KEY_CONFIG(): Int = (171).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_HOMEPAGE 172
+ */
+fun KEY_HOMEPAGE(): Int = (172).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_REFRESH 173
+ */
+fun KEY_REFRESH(): Int = (173).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_EXIT 174
+ */
+fun KEY_EXIT(): Int = (174).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_MOVE 175
+ */
+fun KEY_MOVE(): Int = (175).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_EDIT 176
+ */
+fun KEY_EDIT(): Int = (176).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_SCROLLUP 177
+ */
+fun KEY_SCROLLUP(): Int = (177).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_SCROLLDOWN 178
+ */
+fun KEY_SCROLLDOWN(): Int = (178).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_KPLEFTPAREN 179
+ */
+fun KEY_KPLEFTPAREN(): Int = (179).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_KPRIGHTPAREN 180
+ */
+fun KEY_KPRIGHTPAREN(): Int = (180).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_NEW 181
+ */
+fun KEY_NEW(): Int = (181).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_REDO 182
+ */
+fun KEY_REDO(): Int = (182).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_F13 183
+ */
+fun KEY_F13(): Int = (183).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_F14 184
+ */
+fun KEY_F14(): Int = (184).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_F15 185
+ */
+fun KEY_F15(): Int = (185).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_F16 186
+ */
+fun KEY_F16(): Int = (186).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_F17 187
+ */
+fun KEY_F17(): Int = (187).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_F18 188
+ */
+fun KEY_F18(): Int = (188).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_F19 189
+ */
+fun KEY_F19(): Int = (189).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_F20 190
+ */
+fun KEY_F20(): Int = (190).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_F21 191
+ */
+fun KEY_F21(): Int = (191).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_F22 192
+ */
+fun KEY_F22(): Int = (192).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_F23 193
+ */
+fun KEY_F23(): Int = (193).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_F24 194
+ */
+fun KEY_F24(): Int = (194).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_PLAYCD 200
+ */
+fun KEY_PLAYCD(): Int = (200).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_PAUSECD 201
+ */
+fun KEY_PAUSECD(): Int = (201).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_PROG3 202
+ */
+fun KEY_PROG3(): Int = (202).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_PROG4 203
+ */
+fun KEY_PROG4(): Int = (203).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_ALL_APPLICATIONS 204
+ */
+fun KEY_ALL_APPLICATIONS(): Int = (204).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_SUSPEND 205
+ */
+fun KEY_SUSPEND(): Int = (205).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_CLOSE 206
+ */
+fun KEY_CLOSE(): Int = (206).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_PLAY 207
+ */
+fun KEY_PLAY(): Int = (207).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_FASTFORWARD 208
+ */
+fun KEY_FASTFORWARD(): Int = (208).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_BASSBOOST 209
+ */
+fun KEY_BASSBOOST(): Int = (209).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_PRINT 210
+ */
+fun KEY_PRINT(): Int = (210).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_HP 211
+ */
+fun KEY_HP(): Int = (211).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_CAMERA 212
+ */
+fun KEY_CAMERA(): Int = (212).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_SOUND 213
+ */
+fun KEY_SOUND(): Int = (213).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_QUESTION 214
+ */
+fun KEY_QUESTION(): Int = (214).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_EMAIL 215
+ */
+fun KEY_EMAIL(): Int = (215).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_CHAT 216
+ */
+fun KEY_CHAT(): Int = (216).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_SEARCH 217
+ */
+fun KEY_SEARCH(): Int = (217).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_CONNECT 218
+ */
+fun KEY_CONNECT(): Int = (218).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_FINANCE 219
+ */
+fun KEY_FINANCE(): Int = (219).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_SPORT 220
+ */
+fun KEY_SPORT(): Int = (220).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_SHOP 221
+ */
+fun KEY_SHOP(): Int = (221).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_ALTERASE 222
+ */
+fun KEY_ALTERASE(): Int = (222).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_CANCEL 223
+ */
+fun KEY_CANCEL(): Int = (223).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_BRIGHTNESSDOWN 224
+ */
+fun KEY_BRIGHTNESSDOWN(): Int = (224).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_BRIGHTNESSUP 225
+ */
+fun KEY_BRIGHTNESSUP(): Int = (225).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_MEDIA 226
+ */
+fun KEY_MEDIA(): Int = (226).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_SWITCHVIDEOMODE 227
+ */
+fun KEY_SWITCHVIDEOMODE(): Int = (227).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_KBDILLUMTOGGLE 228
+ */
+fun KEY_KBDILLUMTOGGLE(): Int = (228).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_KBDILLUMDOWN 229
+ */
+fun KEY_KBDILLUMDOWN(): Int = (229).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_KBDILLUMUP 230
+ */
+fun KEY_KBDILLUMUP(): Int = (230).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_SEND 231
+ */
+fun KEY_SEND(): Int = (231).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_REPLY 232
+ */
+fun KEY_REPLY(): Int = (232).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_FORWARDMAIL 233
+ */
+fun KEY_FORWARDMAIL(): Int = (233).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_SAVE 234
+ */
+fun KEY_SAVE(): Int = (234).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_DOCUMENTS 235
+ */
+fun KEY_DOCUMENTS(): Int = (235).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_BATTERY 236
+ */
+fun KEY_BATTERY(): Int = (236).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_BLUETOOTH 237
+ */
+fun KEY_BLUETOOTH(): Int = (237).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_WLAN 238
+ */
+fun KEY_WLAN(): Int = (238).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_UWB 239
+ */
+fun KEY_UWB(): Int = (239).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_UNKNOWN 240
+ */
+fun KEY_UNKNOWN(): Int = (240).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_VIDEO_NEXT 241
+ */
+fun KEY_VIDEO_NEXT(): Int = (241).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_VIDEO_PREV 242
+ */
+fun KEY_VIDEO_PREV(): Int = (242).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_BRIGHTNESS_CYCLE 243
+ */
+fun KEY_BRIGHTNESS_CYCLE(): Int = (243).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_BRIGHTNESS_AUTO 244
+ */
+fun KEY_BRIGHTNESS_AUTO(): Int = (244).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_DISPLAY_OFF 245
+ */
+fun KEY_DISPLAY_OFF(): Int = (245).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_WWAN 246
+ */
+fun KEY_WWAN(): Int = (246).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_RFKILL 247
+ */
+fun KEY_RFKILL(): Int = (247).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_MICMUTE 248
+ */
+fun KEY_MICMUTE(): Int = (248).toInt()
+
+/**
  * {@snippet lang=c : #define BTN_MISC 256
  */
 fun BTN_MISC(): Int = (256).toInt()
@@ -529,6 +1744,816 @@ fun BTN_GEAR_DOWN(): Int = (336).toInt()
 fun BTN_GEAR_UP(): Int = (337).toInt()
 
 /**
+ * {@snippet lang=c : #define KEY_OK 352
+ */
+fun KEY_OK(): Int = (352).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_SELECT 353
+ */
+fun KEY_SELECT(): Int = (353).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_GOTO 354
+ */
+fun KEY_GOTO(): Int = (354).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_CLEAR 355
+ */
+fun KEY_CLEAR(): Int = (355).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_POWER2 356
+ */
+fun KEY_POWER2(): Int = (356).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_OPTION 357
+ */
+fun KEY_OPTION(): Int = (357).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_INFO 358
+ */
+fun KEY_INFO(): Int = (358).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_TIME 359
+ */
+fun KEY_TIME(): Int = (359).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_VENDOR 360
+ */
+fun KEY_VENDOR(): Int = (360).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_ARCHIVE 361
+ */
+fun KEY_ARCHIVE(): Int = (361).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_PROGRAM 362
+ */
+fun KEY_PROGRAM(): Int = (362).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_CHANNEL 363
+ */
+fun KEY_CHANNEL(): Int = (363).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_FAVORITES 364
+ */
+fun KEY_FAVORITES(): Int = (364).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_EPG 365
+ */
+fun KEY_EPG(): Int = (365).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_PVR 366
+ */
+fun KEY_PVR(): Int = (366).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_MHP 367
+ */
+fun KEY_MHP(): Int = (367).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_LANGUAGE 368
+ */
+fun KEY_LANGUAGE(): Int = (368).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_TITLE 369
+ */
+fun KEY_TITLE(): Int = (369).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_SUBTITLE 370
+ */
+fun KEY_SUBTITLE(): Int = (370).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_ANGLE 371
+ */
+fun KEY_ANGLE(): Int = (371).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_FULL_SCREEN 372
+ */
+fun KEY_FULL_SCREEN(): Int = (372).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_MODE 373
+ */
+fun KEY_MODE(): Int = (373).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_KEYBOARD 374
+ */
+fun KEY_KEYBOARD(): Int = (374).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_ASPECT_RATIO 375
+ */
+fun KEY_ASPECT_RATIO(): Int = (375).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_PC 376
+ */
+fun KEY_PC(): Int = (376).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_TV 377
+ */
+fun KEY_TV(): Int = (377).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_TV2 378
+ */
+fun KEY_TV2(): Int = (378).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_VCR 379
+ */
+fun KEY_VCR(): Int = (379).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_VCR2 380
+ */
+fun KEY_VCR2(): Int = (380).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_SAT 381
+ */
+fun KEY_SAT(): Int = (381).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_SAT2 382
+ */
+fun KEY_SAT2(): Int = (382).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_CD 383
+ */
+fun KEY_CD(): Int = (383).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_TAPE 384
+ */
+fun KEY_TAPE(): Int = (384).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_RADIO 385
+ */
+fun KEY_RADIO(): Int = (385).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_TUNER 386
+ */
+fun KEY_TUNER(): Int = (386).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_PLAYER 387
+ */
+fun KEY_PLAYER(): Int = (387).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_TEXT 388
+ */
+fun KEY_TEXT(): Int = (388).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_DVD 389
+ */
+fun KEY_DVD(): Int = (389).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_AUX 390
+ */
+fun KEY_AUX(): Int = (390).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_MP3 391
+ */
+fun KEY_MP3(): Int = (391).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_AUDIO 392
+ */
+fun KEY_AUDIO(): Int = (392).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_VIDEO 393
+ */
+fun KEY_VIDEO(): Int = (393).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_DIRECTORY 394
+ */
+fun KEY_DIRECTORY(): Int = (394).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_LIST 395
+ */
+fun KEY_LIST(): Int = (395).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_MEMO 396
+ */
+fun KEY_MEMO(): Int = (396).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_CALENDAR 397
+ */
+fun KEY_CALENDAR(): Int = (397).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_RED 398
+ */
+fun KEY_RED(): Int = (398).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_GREEN 399
+ */
+fun KEY_GREEN(): Int = (399).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_YELLOW 400
+ */
+fun KEY_YELLOW(): Int = (400).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_BLUE 401
+ */
+fun KEY_BLUE(): Int = (401).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_CHANNELUP 402
+ */
+fun KEY_CHANNELUP(): Int = (402).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_CHANNELDOWN 403
+ */
+fun KEY_CHANNELDOWN(): Int = (403).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_FIRST 404
+ */
+fun KEY_FIRST(): Int = (404).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_LAST 405
+ */
+fun KEY_LAST(): Int = (405).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_AB 406
+ */
+fun KEY_AB(): Int = (406).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_NEXT 407
+ */
+fun KEY_NEXT(): Int = (407).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_RESTART 408
+ */
+fun KEY_RESTART(): Int = (408).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_SLOW 409
+ */
+fun KEY_SLOW(): Int = (409).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_SHUFFLE 410
+ */
+fun KEY_SHUFFLE(): Int = (410).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_BREAK 411
+ */
+fun KEY_BREAK(): Int = (411).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_PREVIOUS 412
+ */
+fun KEY_PREVIOUS(): Int = (412).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_DIGITS 413
+ */
+fun KEY_DIGITS(): Int = (413).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_TEEN 414
+ */
+fun KEY_TEEN(): Int = (414).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_TWEN 415
+ */
+fun KEY_TWEN(): Int = (415).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_VIDEOPHONE 416
+ */
+fun KEY_VIDEOPHONE(): Int = (416).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_GAMES 417
+ */
+fun KEY_GAMES(): Int = (417).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_ZOOMIN 418
+ */
+fun KEY_ZOOMIN(): Int = (418).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_ZOOMOUT 419
+ */
+fun KEY_ZOOMOUT(): Int = (419).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_ZOOMRESET 420
+ */
+fun KEY_ZOOMRESET(): Int = (420).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_WORDPROCESSOR 421
+ */
+fun KEY_WORDPROCESSOR(): Int = (421).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_EDITOR 422
+ */
+fun KEY_EDITOR(): Int = (422).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_SPREADSHEET 423
+ */
+fun KEY_SPREADSHEET(): Int = (423).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_GRAPHICSEDITOR 424
+ */
+fun KEY_GRAPHICSEDITOR(): Int = (424).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_PRESENTATION 425
+ */
+fun KEY_PRESENTATION(): Int = (425).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_DATABASE 426
+ */
+fun KEY_DATABASE(): Int = (426).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_NEWS 427
+ */
+fun KEY_NEWS(): Int = (427).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_VOICEMAIL 428
+ */
+fun KEY_VOICEMAIL(): Int = (428).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_ADDRESSBOOK 429
+ */
+fun KEY_ADDRESSBOOK(): Int = (429).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_MESSENGER 430
+ */
+fun KEY_MESSENGER(): Int = (430).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_DISPLAYTOGGLE 431
+ */
+fun KEY_DISPLAYTOGGLE(): Int = (431).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_SPELLCHECK 432
+ */
+fun KEY_SPELLCHECK(): Int = (432).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_LOGOFF 433
+ */
+fun KEY_LOGOFF(): Int = (433).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_DOLLAR 434
+ */
+fun KEY_DOLLAR(): Int = (434).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_EURO 435
+ */
+fun KEY_EURO(): Int = (435).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_FRAMEBACK 436
+ */
+fun KEY_FRAMEBACK(): Int = (436).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_FRAMEFORWARD 437
+ */
+fun KEY_FRAMEFORWARD(): Int = (437).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_CONTEXT_MENU 438
+ */
+fun KEY_CONTEXT_MENU(): Int = (438).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_MEDIA_REPEAT 439
+ */
+fun KEY_MEDIA_REPEAT(): Int = (439).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_10CHANNELSUP 440
+ */
+fun KEY_10CHANNELSUP(): Int = (440).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_10CHANNELSDOWN 441
+ */
+fun KEY_10CHANNELSDOWN(): Int = (441).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_IMAGES 442
+ */
+fun KEY_IMAGES(): Int = (442).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_NOTIFICATION_CENTER 444
+ */
+fun KEY_NOTIFICATION_CENTER(): Int = (444).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_PICKUP_PHONE 445
+ */
+fun KEY_PICKUP_PHONE(): Int = (445).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_HANGUP_PHONE 446
+ */
+fun KEY_HANGUP_PHONE(): Int = (446).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_LINK_PHONE 447
+ */
+fun KEY_LINK_PHONE(): Int = (447).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_DEL_EOL 448
+ */
+fun KEY_DEL_EOL(): Int = (448).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_DEL_EOS 449
+ */
+fun KEY_DEL_EOS(): Int = (449).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_INS_LINE 450
+ */
+fun KEY_INS_LINE(): Int = (450).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_DEL_LINE 451
+ */
+fun KEY_DEL_LINE(): Int = (451).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_FN 464
+ */
+fun KEY_FN(): Int = (464).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_FN_ESC 465
+ */
+fun KEY_FN_ESC(): Int = (465).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_FN_F1 466
+ */
+fun KEY_FN_F1(): Int = (466).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_FN_F2 467
+ */
+fun KEY_FN_F2(): Int = (467).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_FN_F3 468
+ */
+fun KEY_FN_F3(): Int = (468).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_FN_F4 469
+ */
+fun KEY_FN_F4(): Int = (469).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_FN_F5 470
+ */
+fun KEY_FN_F5(): Int = (470).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_FN_F6 471
+ */
+fun KEY_FN_F6(): Int = (471).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_FN_F7 472
+ */
+fun KEY_FN_F7(): Int = (472).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_FN_F8 473
+ */
+fun KEY_FN_F8(): Int = (473).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_FN_F9 474
+ */
+fun KEY_FN_F9(): Int = (474).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_FN_F10 475
+ */
+fun KEY_FN_F10(): Int = (475).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_FN_F11 476
+ */
+fun KEY_FN_F11(): Int = (476).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_FN_F12 477
+ */
+fun KEY_FN_F12(): Int = (477).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_FN_1 478
+ */
+fun KEY_FN_1(): Int = (478).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_FN_2 479
+ */
+fun KEY_FN_2(): Int = (479).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_FN_D 480
+ */
+fun KEY_FN_D(): Int = (480).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_FN_E 481
+ */
+fun KEY_FN_E(): Int = (481).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_FN_F 482
+ */
+fun KEY_FN_F(): Int = (482).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_FN_S 483
+ */
+fun KEY_FN_S(): Int = (483).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_FN_B 484
+ */
+fun KEY_FN_B(): Int = (484).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_FN_RIGHT_SHIFT 485
+ */
+fun KEY_FN_RIGHT_SHIFT(): Int = (485).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_BRL_DOT1 497
+ */
+fun KEY_BRL_DOT1(): Int = (497).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_BRL_DOT2 498
+ */
+fun KEY_BRL_DOT2(): Int = (498).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_BRL_DOT3 499
+ */
+fun KEY_BRL_DOT3(): Int = (499).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_BRL_DOT4 500
+ */
+fun KEY_BRL_DOT4(): Int = (500).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_BRL_DOT5 501
+ */
+fun KEY_BRL_DOT5(): Int = (501).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_BRL_DOT6 502
+ */
+fun KEY_BRL_DOT6(): Int = (502).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_BRL_DOT7 503
+ */
+fun KEY_BRL_DOT7(): Int = (503).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_BRL_DOT8 504
+ */
+fun KEY_BRL_DOT8(): Int = (504).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_BRL_DOT9 505
+ */
+fun KEY_BRL_DOT9(): Int = (505).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_BRL_DOT10 506
+ */
+fun KEY_BRL_DOT10(): Int = (506).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_NUMERIC_0 512
+ */
+fun KEY_NUMERIC_0(): Int = (512).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_NUMERIC_1 513
+ */
+fun KEY_NUMERIC_1(): Int = (513).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_NUMERIC_2 514
+ */
+fun KEY_NUMERIC_2(): Int = (514).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_NUMERIC_3 515
+ */
+fun KEY_NUMERIC_3(): Int = (515).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_NUMERIC_4 516
+ */
+fun KEY_NUMERIC_4(): Int = (516).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_NUMERIC_5 517
+ */
+fun KEY_NUMERIC_5(): Int = (517).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_NUMERIC_6 518
+ */
+fun KEY_NUMERIC_6(): Int = (518).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_NUMERIC_7 519
+ */
+fun KEY_NUMERIC_7(): Int = (519).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_NUMERIC_8 520
+ */
+fun KEY_NUMERIC_8(): Int = (520).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_NUMERIC_9 521
+ */
+fun KEY_NUMERIC_9(): Int = (521).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_NUMERIC_STAR 522
+ */
+fun KEY_NUMERIC_STAR(): Int = (522).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_NUMERIC_POUND 523
+ */
+fun KEY_NUMERIC_POUND(): Int = (523).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_NUMERIC_A 524
+ */
+fun KEY_NUMERIC_A(): Int = (524).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_NUMERIC_B 525
+ */
+fun KEY_NUMERIC_B(): Int = (525).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_NUMERIC_C 526
+ */
+fun KEY_NUMERIC_C(): Int = (526).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_NUMERIC_D 527
+ */
+fun KEY_NUMERIC_D(): Int = (527).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_CAMERA_FOCUS 528
+ */
+fun KEY_CAMERA_FOCUS(): Int = (528).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_WPS_BUTTON 529
+ */
+fun KEY_WPS_BUTTON(): Int = (529).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_TOUCHPAD_TOGGLE 530
+ */
+fun KEY_TOUCHPAD_TOGGLE(): Int = (530).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_TOUCHPAD_ON 531
+ */
+fun KEY_TOUCHPAD_ON(): Int = (531).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_TOUCHPAD_OFF 532
+ */
+fun KEY_TOUCHPAD_OFF(): Int = (532).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_CAMERA_ZOOMIN 533
+ */
+fun KEY_CAMERA_ZOOMIN(): Int = (533).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_CAMERA_ZOOMOUT 534
+ */
+fun KEY_CAMERA_ZOOMOUT(): Int = (534).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_CAMERA_UP 535
+ */
+fun KEY_CAMERA_UP(): Int = (535).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_CAMERA_DOWN 536
+ */
+fun KEY_CAMERA_DOWN(): Int = (536).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_CAMERA_LEFT 537
+ */
+fun KEY_CAMERA_LEFT(): Int = (537).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_CAMERA_RIGHT 538
+ */
+fun KEY_CAMERA_RIGHT(): Int = (538).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_ATTENDANT_ON 539
+ */
+fun KEY_ATTENDANT_ON(): Int = (539).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_ATTENDANT_OFF 540
+ */
+fun KEY_ATTENDANT_OFF(): Int = (540).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_ATTENDANT_TOGGLE 541
+ */
+fun KEY_ATTENDANT_TOGGLE(): Int = (541).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_LIGHTS_TOGGLE 542
+ */
+fun KEY_LIGHTS_TOGGLE(): Int = (542).toInt()
+
+/**
  * {@snippet lang=c : #define BTN_DPAD_UP 544
  */
 fun BTN_DPAD_UP(): Int = (544).toInt()
@@ -547,6 +2572,526 @@ fun BTN_DPAD_LEFT(): Int = (546).toInt()
  * {@snippet lang=c : #define BTN_DPAD_RIGHT 547
  */
 fun BTN_DPAD_RIGHT(): Int = (547).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_ALS_TOGGLE 560
+ */
+fun KEY_ALS_TOGGLE(): Int = (560).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_ROTATE_LOCK_TOGGLE 561
+ */
+fun KEY_ROTATE_LOCK_TOGGLE(): Int = (561).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_REFRESH_RATE_TOGGLE 562
+ */
+fun KEY_REFRESH_RATE_TOGGLE(): Int = (562).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_BUTTONCONFIG 576
+ */
+fun KEY_BUTTONCONFIG(): Int = (576).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_TASKMANAGER 577
+ */
+fun KEY_TASKMANAGER(): Int = (577).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_JOURNAL 578
+ */
+fun KEY_JOURNAL(): Int = (578).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_CONTROLPANEL 579
+ */
+fun KEY_CONTROLPANEL(): Int = (579).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_APPSELECT 580
+ */
+fun KEY_APPSELECT(): Int = (580).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_SCREENSAVER 581
+ */
+fun KEY_SCREENSAVER(): Int = (581).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_VOICECOMMAND 582
+ */
+fun KEY_VOICECOMMAND(): Int = (582).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_ASSISTANT 583
+ */
+fun KEY_ASSISTANT(): Int = (583).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_KBD_LAYOUT_NEXT 584
+ */
+fun KEY_KBD_LAYOUT_NEXT(): Int = (584).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_EMOJI_PICKER 585
+ */
+fun KEY_EMOJI_PICKER(): Int = (585).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_DICTATE 586
+ */
+fun KEY_DICTATE(): Int = (586).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_CAMERA_ACCESS_ENABLE 587
+ */
+fun KEY_CAMERA_ACCESS_ENABLE(): Int = (587).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_CAMERA_ACCESS_DISABLE 588
+ */
+fun KEY_CAMERA_ACCESS_DISABLE(): Int = (588).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_CAMERA_ACCESS_TOGGLE 589
+ */
+fun KEY_CAMERA_ACCESS_TOGGLE(): Int = (589).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_ACCESSIBILITY 590
+ */
+fun KEY_ACCESSIBILITY(): Int = (590).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_DO_NOT_DISTURB 591
+ */
+fun KEY_DO_NOT_DISTURB(): Int = (591).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_BRIGHTNESS_MIN 592
+ */
+fun KEY_BRIGHTNESS_MIN(): Int = (592).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_BRIGHTNESS_MAX 593
+ */
+fun KEY_BRIGHTNESS_MAX(): Int = (593).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_KBDINPUTASSIST_PREV 608
+ */
+fun KEY_KBDINPUTASSIST_PREV(): Int = (608).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_KBDINPUTASSIST_NEXT 609
+ */
+fun KEY_KBDINPUTASSIST_NEXT(): Int = (609).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_KBDINPUTASSIST_PREVGROUP 610
+ */
+fun KEY_KBDINPUTASSIST_PREVGROUP(): Int = (610).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_KBDINPUTASSIST_NEXTGROUP 611
+ */
+fun KEY_KBDINPUTASSIST_NEXTGROUP(): Int = (611).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_KBDINPUTASSIST_ACCEPT 612
+ */
+fun KEY_KBDINPUTASSIST_ACCEPT(): Int = (612).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_KBDINPUTASSIST_CANCEL 613
+ */
+fun KEY_KBDINPUTASSIST_CANCEL(): Int = (613).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_RIGHT_UP 614
+ */
+fun KEY_RIGHT_UP(): Int = (614).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_RIGHT_DOWN 615
+ */
+fun KEY_RIGHT_DOWN(): Int = (615).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_LEFT_UP 616
+ */
+fun KEY_LEFT_UP(): Int = (616).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_LEFT_DOWN 617
+ */
+fun KEY_LEFT_DOWN(): Int = (617).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_ROOT_MENU 618
+ */
+fun KEY_ROOT_MENU(): Int = (618).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_MEDIA_TOP_MENU 619
+ */
+fun KEY_MEDIA_TOP_MENU(): Int = (619).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_NUMERIC_11 620
+ */
+fun KEY_NUMERIC_11(): Int = (620).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_NUMERIC_12 621
+ */
+fun KEY_NUMERIC_12(): Int = (621).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_AUDIO_DESC 622
+ */
+fun KEY_AUDIO_DESC(): Int = (622).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_3D_MODE 623
+ */
+fun KEY_3D_MODE(): Int = (623).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_NEXT_FAVORITE 624
+ */
+fun KEY_NEXT_FAVORITE(): Int = (624).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_STOP_RECORD 625
+ */
+fun KEY_STOP_RECORD(): Int = (625).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_PAUSE_RECORD 626
+ */
+fun KEY_PAUSE_RECORD(): Int = (626).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_VOD 627
+ */
+fun KEY_VOD(): Int = (627).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_UNMUTE 628
+ */
+fun KEY_UNMUTE(): Int = (628).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_FASTREVERSE 629
+ */
+fun KEY_FASTREVERSE(): Int = (629).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_SLOWREVERSE 630
+ */
+fun KEY_SLOWREVERSE(): Int = (630).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_DATA 631
+ */
+fun KEY_DATA(): Int = (631).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_ONSCREEN_KEYBOARD 632
+ */
+fun KEY_ONSCREEN_KEYBOARD(): Int = (632).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_PRIVACY_SCREEN_TOGGLE 633
+ */
+fun KEY_PRIVACY_SCREEN_TOGGLE(): Int = (633).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_SELECTIVE_SCREENSHOT 634
+ */
+fun KEY_SELECTIVE_SCREENSHOT(): Int = (634).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_NEXT_ELEMENT 635
+ */
+fun KEY_NEXT_ELEMENT(): Int = (635).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_PREVIOUS_ELEMENT 636
+ */
+fun KEY_PREVIOUS_ELEMENT(): Int = (636).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_AUTOPILOT_ENGAGE_TOGGLE 637
+ */
+fun KEY_AUTOPILOT_ENGAGE_TOGGLE(): Int = (637).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_MARK_WAYPOINT 638
+ */
+fun KEY_MARK_WAYPOINT(): Int = (638).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_SOS 639
+ */
+fun KEY_SOS(): Int = (639).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_NAV_CHART 640
+ */
+fun KEY_NAV_CHART(): Int = (640).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_FISHING_CHART 641
+ */
+fun KEY_FISHING_CHART(): Int = (641).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_SINGLE_RANGE_RADAR 642
+ */
+fun KEY_SINGLE_RANGE_RADAR(): Int = (642).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_DUAL_RANGE_RADAR 643
+ */
+fun KEY_DUAL_RANGE_RADAR(): Int = (643).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_RADAR_OVERLAY 644
+ */
+fun KEY_RADAR_OVERLAY(): Int = (644).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_TRADITIONAL_SONAR 645
+ */
+fun KEY_TRADITIONAL_SONAR(): Int = (645).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_CLEARVU_SONAR 646
+ */
+fun KEY_CLEARVU_SONAR(): Int = (646).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_SIDEVU_SONAR 647
+ */
+fun KEY_SIDEVU_SONAR(): Int = (647).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_NAV_INFO 648
+ */
+fun KEY_NAV_INFO(): Int = (648).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_BRIGHTNESS_MENU 649
+ */
+fun KEY_BRIGHTNESS_MENU(): Int = (649).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_MACRO1 656
+ */
+fun KEY_MACRO1(): Int = (656).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_MACRO2 657
+ */
+fun KEY_MACRO2(): Int = (657).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_MACRO3 658
+ */
+fun KEY_MACRO3(): Int = (658).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_MACRO4 659
+ */
+fun KEY_MACRO4(): Int = (659).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_MACRO5 660
+ */
+fun KEY_MACRO5(): Int = (660).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_MACRO6 661
+ */
+fun KEY_MACRO6(): Int = (661).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_MACRO7 662
+ */
+fun KEY_MACRO7(): Int = (662).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_MACRO8 663
+ */
+fun KEY_MACRO8(): Int = (663).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_MACRO9 664
+ */
+fun KEY_MACRO9(): Int = (664).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_MACRO10 665
+ */
+fun KEY_MACRO10(): Int = (665).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_MACRO11 666
+ */
+fun KEY_MACRO11(): Int = (666).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_MACRO12 667
+ */
+fun KEY_MACRO12(): Int = (667).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_MACRO13 668
+ */
+fun KEY_MACRO13(): Int = (668).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_MACRO14 669
+ */
+fun KEY_MACRO14(): Int = (669).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_MACRO15 670
+ */
+fun KEY_MACRO15(): Int = (670).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_MACRO16 671
+ */
+fun KEY_MACRO16(): Int = (671).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_MACRO17 672
+ */
+fun KEY_MACRO17(): Int = (672).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_MACRO18 673
+ */
+fun KEY_MACRO18(): Int = (673).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_MACRO19 674
+ */
+fun KEY_MACRO19(): Int = (674).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_MACRO20 675
+ */
+fun KEY_MACRO20(): Int = (675).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_MACRO21 676
+ */
+fun KEY_MACRO21(): Int = (676).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_MACRO22 677
+ */
+fun KEY_MACRO22(): Int = (677).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_MACRO23 678
+ */
+fun KEY_MACRO23(): Int = (678).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_MACRO24 679
+ */
+fun KEY_MACRO24(): Int = (679).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_MACRO25 680
+ */
+fun KEY_MACRO25(): Int = (680).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_MACRO26 681
+ */
+fun KEY_MACRO26(): Int = (681).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_MACRO27 682
+ */
+fun KEY_MACRO27(): Int = (682).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_MACRO28 683
+ */
+fun KEY_MACRO28(): Int = (683).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_MACRO29 684
+ */
+fun KEY_MACRO29(): Int = (684).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_MACRO30 685
+ */
+fun KEY_MACRO30(): Int = (685).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_MACRO_RECORD_START 688
+ */
+fun KEY_MACRO_RECORD_START(): Int = (688).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_MACRO_RECORD_STOP 689
+ */
+fun KEY_MACRO_RECORD_STOP(): Int = (689).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_MACRO_PRESET_CYCLE 690
+ */
+fun KEY_MACRO_PRESET_CYCLE(): Int = (690).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_MACRO_PRESET1 691
+ */
+fun KEY_MACRO_PRESET1(): Int = (691).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_MACRO_PRESET2 692
+ */
+fun KEY_MACRO_PRESET2(): Int = (692).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_MACRO_PRESET3 693
+ */
+fun KEY_MACRO_PRESET3(): Int = (693).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_KBD_LCD_MENU1 696
+ */
+fun KEY_KBD_LCD_MENU1(): Int = (696).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_KBD_LCD_MENU2 697
+ */
+fun KEY_KBD_LCD_MENU2(): Int = (697).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_KBD_LCD_MENU3 698
+ */
+fun KEY_KBD_LCD_MENU3(): Int = (698).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_KBD_LCD_MENU4 699
+ */
+fun KEY_KBD_LCD_MENU4(): Int = (699).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_KBD_LCD_MENU5 700
+ */
+fun KEY_KBD_LCD_MENU5(): Int = (700).toInt()
 
 /**
  * {@snippet lang=c : #define BTN_TRIGGER_HAPPY 704
@@ -752,6 +3297,11 @@ fun BTN_TRIGGER_HAPPY39(): Int = (742).toInt()
  * {@snippet lang=c : #define BTN_TRIGGER_HAPPY40 743
  */
 fun BTN_TRIGGER_HAPPY40(): Int = (743).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_MAX 767
+ */
+fun KEY_MAX(): Int = (767).toInt()
 
 /**
  * {@snippet lang=c : #define ABS_X 0
@@ -3630,6 +6180,36 @@ fun EV_CNT(): Int = (32).toInt()
 fun SYN_CNT(): Int = (16).toInt()
 
 /**
+ * {@snippet lang=c : #define KEY_HANGUEL 122
+ */
+fun KEY_HANGUEL(): Int = (122).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_SCREENLOCK 152
+ */
+fun KEY_SCREENLOCK(): Int = (152).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_DIRECTION 153
+ */
+fun KEY_DIRECTION(): Int = (153).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_DASHBOARD 204
+ */
+fun KEY_DASHBOARD(): Int = (204).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_BRIGHTNESS_ZERO 244
+ */
+fun KEY_BRIGHTNESS_ZERO(): Int = (244).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_WIMAX 246
+ */
+fun KEY_WIMAX(): Int = (246).toInt()
+
+/**
  * {@snippet lang=c : #define BTN_A 304
  */
 fun BTN_A(): Int = (304).toInt()
@@ -3648,6 +6228,31 @@ fun BTN_X(): Int = (307).toInt()
  * {@snippet lang=c : #define BTN_Y 308
  */
 fun BTN_Y(): Int = (308).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_ZOOM 372
+ */
+fun KEY_ZOOM(): Int = (372).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_SCREEN 375
+ */
+fun KEY_SCREEN(): Int = (375).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_BRIGHTNESS_TOGGLE 431
+ */
+fun KEY_BRIGHTNESS_TOGGLE(): Int = (431).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_MIN_INTERESTING 113
+ */
+fun KEY_MIN_INTERESTING(): Int = (113).toInt()
+
+/**
+ * {@snippet lang=c : #define KEY_CNT 768
+ */
+fun KEY_CNT(): Int = (768).toInt()
 
 /**
  * {@snippet lang=c : #define ABS_CNT 64
