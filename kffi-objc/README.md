@@ -158,6 +158,36 @@ handler admission, and releases CoreFoundation resources after any already-admit
 returned. The API never requests Input Monitoring permission; applications remain responsible for
 explaining and initiating any permission flow separately.
 
+## Managed process activation
+
+An unbundled JVM process (one launched without an application bundle, such as a plain
+`java` launcher) must perform both activation steps before AppKit initialization:
+transform the process to a foreground application through the Process Manager, then
+activate it through `NSRunningApplication`. Activating after
+`NSApplication.sharedApplication()` is too late.
+
+`AppKitProcessActivation.transformCurrentProcessToForeground()` performs the
+transformation through the generated `TransformProcessType` / `ProcessSerialNumber`
+bindings and returns a pointer-free `ProcessTransformResult`; the wrapper does not
+activate the process itself:
+
+```kotlin
+val transformation = AppKitProcessActivation.transformCurrentProcessToForeground()
+check(transformation.isSuccess) {
+    "TransformProcessType failed with OSStatus ${transformation.status}"
+}
+val running = NSRunningApplication(NSRunningApplication.currentApplication())
+check(
+    running.activateWithOptions(
+        NSApplicationActivationOptions.NSApplicationActivateAllWindows,
+    ),
+)
+// Only now call NSApplication.sharedApplication() and finishLaunching().
+```
+
+The legacy `SetFrontProcess` and `GetCurrentProcess` calls are not needed for this
+sequence.
+
 ## macOS AppKit baseline and passive ScreenCaptureKit control plane
 
 The AppKit-oriented managed layer has a functional **macOS 13+** baseline for
