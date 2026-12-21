@@ -65,7 +65,13 @@ private fun iface(
     for (i in methods.indices) m.asSlice(i * 24L).copyFrom(methods[i])
     seg.set(ValueLayout.ADDRESS, 16, m)
     seg.set(ValueLayout.JAVA_INT, 24, events.size)
-    seg.set(ValueLayout.ADDRESS, 32, MemorySegment.NULL)
+    if (events.isEmpty()) {
+        seg.set(ValueLayout.ADDRESS, 32, MemorySegment.NULL)
+    } else {
+        val e = VIRTUAL_INPUT_ARENA.allocate(MSG_LAYOUT, events.size.toLong())
+        for (i in events.indices) e.asSlice(i * 24L).copyFrom(events[i])
+        seg.set(ValueLayout.ADDRESS, 32, e)
+    }
     return seg
 }
 

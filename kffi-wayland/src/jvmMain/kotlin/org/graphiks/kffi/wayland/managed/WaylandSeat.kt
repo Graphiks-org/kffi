@@ -8,6 +8,9 @@ import java.lang.invoke.MethodHandle
 import java.lang.invoke.MethodHandles
 import java.lang.invoke.MethodType
 import java.util.concurrent.atomic.AtomicBoolean
+import org.graphiks.kffi.wayland.WL_KEYBOARD_RELEASE
+import org.graphiks.kffi.wayland.WL_POINTER_RELEASE
+import org.graphiks.kffi.wayland.WL_SEAT_RELEASE
 
 /** Capabilities bitset of one seat (wl_seat.capabilities). */
 public object WaylandSeatCapabilities {
@@ -340,7 +343,7 @@ public class WaylandSeat internal constructor(
         return java.lang.foreign.Linker.nativeLinker().upcallStub(target, descriptor, arena)
     }
 
-    /** Releases the seat (v5+); idempotent. */
+    /** Releases pointer/keyboard (v3+) before the seat (v5+); idempotent. */
     override fun close() {
         if (!closed.compareAndSet(false, true)) {
             return
@@ -350,9 +353,13 @@ public class WaylandSeat internal constructor(
             pointerConsumers.clear()
             keyboardConsumers.clear()
         }
-        SeatAccess.releaseProxy(seatProxy)
-        pointerProxy?.let(SeatAccess::releaseProxy)
-        keyboardProxy?.let(SeatAccess::releaseProxy)
+        pointerProxy?.let {
+            WaylandProxyLifecycle.destroy(it, WL_POINTER_RELEASE, sinceVersion = 3)
+        }
+        keyboardProxy?.let {
+            WaylandProxyLifecycle.destroy(it, WL_KEYBOARD_RELEASE, sinceVersion = 3)
+        }
+        WaylandProxyLifecycle.destroy(seatProxy, WL_SEAT_RELEASE, sinceVersion = 5)
     }
 
     private companion object {
@@ -366,12 +373,4 @@ internal object SeatAccess {
     fun proxyAddListener(): MethodHandle =
         org.graphiks.kffi.wayland.wlProxyAddListener
             ?: error("required libwayland symbol 'wl_proxy_add_listener' is unavailable")
-
-    fun releaseProxy(proxy: MemorySegment) {
-        val release = org.graphiks.kffi.wayland.wlProxyDestroy ?: return
-        try {
-            release.invokeExact(proxy)
-        } catch (_: Throwable) {
-        }
-    }
 }

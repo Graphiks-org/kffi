@@ -117,10 +117,11 @@ public class WaylandClient private constructor(
         val (name, advertised) = synchronized(advertisedGlobals) {
             advertisedGlobals["wl_data_device_manager"] ?: return null
         }
+        val managerVersion = minOf(advertised, 3)
         val manager = bindWithInterface(
             name,
             wlDataDeviceManagerInterface ?: return null,
-            minOf(advertised, 3),
+            managerVersion,
             "wl_data_device_manager",
         ) ?: return null
         val marshal = requireHandle(wlProxyMarshalArrayFlags)
@@ -129,7 +130,7 @@ public class WaylandClient private constructor(
             val args = arena.allocate(ValueLayout.ADDRESS, 2)
             args.set(ValueLayout.ADDRESS, 0, MemorySegment.NULL)
             args.set(ValueLayout.ADDRESS, 8, seat.rawProxy)
-            val proxy = marshal.invoke(manager, 1, interfacePointer, 1, 0, args) as MemorySegment
+            val proxy = marshal.invoke(manager, 1, interfacePointer, managerVersion, 0, args) as MemorySegment
             return WaylandDataDevice(proxy, managedArena, managedLock)
         }
     }
@@ -208,10 +209,11 @@ public class WaylandClient private constructor(
         val interfacePointer = requireNotNull(interfacePointer(interfaceName)) {
             "required libwayland interface '$interfaceName' is unavailable"
         }
+        val version = requireHandle(wlProxyGetVersion).invoke(proxy) as Int
         Arena.ofConfined().use { arena ->
             val args = arena.allocate(ValueLayout.ADDRESS, 1)
             return marshalArray.invoke(
-                proxy, opcode, interfacePointer, 1, 0, args,
+                proxy, opcode, interfacePointer, version, 0, args,
             ) as MemorySegment
         }
     }
