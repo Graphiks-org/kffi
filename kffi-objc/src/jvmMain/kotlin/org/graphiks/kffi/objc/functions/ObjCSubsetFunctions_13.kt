@@ -7,6 +7,18 @@ import java.lang.foreign.*
 import java.lang.foreign.MemoryLayout.PathElement.*
 
 /**
+ * {@snippet lang=c : NSApplicationDidResignActiveNotification typedef NSNotificationName = typedef NSString = (Void)*
+ */
+private val NSApplicationDidResignActiveNotification_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
+private val NSApplicationDidResignActiveNotification_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSApplicationDidResignActiveNotification").orElseThrow().reinterpret(NSApplicationDidResignActiveNotification_LAYOUT.byteSize()) }
+private val NSApplicationDidResignActiveNotification_VH: VarHandle by lazy { NSApplicationDidResignActiveNotification_LAYOUT.varHandle() }
+
+@PlatformAvailability(platform = "ios", unavailable = true)
+var NSApplicationDidResignActiveNotification: MemorySegment
+    get() = NSApplicationDidResignActiveNotification_VH.get(NSApplicationDidResignActiveNotification_SEGMENT, 0L) as MemorySegment
+    set(value) = NSApplicationDidResignActiveNotification_VH.set(NSApplicationDidResignActiveNotification_SEGMENT, 0L, value)
+
+/**
  * {@snippet lang=c : NSApplicationDidUnhideNotification typedef NSNotificationName = typedef NSString = (Void)*
  */
 private val NSApplicationDidUnhideNotification_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
@@ -3949,16 +3961,3 @@ private val NSImageNameLeftFacingTriangleTemplate_VH: VarHandle by lazy { NSImag
 var NSImageNameLeftFacingTriangleTemplate: MemorySegment
     get() = NSImageNameLeftFacingTriangleTemplate_VH.get(NSImageNameLeftFacingTriangleTemplate_SEGMENT, 0L) as MemorySegment
     set(value) = NSImageNameLeftFacingTriangleTemplate_VH.set(NSImageNameLeftFacingTriangleTemplate_SEGMENT, 0L, value)
-
-/**
- * {@snippet lang=c : NSImageNameDotMac typedef const NSImageName = (Void)*
- */
-private val NSImageNameDotMac_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
-private val NSImageNameDotMac_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSImageNameDotMac").orElseThrow().reinterpret(NSImageNameDotMac_LAYOUT.byteSize()) }
-private val NSImageNameDotMac_VH: VarHandle by lazy { NSImageNameDotMac_LAYOUT.varHandle() }
-
-@PlatformAvailability(platform = "ios", unavailable = true)
-@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 5, introducedSubminor = -1, deprecated = true, deprecatedMajor = 10, deprecatedMinor = 7, deprecatedSubminor = -1)
-var NSImageNameDotMac: MemorySegment
-    get() = NSImageNameDotMac_VH.get(NSImageNameDotMac_SEGMENT, 0L) as MemorySegment
-    set(value) = NSImageNameDotMac_VH.set(NSImageNameDotMac_SEGMENT, 0L, value)

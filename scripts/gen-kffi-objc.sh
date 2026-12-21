@@ -80,6 +80,7 @@ FRAMEWORKS=(
 )
 NATIVE_LIBRARIES=(
     "/System/Library/Frameworks/AppKit.framework/AppKit"
+    "/System/Library/Frameworks/ApplicationServices.framework/Frameworks/HIServices.framework/HIServices"
     "/System/Library/Frameworks/CoreGraphics.framework/CoreGraphics"
     "/System/Library/Frameworks/CoreHaptics.framework/CoreHaptics"
     "/System/Library/Frameworks/CoreMedia.framework/CoreMedia"
@@ -126,6 +127,8 @@ INCLUDE_FUNCTION_ARGS=()
 for function in "${IOKIT_FUNCTIONS[@]}" "${FRAME_DELIVERY_FUNCTIONS[@]}"; do
     INCLUDE_FUNCTION_ARGS+=(--include-function "$function")
 done
+INCLUDE_FUNCTION_ARGS+=(--include-function TransformProcessType)
+INCLUDE_STRUCT_ARGS=(--include-struct ProcessSerialNumber)
 LIBRARY_ARGS=()
 for library in "${NATIVE_LIBRARIES[@]}"; do
     LIBRARY_ARGS+=(--library ":$library")
@@ -143,6 +146,7 @@ mkdir -p "$STAGING"
     "${LIBRARY_ARGS[@]}" \
     "${INCLUDE_FRAMEWORK_ARGS[@]}" \
     "${INCLUDE_FUNCTION_ARGS[@]}" \
+    "${INCLUDE_STRUCT_ARGS[@]}" \
     --output "$STAGING" \
     --target-package org.graphiks.kffi.objc \
     --clang-arg "-F$SDK/System/Library/Frameworks" \

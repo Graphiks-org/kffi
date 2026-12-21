@@ -7,6 +7,19 @@ import java.lang.foreign.*
 import java.lang.foreign.MemoryLayout.PathElement.*
 
 /**
+ * {@snippet lang=c : NSImageNameDotMac typedef const NSImageName = (Void)*
+ */
+private val NSImageNameDotMac_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
+private val NSImageNameDotMac_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSImageNameDotMac").orElseThrow().reinterpret(NSImageNameDotMac_LAYOUT.byteSize()) }
+private val NSImageNameDotMac_VH: VarHandle by lazy { NSImageNameDotMac_LAYOUT.varHandle() }
+
+@PlatformAvailability(platform = "ios", unavailable = true)
+@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 5, introducedSubminor = -1, deprecated = true, deprecatedMajor = 10, deprecatedMinor = 7, deprecatedSubminor = -1)
+var NSImageNameDotMac: MemorySegment
+    get() = NSImageNameDotMac_VH.get(NSImageNameDotMac_SEGMENT, 0L) as MemorySegment
+    set(value) = NSImageNameDotMac_VH.set(NSImageNameDotMac_SEGMENT, 0L, value)
+
+/**
  * {@snippet lang=c : NSImageNameMobileMe typedef const NSImageName = (Void)*
  */
 private val NSImageNameMobileMe_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
@@ -4012,19 +4025,3 @@ private val NSViewSizeDocumentAttribute_VH: VarHandle by lazy { NSViewSizeDocume
 var NSViewSizeDocumentAttribute: MemorySegment
     get() = NSViewSizeDocumentAttribute_VH.get(NSViewSizeDocumentAttribute_SEGMENT, 0L) as MemorySegment
     set(value) = NSViewSizeDocumentAttribute_VH.set(NSViewSizeDocumentAttribute_SEGMENT, 0L, value)
-
-/**
- * {@snippet lang=c : NSViewZoomDocumentAttribute typedef NSAttributedStringDocumentAttributeKey = typedef NSString = (Void)*
- */
-private val NSViewZoomDocumentAttribute_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
-private val NSViewZoomDocumentAttribute_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSViewZoomDocumentAttribute").orElseThrow().reinterpret(NSViewZoomDocumentAttribute_LAYOUT.byteSize()) }
-private val NSViewZoomDocumentAttribute_VH: VarHandle by lazy { NSViewZoomDocumentAttribute_LAYOUT.varHandle() }
-
-@PlatformAvailability(platform = "ios", introducedMajor = 7, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "tvos", introducedMajor = 9, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "watchos", introducedMajor = 2, introducedMinor = 0, introducedSubminor = -1)
-@PlatformAvailability(platform = "xros", introducedMajor = 1, introducedMinor = 0, introducedSubminor = -1)
-var NSViewZoomDocumentAttribute: MemorySegment
-    get() = NSViewZoomDocumentAttribute_VH.get(NSViewZoomDocumentAttribute_SEGMENT, 0L) as MemorySegment
-    set(value) = NSViewZoomDocumentAttribute_VH.set(NSViewZoomDocumentAttribute_SEGMENT, 0L, value)
