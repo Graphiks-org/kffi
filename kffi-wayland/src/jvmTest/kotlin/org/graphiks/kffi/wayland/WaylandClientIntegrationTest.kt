@@ -372,6 +372,80 @@ class WaylandClientIntegrationTest {
     }
 
     @Test
+    fun managedOutputClampsBindToTheExactAdvertisedGlobal() {
+        requireCompositorEnvironment()
+        val client = WaylandClient.connect()
+        assertNotNull(client)
+        client.use {
+            var outputName: Int? = null
+            var advertisedVersion: Int? = null
+            it.registry.addGlobalsListener(
+                onGlobal = { name, interfaceName, version ->
+                    if (interfaceName == "wl_output" && outputName == null) {
+                        outputName = name
+                        advertisedVersion = version
+                    }
+                },
+            )
+            assertTrue(it.roundtrip())
+            val name = assertNotNull(outputName, "the compositor advertises no wl_output")
+            val advertised = assertNotNull(advertisedVersion)
+            val output = assertNotNull(it.bindOutput(name, maxVersion = advertised + 1))
+            var states = 0
+            output.addListener(onState = { states += 1 })
+            val negotiated = assertNotNull(wlProxyGetVersion).invoke(output.rawProxy) as Int
+            val roundtrip = it.roundtrip()
+            val hasError = it.hasError()
+
+            assertEquals(
+                advertised,
+                negotiated,
+                "bindOutput must clamp the exact global; roundtrip=$roundtrip hasError=$hasError",
+            )
+            assertTrue(roundtrip, "an over-version bind must not kill the display")
+            assertFalse(hasError)
+            assertTrue(states >= 1, "the clamped output must still deliver its state")
+            if (negotiated >= 3) {
+                output.close()
+            }
+        }
+    }
+
+    @Test
+    fun managedOutputStillRespectsALowerMaxVersion() {
+        requireCompositorEnvironment()
+        val client = WaylandClient.connect()
+        assertNotNull(client)
+        client.use {
+            var outputName: Int? = null
+            var advertisedVersion: Int? = null
+            it.registry.addGlobalsListener(
+                onGlobal = { name, interfaceName, version ->
+                    if (interfaceName == "wl_output" && outputName == null) {
+                        outputName = name
+                        advertisedVersion = version
+                    }
+                },
+            )
+            assertTrue(it.roundtrip())
+            val name = assertNotNull(outputName, "the compositor advertises no wl_output")
+            val advertised = assertNotNull(advertisedVersion)
+            val requested = minOf(2, advertised)
+            val output = assertNotNull(it.bindOutput(name, maxVersion = requested))
+            val negotiated = assertNotNull(wlProxyGetVersion).invoke(output.rawProxy) as Int
+
+            assertEquals(requested, negotiated)
+            assertTrue(it.roundtrip())
+            assertFalse(it.hasError())
+            // wl_output.release is v3+: close() is corrected separately. A v2
+            // proxy is reclaimed by the client disconnect in this test.
+            if (negotiated >= 3) {
+                output.close()
+            }
+        }
+    }
+
+    @Test
     fun managedClientConnectsAndCollectsRegistryGlobals() {
         requireCompositorEnvironment()
         val client = WaylandClient.connect()

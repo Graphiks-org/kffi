@@ -40,6 +40,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- `kffi-wayland` clamps `WaylandClient.bindOutput` to the version advertised for the exact numeric
+  global name. Previously `maxVersion` was sent verbatim, so binding an output that advertises a lower
+  version raised `wl_registry.invalid_version` and disconnected the whole client. The registry now
+  tracks globals by numeric name and forgets them on `global_remove`, keeping multi-output binds
+  independent.
 - `kffi-wayland` reads the `wl_array` payload through its `data` field instead of at offset 0, and
   reinterprets the pointer libwayland hands over. The `xdg_toplevel.configure` and
   `wl_keyboard.enter` listeners both read the array header out of a segment that has no bounds, so

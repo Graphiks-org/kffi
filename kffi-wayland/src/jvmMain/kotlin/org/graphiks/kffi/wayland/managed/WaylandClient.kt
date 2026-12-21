@@ -65,6 +65,7 @@ public class WaylandClient private constructor(
     private val registryListeners = ArrayList<WaylandRegistryListener>()
     private val lock = Any()
     private val advertisedGlobals = HashMap<String, Pair<Int, Int>>() // interface -> (numeric name, version)
+    private val advertisedGlobalsByName = HashMap<Int, Pair<String, Int>>() // numeric name -> (interface, version)
 
     // `wl_display_get_registry` is a static inline header helper: no such
     // symbol exists in libwayland-client — the request goes through the
@@ -219,9 +220,21 @@ public class WaylandClient private constructor(
      * Binds one advertised `wl_output` global and wraps it in the managed
      * [WaylandOutput] facade (native listener installed lazily at the first
      * consumer). The global [name] comes from the registry globals listener.
+     * The bind is clamped to the version advertised for this exact global.
+     * Refreshing the registry performs a blocking roundtrip and dispatches pending events first.
+     * Returns `null` when [name] is not currently tracked as a `wl_output` global.
+     *
+     * @throws WaylandWindowingException if the registry roundtrip fails.
      */
     public fun bindOutput(name: Int, maxVersion: Int = 4): WaylandOutput? {
-        val proxy = bindByGlobalName(name, "wl_output", maxVersion) ?: return null
+        registry
+        if (!roundtrip()) {
+            throw WaylandWindowingException("wl_display roundtrip failed while resolving 'wl_output'")
+        }
+        val advertised = synchronized(advertisedGlobals) {
+            advertisedGlobalsByName[name]?.takeIf { it.first == "wl_output" }?.second
+        } ?: return null
+        val proxy = bindByGlobalName(name, "wl_output", minOf(advertised, maxVersion)) ?: return null
         return WaylandOutput(proxy.proxy, managedArena, managedLock)
     }
 
@@ -323,6 +336,12 @@ public class WaylandClient private constructor(
             onGlobal = { name, interfaceName, version ->
                 synchronized(advertisedGlobals) {
                     advertisedGlobals[interfaceName] = name to version
+                    advertisedGlobalsByName[name] = interfaceName to version
+                }
+            },
+            onGlobalRemove = { name ->
+                synchronized(advertisedGlobals) {
+                    advertisedGlobalsByName.remove(name)
                 }
             },
         )
