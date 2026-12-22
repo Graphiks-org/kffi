@@ -2,6 +2,7 @@ package org.graphiks.kffi.wayland
 
 import java.util.concurrent.atomic.AtomicBoolean
 import org.graphiks.kffi.wayland.managed.WaylandClient
+import org.graphiks.kffi.wayland.managed.WaylandDecorationMode
 import org.junit.jupiter.api.Assumptions.assumeTrue
 import kotlin.test.Test
 import kotlin.test.assertFailsWith
@@ -331,6 +332,71 @@ class WaylandClientIntegrationTest {
     }
 
     @Test
+    fun managedToplevelDecorationNegotiatesServerSideBeforeAttach() {
+        requireCompositorEnvironment()
+        val client = assertNotNull(WaylandClient.connect())
+        client.use {
+            val surface = it.createSurface()
+            val xdg = it.createXdgSurface(surface)
+            val toplevel = it.createToplevel(xdg)
+            val events = java.util.Collections.synchronizedList(mutableListOf<String>())
+            val serials = java.util.Collections.synchronizedList(mutableListOf<Int>())
+            val modes = java.util.Collections.synchronizedList(mutableListOf<WaylandDecorationMode>())
+            val failures = java.util.Collections.synchronizedList(mutableListOf<Throwable>())
+            toplevel.addEventsListener(
+                onConfigure = { _, _, _ -> events += "toplevel" },
+                onClose = {},
+                onFailure = { failure -> failures += failure },
+            )
+            xdg.addConfigureListener(
+                onConfigure = { serial ->
+                    serials += serial
+                    events += "xdg:$serial"
+                },
+                onFailure = { failure -> failures += failure },
+            )
+            val decoration = assertNotNull(it.createToplevelDecoration(toplevel))
+            decoration.addConfigureListener(
+                onConfigure = { mode ->
+                    modes += mode
+                    events += "decoration:$mode"
+                },
+                onFailure = { failure -> failures += failure },
+            )
+            decoration.setMode(WaylandDecorationMode.ServerSide)
+            surface.commit()
+            val deadline = System.nanoTime() + 10_000_000_000L
+            while ((serials.isEmpty() || modes.none { mode -> mode == WaylandDecorationMode.ServerSide }) &&
+                System.nanoTime() < deadline
+            ) {
+                assertTrue(it.roundtrip())
+                Thread.sleep(25)
+            }
+            println("decoration wire order: $events")
+            assertTrue(serials.isNotEmpty(), "no xdg configure: $events")
+            assertTrue(modes.contains(WaylandDecorationMode.ServerSide), "no SSD configure: $events")
+            val decorationIndex = events.indexOfFirst { event -> event.startsWith("decoration:") }
+            val xdgIndex = events.indexOfFirst { event -> event.startsWith("xdg:") }
+            assertTrue(
+                decorationIndex >= 0 && xdgIndex >= 0 && decorationIndex < xdgIndex,
+                "unexpected sway configure order: $events",
+            )
+            xdg.ackConfigure(serials.last())
+            val buffer = it.createShmBuffer(64, 64)
+            surface.attachAndCommit(buffer)
+            assertTrue(it.roundtrip())
+            assertFalse(it.hasError())
+            assertTrue(failures.isEmpty(), "listener failures: $failures")
+            buffer.close()
+            decoration.close()
+            decoration.close()
+            toplevel.close()
+            xdg.close()
+            surface.close()
+        }
+    }
+
+    @Test
     fun managedOutputBindsAndDeliversStateAtDone() {
         requireCompositorEnvironment()
         val client = WaylandClient.connect()
@@ -577,6 +643,7 @@ class WaylandClientIntegrationTest {
         val requests = listOf(
             "wl_buffer@" to ".destroy",
             "wl_shm_pool@" to ".destroy",
+            "zxdg_toplevel_decoration_v1@" to ".destroy",
             "xdg_toplevel@" to ".destroy",
             "xdg_surface@" to ".destroy",
             "wl_surface@" to ".destroy",
@@ -592,6 +659,12 @@ class WaylandClientIntegrationTest {
         assertTrue(
             positions.zipWithNext().all { (first, second) -> first < second },
             "destructor requests are out of order: $positions; log=$log",
+        )
+        assertTrue(
+            lines.any { line ->
+                line.contains("zxdg_decoration_manager_v1@") && line.contains(".destroy")
+            },
+            "the client did not destroy its cached decoration manager; log=$log\n$output",
         )
     }
 

@@ -1,6 +1,7 @@
 package org.graphiks.kffi.wayland
 
 import org.graphiks.kffi.wayland.managed.WaylandClient
+import org.graphiks.kffi.wayland.managed.WaylandDecorationMode
 
 /** Child-process driver whose libwayland wire log is asserted by the integration suite. */
 public object WaylandDestructionWireProbe {
@@ -22,6 +23,8 @@ public object WaylandDestructionWireProbe {
             val surface = it.createSurface()
             val xdg = it.createXdgSurface(surface)
             val toplevel = it.createToplevel(xdg)
+            val decoration = requireNotNull(it.createToplevelDecoration(toplevel))
+            decoration.setMode(WaylandDecorationMode.ServerSide)
             val buffer = it.createShmBuffer(16, 16)
             val seat = requireNotNull(seatName?.let { name -> it.bindSeat(name) }) {
                 "the compositor advertises no wl_seat"
@@ -38,6 +41,7 @@ public object WaylandDestructionWireProbe {
             check(it.roundtrip()) { "pointer creation roundtrip failed" }
 
             buffer.close()
+            decoration.close()
             toplevel.close()
             xdg.close()
             surface.close()
