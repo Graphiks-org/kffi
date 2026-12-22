@@ -867,6 +867,55 @@ typealias UTF8Char = Byte
 typealias UniCharCount = Long
 
 /**
+ * {@snippet lang=c : STRUCT ProcessSerialNumber
+ */
+class ProcessSerialNumber {
+    companion object {
+        val layout: GroupLayout = MemoryLayout.structLayout(
+            ValueLayout.JAVA_INT.withByteAlignment(2).withName("highLongOfPSN"),
+            ValueLayout.JAVA_INT.withByteAlignment(2).withName("lowLongOfPSN")
+        ).withByteAlignment(2L).withName("ProcessSerialNumber")
+
+        val byteSize: Long
+            get() = layout.byteSize()
+
+        fun allocate(allocator: SegmentAllocator): MemorySegment =
+            allocator.allocate(layout)
+
+        fun allocateArray(elementCount: Long, allocator: SegmentAllocator): MemorySegment =
+            allocator.allocate(MemoryLayout.sequenceLayout(elementCount, layout))
+
+        fun asSlice(array: MemorySegment, index: Long): MemorySegment =
+            array.asSlice(byteSize * index)
+
+        fun reinterpret(addr: MemorySegment): MemorySegment =
+            addr.reinterpret(byteSize)
+
+        fun reinterpret(addr: MemorySegment, elementCount: Long): MemorySegment =
+            addr.reinterpret(byteSize * elementCount)
+
+    } // End companion object
+
+    val highLongOfPSN_VH: VarHandle = layout.varHandle(groupElement("highLongOfPSN"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun highLongOfPSN(segment: MemorySegment): Int =
+        highLongOfPSN_VH.get(segment, 0L) as Int
+
+    fun highLongOfPSN(segment: MemorySegment, value: Int) =
+        highLongOfPSN_VH.set(segment, 0L, value)
+
+    val lowLongOfPSN_VH: VarHandle = layout.varHandle(groupElement("lowLongOfPSN"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun lowLongOfPSN(segment: MemorySegment): Int =
+        lowLongOfPSN_VH.get(segment, 0L) as Int
+
+    fun lowLongOfPSN(segment: MemorySegment, value: Int) =
+        lowLongOfPSN_VH.set(segment, 0L, value)
+} // End class
+
+/**
  * {@snippet lang=c : typedef Short CharParameter;}
  */
 typealias CharParameter = Short

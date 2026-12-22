@@ -21,6 +21,7 @@ private object kextract_runtime {
 internal val LOOKUP: SymbolLookup = run {
     var lu: SymbolLookup = SymbolLookup.loaderLookup()
     lu = SymbolLookup.libraryLookup("/System/Library/Frameworks/AppKit.framework/AppKit", Arena.global()).or(lu)
+    lu = SymbolLookup.libraryLookup("/System/Library/Frameworks/ApplicationServices.framework/Frameworks/HIServices.framework/HIServices", Arena.global()).or(lu)
     lu = SymbolLookup.libraryLookup("/System/Library/Frameworks/CoreGraphics.framework/CoreGraphics", Arena.global()).or(lu)
     lu = SymbolLookup.libraryLookup("/System/Library/Frameworks/CoreHaptics.framework/CoreHaptics", Arena.global()).or(lu)
     lu = SymbolLookup.libraryLookup("/System/Library/Frameworks/CoreMedia.framework/CoreMedia", Arena.global()).or(lu)

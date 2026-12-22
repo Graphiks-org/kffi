@@ -11,6 +11,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- `AppKitProcessActivation.transformCurrentProcessToForeground()` and the generated
+  `TransformProcessType` / `ProcessSerialNumber` bindings expose the Process Manager
+  transformation required by unbundled AppKit/JVM processes. The wrapper returns a
+  pointer-free `ProcessTransformResult`; it does not activate the process itself. The
+  transformation and `NSRunningApplication.activateWithOptions(...)` must both run before
+  `NSApplication.sharedApplication()`.
 - `DarwinProcess.isMainThread()` in `kffi-posix` exposes Darwin's
   `pthread_main_np()`, the only way to tell whether the calling thread is the
   process's first thread — the thread AppKit requires for `NSApplication` and
