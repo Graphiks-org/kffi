@@ -313,30 +313,31 @@ class PreparedCallbackRegistration<C : Callback> internal constructor(
     }
 }
 
+/** Per-index entry state shared across array generations; growth copies the slot reference. */
+private class TokenSlot {
+    val entry = AtomicReference<RegistryEntry<*>?>(null)
+}
+
 /**
  * Token → RegistryEntry index table. The token is a monotonic counter
  * (never reused): the slot index is token - 1. Capacity grows by doubling;
- * free slots remain null after close (the token is never reused, and a null
- * slot means "no longer active").
+ * free slot entries remain null after close (the token is never reused, and
+ * a null entry means "no longer active").
  *
- * Concurrency: a slot is written ONCE (publish) and read CAS-free
- * (volatile) — AtomicArray guarantees visibility. Removal sets the slot to
- * null (without copying a map). Growth is lock-free: the current generation
- * is published with CAS (AtomicReference); every slot operation reloads the
- * reference after its CAS and retries against the current generation if a
- * growth operation replaced its own, recognizing an entry already copied by
- * the growth operation by identity.
+ * Concurrency: each index owns a TokenSlot whose atomic entry reference is
+ * shared by every array generation. Growth copies slot references, never
+ * entry values, so publishing an older array cannot overwrite a concurrent
+ * insert or remove. Each mutation performs one slot CAS and updates the
+ * counter only after that CAS succeeds.
  *
- * Counter invariant: count == the number of visible entries in the current
- * generation (non-null slots). The runtime API publishes an entry at most
- * once and removes it at most once (lifecycle); each publishing insert
- * increments once and each table-removing remove decrements once — the
- * retries above are precisely what preserves that balance during concurrent
- * growth.
+ * Counter invariant: at quiescence, count == the number of non-null slot
+ * entries in the current generation. The runtime API publishes an entry at
+ * most once and removes it at most once (lifecycle), so each successful
+ * insert increments once and each successful remove decrements once.
  *
- * Termination: every retry iteration consumes a new generation published by
- * a growth operation; capacity doubles at each growth and is capped at
- * Int.MAX_VALUE, so the total number of generations is bounded by
+ * Termination: every growth retry consumes a new generation published by a
+ * competing growth operation; capacity doubles at each growth and is capped
+ * at Int.MAX_VALUE, so the total number of generations is bounded by
  * O(log(MAX_INDEXABLE_TOKEN)) and every loop terminates.
  *
  * Token bounds: the index (token - 1) must fit in a positive Int —
@@ -344,75 +345,39 @@ class PreparedCallbackRegistration<C : Callback> internal constructor(
  * (1..Long.MAX_VALUE, requireValidCallbackToken). A token above the limit is
  * rejected by require with a dedicated message (never confused with reuse) in
  * insert/remove, and read as "unknown" (null) in get.
+ *
+ * The beforeGrowthPublish hook runs before every growth publish attempt,
+ * including retries whose CAS may fail; it is intended for deterministic tests.
  */
-private class TokenIndexTable {
+internal class TokenIndexTable(
+    private val beforeGrowthPublish: (() -> Unit)? = null,
+) {
     private val INITIAL_CAPACITY = 64
 
     // token = index + 1; the index must fit in a positive Int.
     private val MAX_INDEXABLE_TOKEN = Int.MAX_VALUE.toULong()
 
-    private val slots = AtomicReference(atomicArrayOfNulls<RegistryEntry<*>>(INITIAL_CAPACITY))
+    private val slots = AtomicReference(newSlots(INITIAL_CAPACITY))
 
     private val count = AtomicLong(0L)
 
     fun insert(token: ULong, entry: RegistryEntry<*>): Boolean {
         val index = tokenIndex(token)
-        while (true) {
-            ensureCapacity(index + 1)
-            val current = slots.load()
-            val published = current.compareAndSetAt(index, null, entry)
-            val latest = slots.load()
-            if (latest === current) {
-                // The generation was stable during the CAS: the result is final.
-                if (published) break
-                return false
-            }
-            // A growth operation published a newer generation during the CAS.
-            // If our entry was copied there (the CAS succeeded before copying),
-            // it is already published: count it and finish.
-            if (published && latest.loadAt(index) === entry) break
-            // Otherwise, retry against the current generation.
-        }
+        ensureCapacity(index + 1)
+        val slot = requireNotNull(slots.load().loadAt(index))
+        if (!slot.entry.compareAndSet(null, entry)) return false
         count.fetchAndAdd(1)
         return true
     }
 
     fun remove(token: ULong, entry: RegistryEntry<*>): Boolean {
         val index = tokenIndex(token)
-        var removedFromTable = false
-        while (true) {
-            val current = slots.load()
-            if (index >= current.size) {
-                // Reached only on the first iteration (the token was never
-                // inserted and no generation covers it): removedFromTable must
-                // be false because a successful CAS requires size > index and
-                // generations never shrink.
-                return removedFromTable
-            }
-            val nulled = current.compareAndSetAt(index, entry, null)
-            val latest = slots.load()
-            if (latest === current) {
-                if (nulled) {
-                    count.fetchAndAdd(-1)
-                    return true
-                }
-                // The current generation's slot does not contain this entry
-                // (it was already removed or contains a different entry).
-                if (removedFromTable) count.fetchAndAdd(-1)
-                return removedFromTable
-            }
-            if (nulled) removedFromTable = true
-            // Nulling targeted an older generation: the current generation may
-            // still contain the entry (copied before it was nulled), so retry
-            // to remove it there too.
-            if (latest.loadAt(index) !== entry) {
-                // The current generation no longer contains the entry: removal
-                // is complete (it was copied as null or nulled above).
-                if (removedFromTable) count.fetchAndAdd(-1)
-                return removedFromTable
-            }
-            // The entry is still present in the current generation: retry CAS.
-        }
+        val current = slots.load()
+        if (index >= current.size) return false
+        val slot = requireNotNull(current.loadAt(index))
+        if (!slot.entry.compareAndSet(entry, null)) return false
+        count.fetchAndAdd(-1)
+        return true
     }
 
     operator fun get(token: ULong): RegistryEntry<*>? {
@@ -423,7 +388,7 @@ private class TokenIndexTable {
         val index = (token - 1uL).toInt()
         val current = slots.load()
         if (index >= current.size) return null
-        return current.loadAt(index)
+        return requireNotNull(current.loadAt(index)).entry.load()
     }
 
     val size: Long
@@ -444,10 +409,16 @@ private class TokenIndexTable {
             while (newCapacity < required) {
                 newCapacity = if (newCapacity > Int.MAX_VALUE / 2) Int.MAX_VALUE else newCapacity * 2
             }
-            val grown = atomicArrayOfNulls<RegistryEntry<*>>(newCapacity)
+            val grown = atomicArrayOfNulls<TokenSlot>(newCapacity)
             for (i in 0 until current.size) grown.storeAt(i, current.loadAt(i))
+            for (i in current.size until newCapacity) grown.storeAt(i, TokenSlot())
+            beforeGrowthPublish?.invoke()
             if (slots.compareAndSet(current, grown)) return
         }
+    }
+
+    private fun newSlots(capacity: Int) = atomicArrayOfNulls<TokenSlot>(capacity).apply {
+        for (i in 0 until capacity) storeAt(i, TokenSlot())
     }
 }
 

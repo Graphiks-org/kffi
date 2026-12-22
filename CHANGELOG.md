@@ -52,6 +52,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- `kffi` callback token table growth now shares atomic slot state across array
+  generations, so concurrent growth can no longer erase a registration or resurrect
+  a closed one. Callback routing and the active registration count remain consistent
+  when registrations are created and closed while the table grows.
 - `kffi-wayland` clamps `WaylandClient.bindOutput` to the version advertised for the exact numeric
   global name. Previously `maxVersion` was sent verbatim, so binding an output that advertises a lower
   version raised `wl_registry.invalid_version` and disconnected the whole client. The registry now
