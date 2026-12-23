@@ -61,6 +61,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- `scripts/publish-win32-local.ps1` no longer shadows
+  `MavenPublication.artifact(File)` and now emits the correct local dependency
+  graph: `win32-jvm` depends on `kffi-jvm`, both JVM modules depend on the
+  catalog's `kotlin-stdlib`, and root aliases point to their JVM artifacts.
 - `kffi` callback token table growth now shares atomic slot state across array
   generations, so concurrent growth can no longer erase a registration or resurrect
   a closed one. Callback routing and the active registration count remain consistent
