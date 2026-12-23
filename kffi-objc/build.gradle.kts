@@ -50,7 +50,7 @@ val objcIntegrationArtifactDirectory = providers.environmentVariable("KFFI_OBJC_
 
 tasks.register<Test>("objcIntegrationTest") {
     group = "verification"
-    description = "Runs the AppKit screenshot integration test."
+    description = "Runs the AppKit integration tests."
 
     dependsOn(tasks.named("jvmTestClasses"))
     testClassesDirs = jvmTestTask.get().testClassesDirs
@@ -58,6 +58,7 @@ tasks.register<Test>("objcIntegrationTest") {
     useJUnitPlatform()
     filter {
         includeTestsMatching("org.graphiks.kffi.objc.ObjCIntegrationTest")
+        includeTestsMatching("org.graphiks.kffi.objc.appkit.AppKitWindowGeometryIntegrationTest")
     }
 
     systemProperty("kffi.objc.defaultArtifactDir", objcIntegrationArtifactDirectory.get())

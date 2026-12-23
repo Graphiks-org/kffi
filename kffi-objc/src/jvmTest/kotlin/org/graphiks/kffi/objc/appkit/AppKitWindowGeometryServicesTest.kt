@@ -4,16 +4,15 @@ import java.lang.foreign.MemorySegment
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
-import kotlin.test.assertIs
 
 class AppKitWindowGeometryServicesTest {
     @Test
-    fun setOuterPositionTransformsCoreGraphicsPixelsThenReturnsWindowServerReadback() {
+    fun setOuterPositionTransformsGlobalPointsWithoutApplyingBackingScale() {
         val native = WindowGeometryFixture(
             screen = AppKitWindowGeometryScreen(
                 displayId = 17,
-                coreGraphicsBounds = CGDisplayBoundsSnapshot(-3000.0, 0.0, 3000.0, 2000.0),
-                appKitFrame = CGDisplayBoundsSnapshot(-1500.0, 300.0, 1500.0, 1000.0),
+                coreGraphicsBounds = CGDisplayBoundsSnapshot(-3000.0, 0.0, 1500.0, 1000.0),
+                appKitFrame = CGDisplayBoundsSnapshot(-3000.0, 300.0, 1500.0, 1000.0),
                 backingScaleFactor = 2.0,
             ),
             bounds = WindowOuterBoundsSnapshot(-2500.0, 400.0, 1300.0, 900.0),
@@ -36,7 +35,7 @@ class AppKitWindowGeometryServicesTest {
             listOf(
                 "display-at:-2500.0,400.0",
                 "screen:17",
-                "set-top-left:-1250.0,1100.0",
+                "set-top-left:-2500.0,900.0",
                 "read:99",
             ),
             native.calls,
