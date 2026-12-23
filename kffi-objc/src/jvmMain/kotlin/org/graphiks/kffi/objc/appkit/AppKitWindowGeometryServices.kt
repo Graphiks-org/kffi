@@ -30,7 +30,7 @@ import java.lang.foreign.Arena
 import java.lang.foreign.MemorySegment
 import java.lang.foreign.ValueLayout
 
-/** Detached outer bounds from the Window Server's global CoreGraphics coordinate space. */
+/** Detached outer bounds in the Window Server's global CoreGraphics coordinate space, in points. */
 data class WindowOuterBoundsSnapshot(
     val x: Double,
     val y: Double,
@@ -59,9 +59,9 @@ sealed interface AppKitWindowGeometryReadResult {
     data class Failed(val message: String) : AppKitWindowGeometryReadResult
 }
 
-/** Result of moving an AppKit window from a physical CoreGraphics position. */
+/** Result of moving an AppKit window to a top-left position in global CoreGraphics points. */
 sealed interface AppKitWindowGeometrySetResult {
-    /** The move completed and [bounds] is the post-mutation Window Server readback. */
+    /** The move completed and [bounds] is the immediate post-mutation Window Server readback. */
     data class Moved(val bounds: WindowOuterBoundsSnapshot) : AppKitWindowGeometrySetResult
 
     /** macOS does not expose the public `NSScreen.CGDirectDisplayID` association yet. */
@@ -86,16 +86,23 @@ sealed interface AppKitWindowGeometrySetResult {
 /**
  * Pointer-free AppKit outer-window geometry operations.
  *
- * The public setter accepts a physical CoreGraphics position. It resolves the target display in
- * CoreGraphics, converts only that display-local offset into AppKit screen coordinates, then
- * returns the Window Server's post-mutation bounds. Callers must never infer the effective bounds
- * from `NSWindow.frame()` and a backing scale, because that is incorrect for mixed-scale and
- * straddling windows.
+ * The public setter accepts a top-left position in global CoreGraphics points. It resolves the
+ * target display in CoreGraphics, converts only that display-local point offset into AppKit screen
+ * coordinates, then returns the immediate Window Server readback. Publication is asynchronous: pump
+ * the run loop and read again when certified final bounds are required. Callers must never infer the
+ * effective bounds from `NSWindow.frame()` and a backing scale, because that is incorrect for
+ * mixed-scale and straddling windows.
  */
 object AppKitWindowGeometryServices {
     fun readOuterBounds(window: NSWindow): AppKitWindowGeometryReadResult =
         readOuterBounds(window.ptr.address(), CocoaAppKitWindowGeometryNative)
 
+    /**
+     * Moves the window's top-left corner to ([x], [y]) in global CoreGraphics points.
+     *
+     * The immediate readback can be stale while the Window Server publishes the mutation. Pump the run
+     * loop and call [readOuterBounds] again to certify the final position.
+     */
     @PlatformAvailability(platform = "macos", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
     fun setOuterPosition(
         window: NSWindow,
@@ -133,17 +140,17 @@ object AppKitWindowGeometryServices {
         if (!native.isMainThread()) return AppKitWindowGeometrySetResult.WrongThread
 
         return try {
-            val physicalX = x.toDouble()
-            val physicalY = y.toDouble()
-            val displayId = native.displayAt(physicalX, physicalY)
+            val globalX = x.toDouble()
+            val globalY = y.toDouble()
+            val displayId = native.displayAt(globalX, globalY)
                 ?: return AppKitWindowGeometrySetResult.Unmappable
             val screen = native.screen(displayId)
                 ?: return AppKitWindowGeometrySetResult.MissingScreen
             native.setFrameTopLeft(
                 window = window,
-                x = screen.appKitFrame.x + (physicalX - screen.coreGraphicsBounds.x) / screen.backingScaleFactor,
+                x = screen.appKitFrame.x + (globalX - screen.coreGraphicsBounds.x),
                 y = screen.appKitFrame.y + screen.appKitFrame.height -
-                    (physicalY - screen.coreGraphicsBounds.y) / screen.backingScaleFactor,
+                    (globalY - screen.coreGraphicsBounds.y),
             )
             when (val readback = readOuterBounds(window, native)) {
                 is AppKitWindowGeometryReadResult.Read -> AppKitWindowGeometrySetResult.Moved(readback.bounds)
@@ -176,11 +183,15 @@ internal interface AppKitWindowGeometryNative {
     fun readOuterBounds(windowNumber: Long): WindowOuterBoundsSnapshot?
 }
 
-/** Borrowed screen values used only to transform a CoreGraphics point for AppKit. */
+/**
+ * Borrowed screen values used to transform a global CoreGraphics point for AppKit.
+ * All bounds and frames are expressed in points in their respective coordinate spaces.
+ */
 internal data class AppKitWindowGeometryScreen(
     val displayId: Int,
     val coreGraphicsBounds: CGDisplayBoundsSnapshot,
     val appKitFrame: CGDisplayBoundsSnapshot,
+    /** Metadata only; global point conversion must not apply this factor. */
     val backingScaleFactor: Double,
 ) {
     init {
@@ -190,7 +201,7 @@ internal data class AppKitWindowGeometryScreen(
     }
 }
 
-private object CocoaAppKitWindowGeometryNative : AppKitWindowGeometryNative {
+internal object CocoaAppKitWindowGeometryNative : AppKitWindowGeometryNative {
     override fun isMacOs26OrLater(): Boolean =
         NSProcessInfo(NSProcessInfo.processInfo()).isOperatingSystemAtLeastVersion(
             NSOperatingSystemVersion(26L, 0L, 0L),

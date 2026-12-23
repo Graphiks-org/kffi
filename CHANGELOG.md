@@ -56,6 +56,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   generations, so concurrent growth can no longer erase a registration or resurrect
   a closed one. Callback routing and the active registration count remain consistent
   when registrations are created and closed while the table grows.
+- `AppKitWindowGeometryServices.setOuterPosition` now treats its input as a global CoreGraphics
+  top-left point and converts display-local offsets in points. It no longer divides those offsets by
+  `backingScaleFactor`, which produced incorrect AppKit coordinates on scaled displays. Its KDoc now
+  also explains that Window Server publication is asynchronous: callers must pump the run loop and read
+  again when they need certified final bounds. The public signature is unchanged.
 - `kffi-wayland` clamps `WaylandClient.bindOutput` to the version advertised for the exact numeric
   global name. Previously `maxVersion` was sent verbatim, so binding an output that advertises a lower
   version raised `wl_registry.invalid_version` and disconnected the whole client. The registry now
