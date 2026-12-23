@@ -214,6 +214,26 @@ dimensions including their frame before storing a constraint or invoking setters
 `Win32WindowPropertiesIntegrationTest` proves the native calls with
 `KFFI_WIN32_INTEGRATION=1`. The local development publisher packages the tested JVM artifacts.
 
+## Window placement, thread DPI and display-mode probes
+
+`Win32WindowPlacement.read` and `write` copy `WINDOWPLACEMENT` into scalar
+Kotlin values, including both points and the normal-window rectangle. Calls stay
+on the HWND owner thread and native buffers remain confined to each call.
+`write` returns the native readback rather than assuming the requested value was
+applied. `showCmd` is the last shown state, not current visibility: `SW_HIDE` is
+not preserved in the readback, so use `IsWindowVisible` or
+`Win32WindowProperties.read` to check visibility.
+
+`Win32DpiAwareness` reads and changes the **calling thread's** DPI context.
+`setThreadContext` returns the previous context so callers can restore it exactly;
+it does not change process-wide DPI awareness. `PER_MONITOR_AWARE_V2` carries the
+SDK value `((DPI_AWARENESS_CONTEXT)-4)`.
+
+`Win32DisplaySettings.probe` enumerates a mode from a display snapshot and calls
+`ChangeDisplaySettingsExW` with `CDS_TEST`. It validates the mode without
+applying it. Applying a mode and restoring the previous one remains a separate
+operation for the fullscreen implementation.
+
 ## Native text, pointer frames and interaction recognition
 
 `Win32TextServices.open()` initializes COM on the HWND's platform STA thread.

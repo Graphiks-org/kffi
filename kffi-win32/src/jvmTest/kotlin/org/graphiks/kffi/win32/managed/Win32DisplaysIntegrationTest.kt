@@ -42,6 +42,23 @@ class Win32DisplaysIntegrationTest {
             "the current mode must appear among the enumerated modes")
     }
 
+    @Test fun currentModeCanBeProbedWithoutChangingTheDisplayMode() {
+        val before = Win32Displays.snapshot().first()
+        val result = Win32DisplaySettings.probe(
+            before,
+            Win32DisplayFlags.ENUM_CURRENT_SETTINGS,
+        )
+        assertEquals(Win32DisplaySettings.DISP_CHANGE_SUCCESSFUL, result)
+
+        val after = Win32Displays.snapshot().first()
+        val beforeMode = assertNotNull(before.current)
+        val afterMode = assertNotNull(after.current)
+        assertEquals(beforeMode.width, afterMode.width)
+        assertEquals(beforeMode.height, afterMode.height)
+        assertEquals(beforeMode.hz, afterMode.hz)
+        assertEquals(beforeMode.bits, afterMode.bits)
+    }
+
     internal companion object {
         @JvmStatic
         public fun diagCb(hmon: java.lang.foreign.MemorySegment, hdc: java.lang.foreign.MemorySegment, rect: java.lang.foreign.MemorySegment, data: Long): Int {

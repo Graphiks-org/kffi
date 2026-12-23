@@ -11,6 +11,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- `kffi-win32` adds generated `GetWindowPlacement` / `SetWindowPlacement`,
+  `ChangeDisplaySettingsExW`, and thread DPI-context bindings. Managed wrappers
+  copy `WINDOWPLACEMENT` into scalar values, restore thread DPI contexts, and
+  probe display modes with `CDS_TEST` without applying them.
 - `AppKitProcessActivation.transformCurrentProcessToForeground()` and the generated
   `TransformProcessType` / `ProcessSerialNumber` bindings expose the Process Manager
   transformation required by unbundled AppKit/JVM processes. The wrapper returns a
