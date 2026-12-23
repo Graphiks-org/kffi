@@ -1,5 +1,5 @@
 param(
-    [string]$Version = '1.0.0-win32-phase4-local-SNAPSHOT',
+    [string]$Version = '1.0.0-win32-primitives-local-SNAPSHOT',
     [string]$BuildVersion = '1.0.0-SNAPSHOT'
 )
 $ErrorActionPreference = 'Stop'

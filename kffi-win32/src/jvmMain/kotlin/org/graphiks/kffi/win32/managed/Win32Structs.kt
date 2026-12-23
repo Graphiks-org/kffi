@@ -5,7 +5,7 @@ import java.lang.foreign.MemoryLayout
 import java.lang.foreign.MemorySegment
 import java.lang.foreign.ValueLayout
 
-/** Hand-written Win64 ABI layouts for the phase 0 window frontier. KFFI owns all FFI. */
+/** Hand-written Win64 ABI layouts for Win32 windows and messages. KFFI owns all FFI. */
 public object Win32Structs {
     private val jlong: ValueLayout.OfLong = ValueLayout.JAVA_LONG
     private val jint: ValueLayout.OfInt = ValueLayout.JAVA_INT
