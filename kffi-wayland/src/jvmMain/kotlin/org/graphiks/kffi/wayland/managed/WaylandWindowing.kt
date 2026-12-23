@@ -169,9 +169,13 @@ internal object WindowingFactory {
     }
 
     internal fun installListener(proxy: MemorySegment, stubs: Array<MemorySegment>) {
+        installListener(proxy, stubs, Arena.ofShared())
+    }
+
+    internal fun installListener(proxy: MemorySegment, stubs: Array<MemorySegment>, arena: Arena) {
         val add = requireHandle(wlProxyAddListener, "wl_proxy_add_listener")
         val pointerSize = ValueLayout.ADDRESS.byteSize()
-        val struct = Arena.ofShared().allocate(pointerSize * stubs.size, ValueLayout.ADDRESS.byteAlignment())
+        val struct = arena.allocate(pointerSize * stubs.size, ValueLayout.ADDRESS.byteAlignment())
         stubs.forEachIndexed { index, stub -> struct.set(ValueLayout.ADDRESS, pointerSize * index.toLong(), stub) }
         val rc = add.invoke(proxy, struct, MemorySegment.NULL) as Int
         check(rc == 0) { "wl_proxy_add_listener failed with rc=$rc" }
@@ -217,24 +221,32 @@ public class WaylandSurface internal constructor(
 
     /**
      * `wl_surface.attach` + full `wl_surface.damage_buffer` + [commit]:
-     * the standard mapping/repaint sequence for a shm-backed surface.
+     * the standard mapping/repaint sequence for a shm-backed surface. The
+     * whole sequence runs inside the buffer's attach lock, which marks the
+     * buffer attached before any native marshal and rejects retired,
+     * destroyed or client-closed buffers with [IllegalStateException]. The
+     * marking is deliberately conservative: if a native marshal fails
+     * mid-sequence, the caller must force `WaylandShmBuffer.close()` rather
+     * than assume no attach reached the compositor.
      */
     public fun attachAndCommit(buffer: WaylandShmBuffer, x: Int = 0, y: Int = 0) {
-        val objectTwoInt = WindowingFactory.requireHandle(wlProxyMarshalFlagsObjectTwoInt, "wl_proxy_marshal_flags")
-        objectTwoInt.invoke(proxy, WL_SURFACE_ATTACH, MemorySegment.NULL, proxyVersion(), 0, buffer.proxy, x, y) as Int
-        val fourInt = WindowingFactory.requireHandle(wlProxyMarshalFlagsFourInt, "wl_proxy_marshal_flags")
-        fourInt.invoke(
-            proxy,
-            WL_SURFACE_DAMAGE_BUFFER,
-            MemorySegment.NULL,
-            proxyVersion(),
-            0,
-            0,
-            0,
-            buffer.width,
-            buffer.height,
-        ) as Int
-        commit()
+        buffer.withAttachLock {
+            val objectTwoInt = WindowingFactory.requireHandle(wlProxyMarshalFlagsObjectTwoInt, "wl_proxy_marshal_flags")
+            objectTwoInt.invoke(proxy, WL_SURFACE_ATTACH, MemorySegment.NULL, proxyVersion(), 0, buffer.proxy, x, y) as Int
+            val fourInt = WindowingFactory.requireHandle(wlProxyMarshalFlagsFourInt, "wl_proxy_marshal_flags")
+            fourInt.invoke(
+                proxy,
+                WL_SURFACE_DAMAGE_BUFFER,
+                MemorySegment.NULL,
+                proxyVersion(),
+                0,
+                0,
+                0,
+                buffer.width,
+                buffer.height,
+            ) as Int
+            commit()
+        }
     }
 
     /** Installs a one-shot `wl_surface.frame` callback; auto-revoked after it fires. */
