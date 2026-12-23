@@ -39,6 +39,11 @@ import org.graphiks.kffi.wayland.WL_REGISTRY_BIND
 import org.graphiks.kffi.wayland.wlCompositorInterface
 import org.graphiks.kffi.wayland.generated.xdg_wm_base_interface
 import org.graphiks.kffi.wayland.wlShmInterface
+import org.graphiks.kffi.wayland.XDG_DECORATION_MANAGER_DESTROY
+import org.graphiks.kffi.wayland.XDG_DECORATION_MANAGER_GET_TOPLEVEL_DECORATION
+import org.graphiks.kffi.wayland.XDG_DECORATION_MANAGER_INTERFACE_NAME
+import org.graphiks.kffi.wayland.generated.zxdg_decoration_manager_v1_interface
+import org.graphiks.kffi.wayland.generated.zxdg_toplevel_decoration_v1_interface
 
 /** Outcome of a display+wake poll issued by [WaylandClient.pollForEvents]. */
 public enum class WaylandPollOutcome { DisplayReady, WakeOnly, Interrupted, Failed }
@@ -50,8 +55,10 @@ public enum class WaylandPollOutcome { DisplayReady, WakeOnly, Interrupted, Fail
  *
  * Lifecycle: [connect] → (registry, pump) → idempotent [close]. Closing first
  * revokes the listeners (quiescence: no consumer lambda is invoked after the
- * call returns), cancels a prepared read, disconnects the display, then frees
- * the upcall arena.
+ * call returns), destroys the cached decoration manager, cancels a prepared
+ * read, disconnects the display, then frees the upcall arena. Consumers close
+ * decorations and windows before closing the client; the client owns only the
+ * cached manager.
  */
 public class WaylandClient private constructor(
     private val display: MemorySegment,
@@ -66,6 +73,8 @@ public class WaylandClient private constructor(
     private val lock = Any()
     private val advertisedGlobals = HashMap<String, Pair<Int, Int>>() // interface -> (numeric name, version)
     private val advertisedGlobalsByName = HashMap<Int, Pair<String, Int>>() // numeric name -> (interface, version)
+    private var decorationManager: ManagedProxy? = null
+    private var decorationUnavailableWarningPrinted: Boolean = false
 
     // `wl_display_get_registry` is a static inline header helper: no such
     // symbol exists in libwayland-client — the request goes through the
@@ -306,6 +315,7 @@ public class WaylandClient private constructor(
     private fun interfacePointer(name: String): MemorySegment? = when (name) {
         "wl_compositor" -> wlCompositorInterface
         "xdg_wm_base" -> xdg_wm_base_interface
+        "zxdg_decoration_manager_v1" -> zxdg_decoration_manager_v1_interface
         "wl_shm" -> wlShmInterface
         "wl_output" -> wlOutputInterface
         "wl_seat" -> wlSeatInterface
@@ -418,6 +428,46 @@ public class WaylandClient private constructor(
     public fun createToplevel(xdgSurface: WaylandXdgSurface): WaylandToplevel =
         WindowingFactory.createToplevel(this, xdgSurface)
 
+    /**
+     * Creates a managed `zxdg_toplevel_decoration_v1` for [toplevel] through
+     * the client-cached `zxdg_decoration_manager_v1` (bound at v1 on first
+     * use; the bind roundtrip precedes `get_toplevel_decoration`). Returns
+     * `null` — with one warning per client — when the compositor does not
+     * advertise the manager. No roundtrip follows the proxy creation: the
+     * caller installs the configure listener immediately after this returns.
+     */
+    public fun createToplevelDecoration(toplevel: WaylandToplevel): WaylandToplevelDecoration? {
+        val manager = synchronized(lock) {
+            decorationManager ?: bindGlobal(XDG_DECORATION_MANAGER_INTERFACE_NAME, maxVersion = 1).also {
+                decorationManager = it
+            }
+        }
+        if (manager == null) {
+            synchronized(lock) {
+                if (!decorationUnavailableWarningPrinted) {
+                    decorationUnavailableWarningPrinted = true
+                    System.err.println("kffi: zxdg_decoration_manager_v1 is not advertised; SSD is unavailable")
+                }
+            }
+            return null
+        }
+        val marshal = requireHandle(wlProxyMarshalArrayFlags)
+        return Arena.ofConfined().use { temp ->
+            val args = temp.allocate(ValueLayout.ADDRESS, 2)
+            args.set(ValueLayout.ADDRESS, 0, MemorySegment.NULL) // new_id slot
+            args.set(ValueLayout.ADDRESS, 8, toplevel.proxy)
+            val proxy = marshal.invoke(
+                manager.proxy,
+                XDG_DECORATION_MANAGER_GET_TOPLEVEL_DECORATION,
+                zxdg_toplevel_decoration_v1_interface,
+                manager.version,
+                0,
+                args,
+            ) as MemorySegment
+            WaylandToplevelDecoration(managedArena, proxy, managedLock)
+        }
+    }
+
     /** Creates a managed shm-backed ARGB8888 buffer of [width] × [height]. */
     public fun createShmBuffer(width: Int, height: Int): WaylandShmBuffer =
         ShmFactory.createShmBuffer(this, width, height)
@@ -479,6 +529,10 @@ public class WaylandClient private constructor(
         }
         synchronized(lock) {
             registryListeners.forEach(WaylandRegistryListener::revoke)
+            decorationManager?.let { manager ->
+                WaylandProxyLifecycle.destroy(manager.proxy, XDG_DECORATION_MANAGER_DESTROY)
+            }
+            decorationManager = null
         }
         cancelRead()
         runCatching { wlDisplayDisconnect?.invoke(display) }
