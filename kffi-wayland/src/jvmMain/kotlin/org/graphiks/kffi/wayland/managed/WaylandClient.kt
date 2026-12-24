@@ -55,10 +55,14 @@ public enum class WaylandPollOutcome { DisplayReady, WakeOnly, Interrupted, Fail
  *
  * Lifecycle: [connect] → (registry, pump) → idempotent [close]. Closing first
  * revokes the listeners (quiescence: no consumer lambda is invoked after the
- * call returns), destroys the cached decoration manager, cancels a prepared
- * read, disconnects the display, then frees the upcall arena. Consumers close
- * decorations and windows before closing the client; the client owns only the
- * cached manager.
+ * call returns), forces every pending retired [WaylandShmBuffer] and destroys
+ * the cached decoration manager, then cancels a prepared read, disconnects the
+ * display, then frees the upcall arena. Consumers still own active non-retired
+ * buffers, decorations and windows and close them before closing the client;
+ * the client additionally forces only pending retired buffers and its cached
+ * manager before disconnect — it does not destroy every active buffer. Once
+ * [close] has returned, retiring or closing a buffer cleans up locally without
+ * marshaling on the disconnected proxy.
  */
 public class WaylandClient private constructor(
     private val display: MemorySegment,
@@ -75,6 +79,14 @@ public class WaylandClient private constructor(
     private val advertisedGlobalsByName = HashMap<Int, Pair<String, Int>>() // numeric name -> (interface, version)
     private var decorationManager: ManagedProxy? = null
     private var decorationUnavailableWarningPrinted: Boolean = false
+
+    // Pending retired buffers, guarded by [lock]: only buffers whose release is
+    // still outstanding are tracked; active non-retired buffers never are.
+    private val retiredBuffers = mutableSetOf<WaylandShmBuffer>()
+
+    // Guarded by [lock]; written only inside [close]'s synchronized block, after
+    // the pending buffers and the decoration manager have been destroyed.
+    private var nativeDestroyAllowedFlag = true
 
     // `wl_display_get_registry` is a static inline header helper: no such
     // symbol exists in libwayland-client — the request goes through the
@@ -417,6 +429,42 @@ public class WaylandClient private constructor(
     internal val managedLock: Any get() = lock
     internal fun managedClosed(): Boolean = closed.get()
 
+    /**
+     * Tracks a buffer whose retirement is still waiting for its release.
+     * Uses [managedLock] (reentrant, so safe to call with the lock already
+     * held); only the pending-retire branch of [WaylandShmBuffer.retire]
+     * registers a buffer — active non-retired buffers are never tracked.
+     */
+    internal fun trackRetiredBuffer(buffer: WaylandShmBuffer) {
+        synchronized(lock) {
+            retiredBuffers.add(buffer)
+        }
+    }
+
+    /**
+     * Reverse of [trackRetiredBuffer], called at every buffer destruction exit
+     * (release resolution, forced [WaylandShmBuffer.close], or local-only
+     * destruction after this client is closed).
+     */
+    internal fun untrackRetiredBuffer(buffer: WaylandShmBuffer) {
+        synchronized(lock) {
+            retiredBuffers.remove(buffer)
+        }
+    }
+
+    /**
+     * Whether managed facades may still marshal native destructor requests on
+     * this connection. **Requires [managedLock] to be held by the caller** —
+     * never read or write this outside that lock. It remains `true` while
+     * [close] forces the pending retired buffers and the cached decoration
+     * manager, and becomes `false` only after both, before `cancelRead()`,
+     * the disconnect and the arena close; a buffer closed or retired after
+     * [close] has returned therefore cleans up locally without marshaling on
+     * the disconnected proxy.
+     */
+    internal val nativeDestroyAllowed: Boolean
+        get() = nativeDestroyAllowedFlag
+
     /** Creates a managed `wl_surface` bound to this connection's compositor. */
     public fun createSurface(): WaylandSurface = WindowingFactory.createSurface(this)
 
@@ -522,17 +570,30 @@ public class WaylandClient private constructor(
         }
     }
 
-    /** Idempotent close: listener quiescence, then disconnect, then arena. */
+    /**
+     * Idempotent close: listener quiescence, then — still under the managed
+     * lock — forced destruction of every pending retired buffer and of the
+     * cached decoration manager while native destruction is allowed, then
+     * `cancelRead()`, the disconnect and the arena close. Active non-retired
+     * buffers remain the consumer's responsibility; once this call returns,
+     * retiring or closing a buffer cleans up locally only.
+     */
     override fun close() {
         if (!closed.compareAndSet(false, true)) {
             return
         }
         synchronized(lock) {
             registryListeners.forEach(WaylandRegistryListener::revoke)
+            // Iterate a copy: each buffer close() untracks itself from the
+            // original set under this same reentrant lock.
+            retiredBuffers.toList().forEach { buffer -> buffer.close() }
             decorationManager?.let { manager ->
                 WaylandProxyLifecycle.destroy(manager.proxy, XDG_DECORATION_MANAGER_DESTROY)
             }
             decorationManager = null
+            // Only now — after the pending buffers and the decoration manager
+            // are destroyed — may native destruction be disallowed.
+            nativeDestroyAllowedFlag = false
         }
         cancelRead()
         runCatching { wlDisplayDisconnect?.invoke(display) }
