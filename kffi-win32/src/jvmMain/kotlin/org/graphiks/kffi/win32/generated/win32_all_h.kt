@@ -33,7 +33,7 @@ private var _DLL_DXGI_DLL: SymbolLookup? = null
 
 private fun _lookup(symbol: String): SymbolLookup {
     return when (symbol) {
-        "RegisterClassExW", "CreateWindowExW", "FindWindowExW", "GetDC", "ReleaseDC", "FillRect", "ShowWindow", "UpdateWindow", "DestroyWindow", "DefWindowProcW", "SetWindowTextW", "PostQuitMessage", "GetKeyState", "GetKeyboardState", "GetKeyboardLayout", "MapVirtualKeyExW", "ToUnicodeEx", "SystemParametersInfoW", "PeekMessageW", "GetMessageW", "TranslateMessage", "DispatchMessageW", "MsgWaitForMultipleObjectsEx", "LoadCursorW", "SetProcessDpiAwarenessContext", "GetDpiForWindow", "InvalidateRect", "ValidateRect", "TrackMouseEvent", "RegisterTouchWindow", "GetTouchInputInfo", "CloseTouchInputHandle", "GetGestureInfo", "CloseGestureInfoHandle", "ScreenToClient", "ClientToScreen", "GetCursorPos", "GetSystemMenu", "TrackPopupMenu", "EnableMenuItem", "SetMenuDefaultItem", "ReleaseCapture", "EnableWindow", "GetClientRect", "GetWindowRect", "AdjustWindowRectExForDpi", "MonitorFromWindow", "GetMonitorInfoW", "SetWindowLongPtrW", "GetWindowLongPtrW", "IsZoomed", "IsIconic", "IsWindow", "IsWindowVisible", "GetWindowTextW", "GetWindowTextLengthW", "SetWindowPos", "GetForegroundWindow", "SetForegroundWindow", "MapVirtualKeyW", "SendInput", "SetCursorPos", "SetCursor", "ShowCursor", "ClipCursor", "PostMessageW", "SendMessageW", "CreateIcon", "DestroyIcon", "FlashWindowEx", "CreateIconIndirect", "DestroyCursor", "GetCursor", "GetCapture", "GetClipCursor", "GetSystemMetrics", "GetWindowDisplayAffinity", "SetWindowDisplayAffinity", "GetWindowThreadProcessId", "GetFocus", "GetPointerType", "GetPointerInfo", "GetPointerTouchInfo", "GetPointerPenInfo", "GetPointerFrameInfoHistory", "GetPointerFrameTouchInfoHistory", "GetPointerFramePenInfoHistory", "GetMessageExtraInfo", "InitializeTouchInjection", "InjectTouchInput", "WindowFromPoint", "RegisterClipboardFormatW", "GetPropW", "RegisterRawInputDevices", "GetRawInputData", "GetRawInputDeviceList", "GetRegisteredRawInputDevices", "EnumDisplayMonitors", "EnumDisplaySettingsExW" -> _DLL_USER32_DLL ?: SymbolLookup.loaderLookup()
+        "RegisterClassExW", "CreateWindowExW", "FindWindowExW", "GetDC", "ReleaseDC", "FillRect", "ShowWindow", "UpdateWindow", "DestroyWindow", "DefWindowProcW", "SetWindowTextW", "PostQuitMessage", "GetKeyState", "GetKeyboardState", "GetKeyboardLayout", "MapVirtualKeyExW", "ToUnicodeEx", "SystemParametersInfoW", "PeekMessageW", "GetMessageW", "TranslateMessage", "DispatchMessageW", "MsgWaitForMultipleObjectsEx", "LoadCursorW", "SetProcessDpiAwarenessContext", "SetThreadDpiAwarenessContext", "GetThreadDpiAwarenessContext", "AreDpiAwarenessContextsEqual", "GetDpiForWindow", "InvalidateRect", "ValidateRect", "TrackMouseEvent", "RegisterTouchWindow", "GetTouchInputInfo", "CloseTouchInputHandle", "GetGestureInfo", "CloseGestureInfoHandle", "ScreenToClient", "ClientToScreen", "GetCursorPos", "GetSystemMenu", "TrackPopupMenu", "EnableMenuItem", "SetMenuDefaultItem", "ReleaseCapture", "EnableWindow", "GetClientRect", "GetWindowRect", "GetWindowPlacement", "SetWindowPlacement", "AdjustWindowRectExForDpi", "MonitorFromWindow", "GetMonitorInfoW", "SetWindowLongPtrW", "GetWindowLongPtrW", "IsZoomed", "IsIconic", "IsWindow", "IsWindowVisible", "GetWindowTextW", "GetWindowTextLengthW", "SetWindowPos", "GetForegroundWindow", "SetForegroundWindow", "MapVirtualKeyW", "SendInput", "SetCursorPos", "SetCursor", "ShowCursor", "ClipCursor", "PostMessageW", "SendMessageW", "CreateIcon", "DestroyIcon", "FlashWindowEx", "CreateIconIndirect", "DestroyCursor", "GetCursor", "GetCapture", "GetClipCursor", "GetSystemMetrics", "GetWindowDisplayAffinity", "SetWindowDisplayAffinity", "GetWindowThreadProcessId", "GetFocus", "GetPointerType", "GetPointerInfo", "GetPointerTouchInfo", "GetPointerPenInfo", "GetPointerFrameInfoHistory", "GetPointerFrameTouchInfoHistory", "GetPointerFramePenInfoHistory", "GetMessageExtraInfo", "InitializeTouchInjection", "InjectTouchInput", "WindowFromPoint", "RegisterClipboardFormatW", "GetPropW", "RegisterRawInputDevices", "GetRawInputData", "GetRawInputDeviceList", "GetRegisteredRawInputDevices", "EnumDisplayMonitors", "EnumDisplaySettingsExW", "ChangeDisplaySettingsExW" -> _DLL_USER32_DLL ?: SymbolLookup.loaderLookup()
         "GetCurrentThreadId", "GetModuleHandleW", "SetLastError", "GetLastError", "GlobalAlloc", "GlobalLock", "GlobalUnlock", "GlobalSize" -> _DLL_KERNEL32_DLL ?: SymbolLookup.loaderLookup()
         "CreateRectRgn", "CreateCompatibleDC", "CreateCompatibleBitmap", "CreateSolidBrush", "SelectObject", "BitBlt", "GetDIBits", "DeleteDC", "DeleteObject", "CreateBitmap", "CreateDIBSection" -> _DLL_GDI32_DLL ?: SymbolLookup.loaderLookup()
         "DwmSetWindowAttribute", "DwmEnableBlurBehindWindow", "DwmExtendFrameIntoClientArea" -> _DLL_DWMAPI_DLL ?: SymbolLookup.loaderLookup()
@@ -1464,6 +1464,75 @@ typealias HFILE = Int
 typealias COLORREF = Int
 
 /**
+ * {@snippet lang=c : STRUCT tagRECT
+ */
+class tagRECT {
+    companion object {
+        val layout: GroupLayout = MemoryLayout.structLayout(
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("left"),
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("top"),
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("right"),
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("bottom")
+        ).withByteAlignment(4L).withName("tagRECT")
+
+        val byteSize: Long
+            get() = layout.byteSize()
+
+        fun allocate(allocator: SegmentAllocator): MemorySegment =
+            allocator.allocate(layout)
+
+        fun allocateArray(elementCount: Long, allocator: SegmentAllocator): MemorySegment =
+            allocator.allocate(MemoryLayout.sequenceLayout(elementCount, layout))
+
+        fun asSlice(array: MemorySegment, index: Long): MemorySegment =
+            array.asSlice(byteSize * index)
+
+        fun reinterpret(addr: MemorySegment): MemorySegment =
+            addr.reinterpret(byteSize)
+
+        fun reinterpret(addr: MemorySegment, elementCount: Long): MemorySegment =
+            addr.reinterpret(byteSize * elementCount)
+
+    } // End companion object
+
+    val left_VH: VarHandle = layout.varHandle(groupElement("left"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun left(segment: MemorySegment): Int =
+        left_VH.get(segment, 0L) as Int
+
+    fun left(segment: MemorySegment, value: Int) =
+        left_VH.set(segment, 0L, value)
+
+    val top_VH: VarHandle = layout.varHandle(groupElement("top"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun top(segment: MemorySegment): Int =
+        top_VH.get(segment, 0L) as Int
+
+    fun top(segment: MemorySegment, value: Int) =
+        top_VH.set(segment, 0L, value)
+
+    val right_VH: VarHandle = layout.varHandle(groupElement("right"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun right(segment: MemorySegment): Int =
+        right_VH.get(segment, 0L) as Int
+
+    fun right(segment: MemorySegment, value: Int) =
+        right_VH.set(segment, 0L, value)
+
+    val bottom_VH: VarHandle = layout.varHandle(groupElement("bottom"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun bottom(segment: MemorySegment): Int =
+        bottom_VH.get(segment, 0L) as Int
+
+    fun bottom(segment: MemorySegment, value: Int) =
+        bottom_VH.set(segment, 0L, value)
+} // End class
+
+/**
  * {@snippet lang=c : STRUCT tagPOINT
  */
 class tagPOINT {
@@ -2737,6 +2806,77 @@ fun TrackMouseEvent(arg0: MemorySegment): Int {
 }
 
 /**
+ * {@snippet lang=c : STRUCT tagWINDOWPLACEMENT
+ */
+class tagWINDOWPLACEMENT {
+    companion object {
+        val layout: GroupLayout = MemoryLayout.structLayout(
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("length"),
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("flags"),
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("showCmd"),
+            tagPOINT.layout.withByteAlignment(4).withName("ptMinPosition"),
+            tagPOINT.layout.withByteAlignment(4).withName("ptMaxPosition"),
+            tagRECT.layout.withByteAlignment(4).withName("rcNormalPosition")
+        ).withByteAlignment(4L).withName("tagWINDOWPLACEMENT")
+
+        val byteSize: Long
+            get() = layout.byteSize()
+
+        fun allocate(allocator: SegmentAllocator): MemorySegment =
+            allocator.allocate(layout)
+
+        fun allocateArray(elementCount: Long, allocator: SegmentAllocator): MemorySegment =
+            allocator.allocate(MemoryLayout.sequenceLayout(elementCount, layout))
+
+        fun asSlice(array: MemorySegment, index: Long): MemorySegment =
+            array.asSlice(byteSize * index)
+
+        fun reinterpret(addr: MemorySegment): MemorySegment =
+            addr.reinterpret(byteSize)
+
+        fun reinterpret(addr: MemorySegment, elementCount: Long): MemorySegment =
+            addr.reinterpret(byteSize * elementCount)
+
+    } // End companion object
+
+    val length_VH: VarHandle = layout.varHandle(groupElement("length"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun length(segment: MemorySegment): Int =
+        length_VH.get(segment, 0L) as Int
+
+    fun length(segment: MemorySegment, value: Int) =
+        length_VH.set(segment, 0L, value)
+
+    val flags_VH: VarHandle = layout.varHandle(groupElement("flags"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun flags(segment: MemorySegment): Int =
+        flags_VH.get(segment, 0L) as Int
+
+    fun flags(segment: MemorySegment, value: Int) =
+        flags_VH.set(segment, 0L, value)
+
+    val showCmd_VH: VarHandle = layout.varHandle(groupElement("showCmd"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun showCmd(segment: MemorySegment): Int =
+        showCmd_VH.get(segment, 0L) as Int
+
+    fun showCmd(segment: MemorySegment, value: Int) =
+        showCmd_VH.set(segment, 0L, value)
+
+    fun ptMinPosition(segment: MemorySegment): MemorySegment =
+        segment.asSlice(layout.byteOffset(groupElement("ptMinPosition")), layout.select(groupElement("ptMinPosition")).byteSize())
+
+    fun ptMaxPosition(segment: MemorySegment): MemorySegment =
+        segment.asSlice(layout.byteOffset(groupElement("ptMaxPosition")), layout.select(groupElement("ptMaxPosition")).byteSize())
+
+    fun rcNormalPosition(segment: MemorySegment): MemorySegment =
+        segment.asSlice(layout.byteOffset(groupElement("rcNormalPosition")), layout.select(groupElement("rcNormalPosition")).byteSize())
+} // End class
+
+/**
  * {@snippet lang=c : GetMessageW typedef BOOL = Int(typedef LPMSG = (Declared(tagMSG))*,typedef HWND = (Declared(HWND__))*,typedef UINT = UNSIGNED = Int,typedef UINT = UNSIGNED = Int)
  */
 private val GetMessageW_DESC: FunctionDescriptor = FunctionDescriptor.of(ValueLayout.JAVA_INT, ValueLayout.ADDRESS, ValueLayout.ADDRESS, ValueLayout.JAVA_INT, ValueLayout.JAVA_INT)
@@ -3047,6 +3187,46 @@ fun SetWindowPos(arg0: MemorySegment, arg1: MemorySegment, arg2: Int, arg3: Int,
     val _handle = SetWindowPos_HANDLE ?: return 0
     try {
         return _handle.invokeExact(arg0, arg1, arg2, arg3, arg4, arg5, arg6) as Int
+    } catch (ex: Error) {
+        throw ex
+    } catch (ex: RuntimeException) {
+        throw ex
+    } catch (ex: Throwable) {
+        return 0
+    }
+}
+
+/**
+ * {@snippet lang=c : GetWindowPlacement typedef BOOL = Int(typedef HWND = (Declared(HWND__))*,(typedef WINDOWPLACEMENT = Declared(tagWINDOWPLACEMENT))*)
+ */
+private val GetWindowPlacement_DESC: FunctionDescriptor = FunctionDescriptor.of(ValueLayout.JAVA_INT, ValueLayout.ADDRESS, ValueLayout.ADDRESS)
+private var GetWindowPlacement_HANDLE: MethodHandle? = null
+
+fun GetWindowPlacement(arg0: MemorySegment, arg1: MemorySegment): Int {
+    check(_initialized) { "Win32 GetWindowPlacement called before init()" }
+    val _handle = GetWindowPlacement_HANDLE ?: return 0
+    try {
+        return _handle.invokeExact(arg0, arg1) as Int
+    } catch (ex: Error) {
+        throw ex
+    } catch (ex: RuntimeException) {
+        throw ex
+    } catch (ex: Throwable) {
+        return 0
+    }
+}
+
+/**
+ * {@snippet lang=c : SetWindowPlacement typedef BOOL = Int(typedef HWND = (Declared(HWND__))*,(typedef WINDOWPLACEMENT = Declared(tagWINDOWPLACEMENT))*)
+ */
+private val SetWindowPlacement_DESC: FunctionDescriptor = FunctionDescriptor.of(ValueLayout.JAVA_INT, ValueLayout.ADDRESS, ValueLayout.ADDRESS)
+private var SetWindowPlacement_HANDLE: MethodHandle? = null
+
+fun SetWindowPlacement(arg0: MemorySegment, arg1: MemorySegment): Int {
+    check(_initialized) { "Win32 SetWindowPlacement called before init()" }
+    val _handle = SetWindowPlacement_HANDLE ?: return 0
+    try {
+        return _handle.invokeExact(arg0, arg1) as Int
     } catch (ex: Error) {
         throw ex
     } catch (ex: RuntimeException) {
@@ -4528,6 +4708,26 @@ enum class tagHANDEDNESS(val value: Long) {
 }
 
 /**
+ * {@snippet lang=c : ChangeDisplaySettingsExW typedef LONG = Long(typedef LPCWSTR = (UNSIGNED = Short)*,(typedef DEVMODEW = Declared(_devicemodeW))*,typedef HWND = (Declared(HWND__))*,typedef DWORD = UNSIGNED = Long,typedef LPVOID = (Void)*)
+ */
+private val ChangeDisplaySettingsExW_DESC: FunctionDescriptor = FunctionDescriptor.of(ValueLayout.JAVA_INT, ValueLayout.ADDRESS, ValueLayout.ADDRESS, ValueLayout.ADDRESS, ValueLayout.JAVA_INT, ValueLayout.ADDRESS)
+private var ChangeDisplaySettingsExW_HANDLE: MethodHandle? = null
+
+fun ChangeDisplaySettingsExW(arg0: MemorySegment, arg1: MemorySegment, arg2: MemorySegment, arg3: Int, arg4: MemorySegment): Int {
+    check(_initialized) { "Win32 ChangeDisplaySettingsExW called before init()" }
+    val _handle = ChangeDisplaySettingsExW_HANDLE ?: return 0
+    try {
+        return _handle.invokeExact(arg0, arg1, arg2, arg3, arg4) as Int
+    } catch (ex: Error) {
+        throw ex
+    } catch (ex: RuntimeException) {
+        throw ex
+    } catch (ex: Throwable) {
+        return 0
+    }
+}
+
+/**
  * {@snippet lang=c : EnumDisplaySettingsExW typedef BOOL = Int(typedef LPCWSTR = (UNSIGNED = Short)*,typedef DWORD = UNSIGNED = Long,(typedef DEVMODEW = Declared(_devicemodeW))*,typedef DWORD = UNSIGNED = Long)
  */
 private val EnumDisplaySettingsExW_DESC: FunctionDescriptor = FunctionDescriptor.of(ValueLayout.JAVA_INT, ValueLayout.ADDRESS, ValueLayout.JAVA_INT, ValueLayout.ADDRESS, ValueLayout.JAVA_INT)
@@ -4618,6 +4818,66 @@ fun EnumDisplayMonitors(arg0: MemorySegment, arg1: MemorySegment, arg2: MemorySe
     val _handle = EnumDisplayMonitors_HANDLE ?: return 0
     try {
         return _handle.invokeExact(arg0, arg1, arg2, arg3) as Int
+    } catch (ex: Error) {
+        throw ex
+    } catch (ex: RuntimeException) {
+        throw ex
+    } catch (ex: Throwable) {
+        return 0
+    }
+}
+
+/**
+ * {@snippet lang=c : SetThreadDpiAwarenessContext typedef DPI_AWARENESS_CONTEXT = (Declared(DPI_AWARENESS_CONTEXT__))*(typedef DPI_AWARENESS_CONTEXT = (Declared(DPI_AWARENESS_CONTEXT__))*)
+ */
+private val SetThreadDpiAwarenessContext_DESC: FunctionDescriptor = FunctionDescriptor.of(ValueLayout.ADDRESS, ValueLayout.ADDRESS)
+private var SetThreadDpiAwarenessContext_HANDLE: MethodHandle? = null
+
+fun SetThreadDpiAwarenessContext(arg0: MemorySegment): MemorySegment {
+    check(_initialized) { "Win32 SetThreadDpiAwarenessContext called before init()" }
+    val _handle = SetThreadDpiAwarenessContext_HANDLE ?: return MemorySegment.NULL
+    try {
+        return _handle.invokeExact(arg0) as MemorySegment
+    } catch (ex: Error) {
+        throw ex
+    } catch (ex: RuntimeException) {
+        throw ex
+    } catch (ex: Throwable) {
+        return MemorySegment.NULL
+    }
+}
+
+/**
+ * {@snippet lang=c : GetThreadDpiAwarenessContext typedef DPI_AWARENESS_CONTEXT = (Declared(DPI_AWARENESS_CONTEXT__))*()
+ */
+private val GetThreadDpiAwarenessContext_DESC: FunctionDescriptor = FunctionDescriptor.of(ValueLayout.ADDRESS)
+private var GetThreadDpiAwarenessContext_HANDLE: MethodHandle? = null
+
+fun GetThreadDpiAwarenessContext(): MemorySegment {
+    check(_initialized) { "Win32 GetThreadDpiAwarenessContext called before init()" }
+    val _handle = GetThreadDpiAwarenessContext_HANDLE ?: return MemorySegment.NULL
+    try {
+        return _handle.invokeExact() as MemorySegment
+    } catch (ex: Error) {
+        throw ex
+    } catch (ex: RuntimeException) {
+        throw ex
+    } catch (ex: Throwable) {
+        return MemorySegment.NULL
+    }
+}
+
+/**
+ * {@snippet lang=c : AreDpiAwarenessContextsEqual typedef BOOL = Int(typedef DPI_AWARENESS_CONTEXT = (Declared(DPI_AWARENESS_CONTEXT__))*,typedef DPI_AWARENESS_CONTEXT = (Declared(DPI_AWARENESS_CONTEXT__))*)
+ */
+private val AreDpiAwarenessContextsEqual_DESC: FunctionDescriptor = FunctionDescriptor.of(ValueLayout.JAVA_INT, ValueLayout.ADDRESS, ValueLayout.ADDRESS)
+private var AreDpiAwarenessContextsEqual_HANDLE: MethodHandle? = null
+
+fun AreDpiAwarenessContextsEqual(arg0: MemorySegment, arg1: MemorySegment): Int {
+    check(_initialized) { "Win32 AreDpiAwarenessContextsEqual called before init()" }
+    val _handle = AreDpiAwarenessContextsEqual_HANDLE ?: return 0
+    try {
+        return _handle.invokeExact(arg0, arg1) as Int
     } catch (ex: Error) {
         throw ex
     } catch (ex: RuntimeException) {
@@ -11309,6 +11569,8 @@ fun init() {
     ShowWindow_HANDLE = _lookup("ShowWindow").find("ShowWindow").map { Linker.nativeLinker().downcallHandle(it, ShowWindow_DESC) }.orElse(null)
     FlashWindowEx_HANDLE = _lookup("FlashWindowEx").find("FlashWindowEx").map { Linker.nativeLinker().downcallHandle(it, FlashWindowEx_DESC) }.orElse(null)
     SetWindowPos_HANDLE = _lookup("SetWindowPos").find("SetWindowPos").map { Linker.nativeLinker().downcallHandle(it, SetWindowPos_DESC) }.orElse(null)
+    GetWindowPlacement_HANDLE = _lookup("GetWindowPlacement").find("GetWindowPlacement").map { Linker.nativeLinker().downcallHandle(it, GetWindowPlacement_DESC) }.orElse(null)
+    SetWindowPlacement_HANDLE = _lookup("SetWindowPlacement").find("SetWindowPlacement").map { Linker.nativeLinker().downcallHandle(it, SetWindowPlacement_DESC) }.orElse(null)
     GetWindowDisplayAffinity_HANDLE = _lookup("GetWindowDisplayAffinity").find("GetWindowDisplayAffinity").map { Linker.nativeLinker().downcallHandle(it, GetWindowDisplayAffinity_DESC) }.orElse(null)
     SetWindowDisplayAffinity_HANDLE = _lookup("SetWindowDisplayAffinity").find("SetWindowDisplayAffinity").map { Linker.nativeLinker().downcallHandle(it, SetWindowDisplayAffinity_DESC) }.orElse(null)
     IsWindowVisible_HANDLE = _lookup("IsWindowVisible").find("IsWindowVisible").map { Linker.nativeLinker().downcallHandle(it, IsWindowVisible_DESC) }.orElse(null)
@@ -11376,11 +11638,15 @@ fun init() {
     CreateIcon_HANDLE = _lookup("CreateIcon").find("CreateIcon").map { Linker.nativeLinker().downcallHandle(it, CreateIcon_DESC) }.orElse(null)
     DestroyIcon_HANDLE = _lookup("DestroyIcon").find("DestroyIcon").map { Linker.nativeLinker().downcallHandle(it, DestroyIcon_DESC) }.orElse(null)
     CreateIconIndirect_HANDLE = _lookup("CreateIconIndirect").find("CreateIconIndirect").map { Linker.nativeLinker().downcallHandle(it, CreateIconIndirect_DESC) }.orElse(null)
+    ChangeDisplaySettingsExW_HANDLE = _lookup("ChangeDisplaySettingsExW").find("ChangeDisplaySettingsExW").map { Linker.nativeLinker().downcallHandle(it, ChangeDisplaySettingsExW_DESC) }.orElse(null)
     EnumDisplaySettingsExW_HANDLE = _lookup("EnumDisplaySettingsExW").find("EnumDisplaySettingsExW").map { Linker.nativeLinker().downcallHandle(it, EnumDisplaySettingsExW_DESC) }.orElse(null)
     SystemParametersInfoW_HANDLE = _lookup("SystemParametersInfoW").find("SystemParametersInfoW").map { Linker.nativeLinker().downcallHandle(it, SystemParametersInfoW_DESC) }.orElse(null)
     MonitorFromWindow_HANDLE = _lookup("MonitorFromWindow").find("MonitorFromWindow").map { Linker.nativeLinker().downcallHandle(it, MonitorFromWindow_DESC) }.orElse(null)
     GetMonitorInfoW_HANDLE = _lookup("GetMonitorInfoW").find("GetMonitorInfoW").map { Linker.nativeLinker().downcallHandle(it, GetMonitorInfoW_DESC) }.orElse(null)
     EnumDisplayMonitors_HANDLE = _lookup("EnumDisplayMonitors").find("EnumDisplayMonitors").map { Linker.nativeLinker().downcallHandle(it, EnumDisplayMonitors_DESC) }.orElse(null)
+    SetThreadDpiAwarenessContext_HANDLE = _lookup("SetThreadDpiAwarenessContext").find("SetThreadDpiAwarenessContext").map { Linker.nativeLinker().downcallHandle(it, SetThreadDpiAwarenessContext_DESC) }.orElse(null)
+    GetThreadDpiAwarenessContext_HANDLE = _lookup("GetThreadDpiAwarenessContext").find("GetThreadDpiAwarenessContext").map { Linker.nativeLinker().downcallHandle(it, GetThreadDpiAwarenessContext_DESC) }.orElse(null)
+    AreDpiAwarenessContextsEqual_HANDLE = _lookup("AreDpiAwarenessContextsEqual").find("AreDpiAwarenessContextsEqual").map { Linker.nativeLinker().downcallHandle(it, AreDpiAwarenessContextsEqual_DESC) }.orElse(null)
     GetDpiForWindow_HANDLE = _lookup("GetDpiForWindow").find("GetDpiForWindow").map { Linker.nativeLinker().downcallHandle(it, GetDpiForWindow_DESC) }.orElse(null)
     SetProcessDpiAwarenessContext_HANDLE = _lookup("SetProcessDpiAwarenessContext").find("SetProcessDpiAwarenessContext").map { Linker.nativeLinker().downcallHandle(it, SetProcessDpiAwarenessContext_DESC) }.orElse(null)
     GetRawInputData_HANDLE = _lookup("GetRawInputData").find("GetRawInputData").map { Linker.nativeLinker().downcallHandle(it, GetRawInputData_DESC) }.orElse(null)

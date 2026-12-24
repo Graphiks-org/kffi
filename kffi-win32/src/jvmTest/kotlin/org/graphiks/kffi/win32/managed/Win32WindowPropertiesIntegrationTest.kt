@@ -69,4 +69,42 @@ class Win32WindowPropertiesIntegrationTest {
             assertEquals(before.style, Win32WindowProperties.read(window.hwnd).style)
         }
     }
+
+    @Test fun placementCanBeWrittenAndReadBackWithoutShowingTheWindow() {
+        Win32ManagedWindow.open("placement") { h, m, w, l ->
+            DefWindowProcW(MemorySegment.ofAddress(h), m, w, l)
+        }.use { window ->
+            val initial = Win32WindowPlacement.read(window.hwnd)
+            val hidden = initial.copy(showCmd = 0)
+            val readback = Win32WindowPlacement.write(window.hwnd, hidden)
+
+            // showCmd is the last shown state, not current visibility; SW_HIDE is not read back.
+            assertEquals(hidden.copy(showCmd = readback.showCmd), readback)
+            assertFalse(Win32WindowProperties.read(window.hwnd).visible)
+        }
+    }
+
+    @Test fun threadDpiContextCanBeChangedAndRestored() {
+        val original = Win32DpiAwareness.currentThreadContext()
+        try {
+            val previous = Win32DpiAwareness.setThreadContext(
+                Win32DpiAwareness.PER_MONITOR_AWARE_V2,
+            )
+            assertTrue(Win32DpiAwareness.areEqual(original, previous))
+            assertTrue(
+                Win32DpiAwareness.areEqual(
+                    Win32DpiAwareness.PER_MONITOR_AWARE_V2,
+                    Win32DpiAwareness.currentThreadContext(),
+                ),
+            )
+        } finally {
+            Win32DpiAwareness.setThreadContext(original)
+        }
+        assertTrue(
+            Win32DpiAwareness.areEqual(
+                original,
+                Win32DpiAwareness.currentThreadContext(),
+            ),
+        )
+    }
 }

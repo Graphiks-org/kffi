@@ -142,7 +142,7 @@ public class Win32ControlWindow private constructor(
             closed = true
         }
         // The hwnd->route association is removed BEFORE the native destroy:
-        // a reused address never routes to a revoked owner (phase 0 D2).
+        // a reused address never routes to a revoked owner.
         routeRegistration.close()
         if (hwnd != 0L && IsWindow(MemorySegment.ofAddress(hwnd)) != 0) {
             DestroyWindow(MemorySegment.ofAddress(hwnd))

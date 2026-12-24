@@ -26,6 +26,9 @@ dllMap:
       - MsgWaitForMultipleObjectsEx
       - LoadCursorW
       - SetProcessDpiAwarenessContext
+      - SetThreadDpiAwarenessContext
+      - GetThreadDpiAwarenessContext
+      - AreDpiAwarenessContextsEqual
       - GetDpiForWindow
       - InvalidateRect
       - ValidateRect
@@ -46,6 +49,8 @@ dllMap:
       - EnableWindow
       - GetClientRect
       - GetWindowRect
+      - GetWindowPlacement
+      - SetWindowPlacement
       - AdjustWindowRectExForDpi
       - MonitorFromWindow
       - GetMonitorInfoW
@@ -100,8 +105,11 @@ dllMap:
       - GetRegisteredRawInputDevices
       - EnumDisplayMonitors
       - EnumDisplaySettingsExW
+      - ChangeDisplaySettingsExW
     structs:
       - tagPOINT
+      - tagRECT
+      - tagWINDOWPLACEMENT
       - tagRAWINPUTDEVICE
       - tagRAWINPUTHEADER
       - tagRAWINPUTDEVICELIST

@@ -1,5 +1,5 @@
 param(
-    [string]$Version = '1.0.0-win32-phase4-local-SNAPSHOT',
+    [string]$Version = '1.0.0-kadre-win32-primitives-local-SNAPSHOT',
     [string]$BuildVersion = '1.0.0-SNAPSHOT'
 )
 $ErrorActionPreference = 'Stop'
@@ -8,6 +8,11 @@ if ($Version -notmatch '^[A-Za-z0-9.-]+-local-SNAPSHOT$') {
 }
 $repo = Split-Path $PSScriptRoot -Parent
 $wrapper = Join-Path $repo 'gradlew.bat'
+$catalog = Join-Path $repo 'gradle/libs.versions.toml'
+$kotlinVersion = (Select-String -Path $catalog -Pattern '^kotlin\s*=\s*"([^"]+)"').Matches.Groups[1].Value
+if ([string]::IsNullOrWhiteSpace($kotlinVersion)) {
+    throw "Unable to read the Kotlin version from $catalog"
+}
 Push-Location $repo
 try {
     # The local coordinate is a test alias. Keep the runtime VERSION contract
@@ -23,40 +28,50 @@ try {
 plugins { id 'maven-publish' }
 def localVersion = providers.gradleProperty('localVersion').get()
 def buildVersion = providers.gradleProperty('buildVersion').get()
+def kotlinVersion = providers.gradleProperty('kotlinVersion').get()
 def sourceRepo = file(providers.gradleProperty('sourceRepo').get())
 publishing {
     publications {
         ['kffi', 'kffi-win32'].each { module ->
             // Kalligraphie coordinate normalization: the group carries the project,
             // the artifactId drops the kffi- prefix (module dirs/jars keep their names).
-            def artifact = module.startsWith('kffi-') ? module.substring('kffi-'.length()) : module
+            // Keep this name distinct from MavenPublication.artifact(File).
+            def artifactBase = module.startsWith('kffi-') ? module.substring('kffi-'.length()) : module
             create(module.replace('-', '') + 'Jvm', MavenPublication) {
                 groupId = 'org.graphiks.kffi'
-                artifactId = artifact + '-jvm'
+                artifactId = artifactBase + '-jvm'
                 version = localVersion
                 artifact(new File(sourceRepo, "${module}/build/libs/${module}-jvm-${buildVersion}.jar"))
                 if (module == 'kffi-win32') {
                     artifact(new File(sourceRepo, "${module}/build/libs/${module}-${buildVersion}-native-test-support.jar")) {
                         classifier = 'native-test-support'
                     }
-                    pom.withXml {
-                        def dependency = asNode().appendNode('dependencies').appendNode('dependency')
-                        dependency.appendNode('groupId', 'org.graphiks.kffi')
-                        dependency.appendNode('artifactId', "${artifact}-jvm")
-                        dependency.appendNode('version', localVersion)
-                        dependency.appendNode('scope', 'compile')
+                }
+                pom.withXml {
+                    def dependencies = asNode().appendNode('dependencies')
+                    if (module == 'kffi-win32') {
+                        def core = dependencies.appendNode('dependency')
+                        core.appendNode('groupId', 'org.graphiks.kffi')
+                        core.appendNode('artifactId', 'kffi-jvm')
+                        core.appendNode('version', localVersion)
+                        core.appendNode('scope', 'compile')
                     }
+                    def stdlib = dependencies.appendNode('dependency')
+                    stdlib.appendNode('groupId', 'org.jetbrains.kotlin')
+                    stdlib.appendNode('artifactId', 'kotlin-stdlib')
+                    stdlib.appendNode('version', kotlinVersion)
+                    stdlib.appendNode('scope', 'compile')
                 }
             }
             create(module.replace('-', '') + 'Alias', MavenPublication) {
                 groupId = 'org.graphiks.kffi'
-                artifactId = artifact
+                artifactId = artifactBase
                 version = localVersion
                 pom.packaging = 'pom'
                 pom.withXml {
                     def dependency = asNode().appendNode('dependencies').appendNode('dependency')
                     dependency.appendNode('groupId', 'org.graphiks.kffi')
-                    dependency.appendNode('artifactId', "${artifact}-jvm")
+                    dependency.appendNode('artifactId', "${artifactBase}-jvm")
                     dependency.appendNode('version', localVersion)
                     dependency.appendNode('scope', 'compile')
                 }
@@ -66,6 +81,6 @@ publishing {
 }
 '@
     Set-Content (Join-Path $staging 'build.gradle') $publishBuild
-    & $wrapper -p $staging publishToMavenLocal "-PlocalVersion=$Version" "-PbuildVersion=$BuildVersion" "-PsourceRepo=$repo" --console=plain
+    & $wrapper -p $staging publishToMavenLocal "-PlocalVersion=$Version" "-PbuildVersion=$BuildVersion" "-PkotlinVersion=$kotlinVersion" "-PsourceRepo=$repo" --console=plain
     if ($LASTEXITCODE -ne 0) { throw 'Maven local publication failed' }
 } finally { Pop-Location }
