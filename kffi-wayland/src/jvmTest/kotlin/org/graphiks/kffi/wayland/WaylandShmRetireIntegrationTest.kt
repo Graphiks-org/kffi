@@ -87,7 +87,7 @@ private fun indicesBetween(lines: List<String>, startMarker: String, endMarker: 
 }
 
 /**
- * Integration proofs for release-aware `WaylandShmBuffer.retire()` against a
+ * Integration checks for release-aware `WaylandShmBuffer.retire()` against a
  * real compositor. Same contract as [WaylandClientIntegrationTest]: the runner
  * starts the compositor and exports `WAYLAND_DISPLAY`/`XDG_RUNTIME_DIR` before
  * invoking this class (the `waylandIntegrationTest` task). Wire evidence is
@@ -112,8 +112,9 @@ class WaylandShmRetireIntegrationTest {
     }
 
     /**
-     * Spawns the wire probe for [scenario] under the compositor environment
-     * and returns its ordered log path after requiring a clean child exit.
+     * Spawns the wire probe for the requested lifecycle case ([scenario])
+     * under the compositor environment and returns its ordered log path after
+     * requiring a clean child exit.
      */
     private fun runProbe(scenario: String): Path {
         requireCompositorEnvironment()
@@ -158,7 +159,7 @@ class WaylandShmRetireIntegrationTest {
         val after = lines.indexOfFirst { line -> line.contains("PHASE after-retire") }
         assertTrue(
             before >= 0 && after >= 0 && before < after,
-            "phase markers missing or out of order (before=$before after=$after); log=$log",
+            "retire markers missing or out of order (before=$before after=$after); log=$log",
         )
         val bufferDestroys = lines.indices.filter { index -> bufferDestroyPattern.containsMatchIn(lines[index]) }
         val poolDestroys = lines.indices.filter { index -> poolDestroyPattern.containsMatchIn(lines[index]) }
@@ -174,12 +175,12 @@ class WaylandShmRetireIntegrationTest {
         )
         assertTrue(
             bufferDestroys[0] > before && bufferDestroys[0] < after,
-            "wl_buffer destroy at line ${bufferDestroys[0]} is not between the phase markers " +
+            "wl_buffer destroy at line ${bufferDestroys[0]} is not between the retire markers " +
                 "($before, $after); log=$log",
         )
         assertTrue(
             poolDestroys[0] > before && poolDestroys[0] < after,
-            "wl_shm_pool destroy at line ${poolDestroys[0]} is not between the phase markers " +
+            "wl_shm_pool destroy at line ${poolDestroys[0]} is not between the retire markers " +
                 "($before, $after); log=$log",
         )
     }
@@ -236,7 +237,7 @@ class WaylandShmRetireIntegrationTest {
         )
     }
 
-    /** Proof 1: a normally released (not retired) buffer is destroyed immediately by retire(). */
+    /** A normally released (not retired) buffer is destroyed immediately by retire(). */
     @Test
     fun releaseBeforeRetireDestroysImmediately() {
         val log = runProbe("release-before-retire")
@@ -277,7 +278,7 @@ class WaylandShmRetireIntegrationTest {
         assertNoWaylandError(lines, log)
     }
 
-    /** Proof 2: content stays usable after a normal release; re-attach resets the cycle. */
+    /** Content stays usable after a normal release; re-attach resets the cycle. */
     @Test
     fun contentAfterReleaseAndReattachResetsCycle() {
         val log = runProbe("reattach-cycle")
@@ -323,7 +324,7 @@ class WaylandShmRetireIntegrationTest {
         assertNoWaylandError(lines, log)
     }
 
-    /** Proof 3a: pending retire forced by close(); repeated close/retire calls are no-ops. */
+    /** A pending retirement is forced by close(); repeated close/retire calls are no-ops. */
     @Test
     fun forcedCloseAfterPendingRetireIsIdempotent() {
         val log = runProbe("force-close")
@@ -348,7 +349,7 @@ class WaylandShmRetireIntegrationTest {
         assertNoWaylandError(lines, log)
     }
 
-    /** Proof 3b: never-attached close() then retire()/close() again destroys exactly once. */
+    /** A never-attached buffer closed, then retired and closed again, destroys exactly once. */
     @Test
     fun closeThenRetireNeverAttachedIsIdempotent() {
         val log = runProbe("close-then-retire")
@@ -373,7 +374,7 @@ class WaylandShmRetireIntegrationTest {
         assertNoWaylandError(lines, log)
     }
 
-    /** Proof 4: content/addReleaseListener/attachAndCommit guards reject without marshaling. */
+    /** content()/addReleaseListener()/attachAndCommit() guards reject without marshaling. */
     @Test
     fun guardsRejectWithoutMarshaling() {
         val log = runProbe("guards")
@@ -406,7 +407,7 @@ class WaylandShmRetireIntegrationTest {
         assertNoWaylandError(lines, log)
     }
 
-    /** Proof 5a: two consumers fan out on the first release; revocation quiesces the revoked one. */
+    /** Two consumers fan out on the first release; revocation quiesces the revoked one. */
     @Test
     fun twoListenersFanOutAndRevocationQuiesces() {
         val log = runProbe("two-listeners")
@@ -448,7 +449,7 @@ class WaylandShmRetireIntegrationTest {
         assertNoWaylandError(lines, log)
     }
 
-    /** Proof 5b: a throwing consumer routes the same throwable to onFailure; later consumers still run. */
+    /** A throwing consumer routes the same throwable to onFailure; later consumers still run. */
     @Test
     fun consumerExceptionIsRoutedAndIsolated() {
         val log = runProbe("consumer-exception")
@@ -478,7 +479,7 @@ class WaylandShmRetireIntegrationTest {
     }
 
     /**
-     * Task 5 proof 1: a pending retired buffer is owned by the client —
+     * A pending retired buffer is owned by the client —
      * WaylandClient.close() must marshal its buffer/pool destructors strictly
      * between PHASE client-close and PHASE client-closed, with no release.
      */
@@ -522,7 +523,7 @@ class WaylandShmRetireIntegrationTest {
     }
 
     /**
-     * Task 5 proof 2: an active, non-retired buffer is not owned by the client —
+     * An active, non-retired buffer is not owned by the client —
      * client close must not destroy it, and close() after the disconnect must
      * not marshal on the disconnected proxy.
      */
@@ -568,7 +569,7 @@ class WaylandShmRetireIntegrationTest {
     }
 
     /**
-     * Task 5 proof 3: retire() after client close must destroy locally and
+     * Retire() after client close must destroy locally and
      * immediately (no impossible release wait, no marshal on the disconnected
      * proxy); the following close() must be an idempotent no-op.
      */

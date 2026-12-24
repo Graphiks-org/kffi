@@ -15,7 +15,7 @@ import org.graphiks.kffi.wayland.managed.WaylandXdgSurface
 
 /**
  * Child-process driver whose libwayland wire log is asserted by
- * [WaylandShmRetireIntegrationTest]. The parent passes the scenario name and
+ * [WaylandShmRetireIntegrationTest]. The parent passes the lifecycle case name and
  * the absolute log path, starts this main with `WAYLAND_DEBUG=1` and
  * `redirectErrorStream(true)`, so native wire lines and flushed `PHASE`
  * markers share one ordered file. Objects are closed in reverse ownership
@@ -115,8 +115,8 @@ public object WaylandShmRetireWireProbe {
             createdSurface.attachAndCommit(createdReplacement)
             client.flush()
             phase("replacement-attached")
-            // The consumer callback is deliberately NOT the wait oracle:
-            // retire must revoke it, so the wire log itself is the oracle.
+            // The consumer callback is deliberately NOT the release wait:
+            // retire must revoke it, so the wire log itself is the release observation.
             val releasePattern = Regex("wl_buffer@\\d+\\.release")
             val releaseDeadline = System.nanoTime() + 10_000_000_000L
             var releaseSeen = logMatches(logPath, releasePattern)
@@ -164,8 +164,8 @@ public object WaylandShmRetireWireProbe {
 }
 
 // ---------------------------------------------------------------------------
-// Task 4 scenarios and helpers. The Task 2/3 scenarios above are unchanged;
-// everything below only serves the new Task 4 proofs. All release waits are
+// Release-cycle cases and helpers: release-before-retire, re-attach cycle,
+// forced close, guard rejection, and listener fan-out. All release waits are
 // ID-specific: the buffer under test is identified by its actual
 // `wl_buffer@<id>` parsed from the wire log, because the replacement buffer
 // can be released too.
@@ -196,7 +196,7 @@ private fun expectGuardISE(label: String, block: () -> Unit) {
 }
 
 /**
- * Handshake/pump/cleanup helper for the Task 4 scenarios. `PHASE cleanup` is
+ * Handshake/pump/cleanup helper for the release-cycle cases. `PHASE cleanup` is
  * always the first finally marker so the parent evaluates destroy counts only
  * in the pre-cleanup scope.
  */
@@ -307,7 +307,7 @@ private class Session(val logPath: Path) {
 }
 
 /**
- * Proof 1: attach A, attach the pre-created replacement B to trigger A's real
+ * Attach A, attach the pre-created replacement B to trigger A's real
  * release while A is NOT retired, wait for that A-ID release on the wire, then
  * retire. A is already released, so retire() must destroy immediately.
  *
@@ -347,7 +347,7 @@ private fun releaseBeforeRetire(logPath: Path) {
 }
 
 /**
- * Proof 2: after A's first normal release, content() stays usable (pixel
+ * After A's first normal release, content() stays usable (pixel
  * write), re-attaching A resets the release cycle, retire() before the second
  * release stays pending, and the second real release (triggered by re-attaching
  * B) destroys A exactly once.
@@ -389,7 +389,7 @@ private fun reattachCycle(logPath: Path) {
     }
 }
 
-/** Proof 3a: a pending retire is forced by close(); repeated close/retire calls are no-ops. */
+/** A pending retirement is forced by close(); repeated close/retire calls are no-ops. */
 private fun forceClose(logPath: Path) {
     val session = Session(logPath)
     try {
@@ -411,7 +411,7 @@ private fun forceClose(logPath: Path) {
     }
 }
 
-/** Proof 3b: a never-attached buffer closed, then retired and closed again, destroys exactly once. */
+/** A never-attached buffer closed, then retired and closed again, destroys exactly once. */
 private fun closeThenRetire() {
     val client = requireNotNull(WaylandClient.connect()) { "cannot connect to the test compositor" }
     try {
@@ -433,7 +433,7 @@ private fun closeThenRetire() {
 }
 
 /**
- * Proof 4: after a pending retire and again after a forced close, content(),
+ * After a pending retire and again after a forced close, content(),
  * addReleaseListener() and attachAndCommit() must each throw
  * IllegalStateException before marshaling anything.
  */
@@ -463,7 +463,7 @@ private fun guards(logPath: Path) {
 }
 
 /**
- * Proof 5a: two active consumers both observe the first real release exactly
+ * Two active consumers both observe the first real release exactly
  * once; after revoking the first and re-attaching A, the second real release
  * advances only the surviving consumer.
  */
@@ -510,7 +510,7 @@ private fun twoListeners(logPath: Path) {
 }
 
 /**
- * Proof 5b: a throwing consumer registered before a normal consumer routes the
+ * A throwing consumer registered before a normal consumer routes the
  * very same throwable to its onFailure; the later normal consumer still runs
  * and nothing crosses the native boundary.
  */
@@ -556,20 +556,20 @@ private fun consumerException(logPath: Path) {
 }
 
 // ---------------------------------------------------------------------------
-// Task 5 scenarios: client-owned pending retirement and disconnect safety.
-// Unlike the Task 2-4 scenarios, these three deliberately perform NO native
-// cleanup after WaylandClient.close() — process exit is the final cleanup — so
-// the wire evidence stays specific to buffer A and a baseline failure remains
-// a clean parent assertion failure instead of turning into an unrelated
-// disconnected-proxy harness crash. PHASE cleanup is therefore not used here.
+// Client-close cases: client-owned pending retirement and disconnect safety.
+// Unlike the cases above, these three deliberately perform NO native cleanup
+// after WaylandClient.close() — process exit is the final cleanup — so the
+// wire evidence stays specific to buffer A and a baseline failure remains a
+// clean parent assertion failure instead of turning into an unrelated
+// disconnected-proxy crash. PHASE cleanup is therefore not used here.
 // ---------------------------------------------------------------------------
 
 /**
- * Proof 1: attach A, retire while its release is still pending, then close the
+ * Attach A, retire while its release is still pending, then close the
  * client. The client owns pending retired buffers, so A's buffer/pool
  * destructors must be marshaled inside WaylandClient.close(), strictly between
  * PHASE client-close and PHASE client-closed, with no release involved. No
- * native facade is closed after the client close in this scenario.
+ * native facade is closed after the client close in this case.
  */
 private fun clientClosePending(logPath: Path) {
     val session = Session(logPath)
@@ -586,7 +586,7 @@ private fun clientClosePending(logPath: Path) {
 }
 
 /**
- * Proof 2: an active, non-retired buffer is not owned by the client. Client
+ * An active, non-retired buffer is not owned by the client. Client
  * close must not destroy it, and A.close() after the disconnect must clean up
  * locally without marshaling on the disconnected proxy: no A buffer/pool
  * destroy may appear between PHASE buffer-close and PHASE buffer-closed, nor
@@ -609,7 +609,7 @@ private fun activeCloseAfterClientClose(logPath: Path) {
 }
 
 /**
- * Proof 3: retire() after client close must destroy locally and immediately
+ * Retire() after client close must destroy locally and immediately
  * instead of waiting for a release that can never arrive, and must not marshal
  * on the disconnected proxy; the following close() exercises idempotence and
  * must be a no-op. No A buffer/pool destroy may appear anywhere after
