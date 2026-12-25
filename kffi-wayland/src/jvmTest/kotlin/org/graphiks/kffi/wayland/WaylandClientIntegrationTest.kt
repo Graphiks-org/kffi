@@ -3,6 +3,12 @@ package org.graphiks.kffi.wayland
 import java.util.concurrent.atomic.AtomicBoolean
 import org.graphiks.kffi.wayland.managed.WaylandClient
 import org.graphiks.kffi.wayland.managed.WaylandDecorationMode
+import org.graphiks.kffi.wayland.managed.WaylandScaleFactor
+import org.graphiks.kffi.wayland.managed.WaylandShmBuffer
+import org.graphiks.kffi.wayland.managed.WaylandSurface
+import org.graphiks.kffi.wayland.managed.WaylandToplevel
+import org.graphiks.kffi.wayland.managed.WaylandWindowingException
+import org.graphiks.kffi.wayland.managed.WaylandXdgSurface
 import org.junit.jupiter.api.Assumptions.assumeTrue
 import kotlin.test.Test
 import kotlin.test.assertFailsWith
@@ -845,5 +851,396 @@ class WaylandClientIntegrationTest {
             assertTrue(it.flush() >= 0)
             assertFalse(it.hasError())
         }
+    }
+
+    /** Maps a 64x64 shm-backed toplevel for [surface] on HEADLESS-1 and returns its parts. */
+    private data class MappedSurface(
+        val surface: WaylandSurface,
+        val xdg: WaylandXdgSurface,
+        val toplevel: WaylandToplevel,
+        val buffer: WaylandShmBuffer,
+    )
+
+    private fun WaylandClient.mapSurface(surface: WaylandSurface): MappedSurface {
+        val xdg = createXdgSurface(surface)
+        val toplevel = createToplevel(xdg)
+        val serials = java.util.Collections.synchronizedList(ArrayList<Int>())
+        toplevel.addEventsListener(onConfigure = { _, _, _ -> }, onClose = {}, onFailure = {})
+        xdg.addConfigureListener(onConfigure = { serial -> serials.add(serial) }, onFailure = {})
+        surface.commit()
+        assertTrue(serials.awaitFirst(this, 10_000), "surface never configured")
+        val buffer = createShmBuffer(64, 64)
+        xdg.ackConfigure(serials.last())
+        surface.attachAndCommit(buffer)
+        assertTrue(roundtrip())
+        return MappedSurface(surface, xdg, toplevel, buffer)
+    }
+
+    @Test
+    fun managedFractionalScaleDuplicateFailsLocallyAndRecreateAfterClose() {
+        requireCompositorEnvironment()
+        val client = assertNotNull(WaylandClient.connect())
+        client.use {
+            val surface = it.createSurface()
+            val first = assertNotNull(it.createFractionalScale(surface))
+            assertFailsWith<WaylandWindowingException> {
+                it.createFractionalScale(surface)
+            }
+            // the local failure marshaled nothing: the connection stays healthy
+            assertTrue(it.roundtrip())
+            assertFalse(it.hasError())
+            first.close()
+            first.close() // idempotent
+            val second = assertNotNull(
+                it.createFractionalScale(surface),
+                "creation after close must be permitted",
+            )
+            second.close()
+            surface.close()
+            assertTrue(it.roundtrip())
+            assertFalse(it.hasError())
+        }
+    }
+
+    @Test
+    fun managedFractionalScaleNewSurfaceGenerationAfterDestroyedSurface() {
+        requireCompositorEnvironment()
+        val client = assertNotNull(WaylandClient.connect())
+        client.use {
+            val firstSurface = it.createSurface()
+            val firstScale = assertNotNull(it.createFractionalScale(firstSurface))
+            firstScale.close()
+            firstSurface.close()
+            assertTrue(it.roundtrip())
+            assertFalse(it.hasError())
+            // a new surface generation — even if the native allocator recycles the
+            // destroyed proxy's address — must not alias the previous registration
+            val secondSurface = it.createSurface()
+            val secondScale = assertNotNull(
+                it.createFractionalScale(secondSurface),
+                "a new surface generation must get its own fractional scale object",
+            )
+            assertFailsWith<WaylandWindowingException> {
+                it.createFractionalScale(secondSurface)
+            }
+            secondScale.close()
+            secondSurface.close()
+            assertTrue(it.roundtrip())
+            assertFalse(it.hasError())
+        }
+    }
+
+    @Test
+    fun managedFractionalScaleDeliversNumerator180AtOutputScaleOnePointFive() {
+        requireCompositorEnvironment()
+        val client = assertNotNull(WaylandClient.connect())
+        client.use {
+            val surface = it.createSurface()
+            val scale = assertNotNull(it.createFractionalScale(surface))
+            val numerators = java.util.Collections.synchronizedList(mutableListOf<UInt>())
+            val failures = java.util.Collections.synchronizedList(mutableListOf<Throwable>())
+            scale.addPreferredScaleListener(
+                onScale = { factor -> numerators.add(factor.numerator) },
+                onFailure = { failure -> failures.add(failure) },
+            )
+            val mapped = it.mapSurface(surface)
+            try {
+                swaymsg("output", "HEADLESS-1", "scale", "1.5")
+                val deadline = System.nanoTime() + 10_000_000_000L
+                while (numerators.none { numerator -> numerator == 180u } && System.nanoTime() < deadline) {
+                    it.roundtrip()
+                    Thread.sleep(25)
+                }
+                assertTrue(
+                    numerators.contains(180u),
+                    "no preferred_scale=180 after output scale 1.5; got $numerators",
+                )
+                assertEquals(1.5, WaylandScaleFactor(180u).value)
+                assertTrue(failures.isEmpty(), "listener failures: $failures")
+                assertFalse(it.hasError())
+            } finally {
+                swaymsg("output", "HEADLESS-1", "scale", "1")
+                mapped.buffer.close()
+                scale.close()
+                mapped.toplevel.close()
+                mapped.xdg.close()
+                mapped.surface.close()
+            }
+        }
+    }
+
+    @Test
+    fun managedFractionalScaleListenersFanOutRevokeAndIsolateExceptions() {
+        requireCompositorEnvironment()
+        val client = assertNotNull(WaylandClient.connect())
+        client.use {
+            val surface = it.createSurface()
+            val scale = assertNotNull(it.createFractionalScale(surface))
+            val firstNumerators = java.util.Collections.synchronizedList(mutableListOf<UInt>())
+            val secondNumerators = java.util.Collections.synchronizedList(mutableListOf<UInt>())
+            val firstCount = java.util.concurrent.atomic.AtomicInteger(0)
+            val secondCount = java.util.concurrent.atomic.AtomicInteger(0)
+            val known = IllegalArgumentException("known-consumer-failure")
+            val captured = java.util.concurrent.atomic.AtomicReference<Throwable?>(null)
+            val first = scale.addPreferredScaleListener(
+                onScale = { factor ->
+                    firstNumerators.add(factor.numerator)
+                    firstCount.incrementAndGet()
+                    throw known
+                },
+                onFailure = { throwable -> captured.set(throwable) },
+            )
+            scale.addPreferredScaleListener(
+                onScale = { factor ->
+                    secondNumerators.add(factor.numerator)
+                    secondCount.incrementAndGet()
+                },
+            )
+            // Map a 64x64 shm-backed toplevel; the frame callback is requested
+            // before the presenting commit so its delivery proves the compositor
+            // has presented the surface.
+            val xdg = it.createXdgSurface(surface)
+            val toplevel = it.createToplevel(xdg)
+            val serials = java.util.Collections.synchronizedList(ArrayList<Int>())
+            toplevel.addEventsListener(onConfigure = { _, _, _ -> }, onClose = {}, onFailure = {})
+            xdg.addConfigureListener(onConfigure = { serial -> serials.add(serial) }, onFailure = {})
+            surface.commit()
+            assertTrue(serials.awaitFirst(it, 10_000), "surface never configured")
+            val buffer = it.createShmBuffer(64, 64)
+            val framed = java.util.concurrent.CountDownLatch(1)
+            surface.addFrameListener(onFrame = { framed.countDown() }, onFailure = {})
+            xdg.ackConfigure(serials.last())
+            surface.attachAndCommit(buffer)
+            try {
+                // Wait for the map to settle (frame presented) and for the initial
+                // preferred_scale=120 to reach both consumers before capturing any
+                // baseline or issuing any scale command: event conditions with an
+                // explicit deadline, no arbitrary sleep.
+                val settleDeadline = System.nanoTime() + 10_000_000_000L
+                while ((framed.count > 0L ||
+                        firstNumerators.none { numerator -> numerator == 120u } ||
+                        secondNumerators.none { numerator -> numerator == 120u }) &&
+                    System.nanoTime() < settleDeadline
+                ) {
+                    it.roundtrip()
+                    Thread.sleep(25)
+                }
+                assertTrue(framed.count == 0L, "surface never presented a frame; map not settled")
+                assertTrue(
+                    firstNumerators.contains(120u) && secondNumerators.contains(120u),
+                    "initial preferred_scale=120 not delivered to both consumers; " +
+                        "first=$firstNumerators second=$secondNumerators",
+                )
+                // Baselines taken after the initial delivery; the failure baseline
+                // is reset so onFailure === known below is attributable to the 180
+                // delivery, not to the initial 120.
+                captured.set(null)
+                val firstBaseline = firstCount.get()
+                val secondBaseline = secondCount.get()
+                swaymsg("output", "HEADLESS-1", "scale", "1.5")
+                val scaleDeadline = System.nanoTime() + 10_000_000_000L
+                while ((firstNumerators.none { numerator -> numerator == 180u } ||
+                        secondNumerators.none { numerator -> numerator == 180u }) &&
+                    System.nanoTime() < scaleDeadline
+                ) {
+                    it.roundtrip()
+                    Thread.sleep(25)
+                }
+                assertTrue(
+                    firstNumerators.contains(180u) && secondNumerators.contains(180u),
+                    "no preferred_scale=180 delivered to both consumers after output scale 1.5; " +
+                        "first=$firstNumerators second=$secondNumerators",
+                )
+                assertTrue(firstCount.get() > firstBaseline, "the throwing consumer must run on the 180 delivery")
+                assertTrue(secondCount.get() > secondBaseline, "the active consumer must run on the 180 delivery")
+                assertTrue(
+                    captured.get() === known,
+                    "onFailure must receive the very throwable the consumer threw on the 180 delivery",
+                )
+                // Revoke the throwing consumer, then require a NEW 120 delivery for
+                // the active consumer only: count increasing and last numerator 120.
+                first.revoke()
+                val firstAfterRevoke = firstCount.get()
+                val firstNumeratorsAfterRevoke = firstNumerators.size
+                val secondAfterRevoke = secondCount.get()
+                swaymsg("output", "HEADLESS-1", "scale", "1")
+                val backDeadline = System.nanoTime() + 10_000_000_000L
+                while ((secondCount.get() == secondAfterRevoke ||
+                        secondNumerators.lastOrNull() != 120u) &&
+                    System.nanoTime() < backDeadline
+                ) {
+                    it.roundtrip()
+                    Thread.sleep(25)
+                }
+                assertTrue(
+                    secondCount.get() > secondAfterRevoke && secondNumerators.lastOrNull() == 120u,
+                    "the active consumer must observe a new preferred_scale=120 after the scale change back to 1; " +
+                        "second=$secondNumerators",
+                )
+                assertEquals(firstAfterRevoke, firstCount.get(), "the revoked consumer must not run again")
+                assertEquals(
+                    firstNumeratorsAfterRevoke,
+                    firstNumerators.size,
+                    "the revoked consumer must record no new numerator",
+                )
+                println("preferred_scale numerators per consumer: first=$firstNumerators second=$secondNumerators")
+                assertTrue(it.roundtrip())
+                assertFalse(it.hasError())
+            } finally {
+                swaymsg("output", "HEADLESS-1", "scale", "1")
+                buffer.close()
+                scale.close()
+                toplevel.close()
+                xdg.close()
+                surface.close()
+            }
+        }
+    }
+
+    @Test
+    fun managedFractionalScaleListenerRegistrationAfterCloseFailsLocally() {
+        requireCompositorEnvironment()
+        val client = assertNotNull(WaylandClient.connect())
+        client.use {
+            val surface = it.createSurface()
+            val scale = assertNotNull(it.createFractionalScale(surface))
+            scale.close()
+            scale.close() // idempotent
+            assertFailsWith<WaylandWindowingException> {
+                scale.addPreferredScaleListener(onScale = { })
+            }
+            assertTrue(it.roundtrip())
+            assertFalse(it.hasError())
+            surface.close()
+        }
+    }
+
+    private val fractionalManagerBindPattern =
+        Regex("wl_registry@\\d+\\.bind\\(\\d+, \"wp_fractional_scale_manager_v1\"")
+    private val fractionalGetPattern = Regex("wp_fractional_scale_manager_v1@\\d+\\.get_fractional_scale")
+    private val fractionalDestroyPattern = Regex("wp_fractional_scale_v1@\\d+\\.destroy")
+    private val fractionalManagerDestroyPattern = Regex("wp_fractional_scale_manager_v1@\\d+\\.destroy")
+    private val surfaceDestroyPattern = Regex("wl_surface@\\d+\\.destroy")
+    private val displayErrorPattern = Regex("wl_display@\\d+\\.error")
+
+    /** Spawns [WaylandFractionalScaleWireProbe] for [name] under WAYLAND_DEBUG=1 and returns its ordered log lines. */
+    private fun runFractionalScaleProbe(name: String): List<String> {
+        requireCompositorEnvironment()
+        val classpath = System.getProperty("kffi.wayland.testClasspath")
+        val artifactDir = System.getProperty("kffi.wayland.defaultArtifactDir")
+        assumeTrue(!classpath.isNullOrBlank(), "kffi.wayland.testClasspath is missing")
+        assumeTrue(!artifactDir.isNullOrBlank(), "kffi.wayland.defaultArtifactDir is missing")
+        val directory = java.nio.file.Paths.get(artifactDir.orEmpty())
+        java.nio.file.Files.createDirectories(directory)
+        val log = directory.resolve("fractional-scale-$name.log")
+        java.nio.file.Files.deleteIfExists(log)
+        val javaExecutable = java.nio.file.Paths.get(System.getProperty("java.home"), "bin", "java").toString()
+        val builder = ProcessBuilder(
+            javaExecutable,
+            "--enable-native-access=ALL-UNNAMED",
+            "-cp",
+            classpath.orEmpty(),
+            "org.graphiks.kffi.wayland.WaylandFractionalScaleWireProbe",
+            name,
+        )
+        builder.environment()["WAYLAND_DEBUG"] = "1"
+        builder.redirectErrorStream(true)
+        builder.redirectOutput(log.toFile())
+        val process = builder.start()
+        val finished = process.waitFor(30, java.util.concurrent.TimeUnit.SECONDS)
+        if (!finished) {
+            process.destroyForcibly()
+            process.waitFor(5, java.util.concurrent.TimeUnit.SECONDS)
+        }
+        val output = java.nio.file.Files.readString(log)
+        assertTrue(finished, "wire probe timed out; log=$log\n$output")
+        assertEquals(0, process.exitValue(), "wire probe failed; log=$log\n$output")
+        return output.lines()
+    }
+
+    @Test
+    fun managedFractionalScaleWireLifecycleOrder() {
+        val lines = runFractionalScaleProbe("lifecycle")
+        fun indexOf(pattern: Regex): Int = lines.indexOfFirst { line -> pattern.containsMatchIn(line) }
+        fun phase(name: String): Int = lines.indexOfFirst { line -> line.trim() == "PHASE $name" }
+        val positions = listOf(
+            indexOf(fractionalManagerBindPattern),
+            indexOf(fractionalGetPattern),
+            phase("created"),
+            indexOf(fractionalDestroyPattern),
+            phase("scale-closed"),
+            indexOf(surfaceDestroyPattern),
+            phase("surface-closed"),
+            phase("client-close"),
+            indexOf(fractionalManagerDestroyPattern),
+            phase("client-closed"),
+        )
+        assertTrue(
+            positions.all { it >= 0 } && positions.zipWithNext().all { (a, b) -> a < b },
+            "unexpected wire order $positions; log:\n${lines.joinToString("\n")}",
+        )
+        assertTrue(
+            lines.none { line -> displayErrorPattern.containsMatchIn(line) },
+            "wl_display.error present; log:\n${lines.joinToString("\n")}",
+        )
+    }
+
+    @Test
+    fun managedFractionalScaleWireDuplicateMarshalsNothing() {
+        val lines = runFractionalScaleProbe("duplicate")
+        assertEquals(
+            2,
+            lines.count { line -> fractionalGetPattern.containsMatchIn(line) },
+            "expected exactly two get_fractional_scale requests (first creation + post-close recreation, none for the rejected duplicate); log:\n${lines.joinToString("\n")}",
+        )
+        assertTrue(lines.any { line -> line.trim() == "PHASE duplicate-rejected" })
+        assertTrue(lines.any { line -> line.trim() == "PHASE recreated" })
+        assertTrue(
+            lines.none { line -> displayErrorPattern.containsMatchIn(line) },
+            "wl_display.error present; log:\n${lines.joinToString("\n")}",
+        )
+    }
+
+    @Test
+    fun managedFractionalScaleWireGuardsMarshalNothing() {
+        val lines = runFractionalScaleProbe("guards")
+        assertEquals(
+            1,
+            lines.count { line -> fractionalDestroyPattern.containsMatchIn(line) },
+            "expected exactly one wp_fractional_scale_v1.destroy; log:\n${lines.joinToString("\n")}",
+        )
+        assertTrue(lines.any { line -> line.trim() == "PHASE guards-ok" })
+        assertTrue(
+            lines.none { line -> displayErrorPattern.containsMatchIn(line) },
+            "wl_display.error present; log:\n${lines.joinToString("\n")}",
+        )
+    }
+
+    @Test
+    fun managedFractionalScaleWireCloseAfterClientCloseMarshalsNothing() {
+        val lines = runFractionalScaleProbe("client-close")
+        fun phase(name: String): Int = lines.indexOfFirst { line -> line.trim() == "PHASE $name" }
+        val clientClose = phase("client-close")
+        val clientClosed = phase("client-closed")
+        assertTrue(clientClose >= 0 && clientClosed > clientClose, "client-close markers missing or unordered")
+        val managerDestroys = lines.mapIndexedNotNull { index, line ->
+            if (fractionalManagerDestroyPattern.containsMatchIn(line)) index else null
+        }
+        assertEquals(1, managerDestroys.size, "expected exactly one manager destroy; log:\n${lines.joinToString("\n")}")
+        assertTrue(
+            managerDestroys[0] > clientClose && managerDestroys[0] < clientClosed,
+            "the cached manager must be destroyed inside the client-close window",
+        )
+        assertEquals(
+            0,
+            lines.mapIndexedNotNull { index, line ->
+                if (index > clientClose && fractionalDestroyPattern.containsMatchIn(line)) index else null
+            }.size,
+            "no wp_fractional_scale_v1.destroy may be marshaled after client close; log:\n${lines.joinToString("\n")}",
+        )
+        assertTrue(
+            lines.none { line -> displayErrorPattern.containsMatchIn(line) },
+            "wl_display.error present; log:\n${lines.joinToString("\n")}",
+        )
     }
 }

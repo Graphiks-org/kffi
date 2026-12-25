@@ -44,6 +44,11 @@ import org.graphiks.kffi.wayland.XDG_DECORATION_MANAGER_GET_TOPLEVEL_DECORATION
 import org.graphiks.kffi.wayland.XDG_DECORATION_MANAGER_INTERFACE_NAME
 import org.graphiks.kffi.wayland.generated.zxdg_decoration_manager_v1_interface
 import org.graphiks.kffi.wayland.generated.zxdg_toplevel_decoration_v1_interface
+import org.graphiks.kffi.wayland.WP_FRACTIONAL_SCALE_MANAGER_DESTROY
+import org.graphiks.kffi.wayland.WP_FRACTIONAL_SCALE_MANAGER_GET_FRACTIONAL_SCALE
+import org.graphiks.kffi.wayland.WP_FRACTIONAL_SCALE_MANAGER_INTERFACE_NAME
+import org.graphiks.kffi.wayland.generated.wp_fractional_scale_manager_v1_interface
+import org.graphiks.kffi.wayland.generated.wp_fractional_scale_v1_interface
 
 /** Outcome of a display+wake poll issued by [WaylandClient.pollForEvents]. */
 public enum class WaylandPollOutcome { DisplayReady, WakeOnly, Interrupted, Failed }
@@ -56,7 +61,7 @@ public enum class WaylandPollOutcome { DisplayReady, WakeOnly, Interrupted, Fail
  * Lifecycle: [connect] → (registry, pump) → idempotent [close]. Closing first
  * revokes the listeners (quiescence: no consumer lambda is invoked after the
  * call returns), forces every pending retired [WaylandShmBuffer] and destroys
- * the cached decoration manager, then cancels a prepared read, disconnects the
+ * the cached decoration and fractional-scale managers, then cancels a prepared read, disconnects the
  * display, then frees the upcall arena. Consumers still own active non-retired
  * buffers, decorations and windows and close them before closing the client;
  * the client additionally forces only pending retired buffers and its cached
@@ -79,6 +84,22 @@ public class WaylandClient private constructor(
     private val advertisedGlobalsByName = HashMap<Int, Pair<String, Int>>() // numeric name -> (interface, version)
     private var decorationManager: ManagedProxy? = null
     private var decorationUnavailableWarningPrinted: Boolean = false
+    private val fractionalScaleManager = CachedGlobalManager(
+        lock = lock,
+        warnUnavailable = {
+            System.err.println("kffi: wp_fractional_scale_manager_v1 is not advertised; fractional scale preferences are unavailable")
+        },
+        bind = { bindGlobal(WP_FRACTIONAL_SCALE_MANAGER_INTERFACE_NAME, maxVersion = 1) },
+    )
+
+    // Live fractional scale objects per surface, guarded by [lock]. Keyed by
+    // surface instance identity: a new WaylandSurface wrapper never shares a
+    // proxy, and instance keying cannot alias a recycled proxy address onto a
+    // stale entry. Entries are removed at close via compare-and-remove untrack,
+    // inside close() under this same lock. Any present entry refuses a new
+    // creation — including during a concurrent close — so the compositor never
+    // sees two live objects for one surface.
+    private val liveFractionalScales = HashMap<WaylandSurface, WaylandFractionalScale>()
 
     // Pending retired buffers, guarded by [lock]: only buffers whose release is
     // still outstanding are tracked; active non-retired buffers never are.
@@ -328,6 +349,7 @@ public class WaylandClient private constructor(
         "wl_compositor" -> wlCompositorInterface
         "xdg_wm_base" -> xdg_wm_base_interface
         "zxdg_decoration_manager_v1" -> zxdg_decoration_manager_v1_interface
+        WP_FRACTIONAL_SCALE_MANAGER_INTERFACE_NAME -> wp_fractional_scale_manager_v1_interface
         "wl_shm" -> wlShmInterface
         "wl_output" -> wlOutputInterface
         "wl_seat" -> wlSeatInterface
@@ -516,6 +538,63 @@ public class WaylandClient private constructor(
         }
     }
 
+    /**
+     * Creates a managed `wp_fractional_scale_v1` for [surface] through the
+     * client-cached `wp_fractional_scale_manager_v1` (bound at v1 on first use;
+     * the bind roundtrip precedes `get_fractional_scale`). Returns `null` — with
+     * one warning per client — when the compositor does not advertise the
+     * manager. A surface supports exactly one fractional scale object at a time:
+     * any call while an object is still registered for the surface throws
+     * [WaylandWindowingException] before any `get_fractional_scale` request is
+     * marshaled — including a call racing a concurrent `close()`, which fails
+     * until that close returns — so the compositor's `fractional_scale_exists`
+     * protocol error never fires; once the previous `close()` has returned, a new
+     * creation is permitted. No roundtrip follows the proxy creation: the caller
+     * installs the preferred-scale listener immediately after this returns. Close
+     * the fractional scale before its surface, and the surface before the client.
+     */
+    public fun createFractionalScale(surface: WaylandSurface): WaylandFractionalScale? {
+        // client-close guard: fail locally before any manager resolution or wire request
+        if (managedClosed()) {
+            throw WaylandWindowingException("client is closed")
+        }
+        synchronized(lock) {
+            if (liveFractionalScales.containsKey(surface)) {
+                throw WaylandWindowingException(
+                    "surface already has a fractional scale object; close it before creating a new one",
+                )
+            }
+            val manager = fractionalScaleManager.resolve()
+            if (manager == null) {
+                return null
+            }
+            val marshal = requireHandle(wlProxyMarshalArrayFlags)
+            return Arena.ofConfined().use { temp ->
+                val args = temp.allocate(ValueLayout.ADDRESS, 2)
+                args.set(ValueLayout.ADDRESS, 0, MemorySegment.NULL) // new_id slot, filled from the interface
+                args.set(ValueLayout.ADDRESS, 8, surface.proxy)
+                val proxy = marshal.invoke(
+                    manager.proxy,
+                    WP_FRACTIONAL_SCALE_MANAGER_GET_FRACTIONAL_SCALE,
+                    wp_fractional_scale_v1_interface,
+                    manager.version,
+                    0,
+                    args,
+                ) as MemorySegment
+                val scale = WaylandFractionalScale(this, surface, managedArena, proxy, managedLock)
+                liveFractionalScales[surface] = scale
+                scale
+            }
+        }
+    }
+
+    /** Removes [scale] from the per-surface registry if it is still the registered object (compare-and-remove). */
+    internal fun untrackFractionalScale(surface: WaylandSurface, scale: WaylandFractionalScale) {
+        synchronized(lock) {
+            liveFractionalScales.remove(surface, scale)
+        }
+    }
+
     /** Creates a managed shm-backed ARGB8888 buffer of [width] × [height]. */
     public fun createShmBuffer(width: Int, height: Int): WaylandShmBuffer =
         ShmFactory.createShmBuffer(this, width, height)
@@ -573,7 +652,7 @@ public class WaylandClient private constructor(
     /**
      * Idempotent close: listener quiescence, then — still under the managed
      * lock — forced destruction of every pending retired buffer and of the
-     * cached decoration manager while native destruction is allowed, then
+     * cached decoration and fractional-scale managers while native destruction is allowed, then
      * `cancelRead()`, the disconnect and the arena close. Active non-retired
      * buffers remain the consumer's responsibility; once this call returns,
      * retiring or closing a buffer cleans up locally only.
@@ -591,6 +670,9 @@ public class WaylandClient private constructor(
                 WaylandProxyLifecycle.destroy(manager.proxy, XDG_DECORATION_MANAGER_DESTROY)
             }
             decorationManager = null
+            fractionalScaleManager.destroyCached { manager ->
+                WaylandProxyLifecycle.destroy(manager.proxy, WP_FRACTIONAL_SCALE_MANAGER_DESTROY)
+            }
             // Only now — after the pending buffers and the decoration manager
             // are destroyed — may native destruction be disallowed.
             nativeDestroyAllowedFlag = false
