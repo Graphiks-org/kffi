@@ -38,33 +38,7 @@ public class Win32RawInput private constructor(
     public fun read(lParam: Long): Win32RawMotion? {
         checkThread()
         if (closed) throw Win32RawInputException(DISCONNECTED)
-        Arena.ofConfined().use { arena ->
-            val buffer = arena.allocate(BUFFER_BYTES, 8)
-            val sizePointer = arena.allocate(ValueLayout.JAVA_INT)
-            sizePointer.set(ValueLayout.JAVA_INT, 0, BUFFER_BYTES.toInt())
-            val copied = try {
-                port.readData(lParam, Win32RawInputFlags.RID_INPUT, buffer, sizePointer, tagRAWINPUTHEADER.byteSize.toInt())
-            } catch (failure: Throwable) {
-                onFailure(Win32RawInputException(E_FAIL)); return null
-            }
-            if (copied < 0) {
-                onFailure(Win32RawInputException(port.lastError()))
-                return null
-            }
-            val minimum = tagRAWINPUTHEADER.byteSize + tagRAWMOUSE.byteSize
-            if (copied < minimum) return null
-            if (buffer.get(ValueLayout.JAVA_INT, HEADER_TYPE_OFFSET) != Win32RawInputFlags.RIM_TYPEMOUSE) return null
-            val data = tagRAWINPUTHEADER.byteSize
-            if (buffer.get(ValueLayout.JAVA_SHORT, data + RAWMOUSE_FLAGS_OFFSET).toInt() and 0xFFFF !=
-                Win32RawInputFlags.MOUSE_MOVE_RELATIVE
-            ) {
-                return null
-            }
-            val deltaX = buffer.get(ValueLayout.JAVA_INT, data + RAWMOUSE_LAST_X_OFFSET)
-            val deltaY = buffer.get(ValueLayout.JAVA_INT, data + RAWMOUSE_LAST_Y_OFFSET)
-            val device = buffer.get(ValueLayout.ADDRESS, HEADER_DEVICE_OFFSET).address()
-            return Win32RawMotion(deltaX, deltaY, device)
-        }
+        return readWin32RawMotion(port, lParam, onFailure)
     }
 
     /**
@@ -164,4 +138,48 @@ public class Win32RawInput private constructor(
         internal const val DISCONNECTED: Int = 0x80010108.toInt() // RPC_E_DISCONNECTED
         internal const val E_FAIL: Int = -2147467259 // 0x80004005
     }
+}
+
+/** Copies and decodes one payload without retaining native memory or invoking application code. */
+internal fun readWin32RawMotion(
+    port: Win32RawInputNativePort,
+    lParam: Long,
+    onFailure: (Throwable) -> Unit,
+): Win32RawMotion? = Arena.ofConfined().use { arena ->
+    val buffer = arena.allocate(Win32RawInput.BUFFER_BYTES, 8)
+    val sizePointer = arena.allocate(ValueLayout.JAVA_INT)
+    sizePointer.set(ValueLayout.JAVA_INT, 0, Win32RawInput.BUFFER_BYTES.toInt())
+    val copied = try {
+        port.readData(
+            lParam,
+            Win32RawInputFlags.RID_INPUT,
+            buffer,
+            sizePointer,
+            tagRAWINPUTHEADER.byteSize.toInt(),
+        )
+    } catch (failure: Throwable) {
+        onFailure(Win32RawInputException(Win32RawInput.E_FAIL))
+        return@use null
+    }
+    if (copied < 0) {
+        onFailure(Win32RawInputException(port.lastError()))
+        return@use null
+    }
+    val minimum = tagRAWINPUTHEADER.byteSize + tagRAWMOUSE.byteSize
+    if (copied < minimum) return@use null
+    if (buffer.get(ValueLayout.JAVA_INT, Win32RawInput.HEADER_TYPE_OFFSET) !=
+        Win32RawInputFlags.RIM_TYPEMOUSE
+    ) {
+        return@use null
+    }
+    val data = tagRAWINPUTHEADER.byteSize
+    if (buffer.get(ValueLayout.JAVA_SHORT, data + Win32RawInput.RAWMOUSE_FLAGS_OFFSET).toInt() and 0xFFFF !=
+        Win32RawInputFlags.MOUSE_MOVE_RELATIVE
+    ) {
+        return@use null
+    }
+    val deltaX = buffer.get(ValueLayout.JAVA_INT, data + Win32RawInput.RAWMOUSE_LAST_X_OFFSET)
+    val deltaY = buffer.get(ValueLayout.JAVA_INT, data + Win32RawInput.RAWMOUSE_LAST_Y_OFFSET)
+    val device = buffer.get(ValueLayout.ADDRESS, Win32RawInput.HEADER_DEVICE_OFFSET).address()
+    Win32RawMotion(deltaX, deltaY, device)
 }

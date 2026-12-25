@@ -58,6 +58,9 @@ publishing {
 val win32IntegrationEnabled = providers.environmentVariable("KFFI_WIN32_INTEGRATION")
     .map { it == "1" }
     .orElse(false)
+val win32RawInputRouterScenario = providers.gradleProperty("win32RawInputRouterScenario")
+    .orElse("retarget")
+    .get()
 
 tasks.register<Test>("win32IntegrationTest") {
     group = "verification"
@@ -89,5 +92,21 @@ tasks.register<Test>("win32IntegrationTest") {
     )
     onlyIf("KFFI_WIN32_INTEGRATION must equal 1") {
         win32IntegrationEnabled.get()
+    }
+}
+
+tasks.register<JavaExec>("win32RawInputRouter") {
+    group = "verification"
+    description = "Certifies owned Win32 raw-input retargeting in a separate native process."
+
+    dependsOn(tasks.named("jvmTestClasses"))
+    classpath = jvmTestTask.get().classpath
+    mainClass.set("org.graphiks.kffi.win32.managed.Win32RawInputRouterDriverKt")
+    args(win32RawInputRouterScenario)
+    jvmArgs("--enable-native-access=ALL-UNNAMED")
+    outputs.upToDateWhen { false }
+
+    onlyIf("Win32 raw-input scenarios require Windows and KFFI_WIN32_INTEGRATION=1") {
+        System.getProperty("os.name").startsWith("Windows") && win32IntegrationEnabled.get()
     }
 }

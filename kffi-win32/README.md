@@ -35,6 +35,9 @@ reads over `HGLOBAL` copies or retained `IStream` references), and
 `Win32RawInput` (managed raw-input registration: one process-lifetime mouse
 registration per process with a foreign-registration preflight, and bounded
 copies of relative `RAWMOUSE` deltas read during `WM_INPUT`), and
+`Win32RawInputRouter` (owned retargeting of the process-lifetime registration
+across HWND targets, with foreign-owner refusal, exact native readback and
+stale-target invalidation), and
 `Win32XInput` (managed XInput polling: the four user slots read through
 `XInputGetState`, scalar copies with typed `ERROR_DEVICE_NOT_CONNECTED`
 handling, `XInputSetState` dual rumble, `XInputGetCapabilities` and
@@ -159,6 +162,20 @@ that HWND's capture and leaves foreign or empty captures untouched. Both calls
 stay on the HWND owner thread. `wheelSettings` reads the native vertical-line
 and horizontal-character increments; null means page scrolling, and zero means
 a disabled axis. Its temporary native buffers stay inside KFFI.
+
+`Win32RawInputRouter.acquire(hwnd)` creates the thread-confined handle for the
+owned process registration; a simultaneously active second handle is refused.
+The caller arbitrates window ownership. `retarget(hwnd)` proves the existing
+registration before moving it and certifies the new target with
+`GetRegisteredRawInputDevices`. `read(hwnd, lParam)` accepts only the current
+target and generation, so a late payload for an older HWND is ignored. `close()`
+invalidates the handle without removing the process-lifetime native
+registration; a later handle must prove the same owned fields before reuse.
+Registration queries use the native return value as the written count: with zero
+registrations, the output counter can remain at its input capacity. The hidden
+HWND scenario runs with
+`KFFI_WIN32_INTEGRATION=1 ./gradlew :kffi-win32:win32RawInputRouter --no-daemon`
+and does not inject global pointer input.
 
 `Win32InputIntegrationTest` exercises these calls against a real window and
 the active thread layout when `KFFI_WIN32_INTEGRATION=1`. It does not change
