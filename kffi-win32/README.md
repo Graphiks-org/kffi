@@ -174,8 +174,10 @@ registration; a later handle must prove the same owned fields before reuse.
 Registration queries use the native return value as the written count: with zero
 registrations, the output counter can remain at its input capacity. The hidden
 HWND scenario runs with
-`KFFI_WIN32_INTEGRATION=1 ./gradlew :kffi-win32:win32RawInputRouter --no-daemon`
-and does not inject global pointer input.
+`KFFI_WIN32_INTEGRATION=1 ./gradlew :kffi-win32:win32IntegrationTest --tests org.graphiks.kffi.win32.managed.Win32RawInputRouterIntegrationTest --no-daemon`
+and does not inject global pointer input. The task uses `forkEvery = 1` so a
+process-lifetime raw-input registration cannot leak into another integration
+class.
 
 `Win32InputIntegrationTest` exercises these calls against a real window and
 the active thread layout when `KFFI_WIN32_INTEGRATION=1`. It does not change
