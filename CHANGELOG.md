@@ -11,6 +11,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- `kffi-wayland` adds `WaylandClient.createFractionalScale` and the managed
+  `WaylandFractionalScale` facade for fractional-scale v1. The client caches
+  and destroys the `wp_fractional_scale_manager_v1` manager, preferred-scale
+  listeners deliver the exact 120ths numerator as `WaylandScaleFactor`, a
+  second creation while an object is registered on the same surface fails
+  locally before any wire request, and fractional-scale destructors run
+  before their surface.
 - `WaylandShmBuffer.retire()` defers destruction of an attached buffer until compositor release; `close()` remains immediate forced destruction.
 - `kffi-win32` adds generated `GetWindowPlacement` / `SetWindowPlacement`,
   `ChangeDisplaySettingsExW`, and thread DPI-context bindings. Managed wrappers
