@@ -1,6 +1,10 @@
 package org.graphiks.kffi.wayland
 
+import java.lang.foreign.MemorySegment
 import java.util.concurrent.atomic.AtomicBoolean
+import org.graphiks.kffi.wayland.managed.CachedGlobalManager
+import org.graphiks.kffi.wayland.managed.ManagedProxy
+import org.graphiks.kffi.wayland.managed.VIEWPORTER_UNAVAILABLE_MESSAGE
 import org.graphiks.kffi.wayland.managed.WaylandClient
 import org.graphiks.kffi.wayland.managed.WaylandDecorationMode
 import org.graphiks.kffi.wayland.managed.WaylandScaleFactor
@@ -16,6 +20,8 @@ import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertNotEquals
 import kotlin.test.assertNotNull
+import kotlin.test.assertNull
+import kotlin.test.assertSame
 import kotlin.test.assertTrue
 
 /**
@@ -1242,5 +1248,98 @@ class WaylandClientIntegrationTest {
             lines.none { line -> displayErrorPattern.containsMatchIn(line) },
             "wl_display.error present; log:\n${lines.joinToString("\n")}",
         )
+    }
+
+    @Test
+    fun viewportManagerAbsentReturnsNullAndWarnsExactlyOncePerClient() {
+        // Pure JVM: no compositor needed. Drives the client-cached manager
+        // resolution through its bind lambda with a counting warning emitter.
+        var bindCalls = 0
+        var warnCalls = 0
+        val manager = CachedGlobalManager(
+            lock = Any(),
+            warnUnavailable = { warnCalls += 1 },
+            bind = { bindCalls += 1; null },
+        )
+        assertNull(manager.resolve())
+        assertNull(manager.resolve())
+        assertNull(manager.resolve())
+        assertEquals(
+            1,
+            bindCalls,
+            "a confirmed absence is cached: the bind lambda runs at most once per client",
+        )
+        assertEquals(1, warnCalls, "the unadvertised warning is emitted at most once per client")
+    }
+
+    @Test
+    fun viewportManagerWarningMessageMatchesTheDomainText() {
+        // Pure JVM: no compositor needed. Pins the exact user-visible warning
+        // text on the shared constant, without touching JVM-global state.
+        assertEquals(
+            "kffi: wp_viewporter is not advertised; surface viewports are unavailable",
+            VIEWPORTER_UNAVAILABLE_MESSAGE,
+        )
+    }
+
+    @Test
+    fun viewportManagerPresentProxyIsCached() {
+        // Pure JVM: no compositor needed.
+        var bindCalls = 0
+        val proxy = ManagedProxy(MemorySegment.NULL, 1)
+        val manager = CachedGlobalManager(
+            lock = Any(),
+            warnUnavailable = { error("no warning expected when the manager is advertised") },
+            bind = { bindCalls += 1; proxy },
+        )
+        assertSame(proxy, manager.resolve())
+        assertSame(proxy, manager.resolve())
+        assertEquals(
+            1,
+            bindCalls,
+            "a present proxy is cached: the bind lambda runs at most once per client",
+        )
+    }
+
+    @Test
+    fun viewportManagerThrowingBindIsRetried() {
+        // Pure JVM: no compositor needed.
+        var bindCalls = 0
+        val proxy = ManagedProxy(MemorySegment.NULL, 1)
+        val manager = CachedGlobalManager(
+            lock = Any(),
+            warnUnavailable = { error("no warning expected while the bind keeps failing") },
+            bind = {
+                bindCalls += 1
+                if (bindCalls == 1) {
+                    throw WaylandWindowingException("roundtrip failed")
+                }
+                proxy
+            },
+        )
+        assertFailsWith<WaylandWindowingException> { manager.resolve() }
+        assertSame(proxy, manager.resolve())
+        assertEquals(
+            2,
+            bindCalls,
+            "a throwing bind is not cached as an absence: the next call retries",
+        )
+    }
+
+    @Test
+    fun viewportManagerDestroyCachedDestroysAtMostOnceAndBlocksResolution() {
+        // Pure JVM: no compositor needed.
+        val proxy = ManagedProxy(MemorySegment.NULL, 1)
+        var destroyCalls = 0
+        val manager = CachedGlobalManager(
+            lock = Any(),
+            warnUnavailable = { error("no warning expected when the manager is advertised") },
+            bind = { proxy },
+        )
+        assertSame(proxy, manager.resolve())
+        manager.destroyCached { destroyCalls += 1 }
+        manager.destroyCached { destroyCalls += 1 }
+        assertEquals(1, destroyCalls, "destroyCached destroys the cached proxy at most once")
+        assertFailsWith<WaylandWindowingException> { manager.resolve() }
     }
 }
