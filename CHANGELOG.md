@@ -34,6 +34,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   application without registry writes, and certified restoration of the initial
   DEVMODE. Restoration covers the union of initial and target fields, retains
   unconfirmed recoveries, and never overwrites a divergent current mode.
+- `Win32ExclusiveWindowPresentationServices.open` adds owner-thread HWND
+  presentation leases with duplicate-window guards, detached opening snapshots,
+  certified target readback, retryable restoration and terminal close.
+  Restoration covers initial placement, styles, visibility, client size and
+  topmost, and never overwrites a certified external divergence. This API does
+  not change display modes.
 - `AppKitProcessActivation.transformCurrentProcessToForeground()` and the generated
   `TransformProcessType` / `ProcessSerialNumber` bindings expose the Process Manager
   transformation required by unbundled AppKit/JVM processes. The wrapper returns a
