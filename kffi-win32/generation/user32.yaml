@@ -46,6 +46,7 @@ dllMap:
       - EnableMenuItem
       - SetMenuDefaultItem
       - ReleaseCapture
+      - SetCapture
       - EnableWindow
       - GetClientRect
       - GetWindowRect

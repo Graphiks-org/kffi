@@ -151,9 +151,14 @@ printable AltGr output is preserved.
 
 `Win32Pointer.trackLeave(hwnd)` arms `WM_MOUSELEAVE`, and `cancelLeave` cancels
 it before the window is destroyed. Re-arm tracking on the next entry.
-`screenToClient` returns signed coordinates. `wheelSettings` reads the native
-vertical-line and horizontal-character increments; null means page scrolling,
-and zero means a disabled axis. Its temporary native buffers stay inside KFFI.
+`screenToClient` returns signed coordinates. `capture(hwnd)` preflights the
+current owner, refuses to steal a foreign capture, is idempotent for its owner,
+and certifies the new owner with `GetCapture`; `SetCapture`'s return value is
+the previous HWND, not a success flag. `releaseCapture(hwnd)` releases only
+that HWND's capture and leaves foreign or empty captures untouched. Both calls
+stay on the HWND owner thread. `wheelSettings` reads the native vertical-line
+and horizontal-character increments; null means page scrolling, and zero means
+a disabled axis. Its temporary native buffers stay inside KFFI.
 
 `Win32InputIntegrationTest` exercises these calls against a real window and
 the active thread layout when `KFFI_WIN32_INTEGRATION=1`. It does not change
