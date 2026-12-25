@@ -269,6 +269,6 @@ public class Win32Displays private constructor(private val port: Win32DisplayNat
             return characters.joinToString("")
         }
 
-        private fun modeKey(monitor: Long, index: Int): Long = (monitor shl 8) or (index and 0xff).toLong()
+        internal fun modeKey(monitor: Long, index: Int): Long = (monitor shl 8) or (index and 0xff).toLong()
     }
 }
