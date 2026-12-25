@@ -21,6 +21,8 @@ class Win32DisplaySettingsTest {
             current = null,
         )
 
+        assertEquals(null, display.deviceName)
+        assertEquals(false, display.primary)
         assertFailsWith<IllegalArgumentException> {
             Win32DisplaySettings.probe(display, -2)
         }

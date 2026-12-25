@@ -16,6 +16,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `ChangeDisplaySettingsExW`, and thread DPI-context bindings. Managed wrappers
   copy `WINDOWPLACEMENT` into scalar values, restore thread DPI contexts, and
   probe display modes with `CDS_TEST` without applying them.
+- `Win32DisplaySnapshotValue` exposes the copied MONITORINFOEXW `deviceName`
+  and `primary` flag without changing its existing constructor. Native snapshots
+  populate both values; manually constructed snapshots default to `null` and
+  `false`.
 - `AppKitProcessActivation.transformCurrentProcessToForeground()` and the generated
   `TransformProcessType` / `ProcessSerialNumber` bindings expose the Process Manager
   transformation required by unbundled AppKit/JVM processes. The wrapper returns a

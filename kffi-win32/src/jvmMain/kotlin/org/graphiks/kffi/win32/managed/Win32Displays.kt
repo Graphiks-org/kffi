@@ -27,6 +27,7 @@ public object Win32DisplayFlags {
     public const val WM_SETTINGCHANGE: Int = 0x001A
     public const val ENUM_CURRENT_SETTINGS: Int = -1
     public const val MDT_EFFECTIVE_DPI: Int = 0
+    public const val MONITORINFOF_PRIMARY: Int = 0x00000001
 }
 
 /** One copied display mode; scalars only. */
@@ -52,7 +53,15 @@ public class Win32DisplaySnapshotValue(
     public val scale: Double,
     public val modes: List<Win32DisplayModeValue>,
     public val current: Win32DisplayModeValue?,
-)
+) {
+    /** Device name copied from MONITORINFOEXW, or null when the snapshot was built manually. */
+    public var deviceName: String? = null
+        internal set
+
+    /** Whether Windows marked this monitor with MONITORINFOF_PRIMARY. */
+    public var primary: Boolean = false
+        internal set
+}
 
 /** Native display primitives behind an injectable port, provable without Windows. */
 internal interface Win32DisplayNativePort {
@@ -153,6 +162,7 @@ public class Win32Displays private constructor(private val port: Win32DisplayNat
         internal const val MONITORINFOEXW_BYTE_SIZE: Long = 104
         internal const val RC_MONITOR_OFFSET: Long = 4
         internal const val RC_WORK_OFFSET: Long = 20
+        internal const val FLAGS_OFFSET: Long = 36
         internal const val SZ_DEVICE_OFFSET: Long = 40
         internal const val DEVMODE_SIZE_OFFSET: Long = 68
         internal val DEVMODE_PELSW_OFFSET: Long =
@@ -203,6 +213,8 @@ public class Win32Displays private constructor(private val port: Win32DisplayNat
             if (dpiX <= 0) throw Win32DisplayException(E_SCALE_UNAVAILABLE)
 
             val device = readDeviceName(info)
+            val primary = info.get(ValueLayout.JAVA_INT, FLAGS_OFFSET) and
+                Win32DisplayFlags.MONITORINFOF_PRIMARY != 0
             val current = readMode(port, device, Win32DisplayFlags.ENUM_CURRENT_SETTINGS, arena, modeKey(monitor, -1))
             val modes = ArrayList<Win32DisplayModeValue>()
             for (index in 0 until MAX_MODES) {
@@ -222,7 +234,10 @@ public class Win32Displays private constructor(private val port: Win32DisplayNat
                 scale = dpiX / 96.0,
                 modes = modes,
                 current = current,
-            )
+            ).also { snapshot ->
+                snapshot.deviceName = device.ifEmpty { null }
+                snapshot.primary = primary
+            }
         }
 
         private fun readMode(

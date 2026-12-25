@@ -229,6 +229,10 @@ not preserved in the readback, so use `IsWindowVisible` or
 it does not change process-wide DPI awareness. `PER_MONITOR_AWARE_V2` carries the
 SDK value `((DPI_AWARENESS_CONTEXT)-4)`.
 
+`Win32Displays.snapshot()` also copies the MONITORINFOEXW device name into
+`deviceName` and the `MONITORINFOF_PRIMARY` flag into `primary`. Manually
+constructed snapshots keep the compatible defaults `null` and `false`.
+
 `Win32DisplaySettings.probe` enumerates a mode from a display snapshot and calls
 `ChangeDisplaySettingsExW` with `CDS_TEST`. It validates the mode without
 applying it. Applying a mode and restoring the previous one remains a separate

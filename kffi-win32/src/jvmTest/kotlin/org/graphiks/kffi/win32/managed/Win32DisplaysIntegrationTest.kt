@@ -33,7 +33,8 @@ class Win32DisplaysIntegrationTest {
     @Test fun realInventoryEnumeratesAtLeastThePrimaryWithRealModes() {
         val snapshot = Win32Displays.snapshot()
         assertTrue(snapshot.isNotEmpty(), "at least one monitor must enumerate")
-        val primary = snapshot.first()
+        val primary = snapshot.single { it.primary }
+        assertFalse(primary.deviceName.isNullOrEmpty(), "the primary device name must be copied")
         assertTrue(primary.right > primary.left && primary.bottom > primary.top, "bounds must be non-degenerate")
         assertTrue(primary.scale > 0.0, "per-monitor scale must be readable")
         assertTrue(primary.modes.isNotEmpty(), "the mode walk must find modes")
