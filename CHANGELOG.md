@@ -29,6 +29,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   foreign registrations, and invalidates stale targets. Registration queries use
   the native return value as the written count because a zero result can leave
   the output counter at its input capacity.
+- `Win32DisplaySettings.openLease` adds owner-thread display-mode leases with
+  exact target re-resolution, `CDS_TEST` probing, temporary `CDS_FULLSCREEN`
+  application without registry writes, and certified restoration of the initial
+  DEVMODE. Restoration covers the union of initial and target fields, retains
+  unconfirmed recoveries, and never overwrites a divergent current mode.
 - `AppKitProcessActivation.transformCurrentProcessToForeground()` and the generated
   `TransformProcessType` / `ProcessSerialNumber` bindings expose the Process Manager
   transformation required by unbundled AppKit/JVM processes. The wrapper returns a

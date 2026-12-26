@@ -238,7 +238,7 @@ dimensions including their frame before storing a constraint or invoking setters
 `Win32WindowPropertiesIntegrationTest` proves the native calls with
 `KFFI_WIN32_INTEGRATION=1`. The local development publisher packages the tested JVM artifacts.
 
-## Window placement, thread DPI and display-mode probes
+## Window placement, thread DPI and display-mode leases
 
 `Win32WindowPlacement.read` and `write` copy `WINDOWPLACEMENT` into scalar
 Kotlin values, including both points and the normal-window rectangle. Calls stay
@@ -259,8 +259,20 @@ constructed snapshots keep the compatible defaults `null` and `false`.
 
 `Win32DisplaySettings.probe` enumerates a mode from a display snapshot and calls
 `ChangeDisplaySettingsExW` with `CDS_TEST`. It validates the mode without
-applying it. Applying a mode and restoring the previous one remains a separate
-operation for the fullscreen implementation.
+applying it.
+
+`Win32DisplaySettings.openLease` re-resolves the target key and scalars, copies
+the current DEVMODE, probes the target, then applies it with `CDS_FULLSCREEN`
+and no registry write. One owner-thread lease is active per device. `release`
+restores the initial bytes with flags `0` and a field mask covering both initial
+and target fields; `Restored` requires both native success and readback. An
+`Applied` or `Unknown` result must remain owned for retry. A divergent current
+mode is never overwritten by a compensating write. DEVMODE driver-private data
+is refused before mutation.
+
+The native integration coverage resolves and probes real modes without applying
+them. Apply/restore failure and recovery coverage uses portable DEVMODE ports;
+a real apply/restore result is not claimed by that read-only native suite.
 
 ## Native text, pointer frames and interaction recognition
 

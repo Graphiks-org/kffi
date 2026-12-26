@@ -9,11 +9,38 @@ import org.graphiks.kffi.win32.generated.GetLastError
 import org.graphiks.kffi.win32.generated.GetMonitorInfoW
 import org.graphiks.kffi.win32.generated._devicemodeW
 
-/** Display-mode operations which do not change the user's current mode during validation. */
+/** Display-mode probing and owned apply/restore operations. */
 public object Win32DisplaySettings {
     public const val CDS_TEST: Int = 0x00000002
+    public const val CDS_FULLSCREEN: Int = 0x00000004
     public const val DISP_CHANGE_SUCCESSFUL: Int = 0
     public const val DISP_CHANGE_RESTART: Int = 1
+
+    private val modeBroker = Win32DisplayModeBroker(Win32DisplayModeNativePort.native)
+
+    /**
+     * Applies an exact enumerated mode and returns its owned restoration lease.
+     *
+     * The target is re-resolved and probed with [CDS_TEST] before a real `CDS_FULLSCREEN` write.
+     * Every opened or recovery lease must be released and certified `Restored` by its caller.
+     */
+    public fun openLease(
+        display: Win32DisplaySnapshotValue,
+        target: Win32DisplayModeValue,
+    ): Win32DisplayModeLeaseOpenResult {
+        requireWin32Input()
+        return modeBroker.open(display, target, Thread.currentThread())
+    }
+
+    /** Read-only native resolution used by the integration coverage; it never applies a mode. */
+    internal fun resolveModeForTesting(
+        display: Win32DisplaySnapshotValue,
+        target: Win32DisplayModeValue,
+    ): Win32DisplayModeResolution = resolveNativeDisplayMode(
+        display,
+        target,
+        Win32DisplayModeNativePort.native,
+    )
 
     /**
      * Validates an enumerated mode with CDS_TEST. This never applies the mode.
