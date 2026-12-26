@@ -1,8 +1,12 @@
 package org.graphiks.kffi.win32.managed
 
+import org.graphiks.kffi.win32.generated.GetCapture
 import org.graphiks.kffi.win32.generated.GetLastError
+import org.graphiks.kffi.win32.generated.IsWindow
+import org.graphiks.kffi.win32.generated.ReleaseCapture
 import org.graphiks.kffi.win32.generated.ScreenToClient
 import org.graphiks.kffi.win32.generated.ClientToScreen
+import org.graphiks.kffi.win32.generated.SetCapture
 import org.graphiks.kffi.win32.generated.SystemParametersInfoW
 import org.graphiks.kffi.win32.generated.TrackMouseEvent
 import java.lang.foreign.Arena
@@ -17,10 +21,33 @@ public data class Win32WheelSettings(
     public val horizontalCharacters: Long?,
 )
 
-/** The only owner of the native TRACKMOUSEEVENT and POINT buffers used for input. */
+/** Owns native pointer tracking, coordinate conversion, wheel settings and capture operations. */
 public object Win32Pointer {
     public fun trackLeave(hwnd: Long) { track(hwnd, 0x2) }
     public fun cancelLeave(hwnd: Long) { track(hwnd, 0x80000002.toInt()) }
+
+    /** Captures a live HWND on its owner thread without stealing another window's capture. */
+    public fun capture(hwnd: Long) {
+        requireWin32Input()
+        require(hwnd != 0L) { "a capture HWND is required" }
+        val handle = MemorySegment.ofAddress(hwnd)
+        check(IsWindow(handle) != 0) { "cannot capture destroyed HWND $hwnd" }
+        val current = GetCapture().address()
+        check(current == 0L || current == hwnd) { "another window owns pointer capture" }
+        if (current == hwnd) return
+        // SetCapture returns the previous HWND, not a success BOOL; certify the new owner instead.
+        SetCapture(handle)
+        check(GetCapture().address() == hwnd) { "SetCapture failed for $hwnd: ${GetLastError()}" }
+    }
+
+    /** Releases only this HWND's capture; a foreign or empty capture is left untouched. */
+    public fun releaseCapture(hwnd: Long) {
+        requireWin32Input()
+        require(hwnd != 0L) { "a capture HWND is required" }
+        if (GetCapture().address() != hwnd) return
+        check(ReleaseCapture() != 0) { "ReleaseCapture failed for $hwnd: ${GetLastError()}" }
+        check(GetCapture().address() != hwnd) { "HWND $hwnd retained pointer capture" }
+    }
 
     private fun track(hwnd: Long, flags: Int) {
         requireWin32Input()

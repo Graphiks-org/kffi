@@ -20,6 +20,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   and `primary` flag without changing its existing constructor. Native snapshots
   populate both values; manually constructed snapshots default to `null` and
   `false`.
+- `kffi-win32` adds generated `SetCapture` and managed
+  `Win32Pointer.capture` / `releaseCapture`. Capture is idempotent for its
+  owner, refuses to steal a foreign HWND, certifies readback, and releases only
+  the caller's own capture.
 - `AppKitProcessActivation.transformCurrentProcessToForeground()` and the generated
   `TransformProcessType` / `ProcessSerialNumber` bindings expose the Process Manager
   transformation required by unbundled AppKit/JVM processes. The wrapper returns a

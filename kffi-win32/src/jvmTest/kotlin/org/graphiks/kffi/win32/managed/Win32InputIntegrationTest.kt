@@ -2,6 +2,8 @@ package org.graphiks.kffi.win32.managed
 
 import org.graphiks.kffi.win32.generated.ClientToScreen
 import org.graphiks.kffi.win32.generated.DefWindowProcW
+import org.graphiks.kffi.win32.generated.GetCapture
+import org.graphiks.kffi.win32.generated.ReleaseCapture
 import org.junit.jupiter.api.Assumptions.assumeTrue
 import java.lang.foreign.Arena
 import java.lang.foreign.MemorySegment
@@ -60,5 +62,43 @@ class Win32InputIntegrationTest {
             assertTrue(settings.horizontalCharacters == null || settings.horizontalCharacters!! >= 0L)
         }
         assertFailsWith<IllegalStateException> { Win32Pointer.trackLeave(0L) }
+    }
+
+    @Test
+    fun pointerCapturePreservesForeignOwnersAndReleasesOnlyItsOwnWindow() {
+        check(GetCapture().address() == 0L) { "the native test process starts with a captured HWND" }
+        Win32ManagedWindow.open("pointer-capture-first") { hwnd, message, wParam, lParam ->
+            DefWindowProcW(MemorySegment.ofAddress(hwnd), message, wParam, lParam)
+        }.use { first ->
+            Win32ManagedWindow.open("pointer-capture-second") { hwnd, message, wParam, lParam ->
+                DefWindowProcW(MemorySegment.ofAddress(hwnd), message, wParam, lParam)
+            }.use { second ->
+                try {
+                    Win32Pointer.capture(first.hwnd)
+                    assertEquals(first.hwnd, GetCapture().address())
+                    Win32Pointer.capture(first.hwnd)
+                    assertEquals(first.hwnd, GetCapture().address())
+
+                    assertFailsWith<IllegalStateException> { Win32Pointer.capture(second.hwnd) }
+                    assertEquals(first.hwnd, GetCapture().address())
+                    Win32Pointer.releaseCapture(second.hwnd)
+                    assertEquals(first.hwnd, GetCapture().address())
+
+                    Win32Pointer.releaseCapture(first.hwnd)
+                    assertEquals(0L, GetCapture().address())
+                    Win32Pointer.releaseCapture(first.hwnd)
+                    assertEquals(0L, GetCapture().address())
+
+                    Win32Pointer.capture(second.hwnd)
+                    assertEquals(second.hwnd, GetCapture().address())
+                } finally {
+                    val owner = GetCapture().address()
+                    if (owner == first.hwnd || owner == second.hwnd) {
+                        check(ReleaseCapture() != 0) { "native capture cleanup failed" }
+                    }
+                }
+            }
+        }
+        assertEquals(0L, GetCapture().address())
     }
 }
