@@ -12,6 +12,7 @@ import org.graphiks.kffi.wayland.managed.WaylandScaleFactor
 import org.graphiks.kffi.wayland.managed.WaylandShmBuffer
 import org.graphiks.kffi.wayland.managed.WaylandSurface
 import org.graphiks.kffi.wayland.managed.WaylandToplevel
+import org.graphiks.kffi.wayland.managed.WaylandViewport
 import org.graphiks.kffi.wayland.managed.WaylandWindowingException
 import org.graphiks.kffi.wayland.managed.WaylandXdgSurface
 import org.junit.jupiter.api.Assumptions.assumeTrue
@@ -1355,5 +1356,307 @@ class WaylandClientIntegrationTest {
         assertFailsWith<IllegalArgumentException> { requirePositiveDestination(-1, -1) }
         assertFailsWith<IllegalArgumentException> { requirePositiveDestination(-1, 240) }
         assertFailsWith<IllegalArgumentException> { requirePositiveDestination(320, -1) }
+    }
+
+    @Test
+    fun managedViewportDuplicateFailsLocallyAndRecreateAfterClose() {
+        requireCompositorEnvironment()
+        val client = assertNotNull(WaylandClient.connect())
+        client.use {
+            val surface = it.createSurface()
+            val first = assertNotNull(it.createViewport(surface))
+            assertFailsWith<WaylandWindowingException> {
+                it.createViewport(surface)
+            }
+            // the local failure marshaled nothing: the connection stays healthy
+            assertTrue(it.roundtrip())
+            assertFalse(it.hasError())
+            first.close()
+            first.close() // idempotent
+            val second = assertNotNull(
+                it.createViewport(surface),
+                "creation after close must be permitted",
+            )
+            second.close()
+            surface.close()
+            assertTrue(it.roundtrip())
+            assertFalse(it.hasError())
+        }
+    }
+
+    @Test
+    fun managedViewportNewSurfaceGenerationAfterDestroyedSurface() {
+        requireCompositorEnvironment()
+        val client = assertNotNull(WaylandClient.connect())
+        client.use {
+            val firstSurface = it.createSurface()
+            val firstViewport = assertNotNull(it.createViewport(firstSurface))
+            firstViewport.close()
+            firstSurface.close()
+            assertTrue(it.roundtrip())
+            assertFalse(it.hasError())
+            // a new surface generation — even if the native allocator recycles
+            // the destroyed proxy's address — must not alias the previous entry
+            val secondSurface = it.createSurface()
+            val secondViewport = assertNotNull(
+                it.createViewport(secondSurface),
+                "a new surface generation must get its own viewport object",
+            )
+            assertFailsWith<WaylandWindowingException> {
+                it.createViewport(secondSurface)
+            }
+            secondViewport.close()
+            secondSurface.close()
+            assertTrue(it.roundtrip())
+            assertFalse(it.hasError())
+        }
+    }
+
+    @Test
+    fun managedViewportDestinationRoundTripOnMappedSurface() {
+        requireCompositorEnvironment()
+        val client = assertNotNull(WaylandClient.connect())
+        client.use {
+            val surface = it.createSurface()
+            val mapped = it.mapSurface(surface)
+            val viewport = assertNotNull(it.createViewport(surface))
+            viewport.setDestination(32, 32)
+            surface.commit()
+            assertTrue(it.roundtrip())
+            assertFalse(it.hasError())
+            viewport.unsetDestination()
+            surface.commit()
+            assertTrue(it.roundtrip())
+            assertFalse(it.hasError())
+            viewport.setDestination(320, 240)
+            surface.commit()
+            assertTrue(it.roundtrip())
+            assertFalse(it.hasError())
+            viewport.close()
+            mapped.buffer.close()
+            mapped.toplevel.close()
+            mapped.xdg.close()
+            surface.close()
+            assertTrue(it.roundtrip())
+            assertFalse(it.hasError())
+        }
+    }
+
+    @Test
+    fun managedViewportRejectsInvalidDestinationLocally() {
+        requireCompositorEnvironment()
+        val client = assertNotNull(WaylandClient.connect())
+        client.use {
+            val surface = it.createSurface()
+            val viewport = assertNotNull(it.createViewport(surface))
+            assertFailsWith<IllegalArgumentException> { viewport.setDestination(0, 240) }
+            assertFailsWith<IllegalArgumentException> { viewport.setDestination(320, 0) }
+            assertFailsWith<IllegalArgumentException> { viewport.setDestination(-1, -1) }
+            assertFailsWith<IllegalArgumentException> { viewport.setDestination(-1, 240) }
+            // the local rejections marshaled nothing: the connection stays healthy
+            assertTrue(it.roundtrip())
+            assertFalse(it.hasError())
+            viewport.close()
+            surface.close()
+        }
+    }
+
+    @Test
+    fun managedViewportRequestsAfterCloseFailLocally() {
+        requireCompositorEnvironment()
+        val client = assertNotNull(WaylandClient.connect())
+        client.use {
+            val surface = it.createSurface()
+            val viewport = assertNotNull(it.createViewport(surface))
+            viewport.close()
+            viewport.close() // idempotent
+            assertFailsWith<WaylandWindowingException> { viewport.setDestination(320, 240) }
+            assertFailsWith<WaylandWindowingException> { viewport.unsetDestination() }
+            assertTrue(it.roundtrip())
+            assertFalse(it.hasError())
+            surface.close()
+        }
+    }
+
+    private val viewporterBindPattern =
+        Regex("wl_registry@\\d+\\.bind\\(\\d+, \"wp_viewporter\"")
+    private val getViewportPattern = Regex("wp_viewporter@\\d+\\.get_viewport")
+    private val setDestinationPattern = Regex("wp_viewport@\\d+\\.set_destination\\(320, 240\\)")
+    private val unsetDestinationPattern = Regex("wp_viewport@\\d+\\.set_destination\\(-1, -1\\)")
+    private val surfaceCommitPattern = Regex("wl_surface@\\d+\\.commit")
+    private val viewportDestroyPattern = Regex("wp_viewport@\\d+\\.destroy")
+    private val viewporterDestroyPattern = Regex("wp_viewporter@\\d+\\.destroy")
+
+    /** Spawns [WaylandViewportWireProbe] for [name] under WAYLAND_DEBUG=1 and returns its ordered log lines. */
+    private fun runViewportProbe(name: String): List<String> {
+        requireCompositorEnvironment()
+        val classpath = System.getProperty("kffi.wayland.testClasspath")
+        val artifactDir = System.getProperty("kffi.wayland.defaultArtifactDir")
+        assumeTrue(!classpath.isNullOrBlank(), "kffi.wayland.testClasspath is missing")
+        assumeTrue(!artifactDir.isNullOrBlank(), "kffi.wayland.defaultArtifactDir is missing")
+        val directory = java.nio.file.Paths.get(artifactDir.orEmpty())
+        java.nio.file.Files.createDirectories(directory)
+        val log = directory.resolve("viewport-$name.log")
+        java.nio.file.Files.deleteIfExists(log)
+        val javaExecutable = java.nio.file.Paths.get(System.getProperty("java.home"), "bin", "java").toString()
+        val builder = ProcessBuilder(
+            javaExecutable,
+            "--enable-native-access=ALL-UNNAMED",
+            "-cp",
+            classpath.orEmpty(),
+            "org.graphiks.kffi.wayland.WaylandViewportWireProbe",
+            name,
+        )
+        builder.environment()["WAYLAND_DEBUG"] = "1"
+        builder.redirectErrorStream(true)
+        builder.redirectOutput(log.toFile())
+        val process = builder.start()
+        val finished = process.waitFor(30, java.util.concurrent.TimeUnit.SECONDS)
+        if (!finished) {
+            process.destroyForcibly()
+            process.waitFor(5, java.util.concurrent.TimeUnit.SECONDS)
+        }
+        val output = java.nio.file.Files.readString(log)
+        assertTrue(finished, "wire probe timed out; log=$log\n$output")
+        assertEquals(0, process.exitValue(), "wire probe failed; log=$log\n$output")
+        return output.lines()
+    }
+
+    @Test
+    fun managedViewportWireLifecycleOrder() {
+        val lines = runViewportProbe("lifecycle")
+        fun indexOf(pattern: Regex): Int = lines.indexOfFirst { line -> pattern.containsMatchIn(line) }
+        fun indexAfter(pattern: Regex, from: Int): Int =
+            from + 1 + lines.drop(from + 1).indexOfFirst { line -> pattern.containsMatchIn(line) }
+        val bind = indexOf(viewporterBindPattern)
+        val getViewport = indexOf(getViewportPattern)
+        val setDestination = indexOf(setDestinationPattern)
+        val firstCommit = indexOf(surfaceCommitPattern)
+        val unsetDestination = indexOf(unsetDestinationPattern)
+        val secondCommit = indexAfter(surfaceCommitPattern, unsetDestination)
+        val viewportDestroy = indexOf(viewportDestroyPattern)
+        val surfaceDestroy = indexOf(surfaceDestroyPattern)
+        val viewporterDestroy = indexOf(viewporterDestroyPattern)
+        assertTrue(bind >= 0, "no wp_viewporter bind in the wire log")
+        assertTrue(getViewport > bind, "get_viewport must follow the manager bind")
+        assertTrue(setDestination > getViewport, "set_destination must follow get_viewport")
+        assertTrue(firstCommit > setDestination, "the first commit must follow set_destination")
+        assertTrue(unsetDestination > firstCommit, "the unset must follow the first commit")
+        assertTrue(secondCommit > unsetDestination, "the second commit must follow the unset")
+        assertTrue(viewportDestroy > secondCommit, "wp_viewport.destroy must follow the second commit")
+        assertTrue(surfaceDestroy > viewportDestroy, "wl_surface.destroy must follow wp_viewport.destroy")
+        assertTrue(
+            viewporterDestroy > surfaceDestroy,
+            "the cached wp_viewporter manager must be destroyed at client close, after the surface",
+        )
+        assertTrue(
+            lines.none { line -> displayErrorPattern.containsMatchIn(line) },
+            "no wl_display.error may appear in the wire log",
+        )
+    }
+
+    @Test
+    fun managedViewportWireDuplicateMarshalsNothing() {
+        val lines = runViewportProbe("duplicate")
+        fun indexOf(pattern: Regex): Int = lines.indexOfFirst { line -> pattern.containsMatchIn(line) }
+        fun phase(name: String): Int = lines.indexOfFirst { line -> line.trim() == "PHASE $name" }
+        assertEquals(
+            2,
+            lines.count { line -> getViewportPattern.containsMatchIn(line) },
+            "exactly two get_viewport requests in total: the first creation and the recreate after close",
+        )
+        val firstGet = indexOf(getViewportPattern)
+        val rejected = phase("duplicate-rejected")
+        val recreated = phase("recreated")
+        assertTrue(firstGet >= 0 && rejected > firstGet, "the duplicate rejection must follow the first get_viewport")
+        assertTrue(recreated > rejected, "the recreate must follow the duplicate rejection")
+        assertEquals(
+            1,
+            lines.subList(0, rejected).count { line -> getViewportPattern.containsMatchIn(line) },
+            "only the first creation marshaled get_viewport before the duplicate was rejected; the rejected attempt marshaled nothing",
+        )
+        assertTrue(
+            lines.none { line -> displayErrorPattern.containsMatchIn(line) },
+            "no wl_display.error may appear in the wire log",
+        )
+    }
+
+    @Test
+    fun managedViewportWireGuardsMarshalNothing() {
+        val lines = runViewportProbe("guards")
+        assertEquals(
+            0,
+            lines.count { line -> setDestinationPattern.containsMatchIn(line) || unsetDestinationPattern.containsMatchIn(line) },
+            "post-close requests must marshal no set_destination",
+        )
+        assertEquals(
+            1,
+            lines.count { line -> viewportDestroyPattern.containsMatchIn(line) },
+            "exactly one wp_viewport.destroy: the first close",
+        )
+        assertTrue(
+            lines.none { line -> displayErrorPattern.containsMatchIn(line) },
+            "no wl_display.error may appear in the wire log",
+        )
+    }
+
+    @Test
+    fun managedViewportWireCloseAfterClientCloseMarshalsNothing() {
+        val lines = runViewportProbe("client-close")
+        fun phase(name: String): Int = lines.indexOfFirst { line -> line.trim() == "PHASE $name" }
+        val clientClose = phase("client-close")
+        val clientClosed = phase("client-closed")
+        assertTrue(clientClose >= 0 && clientClosed > clientClose, "phase markers must be present and ordered")
+        val managerDestroys = lines.mapIndexedNotNull { index, line ->
+            if (viewporterDestroyPattern.containsMatchIn(line)) index else null
+        }
+        assertEquals(1, managerDestroys.size, "the cached wp_viewporter manager is destroyed once, at client close")
+        assertTrue(
+            managerDestroys[0] > clientClose && managerDestroys[0] < clientClosed,
+            "the manager destroy must be marshaled during WaylandClient.close()",
+        )
+        assertEquals(
+            0,
+            lines.count { line -> viewportDestroyPattern.containsMatchIn(line) },
+            "viewport.close() after the client closed must marshal no wp_viewport.destroy",
+        )
+        assertTrue(
+            lines.none { line -> displayErrorPattern.containsMatchIn(line) },
+            "no wl_display.error may appear in the wire log",
+        )
+    }
+
+    @Test
+    fun managedViewportWireCloseRaceRefusesConcurrentCreation() {
+        val lines = runViewportProbe("close-race")
+        fun indexOf(pattern: Regex): Int = lines.indexOfFirst { line -> pattern.containsMatchIn(line) }
+        fun phase(name: String): Int = lines.indexOfFirst { line -> line.trim() == "PHASE $name" }
+        val getViewports = lines.mapIndexedNotNull { index, line ->
+            if (getViewportPattern.containsMatchIn(line)) index else null
+        }
+        assertTrue(
+            getViewports.size == 1 || getViewports.size == 2,
+            "at most two get_viewport requests: the first creation and at most one recreate after the close untracked",
+        )
+        assertEquals(
+            1,
+            lines.count { line -> viewportDestroyPattern.containsMatchIn(line) },
+            "exactly one wp_viewport.destroy: the raced close",
+        )
+        if (getViewports.size == 2) {
+            assertTrue(
+                getViewports[1] > indexOf(viewportDestroyPattern),
+                "the recreate must be marshaled after the raced destroy (destroy-before-new-request)",
+            )
+        }
+        assertTrue(phase("race-done") >= 0, "the race phase marker must be present (plain marker, exact-match helper)")
+        assertTrue(
+            lines.any { line -> line.startsWith("RACE ") },
+            "the race counters line must be present (delimited prefix 'RACE ', distinct from PHASE markers and wire lines)",
+        )
+        assertTrue(
+            lines.none { line -> displayErrorPattern.containsMatchIn(line) },
+            "no wl_display.error may appear in the wire log — the any-entry guard refuses every creation while an entry is present, including during the close",
+        )
     }
 }
