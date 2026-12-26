@@ -22,6 +22,8 @@ class Win32DisplaysTest {
         var dpiAnswer: Int? = 96,
         var modes: Map<String, List<Triple<Int, Int, Int>>> = emptyMap(), // (w, h, hz)
         var currentMode: Map<String, Triple<Int, Int, Int>> = emptyMap(),
+        var flags: Int = 0,
+        var device: String = "DISPLAY1",
     ) : Win32DisplayNativePort {
         val enumCalls = AtomicInteger()
         val devicesRequested = mutableListOf<String>()
@@ -43,8 +45,8 @@ class Win32DisplaysTest {
             buffer.set(ValueLayout.JAVA_INT, 24, 0)
             buffer.set(ValueLayout.JAVA_INT, 28, 1920)
             buffer.set(ValueLayout.JAVA_INT, 32, 1040)
-            buffer.set(ValueLayout.JAVA_INT, 36, 0)
-            val device = "DISPLAY1"
+            buffer.set(ValueLayout.JAVA_INT, 36, flags)
+            val device = this.device
             device.forEachIndexed { index, character ->
                 buffer.set(ValueLayout.JAVA_CHAR, 40 + index * 2L, character)
             }
@@ -82,11 +84,14 @@ class Win32DisplaysTest {
             monitors = listOf(100L),
             modes = mapOf("DISPLAY1" to listOf(Triple(1920, 1080, 60), Triple(1280, 720, 59))),
             currentMode = mapOf("DISPLAY1" to Triple(1920, 1080, 60)),
+            flags = Win32DisplayFlags.MONITORINFOF_PRIMARY,
         )
         val snapshot = Win32Displays.snapshot(port)
         assertEquals(1, snapshot.size)
         val display = snapshot.single()
         assertEquals(100L, display.monitor)
+        assertEquals("DISPLAY1", display.deviceName)
+        assertTrue(display.primary)
         assertEquals(1920, display.right - display.left)
         assertEquals(1040, display.workBottom - display.workTop)
         assertEquals(1.0, display.scale)
@@ -121,7 +126,9 @@ class Win32DisplaysTest {
             modes = mapOf("DISPLAY1" to listOf(Triple(1920, 1080, 60))),
             currentMode = mapOf("DISPLAY1" to Triple(1920, 1080, 60)),
         )
-        Win32Displays.snapshot(port)
+        val display = Win32Displays.snapshot(port).single()
+        assertEquals("DISPLAY1", display.deviceName)
+        assertFalse(display.primary)
         assertTrue(port.devicesRequested.contains("DISPLAY1:-1"), "devices: ${port.devicesRequested}")
         assertTrue(port.devicesRequested.contains("DISPLAY1:0"), "devices: ${port.devicesRequested}")
     }
