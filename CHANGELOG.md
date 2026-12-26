@@ -11,6 +11,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- `kffi-wayland` adds `WaylandClient.createViewport` and the managed
+  `WaylandViewport` facade for the viewporter protocol. The client caches
+  and destroys the `wp_viewporter` manager, `setDestination` scales the
+  presented buffer to a logical size and `unsetDestination` restores
+  buffer-size presentation, a second live viewport on the same surface fails
+  locally before any wire request, and viewport destructors run before their
+  surface.
 - `kffi-wayland` adds `WaylandClient.createFractionalScale` and the managed
   `WaylandFractionalScale` facade for fractional-scale v1. The client caches
   and destroys the `wp_fractional_scale_manager_v1` manager, preferred-scale

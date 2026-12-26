@@ -126,8 +126,8 @@ public class WaylandClient private constructor(
     private val retiredBuffers = mutableSetOf<WaylandShmBuffer>()
 
     // Guarded by [lock]; written only inside [close]'s synchronized block, after
-    // the pending buffers and the cached decoration and fractional-scale managers
-    // have been destroyed.
+    // the pending buffers and the cached decoration, fractional-scale, and
+    // viewporter managers have been destroyed.
     private var nativeDestroyAllowedFlag = true
 
     // `wl_display_get_registry` is a static inline header helper: no such
@@ -135,12 +135,6 @@ public class WaylandClient private constructor(
     // generic marshal (opcode 1, wl_registry interface), like everywhere else.
     private val registryProxy: MemorySegment = createRegistryProxy(display)
 
-    /**
-     * Binds one advertised global through `wl_registry.bind` and returns the
-     * resulting proxy with its negotiated version (`min(advertised,
-     * [maxVersion])`). Returns `null` when the global is not advertised or
-     * the roundtrip cannot refresh the registry.
-     */
     /**
      * Binds the zwp_text_input_manager_v3 global and creates one
      * `zwp_text_input_v3` for [seat] through the fixed-arity array marshal
@@ -500,9 +494,9 @@ public class WaylandClient private constructor(
      * Whether managed facades may still marshal native destructor requests on
      * this connection. **Requires [managedLock] to be held by the caller** —
      * never read or write this outside that lock. It remains `true` while
-     * [close] forces the pending retired buffers and the cached decoration and
-     * fractional-scale managers, and becomes `false` only after that work, before
-     * `cancelRead()`,
+     * [close] forces the pending retired buffers and the cached decoration,
+     * fractional-scale, and viewporter managers, and becomes `false` only after
+     * that work, before `cancelRead()`,
      * the disconnect and the arena close; a buffer closed or retired after
      * [close] has returned therefore cleans up locally without marshaling on
      * the disconnected proxy.
@@ -729,7 +723,7 @@ public class WaylandClient private constructor(
     /**
      * Idempotent close: listener quiescence, then — still under the managed
      * lock — forced destruction of every pending retired buffer and of the
-     * cached decoration and fractional-scale managers while native destruction is allowed, then
+     * cached decoration, fractional-scale, and viewporter managers while native destruction is allowed, then
      * `cancelRead()`, the disconnect and the arena close. Active non-retired
      * buffers remain the consumer's responsibility; once this call returns,
      * retiring or closing a buffer cleans up locally only.
@@ -753,9 +747,9 @@ public class WaylandClient private constructor(
             viewporterManager.destroyCached { manager ->
                 WaylandProxyLifecycle.destroy(manager.proxy, WP_VIEWPORTER_DESTROY)
             }
-            // Only now — after the pending buffers and the cached decoration and
-            // fractional-scale managers are destroyed — may native destruction be
-            // disallowed.
+            // Only now — after the pending buffers and the cached decoration,
+            // fractional-scale, and viewporter managers are destroyed — may native
+            // destruction be disallowed.
             nativeDestroyAllowedFlag = false
         }
         cancelRead()
