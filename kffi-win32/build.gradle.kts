@@ -61,7 +61,7 @@ val win32IntegrationEnabled = providers.environmentVariable("KFFI_WIN32_INTEGRAT
 
 tasks.register<Test>("win32IntegrationTest") {
     group = "verification"
-    description = "Creates a Win32 window, captures it, and verifies the screenshot."
+    description = "Runs owned Win32 native integration tests in fresh JVMs."
 
     dependsOn(tasks.named("jvmTestClasses"))
     testClassesDirs = jvmTestTask.get().testClassesDirs
@@ -82,6 +82,7 @@ tasks.register<Test>("win32IntegrationTest") {
         includeTestsMatching("org.graphiks.kffi.win32.managed.Win32RawInputRouterIntegrationTest")
         includeTestsMatching("org.graphiks.kffi.win32.managed.Win32DisplaysIntegrationTest")
         includeTestsMatching("org.graphiks.kffi.win32.managed.Win32DisplayModeLeaseIntegrationTest")
+        includeTestsMatching("org.graphiks.kffi.win32.managed.Win32ExclusiveWindowPresentationIntegrationTest")
         includeTestsMatching("org.graphiks.kffi.win32.managed.Win32GraphicsCaptureIntegrationTest")
         includeTestsMatching("org.graphiks.kffi.win32.managed.Win32PointerPacketsIntegrationTest")
         includeTestsMatching("org.graphiks.kffi.win32.managed.Win32InteractionContextIntegrationTest")
