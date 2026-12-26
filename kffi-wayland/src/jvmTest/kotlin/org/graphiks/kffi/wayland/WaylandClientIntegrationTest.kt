@@ -5,6 +5,7 @@ import java.util.concurrent.atomic.AtomicBoolean
 import org.graphiks.kffi.wayland.managed.CachedGlobalManager
 import org.graphiks.kffi.wayland.managed.ManagedProxy
 import org.graphiks.kffi.wayland.managed.VIEWPORTER_UNAVAILABLE_MESSAGE
+import org.graphiks.kffi.wayland.managed.requirePositiveDestination
 import org.graphiks.kffi.wayland.managed.WaylandClient
 import org.graphiks.kffi.wayland.managed.WaylandDecorationMode
 import org.graphiks.kffi.wayland.managed.WaylandScaleFactor
@@ -1341,5 +1342,18 @@ class WaylandClientIntegrationTest {
         manager.destroyCached { destroyCalls += 1 }
         assertEquals(1, destroyCalls, "destroyCached destroys the cached proxy at most once")
         assertFailsWith<WaylandWindowingException> { manager.resolve() }
+    }
+
+    @Test
+    fun viewportDestinationValidationRejectsNonPositiveSizes() {
+        // Pure JVM: no compositor needed.
+        requirePositiveDestination(1, 1)
+        requirePositiveDestination(320, 240)
+        assertFailsWith<IllegalArgumentException> { requirePositiveDestination(0, 240) }
+        assertFailsWith<IllegalArgumentException> { requirePositiveDestination(320, 0) }
+        assertFailsWith<IllegalArgumentException> { requirePositiveDestination(0, 0) }
+        assertFailsWith<IllegalArgumentException> { requirePositiveDestination(-1, -1) }
+        assertFailsWith<IllegalArgumentException> { requirePositiveDestination(-1, 240) }
+        assertFailsWith<IllegalArgumentException> { requirePositiveDestination(320, -1) }
     }
 }
