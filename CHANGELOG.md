@@ -24,6 +24,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `Win32Pointer.capture` / `releaseCapture`. Capture is idempotent for its
   owner, refuses to steal a foreign HWND, certifies readback, and releases only
   the caller's own capture.
+- `Win32RawInputRouter` brokers the process-lifetime relative-mouse registration
+  across owned HWND targets. Retargeting certifies native readback, preserves
+  foreign registrations, and invalidates stale targets. Registration queries use
+  the native return value as the written count because a zero result can leave
+  the output counter at its input capacity.
 - `AppKitProcessActivation.transformCurrentProcessToForeground()` and the generated
   `TransformProcessType` / `ProcessSerialNumber` bindings expose the Process Manager
   transformation required by unbundled AppKit/JVM processes. The wrapper returns a

@@ -39,7 +39,10 @@ internal interface Win32RawInputNativePort {
     /** RegisterRawInputDevices; nonzero on success. */
     fun registerDevices(devices: MemorySegment, count: Int, structSize: Int): Int
 
-    /** GetRegisteredRawInputDevices; 0 on success with the registered count in [countPointer], -1 when too small. */
+    /**
+     * GetRegisteredRawInputDevices; nonnegative number written on success, -1 on failure or when
+     * the supplied buffer is too small.
+     */
     fun registeredDevices(output: MemorySegment, countPointer: MemorySegment, structSize: Int): Int
 
     /** GetRawInputData; returns copied bytes or -1 on failure. */

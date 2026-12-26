@@ -67,6 +67,8 @@ tasks.register<Test>("win32IntegrationTest") {
     testClassesDirs = jvmTestTask.get().testClassesDirs
     classpath = jvmTestTask.get().classpath
     useJUnitPlatform()
+    // Raw-input registrations are process-lifetime; each integration class needs a fresh JVM.
+    forkEvery = 1
     filter {
         includeTestsMatching("org.graphiks.kffi.win32.Win32WindowIntegrationTest")
         includeTestsMatching("org.graphiks.kffi.win32.managed.Win32ControlWindowIntegrationTest")
@@ -77,6 +79,7 @@ tasks.register<Test>("win32IntegrationTest") {
         includeTestsMatching("org.graphiks.kffi.win32.managed.Win32TextServicesIntegrationTest")
         includeTestsMatching("org.graphiks.kffi.win32.managed.Win32DropServicesIntegrationTest")
         includeTestsMatching("org.graphiks.kffi.win32.managed.Win32RawInputIntegrationTest")
+        includeTestsMatching("org.graphiks.kffi.win32.managed.Win32RawInputRouterIntegrationTest")
         includeTestsMatching("org.graphiks.kffi.win32.managed.Win32DisplaysIntegrationTest")
         includeTestsMatching("org.graphiks.kffi.win32.managed.Win32GraphicsCaptureIntegrationTest")
         includeTestsMatching("org.graphiks.kffi.win32.managed.Win32PointerPacketsIntegrationTest")
