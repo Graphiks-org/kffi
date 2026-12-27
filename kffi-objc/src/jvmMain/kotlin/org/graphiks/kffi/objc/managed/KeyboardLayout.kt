@@ -300,8 +300,10 @@ private fun releaseAcquired(native: KeyboardLayoutNative, dataRef: Long, sourceR
  * An open Unicode keyboard layout. Owns one retained input source and one retained layout-data
  * buffer; the `UCKeyboardLayout` pointer is borrowed from that buffer and never escapes.
  *
- * [translate] and [close] are serialized; using a closed layout fails. [close] releases the data
- * then the source exactly once and is idempotent.
+ * [translate] and [close] are serialized and both require the main thread; using a closed layout
+ * fails. [close] releases the data then the source, is idempotent, and is retryable: an off-main
+ * call is refused and releases nothing, and a failed release can be retried without double-releasing
+ * the other reference. Once cleanup starts, [translate] stays blocked.
  */
 class UnicodeKeyboardLayout internal constructor(
     private val native: KeyboardLayoutNative,
@@ -312,6 +314,8 @@ class UnicodeKeyboardLayout internal constructor(
 ) : AutoCloseable {
     private val lock = ReentrantLock()
     private var closed = false
+    private var dataReleased = false
+    private var sourceReleased = false
 
     fun translate(request: KeyboardTranslationRequest): KeyboardTranslationResult {
         requireMainThread(native)
@@ -322,14 +326,28 @@ class UnicodeKeyboardLayout internal constructor(
     }
 
     override fun close() {
+        requireMainThread(native)
         lock.withLock {
-            if (closed) return
-            closed = true
-            try {
-                native.release(dataRef) // data first…
-            } finally {
-                native.release(sourceRef) // …then source, exactly once
+            if (dataReleased && sourceReleased) return // fully closed: idempotent
+            closed = true // once cleanup starts, translate stays blocked
+            var failure: Throwable? = null
+            if (!dataReleased) {
+                try {
+                    native.release(dataRef) // data first…
+                    dataReleased = true
+                } catch (t: Throwable) {
+                    failure = t
+                }
             }
+            if (!sourceReleased) {
+                try {
+                    native.release(sourceRef) // …then source
+                    sourceReleased = true
+                } catch (t: Throwable) {
+                    if (failure == null) failure = t else failure.addSuppressed(t)
+                }
+            }
+            if (failure != null) throw failure
         }
     }
 }

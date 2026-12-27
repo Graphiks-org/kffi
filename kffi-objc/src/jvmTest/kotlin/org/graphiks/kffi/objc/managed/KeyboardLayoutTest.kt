@@ -672,8 +672,15 @@ class KeyboardLayoutTest {
                 KeyboardTranslationRequest(0x00.toUShort(), KeyboardKeyAction.Down, KeyboardModifierState(0u), 0u),
             )
         }
-        // Cleanup still works off the main thread so a layout never leaks.
-        layout.close()
+        // close is refused off-main too and releases nothing, so it stays retryable.
+        assertFailsWith<IllegalStateException> { layout.close() }
+        assertEquals(1, native.retainCount[us] ?: 0, "off-main close must release nothing")
+        assertEquals(1, native.retainCount[100L] ?: 0, "off-main close must release nothing")
+
+        native.mainThread = true
+        layout.close() // succeeds once back on the main thread
+        assertEquals(0, native.retainCount[us] ?: 0)
+        assertEquals(0, native.retainCount[100L] ?: 0)
     }
 
     // ── Finding 2: invalid layout data is rejected through the ownership-cleanup path ──
@@ -751,6 +758,97 @@ class KeyboardLayoutTest {
             "source release must still be attempted after a data-release failure: ${native.events}",
         )
         assertEquals(0, native.retainCount[native.lastListArray] ?: 0, "array released")
+    }
+
+    // ── Finding 1: close requires the main thread and stays retryable ──
+
+    @Test
+    fun closeRefusedOffMainThreadReleasesNothingThenSucceedsOnMainThread() {
+        val native = FakeKeyboardLayoutNative()
+        val us = native.addSource(id = "com.apple.keylayout.US", layoutData = 100L, pointer = POINTER_US)
+        native.listResult = listOf(us)
+        val layout = assertNotNull(KeyboardInputSources.openKeyboardLayout(KeyboardInputSourceId("com.apple.keylayout.US"), native = native))
+        native.events.clear()
+        native.mainThread = false
+
+        assertFailsWith<IllegalStateException> { layout.close() }
+        assertTrue(native.events.none { it.startsWith("release") }, "off-main close must not release: ${native.events}")
+        assertEquals(1, native.retainCount[us] ?: 0, "source still held")
+        assertEquals(1, native.retainCount[100L] ?: 0, "data still held")
+
+        // cleanup never started, so the layout is still usable and closeable back on-main
+        native.mainThread = true
+        layout.translate(KeyboardTranslationRequest(0x00.toUShort(), KeyboardKeyAction.Down, KeyboardModifierState(0u), 0u))
+        layout.close()
+        layout.close() // idempotent
+        assertEquals(0, native.retainCount[us] ?: 0)
+        assertEquals(0, native.retainCount[100L] ?: 0)
+    }
+
+    // ── Finding 3: exception-safe, retryable close ──
+
+    @Test
+    fun closeDataReleaseFailureStillAttemptsSourceAndRetryFinishesRemaining() {
+        val native = FakeKeyboardLayoutNative()
+        val us = native.addSource(id = "com.apple.keylayout.US", layoutData = 100L, pointer = POINTER_US)
+        native.listResult = listOf(us)
+        val layout = assertNotNull(KeyboardInputSources.openKeyboardLayout(KeyboardInputSourceId("com.apple.keylayout.US"), native = native))
+        native.failOnRelease.add(100L) // data release fails once
+        native.events.clear()
+
+        assertFailsWith<RuntimeException> { layout.close() }
+        assertTrue(native.events.any { it.startsWith("release($us)") }, "source must still be released: ${native.events}")
+        assertEquals(1, native.retainCount[100L] ?: 0, "data not yet released")
+        assertEquals(0, native.retainCount[us] ?: 0, "source released")
+        // once cleanup started, translate stays blocked
+        assertFailsWith<IllegalStateException> {
+            layout.translate(KeyboardTranslationRequest(0x00.toUShort(), KeyboardKeyAction.Down, KeyboardModifierState(0u), 0u))
+        }
+
+        native.events.clear()
+        layout.close() // retry finishes only the remaining data release
+        assertEquals(0, native.retainCount[100L] ?: 0, "retry releases the remaining data")
+        assertEquals(0, native.events.count { it.startsWith("release($us)") }, "source must not be double-released: ${native.events}")
+    }
+
+    @Test
+    fun closeSourceReleaseFailureRetryReleasesOnlySource() {
+        val native = FakeKeyboardLayoutNative()
+        val us = native.addSource(id = "com.apple.keylayout.US", layoutData = 100L, pointer = POINTER_US)
+        native.listResult = listOf(us)
+        val layout = assertNotNull(KeyboardInputSources.openKeyboardLayout(KeyboardInputSourceId("com.apple.keylayout.US"), native = native))
+        native.failOnRelease.add(us) // source release fails once
+        native.events.clear()
+
+        assertFailsWith<RuntimeException> { layout.close() }
+        assertEquals(0, native.retainCount[100L] ?: 0, "data released before the source failure")
+        assertEquals(1, native.retainCount[us] ?: 0, "source not yet released")
+
+        native.events.clear()
+        layout.close() // retry releases only the source
+        assertEquals(0, native.retainCount[us] ?: 0, "retry releases the source")
+        assertEquals(0, native.events.count { it.startsWith("release(100)") }, "data must not be double-released: ${native.events}")
+        assertEquals(1, native.events.count { it.startsWith("release($us)") }, "source released exactly once on retry: ${native.events}")
+    }
+
+    @Test
+    fun closePreservesFirstFailureAndSuppressesLaterOnes() {
+        val native = FakeKeyboardLayoutNative()
+        val us = native.addSource(id = "com.apple.keylayout.US", layoutData = 100L, pointer = POINTER_US)
+        native.listResult = listOf(us)
+        val layout = assertNotNull(KeyboardInputSources.openKeyboardLayout(KeyboardInputSourceId("com.apple.keylayout.US"), native = native))
+        native.failOnRelease.add(100L) // data release fails
+        native.failOnRelease.add(us)   // source release also fails
+
+        val failure = assertFailsWith<RuntimeException> { layout.close() }
+
+        assertEquals("injected release failure for 100", failure.message, "first (data) failure stays primary")
+        assertEquals(1, failure.suppressed.size, "later (source) failure is suppressed")
+        assertEquals("injected release failure for $us", failure.suppressed[0].message)
+
+        layout.close() // both releases failed, so a retry can still finish them
+        assertEquals(0, native.retainCount[100L] ?: 0)
+        assertEquals(0, native.retainCount[us] ?: 0)
     }
 }
 
