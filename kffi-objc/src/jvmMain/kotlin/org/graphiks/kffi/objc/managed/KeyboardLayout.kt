@@ -22,7 +22,12 @@ data class KeyboardInputSourceInfo(
 /** Physical key action, mapped onto the Carbon `kUCKeyAction*` constants. */
 enum class KeyboardKeyAction { Down, Up, AutoKey, Display }
 
-/** Carbon modifier-key bit mask (`carbonBits` holds the raw UInt32 modifier state). */
+/**
+ * Carbon modifier-key state in the exact format `UCKeyTranslate` expects for `modifierKeyState`:
+ * `((EventRecord.modifiers) >> 8) & 0xFF` (CarbonCore/UnicodeUtilities.h). In that low-byte format
+ * command=0x01, shift=0x02, alphaLock=0x04, option=0x08 and control=0x10. The adapter passes these
+ * bits through unchanged; callers map their own modifier representation onto them.
+ */
 @JvmInline
 value class KeyboardModifierState(val carbonBits: UInt)
 

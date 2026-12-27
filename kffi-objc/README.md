@@ -30,6 +30,68 @@ or provide output reports. Closing it revokes callback delivery and releases
 the IOKit manager only after its native cancellation handler and admitted
 callbacks are quiescent.
 
+## Managed keyboard layouts
+
+`KeyboardInputSources` (in `org.graphiks.kffi.objc.managed`) enumerates and opens
+keyboard input sources as detached, pointer-free values, and
+`UnicodeKeyboardLayout.translate` maps a virtual key code through
+`UCKeyTranslate` under one layout. This lets a caller read the same physical key
+under two layouts and represent dead-key state directly, without relying on
+`NSEvent.characters`.
+
+```kotlin
+val layouts = KeyboardInputSources.keyboardLayouts(includeAllInstalled = true)
+KeyboardInputSources.openKeyboardLayout(KeyboardInputSourceId("com.apple.keylayout.US"))?.use { us ->
+    val result = us.translate(
+        KeyboardTranslationRequest(
+            virtualKeyCode = 0x00.toUShort(),
+            action = KeyboardKeyAction.Down,
+            modifierState = KeyboardModifierState(0u),
+            keyboardType = keyboardType,
+        ),
+    )
+    println(result.text)
+}
+```
+
+Every operation must run on the native main thread (`NSThread.isMainThread`);
+Text Input Sources are not thread-safe. Opening a layout never selects it.
+`selectKeyboardLayout` changes process-global user keyboard state, so its real
+test is gated behind `KFFI_KEYBOARD_SELECTION_TEST=1`.
+
+Ownership: each `UnicodeKeyboardLayout` retains its input source and layout data
+and releases them (data, then source) exactly once on `close()`, which is
+idempotent; the `UCKeyboardLayout` pointer is borrowed from the retained data and
+never escapes. Dead-key state is caller-held and opaque — feed
+`KeyboardTranslationResult.deadKeyState` back into the next
+`KeyboardTranslationRequest`. `KeyboardModifierState.carbonBits` uses the
+`UCKeyTranslate` modifier format `((EventRecord.modifiers) >> 8) & 0xFF`
+(option=0x08, shift=0x02, command=0x01, control=0x10). A failed translation
+returns the raw status with empty units, null text and the input dead state, so
+partial output never escapes. Layouts are located by filtering
+`TISCreateInputSourceList` on `kTISPropertyInputSourceID` and
+`kTISTypeKeyboardLayout` (the public SDK has no `TISCopyInputSourceWithIdentifier`).
+
+### Keyboard-layout integration probe
+
+The real macOS probe forks a JVM with `-XstartOnFirstThread` and opens two real
+layouts — without selecting them — to assert differing output for one physical
+key and a fixture-specific dead-key sequence:
+
+```bash
+KFFI_OBJC_INTEGRATION=1 ./gradlew :kffi-objc:objcIntegrationTest \
+    --tests "org.graphiks.kffi.objc.KeyboardLayoutIntegrationTest"
+```
+
+Fixture ids and the dead-key sequence are pinned from a read-only discovery run
+and can be overridden per machine with `KFFI_KEYBOARD_LAYOUT_PRIMARY`,
+`KFFI_KEYBOARD_LAYOUT_SECONDARY`, `KFFI_KEYBOARD_BASEKEY_CODE`,
+`KFFI_KEYBOARD_DEADKEY_CODE`, `KFFI_KEYBOARD_DEADKEY_MODIFIER`,
+`KFFI_KEYBOARD_DEADKEY_COMPOSED`, `KFFI_KEYBOARD_DEADKEY_STANDALONE` and
+`KFFI_KEYBOARD_TYPE`. Set `KFFI_KEYBOARD_PROBE_MODE=discover` to dump available
+layout ids and probe translations read-only. Real selection runs only with
+`KFFI_KEYBOARD_SELECTION_TEST=1` and restores the original source in `finally`.
+
 ## Regenerate the bindings
 
 Generation requires macOS, Xcode, Homebrew LLVM, and the initialized `kextract`

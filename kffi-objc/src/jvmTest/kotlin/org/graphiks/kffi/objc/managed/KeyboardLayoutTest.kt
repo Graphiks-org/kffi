@@ -679,7 +679,8 @@ class KeyboardLayoutTest {
 
 private const val POINTER_US = 0xAAAAL
 private const val POINTER_FR = 0xBBBBL
-private const val OPTION_BIT = 0x0800u
+// option = ((EventRecord.modifiers) >> 8) & 0xFF = 0x08 — the format UCKeyTranslate expects.
+private const val OPTION_BIT = 0x08u
 
 /** Detached fake source: an id plus the borrowed layout-data ref (0 = none). */
 private data class FakeSource(val id: String?, val layoutData: Long)

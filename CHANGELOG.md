@@ -86,6 +86,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   macros by name prefix and omitted `KEY`, so every keyboard code was filtered
   out while button codes were kept: consumers of `Evdev` event codes and of
   `Uinput` button lists had to hardcode kernel numbers.
+- `kffi-objc` adds a pointer-free managed keyboard-layout API.
+  `KeyboardInputSources` enumerates and opens keyboard input sources and
+  `UnicodeKeyboardLayout.translate` maps a virtual key code through
+  `UCKeyTranslate` under a chosen layout, so one physical key can be read under
+  two layouts and dead-key state can be represented without `NSEvent.characters`.
+  A private TIS/CoreFoundation FFM adapter reuses the generated CF helpers and
+  dereferences the exported `CFStringRef` globals; copy/create results are
+  released on every path, array elements and properties stay borrowed, and each
+  layout owner retains its source and layout data with an idempotent close that
+  releases data then source. Dead-key state is caller-held and opaque,
+  `allowDeadKeys=false` maps to `kUCKeyTranslateNoDeadKeysMask`, and a failed
+  translation returns the raw status with empty units and the input dead state so
+  partial output never escapes. Every operation requires the main thread.
+  `TISCopyInputSourceWithIdentifier` and `ConstUCKeyboardLayoutPtr` do not exist
+  in the public SDK, so layouts are found by filtering `TISCreateInputSourceList`
+  on `kTISPropertyInputSourceID`/`kTISTypeKeyboardLayout` and the layout pointer
+  is treated as opaque. Real selection (`TISSelectInputSource`) is gated behind
+  `KFFI_KEYBOARD_SELECTION_TEST=1` because it changes shared user keyboard state.
 
 ### Changed
 
