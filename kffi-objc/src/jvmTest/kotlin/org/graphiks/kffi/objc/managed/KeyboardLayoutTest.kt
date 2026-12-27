@@ -574,19 +574,23 @@ class KeyboardLayoutTest {
     }
 
     @Test
-    fun deadKeyStateRoundTripsFromInitialToActiveToReset() {
+    fun deadKeyStateIsOpaqueAndPassedThroughUnchanged() {
+        // Dead-key state values are OPAQUE and layout-specific. Real layouts do NOT necessarily
+        // return to Initial (0) after composing — e.g. US Option+E then E composes é and leaves
+        // dead=65536. This fake uses arbitrary non-zero values to prove the owner passes the
+        // caller-held state through unchanged rather than assuming any universal reset value.
         val native = FakeKeyboardLayoutNative()
+        val armedState = KeyboardDeadKeyState(1u)
+        val composedState = KeyboardDeadKeyState(65536u) // opaque, layout-specific; NOT Initial
         native.translateHandler = { _, request ->
             when {
-                // Option+E from the initial state arms the dead acute key and emits no text.
                 request.deadKeyState == KeyboardDeadKeyState.Initial &&
                     request.modifierState.carbonBits == OPTION_BIT ->
-                    KeyboardTranslationResult(KeyboardStatus.Success, emptyList(), 0L, KeyboardDeadKeyState(1u))
-                // E with the armed state composes é and resets the state.
-                request.deadKeyState == KeyboardDeadKeyState(1u) ->
-                    KeyboardTranslationResult(KeyboardStatus.Success, listOf(0x00E9.toUShort()), 1L, KeyboardDeadKeyState.Initial)
+                    KeyboardTranslationResult(KeyboardStatus.Success, emptyList(), 0L, armedState)
+                request.deadKeyState == armedState ->
+                    KeyboardTranslationResult(KeyboardStatus.Success, listOf(0x00E9.toUShort()), 1L, composedState)
                 else ->
-                    KeyboardTranslationResult(KeyboardStatus.Success, listOf(0x0065.toUShort()), 1L, KeyboardDeadKeyState.Initial)
+                    KeyboardTranslationResult(KeyboardStatus.Success, listOf(0x0065.toUShort()), 1L, request.deadKeyState)
             }
         }
         val us = native.addSource(id = "com.apple.keylayout.US", layoutData = 100L, pointer = POINTER_US)
@@ -597,8 +601,10 @@ class KeyboardLayoutTest {
                 KeyboardTranslationRequest(0x0E.toUShort(), KeyboardKeyAction.Down, KeyboardModifierState(OPTION_BIT), 0u),
             )
             assertTrue(deadPress.deadKeyState.isActive)
-            assertEquals(KeyboardDeadKeyState(1u), deadPress.deadKeyState)
+            assertEquals(armedState, deadPress.deadKeyState)
 
+            // Feeding the opaque armed state back must compose and return the resulting opaque
+            // state unchanged — the owner must not reset, zero, or otherwise reinterpret it.
             val composed = layout.translate(
                 KeyboardTranslationRequest(
                     0x0E.toUShort(), KeyboardKeyAction.Down, KeyboardModifierState(0u), 0u,
@@ -606,8 +612,7 @@ class KeyboardLayoutTest {
                 ),
             )
             assertEquals("é", composed.text)
-            assertEquals(KeyboardDeadKeyState.Initial, composed.deadKeyState)
-            assertFalse(composed.deadKeyState.isActive)
+            assertEquals(composedState, composed.deadKeyState, "opaque resulting state must pass through unchanged")
         } finally {
             layout.close()
         }

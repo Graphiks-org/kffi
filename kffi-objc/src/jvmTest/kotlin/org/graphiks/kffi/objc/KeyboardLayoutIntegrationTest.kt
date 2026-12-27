@@ -22,8 +22,9 @@ import org.junit.jupiter.api.Assumptions.assumeTrue
  * on the native main thread. It only ever OPENS layouts; it never selects one, so shared user
  * keyboard state is untouched. Real selection is gated separately behind KFFI_KEYBOARD_SELECTION_TEST=1.
  *
- * Set KFFI_KEYBOARD_PROBE_MODE=discover to dump available layout ids and probe translations
- * (read-only) before pinning fixtures.
+ * The verification gate (realLayoutsTranslateAndDeadKeyWithoutSelecting) always runs verify mode and
+ * requires the exact verify marker. discoverLayoutsDiagnostic is a separate read-only diagnostic used
+ * to pin fixtures; it is not the verification gate and asserts only its own diagnostic marker.
  */
 class KeyboardLayoutIntegrationTest {
     @Test
@@ -36,9 +37,25 @@ class KeyboardLayoutIntegrationTest {
             System.getenv("KFFI_OBJC_INTEGRATION") == "1",
             "Set KFFI_OBJC_INTEGRATION=1 to run the keyboard-layout integration probe",
         )
-        val output = forkProbe(KeyboardLayoutIntegrationProbe::class.java.name)
+        // Always execute verify mode explicitly; an inherited KFFI_KEYBOARD_PROBE_MODE must not
+        // downgrade this gate. The exact verify marker is required.
+        val output = forkProbe(KeyboardLayoutIntegrationProbe::class.java.name, mode = "verify")
         println("PROBE-OUTPUT-BEGIN\n$output\nPROBE-OUTPUT-END")
-        assertTrue(output.contains("KEYBOARD-LAYOUT-PROBE-PASS"), "probe did not pass:\n$output")
+        assertTrue(output.contains("KEYBOARD-LAYOUT-PROBE-PASS mode=verify"), "probe did not complete verify mode:\n$output")
+    }
+
+    /**
+     * Read-only discovery diagnostic. This is NOT the verification gate: it dumps available layout
+     * ids and probes translations to help pin fixtures, and asserts only its own diagnostic marker.
+     * It never selects an input source.
+     */
+    @Test
+    fun discoverLayoutsDiagnostic() {
+        assumeTrue(System.getProperty("os.name")?.startsWith("Mac OS") == true, "requires macOS")
+        assumeTrue(System.getenv("KFFI_OBJC_INTEGRATION") == "1", "Set KFFI_OBJC_INTEGRATION=1")
+        val output = forkProbe(KeyboardLayoutIntegrationProbe::class.java.name, mode = "discover")
+        println("PROBE-OUTPUT-BEGIN\n$output\nPROBE-OUTPUT-END")
+        assertTrue(output.contains("KEYBOARD-LAYOUT-DISCOVER-COMPLETE"), "discovery did not complete:\n$output")
     }
 
     @Test
@@ -55,16 +72,26 @@ class KeyboardLayoutIntegrationTest {
         assertTrue(output.contains("KEYBOARD-SELECTION-PROBE-PASS"), "selection probe did not pass:\n$output")
     }
 
-    /** Forks a probe main on the native main thread and returns its combined output. */
-    private fun forkProbe(mainClass: String): String {
-        val process = ProcessBuilder(
+    /**
+     * Forks a probe main on the native main thread and returns its combined output.
+     *
+     * When [mode] is given it is passed as an explicit program argument AND pinned into the child
+     * environment, so an inherited parent `KFFI_KEYBOARD_PROBE_MODE` can never change what the child
+     * executes. The verification gate always passes mode="verify".
+     */
+    private fun forkProbe(mainClass: String, mode: String? = null): String {
+        val command = mutableListOf(
             File(System.getProperty("java.home"), "bin/java").path,
             "-XstartOnFirstThread",
             "--enable-native-access=ALL-UNNAMED",
             "-cp",
             System.getProperty("java.class.path"),
             mainClass,
-        ).redirectErrorStream(true).start()
+        )
+        if (mode != null) command += mode
+        val builder = ProcessBuilder(command).redirectErrorStream(true)
+        if (mode != null) builder.environment()["KFFI_KEYBOARD_PROBE_MODE"] = mode
+        val process = builder.start()
         val output = StringBuilder()
         val outputLock = Any()
         val reader = thread(start = true, isDaemon = true, name = "keyboard-layout-probe-output") {
@@ -99,7 +126,9 @@ object KeyboardLayoutIntegrationProbe {
     fun main(args: Array<String>) {
         ObjCRuntime.autoreleasePool {
             check(NSThread.isMainThread()) { "keyboard-layout probe must run on the native main thread" }
-            val mode = System.getenv("KFFI_KEYBOARD_PROBE_MODE") ?: "verify"
+            // An explicit program argument wins over any inherited environment setting, so the
+            // caller fully determines the mode and a persisted parent env cannot downgrade a gate.
+            val mode = args.firstOrNull() ?: System.getenv("KFFI_KEYBOARD_PROBE_MODE") ?: "verify"
             if (mode == "discover") discover() else verify()
         }
     }
@@ -186,7 +215,7 @@ object KeyboardLayoutIntegrationProbe {
                 }
             }
         }
-        println("KEYBOARD-LAYOUT-PROBE-PASS mode=discover")
+        println("KEYBOARD-LAYOUT-DISCOVER-COMPLETE mode=discover")
     }
 
     private fun verify() {

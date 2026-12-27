@@ -82,11 +82,14 @@ partial output never escapes. Layouts are located by filtering
 
 The real macOS probe forks a JVM with `-XstartOnFirstThread` and opens two real
 layouts — without selecting them — to assert differing output for one physical
-key and a fixture-specific dead-key sequence:
+key and a fixture-specific dead-key sequence. The verification gate
+(`realLayoutsTranslateAndDeadKeyWithoutSelecting`) always executes verify mode
+and requires the exact `KEYBOARD-LAYOUT-PROBE-PASS mode=verify` marker; an
+inherited `KFFI_KEYBOARD_PROBE_MODE` cannot downgrade it:
 
 ```bash
 KFFI_OBJC_INTEGRATION=1 ./gradlew :kffi-objc:objcIntegrationTest \
-    --tests "org.graphiks.kffi.objc.KeyboardLayoutIntegrationTest"
+    --tests "org.graphiks.kffi.objc.KeyboardLayoutIntegrationTest.realLayoutsTranslateAndDeadKeyWithoutSelecting"
 ```
 
 Fixture ids and the dead-key sequence are pinned from a read-only discovery run
@@ -94,9 +97,17 @@ and can be overridden per machine with `KFFI_KEYBOARD_LAYOUT_PRIMARY`,
 `KFFI_KEYBOARD_LAYOUT_SECONDARY`, `KFFI_KEYBOARD_BASEKEY_CODE`,
 `KFFI_KEYBOARD_DEADKEY_CODE`, `KFFI_KEYBOARD_DEADKEY_MODIFIER`,
 `KFFI_KEYBOARD_DEADKEY_COMPOSED`, `KFFI_KEYBOARD_DEADKEY_STANDALONE` and
-`KFFI_KEYBOARD_TYPE`. Set `KFFI_KEYBOARD_PROBE_MODE=discover` to dump available
-layout ids and probe translations read-only. Real selection runs only with
-`KFFI_KEYBOARD_SELECTION_TEST=1` and restores the original source in `finally`.
+`KFFI_KEYBOARD_TYPE`. To dump available layout ids and probe translations
+read-only when pinning fixtures, run the separate `discoverLayoutsDiagnostic`
+test — a diagnostic, not the verification gate:
+
+```bash
+KFFI_OBJC_INTEGRATION=1 ./gradlew :kffi-objc:objcIntegrationTest \
+    --tests "org.graphiks.kffi.objc.KeyboardLayoutIntegrationTest.discoverLayoutsDiagnostic"
+```
+
+Real selection runs only with `KFFI_KEYBOARD_SELECTION_TEST=1` and restores the
+original source in `finally`, verifying the restoration before reporting success.
 
 ## Regenerate the bindings
 
