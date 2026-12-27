@@ -6,6 +6,7 @@ import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 import kotlin.test.assertFalse
 import kotlin.test.assertIs
+import kotlin.test.assertNotEquals
 import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
@@ -416,7 +417,269 @@ class KeyboardLayoutTest {
             "public keyboard-layout surface must not expose MemorySegment: $referenced",
         )
     }
+
+    // ── Task B: action/options mapping (white-box on the production mappers) ──
+
+    @Test
+    fun keyActionMapsToCarbonConstants() {
+        assertEquals(0, mapKeyAction(KeyboardKeyAction.Down))
+        assertEquals(1, mapKeyAction(KeyboardKeyAction.Up))
+        assertEquals(2, mapKeyAction(KeyboardKeyAction.AutoKey))
+        assertEquals(3, mapKeyAction(KeyboardKeyAction.Display))
+    }
+
+    @Test
+    fun allowDeadKeysFalseMapsToNoDeadKeysMask() {
+        assertEquals(0, mapOptions(allowDeadKeys = true))
+        assertEquals(1, mapOptions(allowDeadKeys = false))
+    }
+
+    // ── Task B: translation result rules (white-box on the production builder) ─
+
+    @Test
+    fun successfulTranslationCopiesExactlyTheReportedUnits() {
+        val result = buildTranslationResult(
+            RawTranslationOutput(
+                status = 0,
+                reportedLength = 2L,
+                deadKeyStateIn = 0u,
+                deadKeyStateOut = 0u,
+                // Buffer holds three units but only the reported two may be copied.
+                bufferUnits = listOf(0x0041.toUShort(), 0x0042.toUShort(), 0x0043.toUShort()),
+            ),
+        )
+        assertEquals(KeyboardStatus.Success, result.status)
+        assertEquals(listOf(0x0041.toUShort(), 0x0042.toUShort()), result.utf16Units)
+        assertEquals(2L, result.reportedUtf16Length)
+        assertEquals("AB", result.text)
+        assertEquals(KeyboardDeadKeyState.Initial, result.deadKeyState)
+    }
+
+    @Test
+    fun successCarriesTheResultingDeadKeyState() {
+        val result = buildTranslationResult(
+            RawTranslationOutput(
+                status = 0,
+                reportedLength = 0L,
+                deadKeyStateIn = 0u,
+                deadKeyStateOut = 0x1234u,
+                bufferUnits = emptyList(),
+            ),
+        )
+        assertEquals(KeyboardDeadKeyState(0x1234u), result.deadKeyState)
+        assertTrue(result.deadKeyState.isActive)
+    }
+
+    @Test
+    fun errorStatusReturnsEmptyUnitsNullTextAndTheInputDeadState() {
+        val result = buildTranslationResult(
+            RawTranslationOutput(
+                status = -50,
+                reportedLength = 0L,
+                deadKeyStateIn = 7u,
+                deadKeyStateOut = 99u, // native advanced it; an error must not expose that
+                bufferUnits = listOf(0x0041.toUShort()),
+            ),
+        )
+        assertEquals(KeyboardStatus.ParamError, result.status)
+        assertTrue(result.utf16Units.isEmpty())
+        assertEquals(0L, result.reportedUtf16Length)
+        assertNull(result.text)
+        assertEquals(KeyboardDeadKeyState(7u), result.deadKeyState)
+    }
+
+    @Test
+    fun outputBufferTooSmallDiscardsPartialNativeOutput() {
+        val result = buildTranslationResult(
+            RawTranslationOutput(
+                status = -25340,
+                reportedLength = 3L, // partial output was written natively
+                deadKeyStateIn = 0u,
+                deadKeyStateOut = 5u,
+                bufferUnits = listOf(0x0041.toUShort(), 0x0042.toUShort(), 0x0043.toUShort()),
+            ),
+        )
+        assertEquals(KeyboardStatus.OutputBufferTooSmall, result.status)
+        assertTrue(result.utf16Units.isEmpty(), "partial output must never be exposed")
+        assertEquals(0L, result.reportedUtf16Length)
+        assertNull(result.text)
+        assertEquals(KeyboardDeadKeyState.Initial, result.deadKeyState)
+    }
+
+    @Test
+    fun noErrWithInvalidLengthIsRejected() {
+        val tooLong = RawTranslationOutput(
+            status = 0,
+            reportedLength = 300L,
+            deadKeyStateIn = 0u,
+            deadKeyStateOut = 0u,
+            bufferUnits = List(255) { 0x0041.toUShort() },
+        )
+        assertFailsWith<IllegalStateException> { buildTranslationResult(tooLong) }
+
+        val negative = RawTranslationOutput(
+            status = 0,
+            reportedLength = -1L,
+            deadKeyStateIn = 0u,
+            deadKeyStateOut = 0u,
+            bufferUnits = emptyList(),
+        )
+        assertFailsWith<IllegalStateException> { buildTranslationResult(negative) }
+
+        val beyondBuffer = RawTranslationOutput(
+            status = 0,
+            reportedLength = 5L,
+            deadKeyStateIn = 0u,
+            deadKeyStateOut = 0u,
+            bufferUnits = listOf(0x0041.toUShort()),
+        )
+        assertFailsWith<IllegalStateException> { buildTranslationResult(beyondBuffer) }
+    }
+
+    // ── Task B: owner-level translation through the fake seam ───────────────
+
+    @Test
+    fun twoLayoutsProduceDifferentOutputForTheSameKey() {
+        val native = FakeKeyboardLayoutNative()
+        native.translateHandler = { pointer, request ->
+            val text = if (pointer == POINTER_US) "a" else "q"
+            KeyboardTranslationResult(
+                KeyboardStatus.Success,
+                text.map { it.code.toUShort() },
+                text.length.toLong(),
+                request.deadKeyState,
+            )
+        }
+        val us = native.addSource(id = "com.apple.keylayout.US", layoutData = 100L, pointer = POINTER_US)
+        val fr = native.addSource(id = "com.apple.keylayout.French", layoutData = 200L, pointer = POINTER_FR)
+        native.listResult = listOf(us, fr)
+        val usLayout = assertNotNull(KeyboardInputSources.openKeyboardLayout(KeyboardInputSourceId("com.apple.keylayout.US"), native = native))
+        val frLayout = assertNotNull(KeyboardInputSources.openKeyboardLayout(KeyboardInputSourceId("com.apple.keylayout.French"), native = native))
+        try {
+            val request = KeyboardTranslationRequest(
+                virtualKeyCode = 0x00.toUShort(),
+                action = KeyboardKeyAction.Down,
+                modifierState = KeyboardModifierState(0u),
+                keyboardType = 0u,
+            )
+            val usResult = usLayout.translate(request)
+            val frResult = frLayout.translate(request)
+            assertEquals("a", usResult.text)
+            assertEquals("q", frResult.text)
+            assertNotEquals(usResult.text, frResult.text)
+        } finally {
+            usLayout.close()
+            frLayout.close()
+        }
+    }
+
+    @Test
+    fun deadKeyStateRoundTripsFromInitialToActiveToReset() {
+        val native = FakeKeyboardLayoutNative()
+        native.translateHandler = { _, request ->
+            when {
+                // Option+E from the initial state arms the dead acute key and emits no text.
+                request.deadKeyState == KeyboardDeadKeyState.Initial &&
+                    request.modifierState.carbonBits == OPTION_BIT ->
+                    KeyboardTranslationResult(KeyboardStatus.Success, emptyList(), 0L, KeyboardDeadKeyState(1u))
+                // E with the armed state composes é and resets the state.
+                request.deadKeyState == KeyboardDeadKeyState(1u) ->
+                    KeyboardTranslationResult(KeyboardStatus.Success, listOf(0x00E9.toUShort()), 1L, KeyboardDeadKeyState.Initial)
+                else ->
+                    KeyboardTranslationResult(KeyboardStatus.Success, listOf(0x0065.toUShort()), 1L, KeyboardDeadKeyState.Initial)
+            }
+        }
+        val us = native.addSource(id = "com.apple.keylayout.US", layoutData = 100L, pointer = POINTER_US)
+        native.listResult = listOf(us)
+        val layout = assertNotNull(KeyboardInputSources.openKeyboardLayout(KeyboardInputSourceId("com.apple.keylayout.US"), native = native))
+        try {
+            val deadPress = layout.translate(
+                KeyboardTranslationRequest(0x0E.toUShort(), KeyboardKeyAction.Down, KeyboardModifierState(OPTION_BIT), 0u),
+            )
+            assertTrue(deadPress.deadKeyState.isActive)
+            assertEquals(KeyboardDeadKeyState(1u), deadPress.deadKeyState)
+
+            val composed = layout.translate(
+                KeyboardTranslationRequest(
+                    0x0E.toUShort(), KeyboardKeyAction.Down, KeyboardModifierState(0u), 0u,
+                    deadKeyState = deadPress.deadKeyState,
+                ),
+            )
+            assertEquals("é", composed.text)
+            assertEquals(KeyboardDeadKeyState.Initial, composed.deadKeyState)
+            assertFalse(composed.deadKeyState.isActive)
+        } finally {
+            layout.close()
+        }
+    }
+
+    @Test
+    fun translatePassesActionModifiersAndAllowDeadKeysThroughToTheSeam() {
+        val native = FakeKeyboardLayoutNative()
+        var captured: KeyboardTranslationRequest? = null
+        native.translateHandler = { _, request ->
+            captured = request
+            KeyboardTranslationResult(KeyboardStatus.Success, emptyList(), 0L, request.deadKeyState)
+        }
+        val us = native.addSource(id = "com.apple.keylayout.US", layoutData = 100L, pointer = POINTER_US)
+        native.listResult = listOf(us)
+        val layout = assertNotNull(KeyboardInputSources.openKeyboardLayout(KeyboardInputSourceId("com.apple.keylayout.US"), native = native))
+        try {
+            layout.translate(
+                KeyboardTranslationRequest(
+                    virtualKeyCode = 0x21.toUShort(),
+                    action = KeyboardKeyAction.Up,
+                    modifierState = KeyboardModifierState(OPTION_BIT),
+                    keyboardType = 3u,
+                    allowDeadKeys = false,
+                ),
+            )
+            val sent = assertNotNull(captured)
+            assertEquals(KeyboardKeyAction.Up, sent.action)
+            assertEquals(OPTION_BIT, sent.modifierState.carbonBits)
+            assertEquals(3u, sent.keyboardType)
+            assertFalse(sent.allowDeadKeys)
+        } finally {
+            layout.close()
+        }
+    }
+
+    @Test
+    fun translateAfterCloseFails() {
+        val native = FakeKeyboardLayoutNative()
+        val us = native.addSource(id = "com.apple.keylayout.US", layoutData = 100L, pointer = POINTER_US)
+        native.listResult = listOf(us)
+        val layout = assertNotNull(KeyboardInputSources.openKeyboardLayout(KeyboardInputSourceId("com.apple.keylayout.US"), native = native))
+        layout.close()
+
+        assertFailsWith<IllegalStateException> {
+            layout.translate(
+                KeyboardTranslationRequest(0x00.toUShort(), KeyboardKeyAction.Down, KeyboardModifierState(0u), 0u),
+            )
+        }
+    }
+
+    @Test
+    fun translateRefusesOffMainThread() {
+        val native = FakeKeyboardLayoutNative()
+        val us = native.addSource(id = "com.apple.keylayout.US", layoutData = 100L, pointer = POINTER_US)
+        native.listResult = listOf(us)
+        val layout = assertNotNull(KeyboardInputSources.openKeyboardLayout(KeyboardInputSourceId("com.apple.keylayout.US"), native = native))
+        native.mainThread = false
+
+        assertFailsWith<IllegalStateException> {
+            layout.translate(
+                KeyboardTranslationRequest(0x00.toUShort(), KeyboardKeyAction.Down, KeyboardModifierState(0u), 0u),
+            )
+        }
+        // Cleanup still works off the main thread so a layout never leaks.
+        layout.close()
+    }
 }
+
+private const val POINTER_US = 0xAAAAL
+private const val POINTER_FR = 0xBBBBL
+private const val OPTION_BIT = 0x0800u
 
 /** Detached fake source: an id plus the borrowed layout-data ref (0 = none). */
 private data class FakeSource(val id: String?, val layoutData: Long)

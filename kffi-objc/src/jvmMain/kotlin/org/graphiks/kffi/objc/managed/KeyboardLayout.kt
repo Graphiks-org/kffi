@@ -274,8 +274,11 @@ class UnicodeKeyboardLayout internal constructor(
     private var closed = false
 
     fun translate(request: KeyboardTranslationRequest): KeyboardTranslationResult {
-        // Task B implements main-thread confinement, use-after-close refusal and the seam call.
-        throw NotImplementedError("UnicodeKeyboardLayout.translate is implemented in Task B")
+        requireMainThread(native)
+        lock.withLock {
+            check(!closed) { "UnicodeKeyboardLayout is closed" }
+            return native.translate(layoutPointer, request)
+        }
     }
 
     override fun close() {

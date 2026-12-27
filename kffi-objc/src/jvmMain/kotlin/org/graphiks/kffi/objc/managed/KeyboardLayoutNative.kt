@@ -24,6 +24,73 @@ import org.graphiks.kffi.objc.NSThread
 import org.graphiks.kffi.objc.kCFTypeDictionaryKeyCallBacks
 import org.graphiks.kffi.objc.kCFTypeDictionaryValueCallBacks
 
+// ── Translation mapping and result rules ───────────────────────────────────
+
+/** Raw outputs read back from one UCKeyTranslate call, before the public result rules are applied. */
+internal data class RawTranslationOutput(
+    val status: Int,
+    val reportedLength: Long,
+    val deadKeyStateIn: UInt,
+    val deadKeyStateOut: UInt,
+    val bufferUnits: List<UShort>,
+)
+
+/** Maps a public key action onto the Carbon `kUCKeyAction*` constant. */
+internal fun mapKeyAction(action: KeyboardKeyAction): Int = when (action) {
+    KeyboardKeyAction.Down -> K_UC_KEY_ACTION_DOWN
+    KeyboardKeyAction.Up -> K_UC_KEY_ACTION_UP
+    KeyboardKeyAction.AutoKey -> K_UC_KEY_ACTION_AUTO_KEY
+    KeyboardKeyAction.Display -> K_UC_KEY_ACTION_DISPLAY
+}
+
+/** Maps [allowDeadKeys] onto the `kUCKeyTranslateNoDeadKeysMask` option bit. */
+internal fun mapOptions(allowDeadKeys: Boolean): Int =
+    if (allowDeadKeys) K_UC_KEY_TRANSLATE_DEFAULT_OPTIONS else K_UC_KEY_TRANSLATE_NO_DEAD_KEYS_MASK
+
+/**
+ * Applies the public result rules to one raw translation.
+ *
+ * On success exactly [RawTranslationOutput.reportedLength] units are copied and the resulting dead
+ * state is returned. On any error the raw status is returned with empty units, a zero reported
+ * length, null text and the *input* dead state — partial output is never exposed and the dead-key
+ * state never advances. A noErr status carrying an out-of-range length is a native contract
+ * violation and fails fast rather than returning a misleading success.
+ */
+internal fun buildTranslationResult(raw: RawTranslationOutput): KeyboardTranslationResult {
+    if (raw.status != K_NO_ERR) {
+        return KeyboardTranslationResult(
+            status = KeyboardStatus(raw.status),
+            utf16Units = emptyList(),
+            reportedUtf16Length = 0L,
+            deadKeyState = KeyboardDeadKeyState(raw.deadKeyStateIn),
+        )
+    }
+    val length = raw.reportedLength
+    if (length < 0L || length > MAX_UTF16_UNITS.toLong() || length > raw.bufferUnits.size.toLong()) {
+        throw IllegalStateException(
+            "UCKeyTranslate returned noErr with invalid actualStringLength=$length " +
+                "(valid range 0..$MAX_UTF16_UNITS, buffer holds ${raw.bufferUnits.size} units)",
+        )
+    }
+    return KeyboardTranslationResult(
+        status = KeyboardStatus.Success,
+        utf16Units = raw.bufferUnits.subList(0, length.toInt()).toList(),
+        reportedUtf16Length = length,
+        deadKeyState = KeyboardDeadKeyState(raw.deadKeyStateOut),
+    )
+}
+
+// Stable C ABI constants from CarbonCore/UnicodeUtilities.h. Generated anonymous enum names embed
+// the Xcode/SDK path and must not be referenced by handwritten code.
+private const val K_NO_ERR = 0
+private const val K_UC_KEY_ACTION_DOWN = 0
+private const val K_UC_KEY_ACTION_UP = 1
+private const val K_UC_KEY_ACTION_AUTO_KEY = 2
+private const val K_UC_KEY_ACTION_DISPLAY = 3
+private const val K_UC_KEY_TRANSLATE_DEFAULT_OPTIONS = 0
+private const val K_UC_KEY_TRANSLATE_NO_DEAD_KEYS_MASK = 1
+private const val MAX_UTF16_UNITS = 255
+
 /**
  * Private TIS/UC FFM adapter behind the [KeyboardLayoutNative] seam.
  *
@@ -102,6 +169,28 @@ internal object CocoaKeyboardLayoutNative : KeyboardLayoutNative {
     }
     private val tisSelectInputSource: MethodHandle by lazy {
         downcall(hiToolbox, HITOOLBOX, "TISSelectInputSource", FunctionDescriptor.of(ValueLayout.JAVA_INT, ValueLayout.ADDRESS))
+    }
+
+    // UCKeyTranslate(const UCKeyboardLayout *, UInt16, UInt16, UInt32, UInt32, OptionBits,
+    //                UInt32 *deadKeyState, UniCharCount max, UniCharCount *actual, UniChar [])
+    // UniCharCount is unsigned long (JAVA_LONG); the layout pointer is treated as opaque.
+    private val ucKeyTranslate: MethodHandle by lazy {
+        downcall(
+            carbonCore, CARBON_CORE, "UCKeyTranslate",
+            FunctionDescriptor.of(
+                ValueLayout.JAVA_INT,
+                ValueLayout.ADDRESS,
+                ValueLayout.JAVA_SHORT,
+                ValueLayout.JAVA_SHORT,
+                ValueLayout.JAVA_INT,
+                ValueLayout.JAVA_INT,
+                ValueLayout.JAVA_INT,
+                ValueLayout.ADDRESS,
+                ValueLayout.JAVA_LONG,
+                ValueLayout.ADDRESS,
+                ValueLayout.ADDRESS,
+            ),
+        )
     }
 
     override fun isMainThread(): Boolean = NSThread.isMainThread()
@@ -187,9 +276,46 @@ internal object CocoaKeyboardLayoutNative : KeyboardLayoutNative {
 
     override fun dataBytePointer(data: Long): Long = CFDataGetBytePtr(MemorySegment.ofAddress(data)).address()
 
-    override fun translate(layoutPointer: Long, request: KeyboardTranslationRequest): KeyboardTranslationResult =
-        // Task B implements the confined-arena UCKeyTranslate call and the result rules.
-        KeyboardTranslationResult(KeyboardStatus.ParamError, emptyList(), 0L, request.deadKeyState)
+    override fun translate(layoutPointer: Long, request: KeyboardTranslationRequest): KeyboardTranslationResult {
+        val keyAction = mapKeyAction(request.action)
+        val options = mapOptions(request.allowDeadKeys)
+        return Arena.ofConfined().use { arena ->
+            val deadKeyState = arena.allocate(ValueLayout.JAVA_INT)
+            deadKeyState.set(ValueLayout.JAVA_INT, 0L, request.deadKeyState.rawValue.toInt())
+            val actualLength = arena.allocate(ValueLayout.JAVA_LONG)
+            actualLength.set(ValueLayout.JAVA_LONG, 0L, 0L)
+            val buffer = arena.allocate(ValueLayout.JAVA_SHORT, MAX_UTF16_UNITS.toLong())
+            val status = ucKeyTranslate.invokeExact(
+                MemorySegment.ofAddress(layoutPointer),
+                request.virtualKeyCode.toShort(),
+                keyAction.toShort(),
+                request.modifierState.carbonBits.toInt(),
+                request.keyboardType.toInt(),
+                options,
+                deadKeyState,
+                MAX_UTF16_UNITS.toLong(),
+                actualLength,
+                buffer,
+            ) as Int
+            val reportedLength = actualLength.get(ValueLayout.JAVA_LONG, 0L)
+            val deadOut = deadKeyState.get(ValueLayout.JAVA_INT, 0L).toUInt()
+            val units = ArrayList<UShort>(MAX_UTF16_UNITS)
+            var index = 0
+            while (index < MAX_UTF16_UNITS) {
+                units.add(buffer.get(ValueLayout.JAVA_SHORT, index * ValueLayout.JAVA_SHORT.byteSize()).toUShort())
+                index++
+            }
+            buildTranslationResult(
+                RawTranslationOutput(
+                    status = status,
+                    reportedLength = reportedLength,
+                    deadKeyStateIn = request.deadKeyState.rawValue,
+                    deadKeyStateOut = deadOut,
+                    bufferUnits = units,
+                ),
+            )
+        }
+    }
 
     /** Detached copy of a CFString, sized from the string itself inside a confined arena. */
     private fun readCFString(ref: MemorySegment): String? = Arena.ofConfined().use { arena ->
@@ -203,6 +329,7 @@ internal object CocoaKeyboardLayoutNative : KeyboardLayoutNative {
     }
 
     private const val HITOOLBOX = "HIToolbox"
+    private const val CARBON_CORE = "CarbonCore"
     private const val CARBON_CORE_PATH =
         "/System/Library/Frameworks/CoreServices.framework/Frameworks/CarbonCore.framework/CarbonCore"
     private const val HITOOLBOX_PATH =
