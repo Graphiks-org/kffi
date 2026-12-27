@@ -49,6 +49,11 @@ import org.graphiks.kffi.wayland.WP_FRACTIONAL_SCALE_MANAGER_GET_FRACTIONAL_SCAL
 import org.graphiks.kffi.wayland.WP_FRACTIONAL_SCALE_MANAGER_INTERFACE_NAME
 import org.graphiks.kffi.wayland.generated.wp_fractional_scale_manager_v1_interface
 import org.graphiks.kffi.wayland.generated.wp_fractional_scale_v1_interface
+import org.graphiks.kffi.wayland.WP_VIEWPORTER_DESTROY
+import org.graphiks.kffi.wayland.WP_VIEWPORTER_GET_VIEWPORT
+import org.graphiks.kffi.wayland.WP_VIEWPORTER_INTERFACE_NAME
+import org.graphiks.kffi.wayland.generated.wp_viewporter_interface
+import org.graphiks.kffi.wayland.generated.wp_viewport_interface
 
 /** Outcome of a display+wake poll issued by [WaylandClient.pollForEvents]. */
 public enum class WaylandPollOutcome { DisplayReady, WakeOnly, Interrupted, Failed }
@@ -60,7 +65,7 @@ public enum class WaylandPollOutcome { DisplayReady, WakeOnly, Interrupted, Fail
  *
  * Lifecycle: [connect] → (registry, pump) → idempotent [close]. Closing first
  * revokes the listeners and forces every pending retired [WaylandShmBuffer],
- * then destroys the cached decoration and fractional-scale managers, cancels
+ * then destroys the cached decoration, fractional-scale, and viewporter managers, cancels
  * a prepared read, disconnects the display and frees the upcall arena.
  * Revocation is best-effort at the dispatcher re-check: a callback already in
  * flight or past that re-check may still run after the call returns. Consumers
@@ -94,6 +99,12 @@ public class WaylandClient private constructor(
         bind = { bindGlobal(WP_FRACTIONAL_SCALE_MANAGER_INTERFACE_NAME, maxVersion = 1) },
     )
 
+    private val viewporterManager = CachedGlobalManager(
+        lock = lock,
+        warnUnavailable = { System.err.println(VIEWPORTER_UNAVAILABLE_MESSAGE) },
+        bind = { bindGlobal(WP_VIEWPORTER_INTERFACE_NAME, maxVersion = 1) },
+    )
+
     // Live fractional scale objects per surface, guarded by [lock]. Keyed by
     // surface instance identity: a new WaylandSurface wrapper never shares a
     // proxy, and instance keying cannot alias a recycled proxy address onto a
@@ -102,14 +113,21 @@ public class WaylandClient private constructor(
     // creation — including during a concurrent close — so the compositor never
     // sees two live objects for one surface.
     private val liveFractionalScales = HashMap<WaylandSurface, WaylandFractionalScale>()
+    // Live viewport objects per surface, guarded by [lock]. Keyed by surface
+    // instance identity: a new WaylandSurface wrapper never shares a proxy, and
+    // instance keying cannot alias a recycled proxy address onto a stale entry.
+    // Any present entry refuses a new creation — including while a close is in
+    // progress, before its untrack completes. Entries are removed at close via
+    // compare-and-remove untrack under this same lock.
+    private val liveViewports = HashMap<WaylandSurface, WaylandViewport>()
 
     // Pending retired buffers, guarded by [lock]: only buffers whose release is
     // still outstanding are tracked; active non-retired buffers never are.
     private val retiredBuffers = mutableSetOf<WaylandShmBuffer>()
 
     // Guarded by [lock]; written only inside [close]'s synchronized block, after
-    // the pending buffers and the cached decoration and fractional-scale managers
-    // have been destroyed.
+    // the pending buffers and the cached decoration, fractional-scale, and
+    // viewporter managers have been destroyed.
     private var nativeDestroyAllowedFlag = true
 
     // `wl_display_get_registry` is a static inline header helper: no such
@@ -117,12 +135,6 @@ public class WaylandClient private constructor(
     // generic marshal (opcode 1, wl_registry interface), like everywhere else.
     private val registryProxy: MemorySegment = createRegistryProxy(display)
 
-    /**
-     * Binds one advertised global through `wl_registry.bind` and returns the
-     * resulting proxy with its negotiated version (`min(advertised,
-     * [maxVersion])`). Returns `null` when the global is not advertised or
-     * the roundtrip cannot refresh the registry.
-     */
     /**
      * Binds the zwp_text_input_manager_v3 global and creates one
      * `zwp_text_input_v3` for [seat] through the fixed-arity array marshal
@@ -353,6 +365,7 @@ public class WaylandClient private constructor(
         "xdg_wm_base" -> xdg_wm_base_interface
         "zxdg_decoration_manager_v1" -> zxdg_decoration_manager_v1_interface
         WP_FRACTIONAL_SCALE_MANAGER_INTERFACE_NAME -> wp_fractional_scale_manager_v1_interface
+        WP_VIEWPORTER_INTERFACE_NAME -> wp_viewporter_interface
         "wl_shm" -> wlShmInterface
         "wl_output" -> wlOutputInterface
         "wl_seat" -> wlSeatInterface
@@ -481,9 +494,9 @@ public class WaylandClient private constructor(
      * Whether managed facades may still marshal native destructor requests on
      * this connection. **Requires [managedLock] to be held by the caller** —
      * never read or write this outside that lock. It remains `true` while
-     * [close] forces the pending retired buffers and the cached decoration and
-     * fractional-scale managers, and becomes `false` only after that work, before
-     * `cancelRead()`,
+     * [close] forces the pending retired buffers and the cached decoration,
+     * fractional-scale, and viewporter managers, and becomes `false` only after
+     * that work, before `cancelRead()`,
      * the disconnect and the arena close; a buffer closed or retired after
      * [close] has returned therefore cleans up locally without marshaling on
      * the disconnected proxy.
@@ -592,6 +605,60 @@ public class WaylandClient private constructor(
         }
     }
 
+    /**
+     * Creates a managed `wp_viewport` for [surface] through the client-cached
+     * `wp_viewporter` (bound at v1 on first use; the bind roundtrip precedes
+     * `get_viewport`). Returns `null` — with one warning per client — when the
+     * compositor does not advertise the manager. A surface supports exactly one
+     * live viewport object: while any registry entry is present — including
+     * during a concurrent close, before its untrack completes — a second call
+     * throws [WaylandWindowingException] before any `get_viewport` request is
+     * marshaled, so the compositor's `viewport_exists` protocol error never
+     * fires; once the previous object is closed and untracked, a new creation is
+     * permitted. No roundtrip follows the proxy creation. Close the viewport
+     * before its surface, and the surface before the client.
+     */
+    public fun createViewport(surface: WaylandSurface): WaylandViewport? {
+        if (managedClosed()) {
+            throw WaylandWindowingException("client is closed")
+        }
+        synchronized(lock) {
+            if (liveViewports.containsKey(surface)) {
+                throw WaylandWindowingException(
+                    "surface already has a live viewport object; close it before creating a new one",
+                )
+            }
+            val manager = viewporterManager.resolve()
+            if (manager == null) {
+                return null
+            }
+            val marshal = requireHandle(wlProxyMarshalArrayFlags)
+            return Arena.ofConfined().use { temp ->
+                val args = temp.allocate(ValueLayout.ADDRESS, 2)
+                args.set(ValueLayout.ADDRESS, 0, MemorySegment.NULL) // new_id slot, filled from the interface
+                args.set(ValueLayout.ADDRESS, 8, surface.proxy)
+                val proxy = marshal.invoke(
+                    manager.proxy,
+                    WP_VIEWPORTER_GET_VIEWPORT,
+                    wp_viewport_interface,
+                    manager.version,
+                    0,
+                    args,
+                ) as MemorySegment
+                val viewport = WaylandViewport(this, surface, proxy, manager.version, managedLock)
+                liveViewports[surface] = viewport
+                viewport
+            }
+        }
+    }
+
+    /** Removes [viewport] from the per-surface registry if it is still the registered object (compare-and-remove). */
+    internal fun untrackViewport(surface: WaylandSurface, viewport: WaylandViewport) {
+        synchronized(lock) {
+            liveViewports.remove(surface, viewport)
+        }
+    }
+
     /** Removes [scale] from the per-surface registry if it is still the registered object (compare-and-remove). */
     internal fun untrackFractionalScale(surface: WaylandSurface, scale: WaylandFractionalScale) {
         synchronized(lock) {
@@ -656,7 +723,7 @@ public class WaylandClient private constructor(
     /**
      * Idempotent close: listener quiescence, then — still under the managed
      * lock — forced destruction of every pending retired buffer and of the
-     * cached decoration and fractional-scale managers while native destruction is allowed, then
+     * cached decoration, fractional-scale, and viewporter managers while native destruction is allowed, then
      * `cancelRead()`, the disconnect and the arena close. Active non-retired
      * buffers remain the consumer's responsibility; once this call returns,
      * retiring or closing a buffer cleans up locally only.
@@ -677,9 +744,12 @@ public class WaylandClient private constructor(
             fractionalScaleManager.destroyCached { manager ->
                 WaylandProxyLifecycle.destroy(manager.proxy, WP_FRACTIONAL_SCALE_MANAGER_DESTROY)
             }
-            // Only now — after the pending buffers and the cached decoration and
-            // fractional-scale managers are destroyed — may native destruction be
-            // disallowed.
+            viewporterManager.destroyCached { manager ->
+                WaylandProxyLifecycle.destroy(manager.proxy, WP_VIEWPORTER_DESTROY)
+            }
+            // Only now — after the pending buffers and the cached decoration,
+            // fractional-scale, and viewporter managers are destroyed — may native
+            // destruction be disallowed.
             nativeDestroyAllowedFlag = false
         }
         cancelRead()
