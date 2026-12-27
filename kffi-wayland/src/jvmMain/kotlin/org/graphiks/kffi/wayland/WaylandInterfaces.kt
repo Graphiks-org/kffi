@@ -3,6 +3,7 @@ package org.graphiks.kffi.wayland
 const val WL_COMPOSITOR_INTERFACE_NAME: String = "wl_compositor"
 const val XDG_WM_BASE_INTERFACE_NAME: String = "xdg_wm_base"
 const val XDG_DECORATION_MANAGER_INTERFACE_NAME: String = "zxdg_decoration_manager_v1"
+const val WP_FRACTIONAL_SCALE_MANAGER_INTERFACE_NAME: String = "wp_fractional_scale_manager_v1"
 const val WL_SEAT_INTERFACE_NAME: String = "wl_seat"
 const val WL_OUTPUT_INTERFACE_NAME: String = "wl_output"
 const val ZWP_TEXT_INPUT_MANAGER_V3_INTERFACE_NAME: String = "zwp_text_input_manager_v3"
