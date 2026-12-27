@@ -239,26 +239,61 @@ private fun readInputSourceInfo(native: KeyboardLayoutNative, source: Long): Key
  * Builds a [UnicodeKeyboardLayout] from a +1 [source], taking ownership of it.
  *
  * The layout data is borrowed from the source, so it is retained before the source (or its array)
- * can disappear; the byte pointer is borrowed from that retained data. On every failure path the
- * acquired references are released before null/throw propagates.
+ * can disappear; the byte pointer is borrowed from that retained data. The packed `UCKeyboardLayout`
+ * struct is deliberately not reproduced — the defensive minimum is nonempty data (`dataLength > 0`)
+ * plus a nonnull layout pointer. On every failure path each acquired reference release is attempted
+ * (data before source); a primary exception stays primary and cleanup failures are suppressed onto
+ * it rather than replacing it.
  */
 private fun openOwnedSource(native: KeyboardLayoutNative, source: Long): UnicodeKeyboardLayout? {
     var ownedSource = source
     var ownedData = 0L
+    var layout: UnicodeKeyboardLayout? = null
+    var primary: Throwable? = null
     try {
         val data = native.unicodeLayoutData(ownedSource) // borrowed
-        if (data == 0L) return null
-        ownedData = native.retain(data)
-        val info = readInputSourceInfo(native, ownedSource) ?: return null
-        val pointer = native.dataBytePointer(ownedData) // borrowed from the retained data
-        val layout = UnicodeKeyboardLayout(native, ownedSource, ownedData, pointer, info)
-        ownedSource = 0L // ownership transferred to the layout
-        ownedData = 0L
-        return layout
-    } finally {
-        if (ownedData != 0L) native.release(ownedData)
-        if (ownedSource != 0L) native.release(ownedSource)
+        if (data != 0L) {
+            ownedData = native.retain(data)
+            val length = native.dataLength(ownedData)
+            val pointer = native.dataBytePointer(ownedData) // borrowed from the retained data
+            if (length > 0L && pointer != 0L) {
+                val info = readInputSourceInfo(native, ownedSource)
+                if (info != null) {
+                    layout = UnicodeKeyboardLayout(native, ownedSource, ownedData, pointer, info)
+                    ownedSource = 0L // ownership transferred to the layout
+                    ownedData = 0L
+                }
+            }
+        }
+    } catch (t: Throwable) {
+        primary = t
     }
+    val cleanupFailure = releaseAcquired(native, ownedData, ownedSource)
+    when {
+        primary != null -> {
+            if (cleanupFailure != null) primary.addSuppressed(cleanupFailure)
+            throw primary
+        }
+        cleanupFailure != null -> throw cleanupFailure
+        else -> return layout
+    }
+}
+
+/**
+ * Attempts every acquired release (data before source) so one failure never skips the rest.
+ * Returns the first failure with any later failures recorded as suppressed.
+ */
+private fun releaseAcquired(native: KeyboardLayoutNative, dataRef: Long, sourceRef: Long): Throwable? {
+    var failure: Throwable? = null
+    for (ref in listOf(dataRef, sourceRef)) {
+        if (ref == 0L) continue
+        try {
+            native.release(ref)
+        } catch (t: Throwable) {
+            if (failure == null) failure = t else failure.addSuppressed(t)
+        }
+    }
+    return failure
 }
 
 /**

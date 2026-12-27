@@ -675,6 +675,83 @@ class KeyboardLayoutTest {
         // Cleanup still works off the main thread so a layout never leaks.
         layout.close()
     }
+
+    // ── Finding 2: invalid layout data is rejected through the ownership-cleanup path ──
+
+    @Test
+    fun openRejectsEmptyLayoutDataAndReleasesEverything() {
+        val native = FakeKeyboardLayoutNative()
+        val us = native.addSource(id = "com.apple.keylayout.US", layoutData = 100L, pointer = POINTER_US)
+        native.listResult = listOf(us)
+        native.dataLengths[100L] = 0L // empty data buffer
+
+        val layout = KeyboardInputSources.openKeyboardLayout(KeyboardInputSourceId("com.apple.keylayout.US"), native = native)
+
+        assertNull(layout, "empty layout data must be rejected")
+        assertEquals(0, native.retainCount[native.lastListArray] ?: 0, "array released")
+        assertEquals(0, native.retainCount[us] ?: 0, "source released")
+        assertEquals(0, native.retainCount[100L] ?: 0, "data released")
+    }
+
+    @Test
+    fun openRejectsNullLayoutPointerAndReleasesEverything() {
+        val native = FakeKeyboardLayoutNative()
+        val us = native.addSource(id = "com.apple.keylayout.US", layoutData = 100L, pointer = 0L) // null pointer
+        native.listResult = listOf(us)
+
+        val layout = KeyboardInputSources.openKeyboardLayout(KeyboardInputSourceId("com.apple.keylayout.US"), native = native)
+
+        assertNull(layout, "null layout pointer must be rejected")
+        assertEquals(0, native.retainCount[native.lastListArray] ?: 0, "array released")
+        assertEquals(0, native.retainCount[us] ?: 0, "source released")
+        assertEquals(0, native.retainCount[100L] ?: 0, "data released")
+    }
+
+    // ── Finding 3: exception-safe openOwnedSource cleanup ──
+
+    @Test
+    fun openCleanupDataReleaseFailureDoesNotPreventSourceReleaseAndPrimaryStaysPrimary() {
+        val native = FakeKeyboardLayoutNative()
+        val us = native.addSource(id = "com.apple.keylayout.US", layoutData = 100L, pointer = POINTER_US)
+        native.listResult = listOf(us)
+        native.throwOnDataBytePointer = true // primary exception during open
+        native.failOnRelease.add(100L)       // data release fails during cleanup
+
+        val failure = assertFailsWith<RuntimeException> {
+            KeyboardInputSources.openKeyboardLayout(KeyboardInputSourceId("com.apple.keylayout.US"), native = native)
+        }
+
+        assertEquals("injected dataBytePointer failure", failure.message, "primary exception must stay primary")
+        assertTrue(
+            failure.suppressed.any { it.message == "injected release failure for 100" },
+            "cleanup failure must be suppressed onto the primary: ${failure.suppressed.toList()}",
+        )
+        assertTrue(
+            native.events.any { it.startsWith("release($us)") },
+            "source release must still be attempted after a data-release failure: ${native.events}",
+        )
+        assertEquals(0, native.retainCount[native.lastListArray] ?: 0, "array released")
+    }
+
+    @Test
+    fun openValidationFailureWithDataReleaseFailureStillAttemptsSourceRelease() {
+        val native = FakeKeyboardLayoutNative()
+        val us = native.addSource(id = "com.apple.keylayout.US", layoutData = 100L, pointer = POINTER_US)
+        native.listResult = listOf(us)
+        native.dataLengths[100L] = 0L   // validation failure (empty data), no primary exception
+        native.failOnRelease.add(100L)  // data release fails during cleanup
+
+        val failure = assertFailsWith<RuntimeException> {
+            KeyboardInputSources.openKeyboardLayout(KeyboardInputSourceId("com.apple.keylayout.US"), native = native)
+        }
+
+        assertEquals("injected release failure for 100", failure.message, "cleanup failure surfaces when there is no primary")
+        assertTrue(
+            native.events.any { it.startsWith("release($us)") },
+            "source release must still be attempted after a data-release failure: ${native.events}",
+        )
+        assertEquals(0, native.retainCount[native.lastListArray] ?: 0, "array released")
+    }
 }
 
 private const val POINTER_US = 0xAAAAL
@@ -714,6 +791,12 @@ private class FakeKeyboardLayoutNative(
 
     var throwOnDataBytePointer = false
     var throwOnInputSourceId = false
+
+    /** Per-data-ref byte-length override (default 512); set to 0 to simulate empty layout data. */
+    val dataLengths = mutableMapOf<Long, Long>()
+
+    /** One-shot release-failure injection: releasing a ref in this set throws once, then succeeds. */
+    val failOnRelease = mutableSetOf<Long>()
 
     fun addSource(id: String?, layoutData: Long, pointer: Long): Long {
         val ref = newRef()
@@ -768,6 +851,10 @@ private class FakeKeyboardLayoutNative(
     }
 
     override fun release(ref: Long) {
+        if (failOnRelease.remove(ref)) {
+            events += "release-fail($ref)"
+            throw RuntimeException("injected release failure for $ref")
+        }
         val count = (retainCount[ref] ?: 0) - 1
         retainCount[ref] = count
         events += "release($ref)=$count"
@@ -784,7 +871,7 @@ private class FakeKeyboardLayoutNative(
         return arrayElements[array]?.getOrNull(index.toInt()) ?: 0L
     }
 
-    override fun dataLength(data: Long): Long = 512L
+    override fun dataLength(data: Long): Long = dataLengths[data] ?: 512L
 
     override fun dataBytePointer(data: Long): Long {
         events += "dataBytePointer($data)"
