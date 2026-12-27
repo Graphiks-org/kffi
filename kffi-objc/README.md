@@ -54,15 +54,21 @@ KeyboardInputSources.openKeyboardLayout(KeyboardInputSourceId("com.apple.keylayo
 }
 ```
 
-Every operation must run on the native main thread (`NSThread.isMainThread`);
-Text Input Sources are not thread-safe. Opening a layout never selects it.
-`selectKeyboardLayout` changes process-global user keyboard state, so its real
-test is gated behind `KFFI_KEYBOARD_SELECTION_TEST=1`.
+Every operation — including `close()` — must run on the native main thread
+(`NSThread.isMainThread`); Text Input Sources are not thread-safe. Opening a
+layout never selects it. `selectKeyboardLayout` changes process-global user
+keyboard state, so its real test is gated behind `KFFI_KEYBOARD_SELECTION_TEST=1`.
 
 Ownership: each `UnicodeKeyboardLayout` retains its input source and layout data
-and releases them (data, then source) exactly once on `close()`, which is
-idempotent; the `UCKeyboardLayout` pointer is borrowed from the retained data and
-never escapes. Dead-key state is caller-held and opaque — feed
+and releases them (data, then source) on `close()`. `close()` requires the main
+thread, is idempotent, and is retryable — an off-main call is refused and
+releases nothing, and a failed release can be retried without double-releasing
+the other reference; once cleanup starts, `translate` stays blocked. Opening
+rejects empty layout data (`dataLength <= 0`) and a null layout pointer, and
+cleanup is exception-safe (every release is attempted, a primary exception stays
+primary, and cleanup failures are suppressed). The `UCKeyboardLayout` pointer is
+borrowed from the retained data and never escapes. Dead-key state is caller-held
+and opaque — feed
 `KeyboardTranslationResult.deadKeyState` back into the next
 `KeyboardTranslationRequest`. `KeyboardModifierState.carbonBits` uses the
 `UCKeyTranslate` modifier format `((EventRecord.modifiers) >> 8) & 0xFF`

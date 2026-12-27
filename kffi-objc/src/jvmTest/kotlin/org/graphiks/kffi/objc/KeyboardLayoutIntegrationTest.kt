@@ -11,6 +11,7 @@ import org.graphiks.kffi.objc.managed.KeyboardInputSourceId
 import org.graphiks.kffi.objc.managed.KeyboardInputSources
 import org.graphiks.kffi.objc.managed.KeyboardKeyAction
 import org.graphiks.kffi.objc.managed.KeyboardModifierState
+import org.graphiks.kffi.objc.managed.KeyboardSelectionResult
 import org.graphiks.kffi.objc.managed.KeyboardTranslationRequest
 import org.junit.jupiter.api.Assumptions.assumeTrue
 
@@ -282,13 +283,20 @@ object KeyboardLayoutSelectionProbe {
             try {
                 val result = KeyboardInputSources.selectKeyboardLayout(KeyboardInputSourceId(targetId), includeAllInstalled = true)
                 println("SELECT result=$result")
-                check(result == org.graphiks.kffi.objc.managed.KeyboardSelectionResult.Selected) { "selection failed: $result" }
+                check(result == KeyboardSelectionResult.Selected) { "selection failed: $result" }
                 val now = KeyboardInputSources.currentInputSource()
                 check(now?.id?.value == targetId) { "current source did not change: ${now?.id?.value}" }
             } finally {
-                // Always restore the original source so shared user state is left unchanged.
+                // Always restore the original source so shared user state is left unchanged, and
+                // verify the restoration before the probe is allowed to report success: the restore
+                // must report Selected AND a fresh read must again show the original id.
                 val restored = KeyboardInputSources.selectKeyboardLayout(original.id, includeAllInstalled = true)
-                println("SELECT restored=${original.id.value} result=$restored")
+                val restoredNow = KeyboardInputSources.currentInputSource()
+                check(restored == KeyboardSelectionResult.Selected) { "restore selection failed: $restored" }
+                check(restoredNow?.id == original.id) {
+                    "restore verification failed: current=${restoredNow?.id?.value}, expected=${original.id.value}"
+                }
+                println("SELECT restored=${original.id.value} verified")
             }
             println("KEYBOARD-SELECTION-PROBE-PASS")
         }

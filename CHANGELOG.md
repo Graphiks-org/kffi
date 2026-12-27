@@ -94,11 +94,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   A private TIS/CoreFoundation FFM adapter reuses the generated CF helpers and
   dereferences the exported `CFStringRef` globals; copy/create results are
   released on every path, array elements and properties stay borrowed, and each
-  layout owner retains its source and layout data with an idempotent close that
-  releases data then source. Dead-key state is caller-held and opaque,
+  layout owner retains its source and layout data with an idempotent, retryable
+  close that releases data then source. Opening rejects empty layout data
+  (`dataLength <= 0`) and a null layout pointer, and cleanup is exception-safe:
+  every release is attempted (data before source), a primary exception stays
+  primary, and cleanup failures are suppressed rather than replacing it.
+  Dead-key state is caller-held and opaque,
   `allowDeadKeys=false` maps to `kUCKeyTranslateNoDeadKeysMask`, and a failed
   translation returns the raw status with empty units and the input dead state so
-  partial output never escapes. Every operation requires the main thread.
+  partial output never escapes. Every operation, including `close()`, requires
+  the main thread; an off-main close is refused and releases nothing.
   `TISCopyInputSourceWithIdentifier` and `ConstUCKeyboardLayoutPtr` do not exist
   in the public SDK, so layouts are found by filtering `TISCreateInputSourceList`
   on `kTISPropertyInputSourceID`/`kTISTypeKeyboardLayout` and the layout pointer
