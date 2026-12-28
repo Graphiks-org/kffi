@@ -59,6 +59,7 @@ tasks.register<Test>("objcIntegrationTest") {
     filter {
         includeTestsMatching("org.graphiks.kffi.objc.ObjCIntegrationTest")
         includeTestsMatching("org.graphiks.kffi.objc.appkit.AppKitWindowGeometryIntegrationTest")
+        includeTestsMatching("org.graphiks.kffi.objc.KeyboardLayoutIntegrationTest")
     }
 
     systemProperty("kffi.objc.defaultArtifactDir", objcIntegrationArtifactDirectory.get())
