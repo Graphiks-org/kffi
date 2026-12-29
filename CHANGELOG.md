@@ -11,6 +11,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- `kffi-win32` adds generated D3D12/DXGI device, command-queue and HWND
+  swapchain bindings plus `Win32D3D12Swapchain`, with detached description
+  readback, certified resize and checked presentation. The owner is windowed,
+  never calls `SetFullscreenState`, and does not apply or restore display modes.
+- `Win32TextStore.cancelComposition()` adds reusable TSF composition
+  cancellation through the context owner services. Focus loss cancels before
+  native focus restoration, publishes the normal composition end without an
+  invented commit, clears partial characters, and permits store reuse.
+- `Win32XInputMonitor` adds an interruptible daemon poller with an initial
+  snapshot, detached connection/change/disconnection events, fresh opaque
+  identities, unchanged-sample suppression, explicit wake-up and bounded close.
+  Physical controller connection and rumble are not certified without hardware.
+- `Win32DisplayNotifications` classifies display and device messages that
+  require a fresh `Win32Displays.snapshot()`; it does not assume every device
+  notification changed a monitor or dereference `lParam`.
 - `kffi-wayland` adds `WaylandClient.createViewport` and the managed
   `WaylandViewport` facade for the viewporter protocol. The client caches
   and destroys the `wp_viewporter` manager, `setDestination` scales the

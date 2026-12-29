@@ -41,7 +41,11 @@ stale-target invalidation), and
 `Win32XInput` (managed XInput polling: the four user slots read through
 `XInputGetState`, scalar copies with typed `ERROR_DEVICE_NOT_CONNECTED`
 handling, `XInputSetState` dual rumble, `XInputGetCapabilities` and
-`XInputGetBatteryInformation`), and `Win32GraphicsCapture` (managed Windows
+`XInputGetBatteryInformation`), `Win32XInputMonitor` (detached connection and
+state observations from an interruptible daemon poller), `Win32D3D12Swapchain`
+(an owned windowed D3D12/DXGI HWND swapchain), `Win32DisplayNotifications`
+(classification of messages that require a fresh display inventory), and
+`Win32GraphicsCapture` (managed Windows
 Graphics Capture: WinRT activation, interop CreateForWindow/CreateForMonitor,
 a free-threaded frame pool over a D3D11 BGRA device, and a bounded staging
 copy that lands every frame as scalar-only BGRA8 bytes; frames are pulled on
@@ -195,6 +199,21 @@ The local coordinates label a test alias: `Kffi.VERSION` retains the normal
 build version (`1.0.0-SNAPSHOT` by default, override with `-BuildVersion`),
 whose existing runtime-version test must pass before publication.
 
+## XInput connection and state monitoring
+
+`Win32XInputMonitor.open` starts a daemon poller for the four XInput slots. Its
+first callback is always a `Snapshot`, followed by `Connected`, `Changed` and
+`Disconnected` events in FIFO order. Every event owns copied scalar state and
+capabilities; unchanged samples are suppressed. `identity` is opaque and fresh
+for each connection, because XInput exposes no persistent physical-device name.
+`wakeUp()` requests an immediate fresh sample and coalesces concurrent requests.
+Callbacks run outside the wait lock, failures go to `onFailure`, and `close()`
+is idempotent with a bounded worker join. Portable tests cover the event
+lifecycle and callback failures with an injectable native port. The native test
+checks the real monitor path and typed reads, but an empty snapshot is valid on
+a host without a controller; physical connection, reconnection and rumble still
+require hardware validation.
+
 ## Checked window properties
 
 The native window API adds `Win32WindowOperations`, `Win32OwnedImage` and
@@ -274,6 +293,26 @@ The native integration coverage resolves and probes real modes without applying
 them. Apply/restore failure and recovery coverage uses portable DEVMODE ports;
 a real apply/restore result is not claimed by that read-only native suite.
 
+## D3D12 presentation and display-topology notifications
+
+`Win32D3D12Swapchain.open(hwnd, width, height)` owns a D3D12 device, a direct
+command queue, an `IDXGIFactory2` and a windowed HWND swapchain. `description()`
+returns a detached `GetDesc1` readback, `resize(width, height)` certifies the
+new extent, and `present(syncInterval, flags)` returns the native status after
+checking it. Addresses are borrowed handles and become invalid after `close()`;
+all calls stay on the owner thread. The owner passes no fullscreen description,
+never calls `SetFullscreenState`, and does not apply or restore a display mode.
+The native test uses an owned hidden HWND and verifies that display-mode
+signatures remain unchanged.
+
+`Win32DisplayNotifications.classify(message, wParam)` classifies
+`WM_DISPLAYCHANGE`, `WM_SETTINGCHANGE` and the relevant `WM_DEVICECHANGE`
+reasons without dereferencing `lParam`. Device notifications can concern
+non-display devices, so consumers must take a fresh `Win32Displays.snapshot()`
+and compare the copied values. `DBT_DEVNODES_CHANGED` is broadcast to top-level
+windows and needs no registration; this API does not add
+`RegisterDeviceNotification` or `QueryDisplayConfig`.
+
 ## Native text, pointer frames and interaction recognition
 
 `Win32TextServices.open()` initializes COM on the HWND's platform STA thread.
@@ -292,6 +331,15 @@ ownership when callbacks are quiescent. Closing a store must precede destruction
 of its HWND. Native Release/Unadvise cleanup remains valid after application
 revocation. Initialization failure reports a numeric HRESULT, including an
 incompatible existing COM apartment, without unbalancing CoUninitialize.
+
+`Win32TextStore.cancelComposition()` terminates active compositions through
+`ITfContextOwnerCompositionServices` on the owner thread. It is idempotent,
+including after close, and discards pending partial characters. Focus loss
+cancels before restoring the previous native document focus, so the normal
+owner callback can publish the composition end; no text commit is invented.
+The application must adopt pending writeback before cancellation because TSF
+requires a synchronous write lock. The same store can be focused and reused
+after cancellation.
 
 `updateCursor()` takes **screen physical pixels** for the accepted epoch. Only
 the accepted caret range has layout. Native selection, text or composition edits
