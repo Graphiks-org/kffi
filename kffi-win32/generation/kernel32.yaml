@@ -1,4 +1,3 @@
-dllMap:
   "Kernel32.dll":
     functions:
       - GetCurrentThreadId
@@ -9,5 +8,9 @@ dllMap:
       - GlobalLock
       - GlobalUnlock
       - GlobalSize
+      - CreateEventW
+      - WaitForSingleObject
+      - CloseHandle
+      - CreateFileW
     structs: []
     constants: []

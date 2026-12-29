@@ -107,7 +107,17 @@ dllMap:
       - EnumDisplayMonitors
       - EnumDisplaySettingsExW
       - ChangeDisplaySettingsExW
+      - GetRawInputDeviceInfoW
+      - RegisterDeviceNotificationW
+      - UnregisterDeviceNotification
+      - RegisterPowerSettingNotification
+      - UnregisterPowerSettingNotification
+      - GetDisplayConfigBufferSizes
+      - QueryDisplayConfig
+      - DisplayConfigGetDeviceInfo
     structs:
+      - _GUID
+      - _LUID
       - tagPOINT
       - tagRECT
       - tagWINDOWPLACEMENT
@@ -118,4 +128,14 @@ dllMap:
       - tagRAWKEYBOARD
       - tagRAWHID
       - _devicemodeW
+      - POWERBROADCAST_SETTING
+      - _DEV_BROADCAST_DEVICEINTERFACE_W
+      - DISPLAYCONFIG_RATIONAL
+      - DISPLAYCONFIG_PATH_SOURCE_INFO
+      - DISPLAYCONFIG_PATH_TARGET_INFO
+      - DISPLAYCONFIG_PATH_INFO
+      - DISPLAYCONFIG_MODE_INFO
+      - DISPLAYCONFIG_DEVICE_INFO_HEADER
+      - DISPLAYCONFIG_TARGET_DEVICE_NAME_FLAGS
+      - DISPLAYCONFIG_TARGET_DEVICE_NAME
     constants: []

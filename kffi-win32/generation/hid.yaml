@@ -1,0 +1,13 @@
+  "hid.dll":
+    functions:
+      - HidD_GetAttributes
+      - HidD_GetPreparsedData
+      - HidD_FreePreparsedData
+      - HidD_GetManufacturerString
+      - HidD_GetProductString
+      - HidD_GetSerialNumberString
+      - HidP_GetCaps
+    structs:
+      - _HIDD_ATTRIBUTES
+      - _HIDP_CAPS
+    constants: []
