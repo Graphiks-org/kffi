@@ -2,5 +2,9 @@ dllMap:
   "dxgi.dll":
     functions:
       - CreateDXGIFactory1
-    structs: []
+    structs:
+      - DXGI_SWAP_CHAIN_DESC1
+      - DXGI_SWAP_CHAIN_FULLSCREEN_DESC
+      - DXGI_RATIONAL
+      - DXGI_SAMPLE_DESC
     constants: []

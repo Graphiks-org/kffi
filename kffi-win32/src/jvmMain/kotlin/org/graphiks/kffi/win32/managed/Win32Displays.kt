@@ -25,6 +25,10 @@ public class Win32DisplayException(public val code: Int) :
 public object Win32DisplayFlags {
     public const val WM_DISPLAYCHANGE: Int = 0x007E
     public const val WM_SETTINGCHANGE: Int = 0x001A
+    public const val WM_DEVICECHANGE: Int = 0x0219
+    public const val DBT_DEVNODES_CHANGED: Int = 0x0007
+    public const val DBT_DEVICEARRIVAL: Int = 0x8000
+    public const val DBT_DEVICEREMOVECOMPLETE: Int = 0x8004
     public const val ENUM_CURRENT_SETTINGS: Int = -1
     public const val MDT_EFFECTIVE_DPI: Int = 0
     public const val MONITORINFOF_PRIMARY: Int = 0x00000001

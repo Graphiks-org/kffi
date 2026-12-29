@@ -155,7 +155,7 @@ SDK_ARGS=(
     -A "-isystem" -A "$CRT_INCLUDE"
 )
 
-DLLS=(user32 kernel32 gdi32 dwmapi ole32 ninput shcore xinput9_1_0 combase d3d11 dxgi)
+DLLS=(user32 kernel32 gdi32 dwmapi ole32 ninput shcore xinput9_1_0 combase d3d11 d3d12 dxgi)
 GENERATION_DIR="$REPO_ROOT/kffi-win32/generation"
 STAGING="$REPO_ROOT/kffi-win32/build/generated"
 OUTPUT_PACKAGE="$REPO_ROOT/kffi-win32/src/jvmMain/kotlin/org/graphiks/kffi/win32/generated"
@@ -211,7 +211,9 @@ cat > "$TMP_HEADER" <<'EOF'
 #include <roapi.h>
 #include <winstring.h>
 #include <d3d11.h>
+#include <d3d12.h>
 #include <dxgi.h>
+#include <dxgi1_2.h>
 /* windows.graphics.directx.direct3d11.interop.h is C++-only; its flat export is
    declared here so the C parser can extract the d3d11.dll binding. */
 STDAPI CreateDirect3D11DeviceFromDXGIDevice(IDXGIDevice* dxgiDevice, IInspectable** graphicsDevice);

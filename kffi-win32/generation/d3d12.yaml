@@ -1,0 +1,7 @@
+dllMap:
+  "d3d12.dll":
+    functions:
+      - D3D12CreateDevice
+    structs:
+      - D3D12_COMMAND_QUEUE_DESC
+    constants: []

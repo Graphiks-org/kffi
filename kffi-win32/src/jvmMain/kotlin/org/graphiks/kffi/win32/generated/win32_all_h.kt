@@ -27,6 +27,7 @@ private var _DLL_USER32_DLL: SymbolLookup? = null
 private var _DLL_XINPUT9_1_0_DLL: SymbolLookup? = null
 private var _DLL_COMBASE_DLL: SymbolLookup? = null
 private var _DLL_D3D11_DLL: SymbolLookup? = null
+private var _DLL_D3D12_DLL: SymbolLookup? = null
 private var _DLL_DXGI_DLL: SymbolLookup? = null
 
 @Volatile private var _initialized: Boolean = false
@@ -43,6 +44,7 @@ private fun _lookup(symbol: String): SymbolLookup {
         "XInputGetState", "XInputSetState", "XInputGetCapabilities", "XInputGetBatteryInformation" -> _DLL_XINPUT9_1_0_DLL ?: SymbolLookup.loaderLookup()
         "RoInitialize", "RoUninitialize", "RoGetActivationFactory", "WindowsCreateString", "WindowsDeleteString", "WindowsGetStringRawBuffer" -> _DLL_COMBASE_DLL ?: SymbolLookup.loaderLookup()
         "D3D11CreateDevice", "CreateDirect3D11DeviceFromDXGIDevice" -> _DLL_D3D11_DLL ?: SymbolLookup.loaderLookup()
+        "D3D12CreateDevice" -> _DLL_D3D12_DLL ?: SymbolLookup.loaderLookup()
         "CreateDXGIFactory1" -> _DLL_DXGI_DLL ?: SymbolLookup.loaderLookup()
         else -> SymbolLookup.loaderLookup()
     }
@@ -9570,6 +9572,104 @@ enum class tagQACONTAINERFLAGS(val value: Long) {
 typealias OLE_COLOR = Int
 
 /**
+ * {@snippet lang=c : STRUCT DXGI_RATIONAL
+ */
+class DXGI_RATIONAL {
+    companion object {
+        val layout: GroupLayout = MemoryLayout.structLayout(
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("Numerator"),
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("Denominator")
+        ).withByteAlignment(4L).withName("DXGI_RATIONAL")
+
+        val byteSize: Long
+            get() = layout.byteSize()
+
+        fun allocate(allocator: SegmentAllocator): MemorySegment =
+            allocator.allocate(layout)
+
+        fun allocateArray(elementCount: Long, allocator: SegmentAllocator): MemorySegment =
+            allocator.allocate(MemoryLayout.sequenceLayout(elementCount, layout))
+
+        fun asSlice(array: MemorySegment, index: Long): MemorySegment =
+            array.asSlice(byteSize * index)
+
+        fun reinterpret(addr: MemorySegment): MemorySegment =
+            addr.reinterpret(byteSize)
+
+        fun reinterpret(addr: MemorySegment, elementCount: Long): MemorySegment =
+            addr.reinterpret(byteSize * elementCount)
+
+    } // End companion object
+
+    val Numerator_VH: VarHandle = layout.varHandle(groupElement("Numerator"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun Numerator(segment: MemorySegment): Int =
+        Numerator_VH.get(segment, 0L) as Int
+
+    fun Numerator(segment: MemorySegment, value: Int) =
+        Numerator_VH.set(segment, 0L, value)
+
+    val Denominator_VH: VarHandle = layout.varHandle(groupElement("Denominator"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun Denominator(segment: MemorySegment): Int =
+        Denominator_VH.get(segment, 0L) as Int
+
+    fun Denominator(segment: MemorySegment, value: Int) =
+        Denominator_VH.set(segment, 0L, value)
+} // End class
+
+/**
+ * {@snippet lang=c : STRUCT DXGI_SAMPLE_DESC
+ */
+class DXGI_SAMPLE_DESC {
+    companion object {
+        val layout: GroupLayout = MemoryLayout.structLayout(
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("Count"),
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("Quality")
+        ).withByteAlignment(4L).withName("DXGI_SAMPLE_DESC")
+
+        val byteSize: Long
+            get() = layout.byteSize()
+
+        fun allocate(allocator: SegmentAllocator): MemorySegment =
+            allocator.allocate(layout)
+
+        fun allocateArray(elementCount: Long, allocator: SegmentAllocator): MemorySegment =
+            allocator.allocate(MemoryLayout.sequenceLayout(elementCount, layout))
+
+        fun asSlice(array: MemorySegment, index: Long): MemorySegment =
+            array.asSlice(byteSize * index)
+
+        fun reinterpret(addr: MemorySegment): MemorySegment =
+            addr.reinterpret(byteSize)
+
+        fun reinterpret(addr: MemorySegment, elementCount: Long): MemorySegment =
+            addr.reinterpret(byteSize * elementCount)
+
+    } // End companion object
+
+    val Count_VH: VarHandle = layout.varHandle(groupElement("Count"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun Count(segment: MemorySegment): Int =
+        Count_VH.get(segment, 0L) as Int
+
+    fun Count(segment: MemorySegment, value: Int) =
+        Count_VH.set(segment, 0L, value)
+
+    val Quality_VH: VarHandle = layout.varHandle(groupElement("Quality"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun Quality(segment: MemorySegment): Int =
+        Quality_VH.get(segment, 0L) as Int
+
+    fun Quality(segment: MemorySegment, value: Int) =
+        Quality_VH.set(segment, 0L, value)
+} // End class
+
+/**
  * NS_ENUM: {@snippet lang=c : enum DXGI_COLOR_SPACE_TYPE}
  */
 enum class DXGI_COLOR_SPACE_TYPE(val value: Long) {
@@ -11468,6 +11568,2504 @@ fun D3D11CreateDevice(arg0: MemorySegment, arg1: D3D_DRIVER_TYPE, arg2: MemorySe
 }
 
 /**
+ * {@snippet lang=c : typedef UNSIGNED = LongLong D3D12_GPU_VIRTUAL_ADDRESS;}
+ */
+typealias D3D12_GPU_VIRTUAL_ADDRESS = Long
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_COMMAND_LIST_TYPE}
+ */
+enum class D3D12_COMMAND_LIST_TYPE(val value: Long) {
+    D3D12_COMMAND_LIST_TYPE_DIRECT(0L), D3D12_COMMAND_LIST_TYPE_BUNDLE(1L), D3D12_COMMAND_LIST_TYPE_COMPUTE(2L), D3D12_COMMAND_LIST_TYPE_COPY(3L), D3D12_COMMAND_LIST_TYPE_VIDEO_DECODE(4L), D3D12_COMMAND_LIST_TYPE_VIDEO_PROCESS(5L), D3D12_COMMAND_LIST_TYPE_VIDEO_ENCODE(6L), D3D12_COMMAND_LIST_TYPE_NONE(-1L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_COMMAND_LIST_TYPE = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_COMMAND_LIST_TYPE value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_COMMAND_QUEUE_FLAGS}
+ */
+enum class D3D12_COMMAND_QUEUE_FLAGS(val value: Long) {
+    D3D12_COMMAND_QUEUE_FLAG_NONE(0L), D3D12_COMMAND_QUEUE_FLAG_DISABLE_GPU_TIMEOUT(1L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_COMMAND_QUEUE_FLAGS = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_COMMAND_QUEUE_FLAGS value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_COMMAND_QUEUE_PRIORITY}
+ */
+enum class D3D12_COMMAND_QUEUE_PRIORITY(val value: Long) {
+    D3D12_COMMAND_QUEUE_PRIORITY_NORMAL(0L), D3D12_COMMAND_QUEUE_PRIORITY_HIGH(100L), D3D12_COMMAND_QUEUE_PRIORITY_GLOBAL_REALTIME(10000L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_COMMAND_QUEUE_PRIORITY = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_COMMAND_QUEUE_PRIORITY value: $v")
+    }
+}
+
+/**
+ * {@snippet lang=c : STRUCT D3D12_COMMAND_QUEUE_DESC
+ */
+class D3D12_COMMAND_QUEUE_DESC {
+    companion object {
+        val layout: GroupLayout = MemoryLayout.structLayout(
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("Type"),
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("Priority"),
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("Flags"),
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("NodeMask")
+        ).withByteAlignment(4L).withName("D3D12_COMMAND_QUEUE_DESC")
+
+        val byteSize: Long
+            get() = layout.byteSize()
+
+        fun allocate(allocator: SegmentAllocator): MemorySegment =
+            allocator.allocate(layout)
+
+        fun allocateArray(elementCount: Long, allocator: SegmentAllocator): MemorySegment =
+            allocator.allocate(MemoryLayout.sequenceLayout(elementCount, layout))
+
+        fun asSlice(array: MemorySegment, index: Long): MemorySegment =
+            array.asSlice(byteSize * index)
+
+        fun reinterpret(addr: MemorySegment): MemorySegment =
+            addr.reinterpret(byteSize)
+
+        fun reinterpret(addr: MemorySegment, elementCount: Long): MemorySegment =
+            addr.reinterpret(byteSize * elementCount)
+
+    } // End companion object
+
+    val Type_VH: VarHandle = layout.varHandle(groupElement("Type"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun Type(segment: MemorySegment): D3D12_COMMAND_LIST_TYPE =
+        Type_VH.get(segment, 0L) as D3D12_COMMAND_LIST_TYPE
+
+    fun Type(segment: MemorySegment, value: D3D12_COMMAND_LIST_TYPE) =
+        Type_VH.set(segment, 0L, value)
+
+    val Priority_VH: VarHandle = layout.varHandle(groupElement("Priority"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun Priority(segment: MemorySegment): Int =
+        Priority_VH.get(segment, 0L) as Int
+
+    fun Priority(segment: MemorySegment, value: Int) =
+        Priority_VH.set(segment, 0L, value)
+
+    val Flags_VH: VarHandle = layout.varHandle(groupElement("Flags"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun Flags(segment: MemorySegment): D3D12_COMMAND_QUEUE_FLAGS =
+        Flags_VH.get(segment, 0L) as D3D12_COMMAND_QUEUE_FLAGS
+
+    fun Flags(segment: MemorySegment, value: D3D12_COMMAND_QUEUE_FLAGS) =
+        Flags_VH.set(segment, 0L, value)
+
+    val NodeMask_VH: VarHandle = layout.varHandle(groupElement("NodeMask"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun NodeMask(segment: MemorySegment): Int =
+        NodeMask_VH.get(segment, 0L) as Int
+
+    fun NodeMask(segment: MemorySegment, value: Int) =
+        NodeMask_VH.set(segment, 0L, value)
+} // End class
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_PRIMITIVE_TOPOLOGY_TYPE}
+ */
+enum class D3D12_PRIMITIVE_TOPOLOGY_TYPE(val value: Long) {
+    D3D12_PRIMITIVE_TOPOLOGY_TYPE_UNDEFINED(0L), D3D12_PRIMITIVE_TOPOLOGY_TYPE_POINT(1L), D3D12_PRIMITIVE_TOPOLOGY_TYPE_LINE(2L), D3D12_PRIMITIVE_TOPOLOGY_TYPE_TRIANGLE(3L), D3D12_PRIMITIVE_TOPOLOGY_TYPE_PATCH(4L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_PRIMITIVE_TOPOLOGY_TYPE = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_PRIMITIVE_TOPOLOGY_TYPE value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_INPUT_CLASSIFICATION}
+ */
+enum class D3D12_INPUT_CLASSIFICATION(val value: Long) {
+    D3D12_INPUT_CLASSIFICATION_PER_VERTEX_DATA(0L), D3D12_INPUT_CLASSIFICATION_PER_INSTANCE_DATA(1L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_INPUT_CLASSIFICATION = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_INPUT_CLASSIFICATION value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_FILL_MODE}
+ */
+enum class D3D12_FILL_MODE(val value: Long) {
+    D3D12_FILL_MODE_WIREFRAME(2L), D3D12_FILL_MODE_SOLID(3L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_FILL_MODE = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_FILL_MODE value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_CULL_MODE}
+ */
+enum class D3D12_CULL_MODE(val value: Long) {
+    D3D12_CULL_MODE_NONE(1L), D3D12_CULL_MODE_FRONT(2L), D3D12_CULL_MODE_BACK(3L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_CULL_MODE = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_CULL_MODE value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_COMPARISON_FUNC}
+ */
+enum class D3D12_COMPARISON_FUNC(val value: Long) {
+    D3D12_COMPARISON_FUNC_NONE(0L), D3D12_COMPARISON_FUNC_NEVER(1L), D3D12_COMPARISON_FUNC_LESS(2L), D3D12_COMPARISON_FUNC_EQUAL(3L), D3D12_COMPARISON_FUNC_LESS_EQUAL(4L), D3D12_COMPARISON_FUNC_GREATER(5L), D3D12_COMPARISON_FUNC_NOT_EQUAL(6L), D3D12_COMPARISON_FUNC_GREATER_EQUAL(7L), D3D12_COMPARISON_FUNC_ALWAYS(8L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_COMPARISON_FUNC = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_COMPARISON_FUNC value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_DEPTH_WRITE_MASK}
+ */
+enum class D3D12_DEPTH_WRITE_MASK(val value: Long) {
+    D3D12_DEPTH_WRITE_MASK_ZERO(0L), D3D12_DEPTH_WRITE_MASK_ALL(1L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_DEPTH_WRITE_MASK = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_DEPTH_WRITE_MASK value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_STENCIL_OP}
+ */
+enum class D3D12_STENCIL_OP(val value: Long) {
+    D3D12_STENCIL_OP_KEEP(1L), D3D12_STENCIL_OP_ZERO(2L), D3D12_STENCIL_OP_REPLACE(3L), D3D12_STENCIL_OP_INCR_SAT(4L), D3D12_STENCIL_OP_DECR_SAT(5L), D3D12_STENCIL_OP_INVERT(6L), D3D12_STENCIL_OP_INCR(7L), D3D12_STENCIL_OP_DECR(8L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_STENCIL_OP = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_STENCIL_OP value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_BLEND}
+ */
+enum class D3D12_BLEND(val value: Long) {
+    D3D12_BLEND_ZERO(1L), D3D12_BLEND_ONE(2L), D3D12_BLEND_SRC_COLOR(3L), D3D12_BLEND_INV_SRC_COLOR(4L), D3D12_BLEND_SRC_ALPHA(5L), D3D12_BLEND_INV_SRC_ALPHA(6L), D3D12_BLEND_DEST_ALPHA(7L), D3D12_BLEND_INV_DEST_ALPHA(8L), D3D12_BLEND_DEST_COLOR(9L), D3D12_BLEND_INV_DEST_COLOR(10L), D3D12_BLEND_SRC_ALPHA_SAT(11L), D3D12_BLEND_BLEND_FACTOR(14L), D3D12_BLEND_INV_BLEND_FACTOR(15L), D3D12_BLEND_SRC1_COLOR(16L), D3D12_BLEND_INV_SRC1_COLOR(17L), D3D12_BLEND_SRC1_ALPHA(18L), D3D12_BLEND_INV_SRC1_ALPHA(19L), D3D12_BLEND_ALPHA_FACTOR(20L), D3D12_BLEND_INV_ALPHA_FACTOR(21L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_BLEND = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_BLEND value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_BLEND_OP}
+ */
+enum class D3D12_BLEND_OP(val value: Long) {
+    D3D12_BLEND_OP_ADD(1L), D3D12_BLEND_OP_SUBTRACT(2L), D3D12_BLEND_OP_REV_SUBTRACT(3L), D3D12_BLEND_OP_MIN(4L), D3D12_BLEND_OP_MAX(5L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_BLEND_OP = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_BLEND_OP value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_COLOR_WRITE_ENABLE}
+ */
+enum class D3D12_COLOR_WRITE_ENABLE(val value: Long) {
+    D3D12_COLOR_WRITE_ENABLE_RED(1L), D3D12_COLOR_WRITE_ENABLE_GREEN(2L), D3D12_COLOR_WRITE_ENABLE_BLUE(4L), D3D12_COLOR_WRITE_ENABLE_ALPHA(8L), D3D12_COLOR_WRITE_ENABLE_ALL(15L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_COLOR_WRITE_ENABLE = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_COLOR_WRITE_ENABLE value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_LOGIC_OP}
+ */
+enum class D3D12_LOGIC_OP(val value: Long) {
+    D3D12_LOGIC_OP_CLEAR(0L), D3D12_LOGIC_OP_SET(1L), D3D12_LOGIC_OP_COPY(2L), D3D12_LOGIC_OP_COPY_INVERTED(3L), D3D12_LOGIC_OP_NOOP(4L), D3D12_LOGIC_OP_INVERT(5L), D3D12_LOGIC_OP_AND(6L), D3D12_LOGIC_OP_NAND(7L), D3D12_LOGIC_OP_OR(8L), D3D12_LOGIC_OP_NOR(9L), D3D12_LOGIC_OP_XOR(10L), D3D12_LOGIC_OP_EQUIV(11L), D3D12_LOGIC_OP_AND_REVERSE(12L), D3D12_LOGIC_OP_AND_INVERTED(13L), D3D12_LOGIC_OP_OR_REVERSE(14L), D3D12_LOGIC_OP_OR_INVERTED(15L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_LOGIC_OP = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_LOGIC_OP value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_CONSERVATIVE_RASTERIZATION_MODE}
+ */
+enum class D3D12_CONSERVATIVE_RASTERIZATION_MODE(val value: Long) {
+    D3D12_CONSERVATIVE_RASTERIZATION_MODE_OFF(0L), D3D12_CONSERVATIVE_RASTERIZATION_MODE_ON(1L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_CONSERVATIVE_RASTERIZATION_MODE = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_CONSERVATIVE_RASTERIZATION_MODE value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_LINE_RASTERIZATION_MODE}
+ */
+enum class D3D12_LINE_RASTERIZATION_MODE(val value: Long) {
+    D3D12_LINE_RASTERIZATION_MODE_ALIASED(0L), D3D12_LINE_RASTERIZATION_MODE_ALPHA_ANTIALIASED(1L), D3D12_LINE_RASTERIZATION_MODE_QUADRILATERAL_WIDE(2L), D3D12_LINE_RASTERIZATION_MODE_QUADRILATERAL_NARROW(3L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_LINE_RASTERIZATION_MODE = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_LINE_RASTERIZATION_MODE value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_INDEX_BUFFER_STRIP_CUT_VALUE}
+ */
+enum class D3D12_INDEX_BUFFER_STRIP_CUT_VALUE(val value: Long) {
+    D3D12_INDEX_BUFFER_STRIP_CUT_VALUE_DISABLED(0L), D3D12_INDEX_BUFFER_STRIP_CUT_VALUE_0xFFFF(1L), D3D12_INDEX_BUFFER_STRIP_CUT_VALUE_0xFFFFFFFF(2L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_INDEX_BUFFER_STRIP_CUT_VALUE = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_INDEX_BUFFER_STRIP_CUT_VALUE value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_STANDARD_MULTISAMPLE_QUALITY_LEVELS}
+ */
+enum class D3D12_STANDARD_MULTISAMPLE_QUALITY_LEVELS(val value: Long) {
+    D3D12_STANDARD_MULTISAMPLE_PATTERN(-1L), D3D12_CENTER_MULTISAMPLE_PATTERN(-2L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_STANDARD_MULTISAMPLE_QUALITY_LEVELS = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_STANDARD_MULTISAMPLE_QUALITY_LEVELS value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_PIPELINE_STATE_FLAGS}
+ */
+enum class D3D12_PIPELINE_STATE_FLAGS(val value: Long) {
+    D3D12_PIPELINE_STATE_FLAG_NONE(0L), D3D12_PIPELINE_STATE_FLAG_TOOL_DEBUG(1L), D3D12_PIPELINE_STATE_FLAG_DYNAMIC_DEPTH_BIAS(4L), D3D12_PIPELINE_STATE_FLAG_DYNAMIC_INDEX_BUFFER_STRIP_CUT(8L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_PIPELINE_STATE_FLAGS = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_PIPELINE_STATE_FLAGS value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D_ROOT_SIGNATURE_VERSION}
+ */
+enum class D3D_ROOT_SIGNATURE_VERSION(val value: Long) {
+    D3D_ROOT_SIGNATURE_VERSION_1(1L), D3D_ROOT_SIGNATURE_VERSION_1_0(1L), D3D_ROOT_SIGNATURE_VERSION_1_1(2L), D3D_ROOT_SIGNATURE_VERSION_1_2(3L);
+
+    companion object {
+        fun fromValue(v: Long): D3D_ROOT_SIGNATURE_VERSION = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D_ROOT_SIGNATURE_VERSION value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_PIPELINE_STATE_SUBOBJECT_TYPE}
+ */
+enum class D3D12_PIPELINE_STATE_SUBOBJECT_TYPE(val value: Long) {
+    D3D12_PIPELINE_STATE_SUBOBJECT_TYPE_ROOT_SIGNATURE(0L), D3D12_PIPELINE_STATE_SUBOBJECT_TYPE_VS(1L), D3D12_PIPELINE_STATE_SUBOBJECT_TYPE_PS(2L), D3D12_PIPELINE_STATE_SUBOBJECT_TYPE_DS(3L), D3D12_PIPELINE_STATE_SUBOBJECT_TYPE_HS(4L), D3D12_PIPELINE_STATE_SUBOBJECT_TYPE_GS(5L), D3D12_PIPELINE_STATE_SUBOBJECT_TYPE_CS(6L), D3D12_PIPELINE_STATE_SUBOBJECT_TYPE_STREAM_OUTPUT(7L), D3D12_PIPELINE_STATE_SUBOBJECT_TYPE_BLEND(8L), D3D12_PIPELINE_STATE_SUBOBJECT_TYPE_SAMPLE_MASK(9L), D3D12_PIPELINE_STATE_SUBOBJECT_TYPE_RASTERIZER(10L), D3D12_PIPELINE_STATE_SUBOBJECT_TYPE_DEPTH_STENCIL(11L), D3D12_PIPELINE_STATE_SUBOBJECT_TYPE_INPUT_LAYOUT(12L), D3D12_PIPELINE_STATE_SUBOBJECT_TYPE_IB_STRIP_CUT_VALUE(13L), D3D12_PIPELINE_STATE_SUBOBJECT_TYPE_PRIMITIVE_TOPOLOGY(14L), D3D12_PIPELINE_STATE_SUBOBJECT_TYPE_RENDER_TARGET_FORMATS(15L), D3D12_PIPELINE_STATE_SUBOBJECT_TYPE_DEPTH_STENCIL_FORMAT(16L), D3D12_PIPELINE_STATE_SUBOBJECT_TYPE_SAMPLE_DESC(17L), D3D12_PIPELINE_STATE_SUBOBJECT_TYPE_NODE_MASK(18L), D3D12_PIPELINE_STATE_SUBOBJECT_TYPE_CACHED_PSO(19L), D3D12_PIPELINE_STATE_SUBOBJECT_TYPE_FLAGS(20L), D3D12_PIPELINE_STATE_SUBOBJECT_TYPE_DEPTH_STENCIL1(21L), D3D12_PIPELINE_STATE_SUBOBJECT_TYPE_VIEW_INSTANCING(22L), D3D12_PIPELINE_STATE_SUBOBJECT_TYPE_AS(24L), D3D12_PIPELINE_STATE_SUBOBJECT_TYPE_MS(25L), D3D12_PIPELINE_STATE_SUBOBJECT_TYPE_DEPTH_STENCIL2(26L), D3D12_PIPELINE_STATE_SUBOBJECT_TYPE_RASTERIZER1(27L), D3D12_PIPELINE_STATE_SUBOBJECT_TYPE_RASTERIZER2(28L), D3D12_PIPELINE_STATE_SUBOBJECT_TYPE_SERIALIZED_ROOT_SIGNATURE(29L), D3D12_PIPELINE_STATE_SUBOBJECT_TYPE_MAX_VALID(30L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_PIPELINE_STATE_SUBOBJECT_TYPE = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_PIPELINE_STATE_SUBOBJECT_TYPE value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_FEATURE}
+ */
+enum class D3D12_FEATURE(val value: Long) {
+    D3D12_FEATURE_D3D12_OPTIONS(0L), D3D12_FEATURE_ARCHITECTURE(1L), D3D12_FEATURE_FEATURE_LEVELS(2L), D3D12_FEATURE_FORMAT_SUPPORT(3L), D3D12_FEATURE_MULTISAMPLE_QUALITY_LEVELS(4L), D3D12_FEATURE_FORMAT_INFO(5L), D3D12_FEATURE_GPU_VIRTUAL_ADDRESS_SUPPORT(6L), D3D12_FEATURE_SHADER_MODEL(7L), D3D12_FEATURE_D3D12_OPTIONS1(8L), D3D12_FEATURE_PROTECTED_RESOURCE_SESSION_SUPPORT(10L), D3D12_FEATURE_ROOT_SIGNATURE(12L), D3D12_FEATURE_ARCHITECTURE1(16L), D3D12_FEATURE_D3D12_OPTIONS2(18L), D3D12_FEATURE_SHADER_CACHE(19L), D3D12_FEATURE_COMMAND_QUEUE_PRIORITY(20L), D3D12_FEATURE_D3D12_OPTIONS3(21L), D3D12_FEATURE_EXISTING_HEAPS(22L), D3D12_FEATURE_D3D12_OPTIONS4(23L), D3D12_FEATURE_SERIALIZATION(24L), D3D12_FEATURE_CROSS_NODE(25L), D3D12_FEATURE_D3D12_OPTIONS5(27L), D3D12_FEATURE_DISPLAYABLE(28L), D3D12_FEATURE_D3D12_OPTIONS6(30L), D3D12_FEATURE_QUERY_META_COMMAND(31L), D3D12_FEATURE_D3D12_OPTIONS7(32L), D3D12_FEATURE_PROTECTED_RESOURCE_SESSION_TYPE_COUNT(33L), D3D12_FEATURE_PROTECTED_RESOURCE_SESSION_TYPES(34L), D3D12_FEATURE_D3D12_OPTIONS8(36L), D3D12_FEATURE_D3D12_OPTIONS9(37L), D3D12_FEATURE_D3D12_OPTIONS10(39L), D3D12_FEATURE_D3D12_OPTIONS11(40L), D3D12_FEATURE_D3D12_OPTIONS12(41L), D3D12_FEATURE_D3D12_OPTIONS13(42L), D3D12_FEATURE_D3D12_OPTIONS14(43L), D3D12_FEATURE_D3D12_OPTIONS15(44L), D3D12_FEATURE_D3D12_OPTIONS16(45L), D3D12_FEATURE_D3D12_OPTIONS17(46L), D3D12_FEATURE_D3D12_OPTIONS18(47L), D3D12_FEATURE_D3D12_OPTIONS19(48L), D3D12_FEATURE_D3D12_OPTIONS20(49L), D3D12_FEATURE_PREDICATION(50L), D3D12_FEATURE_PLACED_RESOURCE_SUPPORT_INFO(51L), D3D12_FEATURE_HARDWARE_COPY(52L), D3D12_FEATURE_D3D12_OPTIONS21(53L), D3D12_FEATURE_D3D12_TIGHT_ALIGNMENT(54L), D3D12_FEATURE_APPLICATION_SPECIFIC_DRIVER_STATE(56L), D3D12_FEATURE_BYTECODE_BYPASS_HASH_SUPPORTED(57L), D3D12_FEATURE_SHADER_CACHE_ABI_SUPPORT(61L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_FEATURE = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_FEATURE value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_SHADER_MIN_PRECISION_SUPPORT}
+ */
+enum class D3D12_SHADER_MIN_PRECISION_SUPPORT(val value: Long) {
+    D3D12_SHADER_MIN_PRECISION_SUPPORT_NONE(0L), D3D12_SHADER_MIN_PRECISION_SUPPORT_10_BIT(1L), D3D12_SHADER_MIN_PRECISION_SUPPORT_16_BIT(2L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_SHADER_MIN_PRECISION_SUPPORT = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_SHADER_MIN_PRECISION_SUPPORT value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_TILED_RESOURCES_TIER}
+ */
+enum class D3D12_TILED_RESOURCES_TIER(val value: Long) {
+    D3D12_TILED_RESOURCES_TIER_NOT_SUPPORTED(0L), D3D12_TILED_RESOURCES_TIER_1(1L), D3D12_TILED_RESOURCES_TIER_2(2L), D3D12_TILED_RESOURCES_TIER_3(3L), D3D12_TILED_RESOURCES_TIER_4(4L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_TILED_RESOURCES_TIER = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_TILED_RESOURCES_TIER value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_RESOURCE_BINDING_TIER}
+ */
+enum class D3D12_RESOURCE_BINDING_TIER(val value: Long) {
+    D3D12_RESOURCE_BINDING_TIER_1(1L), D3D12_RESOURCE_BINDING_TIER_2(2L), D3D12_RESOURCE_BINDING_TIER_3(3L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_RESOURCE_BINDING_TIER = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_RESOURCE_BINDING_TIER value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_CONSERVATIVE_RASTERIZATION_TIER}
+ */
+enum class D3D12_CONSERVATIVE_RASTERIZATION_TIER(val value: Long) {
+    D3D12_CONSERVATIVE_RASTERIZATION_TIER_NOT_SUPPORTED(0L), D3D12_CONSERVATIVE_RASTERIZATION_TIER_1(1L), D3D12_CONSERVATIVE_RASTERIZATION_TIER_2(2L), D3D12_CONSERVATIVE_RASTERIZATION_TIER_3(3L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_CONSERVATIVE_RASTERIZATION_TIER = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_CONSERVATIVE_RASTERIZATION_TIER value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_FORMAT_SUPPORT1}
+ */
+enum class D3D12_FORMAT_SUPPORT1(val value: Long) {
+    D3D12_FORMAT_SUPPORT1_NONE(0L), D3D12_FORMAT_SUPPORT1_BUFFER(1L), D3D12_FORMAT_SUPPORT1_IA_VERTEX_BUFFER(2L), D3D12_FORMAT_SUPPORT1_IA_INDEX_BUFFER(4L), D3D12_FORMAT_SUPPORT1_SO_BUFFER(8L), D3D12_FORMAT_SUPPORT1_TEXTURE1D(16L), D3D12_FORMAT_SUPPORT1_TEXTURE2D(32L), D3D12_FORMAT_SUPPORT1_TEXTURE3D(64L), D3D12_FORMAT_SUPPORT1_TEXTURECUBE(128L), D3D12_FORMAT_SUPPORT1_SHADER_LOAD(256L), D3D12_FORMAT_SUPPORT1_SHADER_SAMPLE(512L), D3D12_FORMAT_SUPPORT1_SHADER_SAMPLE_COMPARISON(1024L), D3D12_FORMAT_SUPPORT1_SHADER_SAMPLE_MONO_TEXT(2048L), D3D12_FORMAT_SUPPORT1_MIP(4096L), D3D12_FORMAT_SUPPORT1_RENDER_TARGET(16384L), D3D12_FORMAT_SUPPORT1_BLENDABLE(32768L), D3D12_FORMAT_SUPPORT1_DEPTH_STENCIL(65536L), D3D12_FORMAT_SUPPORT1_MULTISAMPLE_RESOLVE(262144L), D3D12_FORMAT_SUPPORT1_DISPLAY(524288L), D3D12_FORMAT_SUPPORT1_CAST_WITHIN_BIT_LAYOUT(1048576L), D3D12_FORMAT_SUPPORT1_MULTISAMPLE_RENDERTARGET(2097152L), D3D12_FORMAT_SUPPORT1_MULTISAMPLE_LOAD(4194304L), D3D12_FORMAT_SUPPORT1_SHADER_GATHER(8388608L), D3D12_FORMAT_SUPPORT1_BACK_BUFFER_CAST(16777216L), D3D12_FORMAT_SUPPORT1_TYPED_UNORDERED_ACCESS_VIEW(33554432L), D3D12_FORMAT_SUPPORT1_SHADER_GATHER_COMPARISON(67108864L), D3D12_FORMAT_SUPPORT1_DECODER_OUTPUT(134217728L), D3D12_FORMAT_SUPPORT1_VIDEO_PROCESSOR_OUTPUT(268435456L), D3D12_FORMAT_SUPPORT1_VIDEO_PROCESSOR_INPUT(536870912L), D3D12_FORMAT_SUPPORT1_VIDEO_ENCODER(1073741824L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_FORMAT_SUPPORT1 = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_FORMAT_SUPPORT1 value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_FORMAT_SUPPORT2}
+ */
+enum class D3D12_FORMAT_SUPPORT2(val value: Long) {
+    D3D12_FORMAT_SUPPORT2_NONE(0L), D3D12_FORMAT_SUPPORT2_UAV_ATOMIC_ADD(1L), D3D12_FORMAT_SUPPORT2_UAV_ATOMIC_BITWISE_OPS(2L), D3D12_FORMAT_SUPPORT2_UAV_ATOMIC_COMPARE_STORE_OR_COMPARE_EXCHANGE(4L), D3D12_FORMAT_SUPPORT2_UAV_ATOMIC_EXCHANGE(8L), D3D12_FORMAT_SUPPORT2_UAV_ATOMIC_SIGNED_MIN_OR_MAX(16L), D3D12_FORMAT_SUPPORT2_UAV_ATOMIC_UNSIGNED_MIN_OR_MAX(32L), D3D12_FORMAT_SUPPORT2_UAV_TYPED_LOAD(64L), D3D12_FORMAT_SUPPORT2_UAV_TYPED_STORE(128L), D3D12_FORMAT_SUPPORT2_OUTPUT_MERGER_LOGIC_OP(256L), D3D12_FORMAT_SUPPORT2_TILED(512L), D3D12_FORMAT_SUPPORT2_MULTIPLANE_OVERLAY(16384L), D3D12_FORMAT_SUPPORT2_SAMPLER_FEEDBACK(32768L), D3D12_FORMAT_SUPPORT2_DISPLAYABLE(65536L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_FORMAT_SUPPORT2 = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_FORMAT_SUPPORT2 value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_MULTISAMPLE_QUALITY_LEVEL_FLAGS}
+ */
+enum class D3D12_MULTISAMPLE_QUALITY_LEVEL_FLAGS(val value: Long) {
+    D3D12_MULTISAMPLE_QUALITY_LEVELS_FLAG_NONE(0L), D3D12_MULTISAMPLE_QUALITY_LEVELS_FLAG_TILED_RESOURCE(1L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_MULTISAMPLE_QUALITY_LEVEL_FLAGS = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_MULTISAMPLE_QUALITY_LEVEL_FLAGS value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_CROSS_NODE_SHARING_TIER}
+ */
+enum class D3D12_CROSS_NODE_SHARING_TIER(val value: Long) {
+    D3D12_CROSS_NODE_SHARING_TIER_NOT_SUPPORTED(0L), D3D12_CROSS_NODE_SHARING_TIER_1_EMULATED(1L), D3D12_CROSS_NODE_SHARING_TIER_1(2L), D3D12_CROSS_NODE_SHARING_TIER_2(3L), D3D12_CROSS_NODE_SHARING_TIER_3(4L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_CROSS_NODE_SHARING_TIER = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_CROSS_NODE_SHARING_TIER value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_RESOURCE_HEAP_TIER}
+ */
+enum class D3D12_RESOURCE_HEAP_TIER(val value: Long) {
+    D3D12_RESOURCE_HEAP_TIER_1(1L), D3D12_RESOURCE_HEAP_TIER_2(2L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_RESOURCE_HEAP_TIER = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_RESOURCE_HEAP_TIER value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_PROGRAMMABLE_SAMPLE_POSITIONS_TIER}
+ */
+enum class D3D12_PROGRAMMABLE_SAMPLE_POSITIONS_TIER(val value: Long) {
+    D3D12_PROGRAMMABLE_SAMPLE_POSITIONS_TIER_NOT_SUPPORTED(0L), D3D12_PROGRAMMABLE_SAMPLE_POSITIONS_TIER_1(1L), D3D12_PROGRAMMABLE_SAMPLE_POSITIONS_TIER_2(2L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_PROGRAMMABLE_SAMPLE_POSITIONS_TIER = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_PROGRAMMABLE_SAMPLE_POSITIONS_TIER value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_VIEW_INSTANCING_TIER}
+ */
+enum class D3D12_VIEW_INSTANCING_TIER(val value: Long) {
+    D3D12_VIEW_INSTANCING_TIER_NOT_SUPPORTED(0L), D3D12_VIEW_INSTANCING_TIER_1(1L), D3D12_VIEW_INSTANCING_TIER_2(2L), D3D12_VIEW_INSTANCING_TIER_3(3L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_VIEW_INSTANCING_TIER = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_VIEW_INSTANCING_TIER value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_WORK_GRAPHS_TIER}
+ */
+enum class D3D12_WORK_GRAPHS_TIER(val value: Long) {
+    D3D12_WORK_GRAPHS_TIER_NOT_SUPPORTED(0L), D3D12_WORK_GRAPHS_TIER_1_0(10L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_WORK_GRAPHS_TIER = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_WORK_GRAPHS_TIER value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D_SHADER_MODEL}
+ */
+enum class D3D_SHADER_MODEL(val value: Long) {
+    D3D_SHADER_MODEL_NONE(0L), D3D_SHADER_MODEL_5_1(81L), D3D_SHADER_MODEL_6_0(96L), D3D_SHADER_MODEL_6_1(97L), D3D_SHADER_MODEL_6_2(98L), D3D_SHADER_MODEL_6_3(99L), D3D_SHADER_MODEL_6_4(100L), D3D_SHADER_MODEL_6_5(101L), D3D_SHADER_MODEL_6_6(102L), D3D_SHADER_MODEL_6_7(103L), D3D_SHADER_MODEL_6_8(104L), D3D_SHADER_MODEL_6_9(105L), D3D_HIGHEST_SHADER_MODEL(105L);
+
+    companion object {
+        fun fromValue(v: Long): D3D_SHADER_MODEL = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D_SHADER_MODEL value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_SHADER_CACHE_SUPPORT_FLAGS}
+ */
+enum class D3D12_SHADER_CACHE_SUPPORT_FLAGS(val value: Long) {
+    D3D12_SHADER_CACHE_SUPPORT_NONE(0L), D3D12_SHADER_CACHE_SUPPORT_SINGLE_PSO(1L), D3D12_SHADER_CACHE_SUPPORT_LIBRARY(2L), D3D12_SHADER_CACHE_SUPPORT_AUTOMATIC_INPROC_CACHE(4L), D3D12_SHADER_CACHE_SUPPORT_AUTOMATIC_DISK_CACHE(8L), D3D12_SHADER_CACHE_SUPPORT_DRIVER_MANAGED_CACHE(16L), D3D12_SHADER_CACHE_SUPPORT_SHADER_CONTROL_CLEAR(32L), D3D12_SHADER_CACHE_SUPPORT_SHADER_SESSION_DELETE(64L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_SHADER_CACHE_SUPPORT_FLAGS = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_SHADER_CACHE_SUPPORT_FLAGS value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_COMMAND_LIST_SUPPORT_FLAGS}
+ */
+enum class D3D12_COMMAND_LIST_SUPPORT_FLAGS(val value: Long) {
+    D3D12_COMMAND_LIST_SUPPORT_FLAG_NONE(0L), D3D12_COMMAND_LIST_SUPPORT_FLAG_DIRECT(1L), D3D12_COMMAND_LIST_SUPPORT_FLAG_BUNDLE(2L), D3D12_COMMAND_LIST_SUPPORT_FLAG_COMPUTE(4L), D3D12_COMMAND_LIST_SUPPORT_FLAG_COPY(8L), D3D12_COMMAND_LIST_SUPPORT_FLAG_VIDEO_DECODE(16L), D3D12_COMMAND_LIST_SUPPORT_FLAG_VIDEO_PROCESS(32L), D3D12_COMMAND_LIST_SUPPORT_FLAG_VIDEO_ENCODE(64L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_COMMAND_LIST_SUPPORT_FLAGS = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_COMMAND_LIST_SUPPORT_FLAGS value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_SHARED_RESOURCE_COMPATIBILITY_TIER}
+ */
+enum class D3D12_SHARED_RESOURCE_COMPATIBILITY_TIER(val value: Long) {
+    D3D12_SHARED_RESOURCE_COMPATIBILITY_TIER_0(0L), D3D12_SHARED_RESOURCE_COMPATIBILITY_TIER_1(1L), D3D12_SHARED_RESOURCE_COMPATIBILITY_TIER_2(2L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_SHARED_RESOURCE_COMPATIBILITY_TIER = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_SHARED_RESOURCE_COMPATIBILITY_TIER value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_HEAP_SERIALIZATION_TIER}
+ */
+enum class D3D12_HEAP_SERIALIZATION_TIER(val value: Long) {
+    D3D12_HEAP_SERIALIZATION_TIER_0(0L), D3D12_HEAP_SERIALIZATION_TIER_10(10L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_HEAP_SERIALIZATION_TIER = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_HEAP_SERIALIZATION_TIER value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_RENDER_PASS_TIER}
+ */
+enum class D3D12_RENDER_PASS_TIER(val value: Long) {
+    D3D12_RENDER_PASS_TIER_0(0L), D3D12_RENDER_PASS_TIER_1(1L), D3D12_RENDER_PASS_TIER_2(2L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_RENDER_PASS_TIER = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_RENDER_PASS_TIER value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_RAYTRACING_TIER}
+ */
+enum class D3D12_RAYTRACING_TIER(val value: Long) {
+    D3D12_RAYTRACING_TIER_NOT_SUPPORTED(0L), D3D12_RAYTRACING_TIER_1_0(10L), D3D12_RAYTRACING_TIER_1_1(11L), D3D12_RAYTRACING_TIER_1_2(12L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_RAYTRACING_TIER = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_RAYTRACING_TIER value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_VARIABLE_SHADING_RATE_TIER}
+ */
+enum class D3D12_VARIABLE_SHADING_RATE_TIER(val value: Long) {
+    D3D12_VARIABLE_SHADING_RATE_TIER_NOT_SUPPORTED(0L), D3D12_VARIABLE_SHADING_RATE_TIER_1(1L), D3D12_VARIABLE_SHADING_RATE_TIER_2(2L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_VARIABLE_SHADING_RATE_TIER = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_VARIABLE_SHADING_RATE_TIER value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_MESH_SHADER_TIER}
+ */
+enum class D3D12_MESH_SHADER_TIER(val value: Long) {
+    D3D12_MESH_SHADER_TIER_NOT_SUPPORTED(0L), D3D12_MESH_SHADER_TIER_1(10L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_MESH_SHADER_TIER = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_MESH_SHADER_TIER value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_SAMPLER_FEEDBACK_TIER}
+ */
+enum class D3D12_SAMPLER_FEEDBACK_TIER(val value: Long) {
+    D3D12_SAMPLER_FEEDBACK_TIER_NOT_SUPPORTED(0L), D3D12_SAMPLER_FEEDBACK_TIER_0_9(90L), D3D12_SAMPLER_FEEDBACK_TIER_1_0(100L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_SAMPLER_FEEDBACK_TIER = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_SAMPLER_FEEDBACK_TIER value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_WAVE_MMA_TIER}
+ */
+enum class D3D12_WAVE_MMA_TIER(val value: Long) {
+    D3D12_WAVE_MMA_TIER_NOT_SUPPORTED(0L), D3D12_WAVE_MMA_TIER_1_0(10L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_WAVE_MMA_TIER = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_WAVE_MMA_TIER value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_TRI_STATE}
+ */
+enum class D3D12_TRI_STATE(val value: Long) {
+    D3D12_TRI_STATE_UNKNOWN(-1L), D3D12_TRI_STATE_FALSE(0L), D3D12_TRI_STATE_TRUE(1L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_TRI_STATE = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_TRI_STATE value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_RECREATE_AT_TIER}
+ */
+enum class D3D12_RECREATE_AT_TIER(val value: Long) {
+    D3D12_RECREATE_AT_TIER_NOT_SUPPORTED(0L), D3D12_RECREATE_AT_TIER_1(1L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_RECREATE_AT_TIER = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_RECREATE_AT_TIER value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_EXECUTE_INDIRECT_TIER}
+ */
+enum class D3D12_EXECUTE_INDIRECT_TIER(val value: Long) {
+    D3D12_EXECUTE_INDIRECT_TIER_1_0(10L), D3D12_EXECUTE_INDIRECT_TIER_1_1(11L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_EXECUTE_INDIRECT_TIER = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_EXECUTE_INDIRECT_TIER value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_TIGHT_ALIGNMENT_TIER}
+ */
+enum class D3D12_TIGHT_ALIGNMENT_TIER(val value: Long) {
+    D3D12_TIGHT_ALIGNMENT_TIER_NOT_SUPPORTED(0L), D3D12_TIGHT_ALIGNMENT_TIER_1(1L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_TIGHT_ALIGNMENT_TIER = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_TIGHT_ALIGNMENT_TIER value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_HEAP_TYPE}
+ */
+enum class D3D12_HEAP_TYPE(val value: Long) {
+    D3D12_HEAP_TYPE_DEFAULT(1L), D3D12_HEAP_TYPE_UPLOAD(2L), D3D12_HEAP_TYPE_READBACK(3L), D3D12_HEAP_TYPE_CUSTOM(4L), D3D12_HEAP_TYPE_GPU_UPLOAD(5L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_HEAP_TYPE = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_HEAP_TYPE value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_CPU_PAGE_PROPERTY}
+ */
+enum class D3D12_CPU_PAGE_PROPERTY(val value: Long) {
+    D3D12_CPU_PAGE_PROPERTY_UNKNOWN(0L), D3D12_CPU_PAGE_PROPERTY_NOT_AVAILABLE(1L), D3D12_CPU_PAGE_PROPERTY_WRITE_COMBINE(2L), D3D12_CPU_PAGE_PROPERTY_WRITE_BACK(3L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_CPU_PAGE_PROPERTY = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_CPU_PAGE_PROPERTY value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_MEMORY_POOL}
+ */
+enum class D3D12_MEMORY_POOL(val value: Long) {
+    D3D12_MEMORY_POOL_UNKNOWN(0L), D3D12_MEMORY_POOL_L0(1L), D3D12_MEMORY_POOL_L1(2L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_MEMORY_POOL = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_MEMORY_POOL value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_HEAP_FLAGS}
+ */
+enum class D3D12_HEAP_FLAGS(val value: Long) {
+    D3D12_HEAP_FLAG_NONE(0L), D3D12_HEAP_FLAG_SHARED(1L), D3D12_HEAP_FLAG_DENY_BUFFERS(4L), D3D12_HEAP_FLAG_ALLOW_DISPLAY(8L), D3D12_HEAP_FLAG_SHARED_CROSS_ADAPTER(32L), D3D12_HEAP_FLAG_DENY_RT_DS_TEXTURES(64L), D3D12_HEAP_FLAG_DENY_NON_RT_DS_TEXTURES(128L), D3D12_HEAP_FLAG_HARDWARE_PROTECTED(256L), D3D12_HEAP_FLAG_ALLOW_WRITE_WATCH(512L), D3D12_HEAP_FLAG_ALLOW_SHADER_ATOMICS(1024L), D3D12_HEAP_FLAG_CREATE_NOT_RESIDENT(2048L), D3D12_HEAP_FLAG_CREATE_NOT_ZEROED(4096L), D3D12_HEAP_FLAG_TOOLS_USE_MANUAL_WRITE_TRACKING(8192L), D3D12_HEAP_FLAG_ALLOW_ALL_BUFFERS_AND_TEXTURES(0L), D3D12_HEAP_FLAG_ALLOW_ONLY_BUFFERS(192L), D3D12_HEAP_FLAG_ALLOW_ONLY_NON_RT_DS_TEXTURES(68L), D3D12_HEAP_FLAG_ALLOW_ONLY_RT_DS_TEXTURES(132L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_HEAP_FLAGS = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_HEAP_FLAGS value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_RESOURCE_DIMENSION}
+ */
+enum class D3D12_RESOURCE_DIMENSION(val value: Long) {
+    D3D12_RESOURCE_DIMENSION_UNKNOWN(0L), D3D12_RESOURCE_DIMENSION_BUFFER(1L), D3D12_RESOURCE_DIMENSION_TEXTURE1D(2L), D3D12_RESOURCE_DIMENSION_TEXTURE2D(3L), D3D12_RESOURCE_DIMENSION_TEXTURE3D(4L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_RESOURCE_DIMENSION = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_RESOURCE_DIMENSION value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_TEXTURE_LAYOUT}
+ */
+enum class D3D12_TEXTURE_LAYOUT(val value: Long) {
+    D3D12_TEXTURE_LAYOUT_UNKNOWN(0L), D3D12_TEXTURE_LAYOUT_ROW_MAJOR(1L), D3D12_TEXTURE_LAYOUT_64KB_UNDEFINED_SWIZZLE(2L), D3D12_TEXTURE_LAYOUT_64KB_STANDARD_SWIZZLE(3L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_TEXTURE_LAYOUT = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_TEXTURE_LAYOUT value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_RESOURCE_FLAGS}
+ */
+enum class D3D12_RESOURCE_FLAGS(val value: Long) {
+    D3D12_RESOURCE_FLAG_NONE(0L), D3D12_RESOURCE_FLAG_ALLOW_RENDER_TARGET(1L), D3D12_RESOURCE_FLAG_ALLOW_DEPTH_STENCIL(2L), D3D12_RESOURCE_FLAG_ALLOW_UNORDERED_ACCESS(4L), D3D12_RESOURCE_FLAG_DENY_SHADER_RESOURCE(8L), D3D12_RESOURCE_FLAG_ALLOW_CROSS_ADAPTER(16L), D3D12_RESOURCE_FLAG_ALLOW_SIMULTANEOUS_ACCESS(32L), D3D12_RESOURCE_FLAG_VIDEO_DECODE_REFERENCE_ONLY(64L), D3D12_RESOURCE_FLAG_VIDEO_ENCODE_REFERENCE_ONLY(128L), D3D12_RESOURCE_FLAG_RAYTRACING_ACCELERATION_STRUCTURE(256L), D3D12_RESOURCE_FLAG_USE_TIGHT_ALIGNMENT(1024L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_RESOURCE_FLAGS = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_RESOURCE_FLAGS value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_TILE_RANGE_FLAGS}
+ */
+enum class D3D12_TILE_RANGE_FLAGS(val value: Long) {
+    D3D12_TILE_RANGE_FLAG_NONE(0L), D3D12_TILE_RANGE_FLAG_NULL(1L), D3D12_TILE_RANGE_FLAG_SKIP(2L), D3D12_TILE_RANGE_FLAG_REUSE_SINGLE_TILE(4L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_TILE_RANGE_FLAGS = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_TILE_RANGE_FLAGS value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_TILE_MAPPING_FLAGS}
+ */
+enum class D3D12_TILE_MAPPING_FLAGS(val value: Long) {
+    D3D12_TILE_MAPPING_FLAG_NONE(0L), D3D12_TILE_MAPPING_FLAG_NO_HAZARD(1L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_TILE_MAPPING_FLAGS = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_TILE_MAPPING_FLAGS value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_TILE_COPY_FLAGS}
+ */
+enum class D3D12_TILE_COPY_FLAGS(val value: Long) {
+    D3D12_TILE_COPY_FLAG_NONE(0L), D3D12_TILE_COPY_FLAG_NO_HAZARD(1L), D3D12_TILE_COPY_FLAG_LINEAR_BUFFER_TO_SWIZZLED_TILED_RESOURCE(2L), D3D12_TILE_COPY_FLAG_SWIZZLED_TILED_RESOURCE_TO_LINEAR_BUFFER(4L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_TILE_COPY_FLAGS = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_TILE_COPY_FLAGS value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_RESOURCE_STATES}
+ */
+enum class D3D12_RESOURCE_STATES(val value: Long) {
+    D3D12_RESOURCE_STATE_COMMON(0L), D3D12_RESOURCE_STATE_VERTEX_AND_CONSTANT_BUFFER(1L), D3D12_RESOURCE_STATE_INDEX_BUFFER(2L), D3D12_RESOURCE_STATE_RENDER_TARGET(4L), D3D12_RESOURCE_STATE_UNORDERED_ACCESS(8L), D3D12_RESOURCE_STATE_DEPTH_WRITE(16L), D3D12_RESOURCE_STATE_DEPTH_READ(32L), D3D12_RESOURCE_STATE_NON_PIXEL_SHADER_RESOURCE(64L), D3D12_RESOURCE_STATE_PIXEL_SHADER_RESOURCE(128L), D3D12_RESOURCE_STATE_STREAM_OUT(256L), D3D12_RESOURCE_STATE_INDIRECT_ARGUMENT(512L), D3D12_RESOURCE_STATE_COPY_DEST(1024L), D3D12_RESOURCE_STATE_COPY_SOURCE(2048L), D3D12_RESOURCE_STATE_RESOLVE_DEST(4096L), D3D12_RESOURCE_STATE_RESOLVE_SOURCE(8192L), D3D12_RESOURCE_STATE_RAYTRACING_ACCELERATION_STRUCTURE(4194304L), D3D12_RESOURCE_STATE_SHADING_RATE_SOURCE(16777216L), D3D12_RESOURCE_STATE_RESERVED_INTERNAL_8000(32768L), D3D12_RESOURCE_STATE_RESERVED_INTERNAL_4000(16384L), D3D12_RESOURCE_STATE_RESERVED_INTERNAL_100000(1048576L), D3D12_RESOURCE_STATE_RESERVED_INTERNAL_40000000(1073741824L), D3D12_RESOURCE_STATE_RESERVED_INTERNAL_80000000(-2147483648L), D3D12_RESOURCE_STATE_GENERIC_READ(2755L), D3D12_RESOURCE_STATE_ALL_SHADER_RESOURCE(192L), D3D12_RESOURCE_STATE_PRESENT(0L), D3D12_RESOURCE_STATE_PREDICATION(512L), D3D12_RESOURCE_STATE_VIDEO_DECODE_READ(65536L), D3D12_RESOURCE_STATE_VIDEO_DECODE_WRITE(131072L), D3D12_RESOURCE_STATE_VIDEO_PROCESS_READ(262144L), D3D12_RESOURCE_STATE_VIDEO_PROCESS_WRITE(524288L), D3D12_RESOURCE_STATE_VIDEO_ENCODE_READ(2097152L), D3D12_RESOURCE_STATE_VIDEO_ENCODE_WRITE(8388608L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_RESOURCE_STATES = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_RESOURCE_STATES value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_RESOURCE_BARRIER_TYPE}
+ */
+enum class D3D12_RESOURCE_BARRIER_TYPE(val value: Long) {
+    D3D12_RESOURCE_BARRIER_TYPE_TRANSITION(0L), D3D12_RESOURCE_BARRIER_TYPE_ALIASING(1L), D3D12_RESOURCE_BARRIER_TYPE_UAV(2L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_RESOURCE_BARRIER_TYPE = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_RESOURCE_BARRIER_TYPE value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_RESOURCE_BARRIER_FLAGS}
+ */
+enum class D3D12_RESOURCE_BARRIER_FLAGS(val value: Long) {
+    D3D12_RESOURCE_BARRIER_FLAG_NONE(0L), D3D12_RESOURCE_BARRIER_FLAG_BEGIN_ONLY(1L), D3D12_RESOURCE_BARRIER_FLAG_END_ONLY(2L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_RESOURCE_BARRIER_FLAGS = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_RESOURCE_BARRIER_FLAGS value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_TEXTURE_COPY_TYPE}
+ */
+enum class D3D12_TEXTURE_COPY_TYPE(val value: Long) {
+    D3D12_TEXTURE_COPY_TYPE_SUBRESOURCE_INDEX(0L), D3D12_TEXTURE_COPY_TYPE_PLACED_FOOTPRINT(1L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_TEXTURE_COPY_TYPE = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_TEXTURE_COPY_TYPE value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_RESOLVE_MODE}
+ */
+enum class D3D12_RESOLVE_MODE(val value: Long) {
+    D3D12_RESOLVE_MODE_DECOMPRESS(0L), D3D12_RESOLVE_MODE_MIN(1L), D3D12_RESOLVE_MODE_MAX(2L), D3D12_RESOLVE_MODE_AVERAGE(3L), D3D12_RESOLVE_MODE_ENCODE_SAMPLER_FEEDBACK(4L), D3D12_RESOLVE_MODE_DECODE_SAMPLER_FEEDBACK(5L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_RESOLVE_MODE = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_RESOLVE_MODE value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_VIEW_INSTANCING_FLAGS}
+ */
+enum class D3D12_VIEW_INSTANCING_FLAGS(val value: Long) {
+    D3D12_VIEW_INSTANCING_FLAG_NONE(0L), D3D12_VIEW_INSTANCING_FLAG_ENABLE_VIEW_INSTANCE_MASKING(1L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_VIEW_INSTANCING_FLAGS = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_VIEW_INSTANCING_FLAGS value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_SHADER_COMPONENT_MAPPING}
+ */
+enum class D3D12_SHADER_COMPONENT_MAPPING(val value: Long) {
+    D3D12_SHADER_COMPONENT_MAPPING_FROM_MEMORY_COMPONENT_0(0L), D3D12_SHADER_COMPONENT_MAPPING_FROM_MEMORY_COMPONENT_1(1L), D3D12_SHADER_COMPONENT_MAPPING_FROM_MEMORY_COMPONENT_2(2L), D3D12_SHADER_COMPONENT_MAPPING_FROM_MEMORY_COMPONENT_3(3L), D3D12_SHADER_COMPONENT_MAPPING_FORCE_VALUE_0(4L), D3D12_SHADER_COMPONENT_MAPPING_FORCE_VALUE_1(5L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_SHADER_COMPONENT_MAPPING = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_SHADER_COMPONENT_MAPPING value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_BUFFER_SRV_FLAGS}
+ */
+enum class D3D12_BUFFER_SRV_FLAGS(val value: Long) {
+    D3D12_BUFFER_SRV_FLAG_NONE(0L), D3D12_BUFFER_SRV_FLAG_RAW(1L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_BUFFER_SRV_FLAGS = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_BUFFER_SRV_FLAGS value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_SRV_DIMENSION}
+ */
+enum class D3D12_SRV_DIMENSION(val value: Long) {
+    D3D12_SRV_DIMENSION_UNKNOWN(0L), D3D12_SRV_DIMENSION_BUFFER(1L), D3D12_SRV_DIMENSION_TEXTURE1D(2L), D3D12_SRV_DIMENSION_TEXTURE1DARRAY(3L), D3D12_SRV_DIMENSION_TEXTURE2D(4L), D3D12_SRV_DIMENSION_TEXTURE2DARRAY(5L), D3D12_SRV_DIMENSION_TEXTURE2DMS(6L), D3D12_SRV_DIMENSION_TEXTURE2DMSARRAY(7L), D3D12_SRV_DIMENSION_TEXTURE3D(8L), D3D12_SRV_DIMENSION_TEXTURECUBE(9L), D3D12_SRV_DIMENSION_TEXTURECUBEARRAY(10L), D3D12_SRV_DIMENSION_RAYTRACING_ACCELERATION_STRUCTURE(11L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_SRV_DIMENSION = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_SRV_DIMENSION value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_FILTER}
+ */
+enum class D3D12_FILTER(val value: Long) {
+    D3D12_FILTER_MIN_MAG_MIP_POINT(0L), D3D12_FILTER_MIN_MAG_POINT_MIP_LINEAR(1L), D3D12_FILTER_MIN_POINT_MAG_LINEAR_MIP_POINT(4L), D3D12_FILTER_MIN_POINT_MAG_MIP_LINEAR(5L), D3D12_FILTER_MIN_LINEAR_MAG_MIP_POINT(16L), D3D12_FILTER_MIN_LINEAR_MAG_POINT_MIP_LINEAR(17L), D3D12_FILTER_MIN_MAG_LINEAR_MIP_POINT(20L), D3D12_FILTER_MIN_MAG_MIP_LINEAR(21L), D3D12_FILTER_MIN_MAG_ANISOTROPIC_MIP_POINT(84L), D3D12_FILTER_ANISOTROPIC(85L), D3D12_FILTER_COMPARISON_MIN_MAG_MIP_POINT(128L), D3D12_FILTER_COMPARISON_MIN_MAG_POINT_MIP_LINEAR(129L), D3D12_FILTER_COMPARISON_MIN_POINT_MAG_LINEAR_MIP_POINT(132L), D3D12_FILTER_COMPARISON_MIN_POINT_MAG_MIP_LINEAR(133L), D3D12_FILTER_COMPARISON_MIN_LINEAR_MAG_MIP_POINT(144L), D3D12_FILTER_COMPARISON_MIN_LINEAR_MAG_POINT_MIP_LINEAR(145L), D3D12_FILTER_COMPARISON_MIN_MAG_LINEAR_MIP_POINT(148L), D3D12_FILTER_COMPARISON_MIN_MAG_MIP_LINEAR(149L), D3D12_FILTER_COMPARISON_MIN_MAG_ANISOTROPIC_MIP_POINT(212L), D3D12_FILTER_COMPARISON_ANISOTROPIC(213L), D3D12_FILTER_MINIMUM_MIN_MAG_MIP_POINT(256L), D3D12_FILTER_MINIMUM_MIN_MAG_POINT_MIP_LINEAR(257L), D3D12_FILTER_MINIMUM_MIN_POINT_MAG_LINEAR_MIP_POINT(260L), D3D12_FILTER_MINIMUM_MIN_POINT_MAG_MIP_LINEAR(261L), D3D12_FILTER_MINIMUM_MIN_LINEAR_MAG_MIP_POINT(272L), D3D12_FILTER_MINIMUM_MIN_LINEAR_MAG_POINT_MIP_LINEAR(273L), D3D12_FILTER_MINIMUM_MIN_MAG_LINEAR_MIP_POINT(276L), D3D12_FILTER_MINIMUM_MIN_MAG_MIP_LINEAR(277L), D3D12_FILTER_MINIMUM_MIN_MAG_ANISOTROPIC_MIP_POINT(340L), D3D12_FILTER_MINIMUM_ANISOTROPIC(341L), D3D12_FILTER_MAXIMUM_MIN_MAG_MIP_POINT(384L), D3D12_FILTER_MAXIMUM_MIN_MAG_POINT_MIP_LINEAR(385L), D3D12_FILTER_MAXIMUM_MIN_POINT_MAG_LINEAR_MIP_POINT(388L), D3D12_FILTER_MAXIMUM_MIN_POINT_MAG_MIP_LINEAR(389L), D3D12_FILTER_MAXIMUM_MIN_LINEAR_MAG_MIP_POINT(400L), D3D12_FILTER_MAXIMUM_MIN_LINEAR_MAG_POINT_MIP_LINEAR(401L), D3D12_FILTER_MAXIMUM_MIN_MAG_LINEAR_MIP_POINT(404L), D3D12_FILTER_MAXIMUM_MIN_MAG_MIP_LINEAR(405L), D3D12_FILTER_MAXIMUM_MIN_MAG_ANISOTROPIC_MIP_POINT(468L), D3D12_FILTER_MAXIMUM_ANISOTROPIC(469L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_FILTER = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_FILTER value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_FILTER_TYPE}
+ */
+enum class D3D12_FILTER_TYPE(val value: Long) {
+    D3D12_FILTER_TYPE_POINT(0L), D3D12_FILTER_TYPE_LINEAR(1L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_FILTER_TYPE = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_FILTER_TYPE value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_FILTER_REDUCTION_TYPE}
+ */
+enum class D3D12_FILTER_REDUCTION_TYPE(val value: Long) {
+    D3D12_FILTER_REDUCTION_TYPE_STANDARD(0L), D3D12_FILTER_REDUCTION_TYPE_COMPARISON(1L), D3D12_FILTER_REDUCTION_TYPE_MINIMUM(2L), D3D12_FILTER_REDUCTION_TYPE_MAXIMUM(3L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_FILTER_REDUCTION_TYPE = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_FILTER_REDUCTION_TYPE value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_TEXTURE_ADDRESS_MODE}
+ */
+enum class D3D12_TEXTURE_ADDRESS_MODE(val value: Long) {
+    D3D12_TEXTURE_ADDRESS_MODE_WRAP(1L), D3D12_TEXTURE_ADDRESS_MODE_MIRROR(2L), D3D12_TEXTURE_ADDRESS_MODE_CLAMP(3L), D3D12_TEXTURE_ADDRESS_MODE_BORDER(4L), D3D12_TEXTURE_ADDRESS_MODE_MIRROR_ONCE(5L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_TEXTURE_ADDRESS_MODE = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_TEXTURE_ADDRESS_MODE value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_SAMPLER_FLAGS}
+ */
+enum class D3D12_SAMPLER_FLAGS(val value: Long) {
+    D3D12_SAMPLER_FLAG_NONE(0L), D3D12_SAMPLER_FLAG_UINT_BORDER_COLOR(1L), D3D12_SAMPLER_FLAG_NON_NORMALIZED_COORDINATES(2L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_SAMPLER_FLAGS = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_SAMPLER_FLAGS value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_BUFFER_UAV_FLAGS}
+ */
+enum class D3D12_BUFFER_UAV_FLAGS(val value: Long) {
+    D3D12_BUFFER_UAV_FLAG_NONE(0L), D3D12_BUFFER_UAV_FLAG_RAW(1L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_BUFFER_UAV_FLAGS = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_BUFFER_UAV_FLAGS value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_UAV_DIMENSION}
+ */
+enum class D3D12_UAV_DIMENSION(val value: Long) {
+    D3D12_UAV_DIMENSION_UNKNOWN(0L), D3D12_UAV_DIMENSION_BUFFER(1L), D3D12_UAV_DIMENSION_TEXTURE1D(2L), D3D12_UAV_DIMENSION_TEXTURE1DARRAY(3L), D3D12_UAV_DIMENSION_TEXTURE2D(4L), D3D12_UAV_DIMENSION_TEXTURE2DARRAY(5L), D3D12_UAV_DIMENSION_TEXTURE2DMS(6L), D3D12_UAV_DIMENSION_TEXTURE2DMSARRAY(7L), D3D12_UAV_DIMENSION_TEXTURE3D(8L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_UAV_DIMENSION = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_UAV_DIMENSION value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_RTV_DIMENSION}
+ */
+enum class D3D12_RTV_DIMENSION(val value: Long) {
+    D3D12_RTV_DIMENSION_UNKNOWN(0L), D3D12_RTV_DIMENSION_BUFFER(1L), D3D12_RTV_DIMENSION_TEXTURE1D(2L), D3D12_RTV_DIMENSION_TEXTURE1DARRAY(3L), D3D12_RTV_DIMENSION_TEXTURE2D(4L), D3D12_RTV_DIMENSION_TEXTURE2DARRAY(5L), D3D12_RTV_DIMENSION_TEXTURE2DMS(6L), D3D12_RTV_DIMENSION_TEXTURE2DMSARRAY(7L), D3D12_RTV_DIMENSION_TEXTURE3D(8L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_RTV_DIMENSION = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_RTV_DIMENSION value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_DSV_FLAGS}
+ */
+enum class D3D12_DSV_FLAGS(val value: Long) {
+    D3D12_DSV_FLAG_NONE(0L), D3D12_DSV_FLAG_READ_ONLY_DEPTH(1L), D3D12_DSV_FLAG_READ_ONLY_STENCIL(2L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_DSV_FLAGS = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_DSV_FLAGS value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_DSV_DIMENSION}
+ */
+enum class D3D12_DSV_DIMENSION(val value: Long) {
+    D3D12_DSV_DIMENSION_UNKNOWN(0L), D3D12_DSV_DIMENSION_TEXTURE1D(1L), D3D12_DSV_DIMENSION_TEXTURE1DARRAY(2L), D3D12_DSV_DIMENSION_TEXTURE2D(3L), D3D12_DSV_DIMENSION_TEXTURE2DARRAY(4L), D3D12_DSV_DIMENSION_TEXTURE2DMS(5L), D3D12_DSV_DIMENSION_TEXTURE2DMSARRAY(6L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_DSV_DIMENSION = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_DSV_DIMENSION value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_CLEAR_FLAGS}
+ */
+enum class D3D12_CLEAR_FLAGS(val value: Long) {
+    D3D12_CLEAR_FLAG_DEPTH(1L), D3D12_CLEAR_FLAG_STENCIL(2L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_CLEAR_FLAGS = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_CLEAR_FLAGS value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_FENCE_FLAGS}
+ */
+enum class D3D12_FENCE_FLAGS(val value: Long) {
+    D3D12_FENCE_FLAG_NONE(0L), D3D12_FENCE_FLAG_SHARED(1L), D3D12_FENCE_FLAG_SHARED_CROSS_ADAPTER(2L), D3D12_FENCE_FLAG_NON_MONITORED(4L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_FENCE_FLAGS = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_FENCE_FLAGS value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_DESCRIPTOR_HEAP_TYPE}
+ */
+enum class D3D12_DESCRIPTOR_HEAP_TYPE(val value: Long) {
+    D3D12_DESCRIPTOR_HEAP_TYPE_CBV_SRV_UAV(0L), D3D12_DESCRIPTOR_HEAP_TYPE_SAMPLER(1L), D3D12_DESCRIPTOR_HEAP_TYPE_RTV(2L), D3D12_DESCRIPTOR_HEAP_TYPE_DSV(3L), D3D12_DESCRIPTOR_HEAP_TYPE_NUM_TYPES(4L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_DESCRIPTOR_HEAP_TYPE = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_DESCRIPTOR_HEAP_TYPE value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_DESCRIPTOR_HEAP_FLAGS}
+ */
+enum class D3D12_DESCRIPTOR_HEAP_FLAGS(val value: Long) {
+    D3D12_DESCRIPTOR_HEAP_FLAG_NONE(0L), D3D12_DESCRIPTOR_HEAP_FLAG_SHADER_VISIBLE(1L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_DESCRIPTOR_HEAP_FLAGS = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_DESCRIPTOR_HEAP_FLAGS value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_DESCRIPTOR_RANGE_TYPE}
+ */
+enum class D3D12_DESCRIPTOR_RANGE_TYPE(val value: Long) {
+    D3D12_DESCRIPTOR_RANGE_TYPE_SRV(0L), D3D12_DESCRIPTOR_RANGE_TYPE_UAV(1L), D3D12_DESCRIPTOR_RANGE_TYPE_CBV(2L), D3D12_DESCRIPTOR_RANGE_TYPE_SAMPLER(3L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_DESCRIPTOR_RANGE_TYPE = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_DESCRIPTOR_RANGE_TYPE value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_SHADER_VISIBILITY}
+ */
+enum class D3D12_SHADER_VISIBILITY(val value: Long) {
+    D3D12_SHADER_VISIBILITY_ALL(0L), D3D12_SHADER_VISIBILITY_VERTEX(1L), D3D12_SHADER_VISIBILITY_HULL(2L), D3D12_SHADER_VISIBILITY_DOMAIN(3L), D3D12_SHADER_VISIBILITY_GEOMETRY(4L), D3D12_SHADER_VISIBILITY_PIXEL(5L), D3D12_SHADER_VISIBILITY_AMPLIFICATION(6L), D3D12_SHADER_VISIBILITY_MESH(7L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_SHADER_VISIBILITY = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_SHADER_VISIBILITY value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_ROOT_PARAMETER_TYPE}
+ */
+enum class D3D12_ROOT_PARAMETER_TYPE(val value: Long) {
+    D3D12_ROOT_PARAMETER_TYPE_DESCRIPTOR_TABLE(0L), D3D12_ROOT_PARAMETER_TYPE_32BIT_CONSTANTS(1L), D3D12_ROOT_PARAMETER_TYPE_CBV(2L), D3D12_ROOT_PARAMETER_TYPE_SRV(3L), D3D12_ROOT_PARAMETER_TYPE_UAV(4L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_ROOT_PARAMETER_TYPE = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_ROOT_PARAMETER_TYPE value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_ROOT_SIGNATURE_FLAGS}
+ */
+enum class D3D12_ROOT_SIGNATURE_FLAGS(val value: Long) {
+    D3D12_ROOT_SIGNATURE_FLAG_NONE(0L), D3D12_ROOT_SIGNATURE_FLAG_ALLOW_INPUT_ASSEMBLER_INPUT_LAYOUT(1L), D3D12_ROOT_SIGNATURE_FLAG_DENY_VERTEX_SHADER_ROOT_ACCESS(2L), D3D12_ROOT_SIGNATURE_FLAG_DENY_HULL_SHADER_ROOT_ACCESS(4L), D3D12_ROOT_SIGNATURE_FLAG_DENY_DOMAIN_SHADER_ROOT_ACCESS(8L), D3D12_ROOT_SIGNATURE_FLAG_DENY_GEOMETRY_SHADER_ROOT_ACCESS(16L), D3D12_ROOT_SIGNATURE_FLAG_DENY_PIXEL_SHADER_ROOT_ACCESS(32L), D3D12_ROOT_SIGNATURE_FLAG_ALLOW_STREAM_OUTPUT(64L), D3D12_ROOT_SIGNATURE_FLAG_LOCAL_ROOT_SIGNATURE(128L), D3D12_ROOT_SIGNATURE_FLAG_DENY_AMPLIFICATION_SHADER_ROOT_ACCESS(256L), D3D12_ROOT_SIGNATURE_FLAG_DENY_MESH_SHADER_ROOT_ACCESS(512L), D3D12_ROOT_SIGNATURE_FLAG_CBV_SRV_UAV_HEAP_DIRECTLY_INDEXED(1024L), D3D12_ROOT_SIGNATURE_FLAG_SAMPLER_HEAP_DIRECTLY_INDEXED(2048L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_ROOT_SIGNATURE_FLAGS = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_ROOT_SIGNATURE_FLAGS value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_STATIC_BORDER_COLOR}
+ */
+enum class D3D12_STATIC_BORDER_COLOR(val value: Long) {
+    D3D12_STATIC_BORDER_COLOR_TRANSPARENT_BLACK(0L), D3D12_STATIC_BORDER_COLOR_OPAQUE_BLACK(1L), D3D12_STATIC_BORDER_COLOR_OPAQUE_WHITE(2L), D3D12_STATIC_BORDER_COLOR_OPAQUE_BLACK_UINT(3L), D3D12_STATIC_BORDER_COLOR_OPAQUE_WHITE_UINT(4L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_STATIC_BORDER_COLOR = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_STATIC_BORDER_COLOR value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_DESCRIPTOR_RANGE_FLAGS}
+ */
+enum class D3D12_DESCRIPTOR_RANGE_FLAGS(val value: Long) {
+    D3D12_DESCRIPTOR_RANGE_FLAG_NONE(0L), D3D12_DESCRIPTOR_RANGE_FLAG_DESCRIPTORS_VOLATILE(1L), D3D12_DESCRIPTOR_RANGE_FLAG_DATA_VOLATILE(2L), D3D12_DESCRIPTOR_RANGE_FLAG_DATA_STATIC_WHILE_SET_AT_EXECUTE(4L), D3D12_DESCRIPTOR_RANGE_FLAG_DATA_STATIC(8L), D3D12_DESCRIPTOR_RANGE_FLAG_DESCRIPTORS_STATIC_KEEPING_BUFFER_BOUNDS_CHECKS(65536L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_DESCRIPTOR_RANGE_FLAGS = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_DESCRIPTOR_RANGE_FLAGS value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_ROOT_DESCRIPTOR_FLAGS}
+ */
+enum class D3D12_ROOT_DESCRIPTOR_FLAGS(val value: Long) {
+    D3D12_ROOT_DESCRIPTOR_FLAG_NONE(0L), D3D12_ROOT_DESCRIPTOR_FLAG_DATA_VOLATILE(2L), D3D12_ROOT_DESCRIPTOR_FLAG_DATA_STATIC_WHILE_SET_AT_EXECUTE(4L), D3D12_ROOT_DESCRIPTOR_FLAG_DATA_STATIC(8L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_ROOT_DESCRIPTOR_FLAGS = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_ROOT_DESCRIPTOR_FLAGS value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_QUERY_HEAP_TYPE}
+ */
+enum class D3D12_QUERY_HEAP_TYPE(val value: Long) {
+    D3D12_QUERY_HEAP_TYPE_OCCLUSION(0L), D3D12_QUERY_HEAP_TYPE_TIMESTAMP(1L), D3D12_QUERY_HEAP_TYPE_PIPELINE_STATISTICS(2L), D3D12_QUERY_HEAP_TYPE_SO_STATISTICS(3L), D3D12_QUERY_HEAP_TYPE_VIDEO_DECODE_STATISTICS(4L), D3D12_QUERY_HEAP_TYPE_COPY_QUEUE_TIMESTAMP(5L), D3D12_QUERY_HEAP_TYPE_PIPELINE_STATISTICS1(7L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_QUERY_HEAP_TYPE = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_QUERY_HEAP_TYPE value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_QUERY_TYPE}
+ */
+enum class D3D12_QUERY_TYPE(val value: Long) {
+    D3D12_QUERY_TYPE_OCCLUSION(0L), D3D12_QUERY_TYPE_BINARY_OCCLUSION(1L), D3D12_QUERY_TYPE_TIMESTAMP(2L), D3D12_QUERY_TYPE_PIPELINE_STATISTICS(3L), D3D12_QUERY_TYPE_SO_STATISTICS_STREAM0(4L), D3D12_QUERY_TYPE_SO_STATISTICS_STREAM1(5L), D3D12_QUERY_TYPE_SO_STATISTICS_STREAM2(6L), D3D12_QUERY_TYPE_SO_STATISTICS_STREAM3(7L), D3D12_QUERY_TYPE_VIDEO_DECODE_STATISTICS(8L), D3D12_QUERY_TYPE_PIPELINE_STATISTICS1(10L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_QUERY_TYPE = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_QUERY_TYPE value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_PREDICATION_OP}
+ */
+enum class D3D12_PREDICATION_OP(val value: Long) {
+    D3D12_PREDICATION_OP_EQUAL_ZERO(0L), D3D12_PREDICATION_OP_NOT_EQUAL_ZERO(1L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_PREDICATION_OP = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_PREDICATION_OP value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_INDIRECT_ARGUMENT_TYPE}
+ */
+enum class D3D12_INDIRECT_ARGUMENT_TYPE(val value: Long) {
+    D3D12_INDIRECT_ARGUMENT_TYPE_DRAW(0L), D3D12_INDIRECT_ARGUMENT_TYPE_DRAW_INDEXED(1L), D3D12_INDIRECT_ARGUMENT_TYPE_DISPATCH(2L), D3D12_INDIRECT_ARGUMENT_TYPE_VERTEX_BUFFER_VIEW(3L), D3D12_INDIRECT_ARGUMENT_TYPE_INDEX_BUFFER_VIEW(4L), D3D12_INDIRECT_ARGUMENT_TYPE_CONSTANT(5L), D3D12_INDIRECT_ARGUMENT_TYPE_CONSTANT_BUFFER_VIEW(6L), D3D12_INDIRECT_ARGUMENT_TYPE_SHADER_RESOURCE_VIEW(7L), D3D12_INDIRECT_ARGUMENT_TYPE_UNORDERED_ACCESS_VIEW(8L), D3D12_INDIRECT_ARGUMENT_TYPE_DISPATCH_RAYS(9L), D3D12_INDIRECT_ARGUMENT_TYPE_DISPATCH_MESH(10L), D3D12_INDIRECT_ARGUMENT_TYPE_INCREMENTING_CONSTANT(11L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_INDIRECT_ARGUMENT_TYPE = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_INDIRECT_ARGUMENT_TYPE value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_WRITEBUFFERIMMEDIATE_MODE}
+ */
+enum class D3D12_WRITEBUFFERIMMEDIATE_MODE(val value: Long) {
+    D3D12_WRITEBUFFERIMMEDIATE_MODE_DEFAULT(0L), D3D12_WRITEBUFFERIMMEDIATE_MODE_MARKER_IN(1L), D3D12_WRITEBUFFERIMMEDIATE_MODE_MARKER_OUT(2L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_WRITEBUFFERIMMEDIATE_MODE = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_WRITEBUFFERIMMEDIATE_MODE value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_MULTIPLE_FENCE_WAIT_FLAGS}
+ */
+enum class D3D12_MULTIPLE_FENCE_WAIT_FLAGS(val value: Long) {
+    D3D12_MULTIPLE_FENCE_WAIT_FLAG_NONE(0L), D3D12_MULTIPLE_FENCE_WAIT_FLAG_ANY(1L), D3D12_MULTIPLE_FENCE_WAIT_FLAG_ALL(0L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_MULTIPLE_FENCE_WAIT_FLAGS = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_MULTIPLE_FENCE_WAIT_FLAGS value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_RESIDENCY_PRIORITY}
+ */
+enum class D3D12_RESIDENCY_PRIORITY(val value: Long) {
+    D3D12_RESIDENCY_PRIORITY_MINIMUM(671088640L), D3D12_RESIDENCY_PRIORITY_LOW(1342177280L), D3D12_RESIDENCY_PRIORITY_NORMAL(2013265920L), D3D12_RESIDENCY_PRIORITY_HIGH(-1610547200L), D3D12_RESIDENCY_PRIORITY_MAXIMUM(-939524096L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_RESIDENCY_PRIORITY = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_RESIDENCY_PRIORITY value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_RESIDENCY_FLAGS}
+ */
+enum class D3D12_RESIDENCY_FLAGS(val value: Long) {
+    D3D12_RESIDENCY_FLAG_NONE(0L), D3D12_RESIDENCY_FLAG_DENY_OVERBUDGET(1L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_RESIDENCY_FLAGS = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_RESIDENCY_FLAGS value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_COMMAND_LIST_FLAGS}
+ */
+enum class D3D12_COMMAND_LIST_FLAGS(val value: Long) {
+    D3D12_COMMAND_LIST_FLAG_NONE(0L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_COMMAND_LIST_FLAGS = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_COMMAND_LIST_FLAGS value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_COMMAND_POOL_FLAGS}
+ */
+enum class D3D12_COMMAND_POOL_FLAGS(val value: Long) {
+    D3D12_COMMAND_POOL_FLAG_NONE(0L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_COMMAND_POOL_FLAGS = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_COMMAND_POOL_FLAGS value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_COMMAND_RECORDER_FLAGS}
+ */
+enum class D3D12_COMMAND_RECORDER_FLAGS(val value: Long) {
+    D3D12_COMMAND_RECORDER_FLAG_NONE(0L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_COMMAND_RECORDER_FLAGS = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_COMMAND_RECORDER_FLAGS value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_PROTECTED_SESSION_STATUS}
+ */
+enum class D3D12_PROTECTED_SESSION_STATUS(val value: Long) {
+    D3D12_PROTECTED_SESSION_STATUS_OK(0L), D3D12_PROTECTED_SESSION_STATUS_INVALID(1L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_PROTECTED_SESSION_STATUS = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_PROTECTED_SESSION_STATUS value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_PROTECTED_RESOURCE_SESSION_SUPPORT_FLAGS}
+ */
+enum class D3D12_PROTECTED_RESOURCE_SESSION_SUPPORT_FLAGS(val value: Long) {
+    D3D12_PROTECTED_RESOURCE_SESSION_SUPPORT_FLAG_NONE(0L), D3D12_PROTECTED_RESOURCE_SESSION_SUPPORT_FLAG_SUPPORTED(1L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_PROTECTED_RESOURCE_SESSION_SUPPORT_FLAGS = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_PROTECTED_RESOURCE_SESSION_SUPPORT_FLAGS value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_PROTECTED_RESOURCE_SESSION_FLAGS}
+ */
+enum class D3D12_PROTECTED_RESOURCE_SESSION_FLAGS(val value: Long) {
+    D3D12_PROTECTED_RESOURCE_SESSION_FLAG_NONE(0L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_PROTECTED_RESOURCE_SESSION_FLAGS = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_PROTECTED_RESOURCE_SESSION_FLAGS value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_LIFETIME_STATE}
+ */
+enum class D3D12_LIFETIME_STATE(val value: Long) {
+    D3D12_LIFETIME_STATE_IN_USE(0L), D3D12_LIFETIME_STATE_NOT_IN_USE(1L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_LIFETIME_STATE = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_LIFETIME_STATE value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_META_COMMAND_PARAMETER_TYPE}
+ */
+enum class D3D12_META_COMMAND_PARAMETER_TYPE(val value: Long) {
+    D3D12_META_COMMAND_PARAMETER_TYPE_FLOAT(0L), D3D12_META_COMMAND_PARAMETER_TYPE_UINT64(1L), D3D12_META_COMMAND_PARAMETER_TYPE_GPU_VIRTUAL_ADDRESS(2L), D3D12_META_COMMAND_PARAMETER_TYPE_CPU_DESCRIPTOR_HANDLE_HEAP_TYPE_CBV_SRV_UAV(3L), D3D12_META_COMMAND_PARAMETER_TYPE_GPU_DESCRIPTOR_HANDLE_HEAP_TYPE_CBV_SRV_UAV(4L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_META_COMMAND_PARAMETER_TYPE = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_META_COMMAND_PARAMETER_TYPE value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_META_COMMAND_PARAMETER_FLAGS}
+ */
+enum class D3D12_META_COMMAND_PARAMETER_FLAGS(val value: Long) {
+    D3D12_META_COMMAND_PARAMETER_FLAG_INPUT(1L), D3D12_META_COMMAND_PARAMETER_FLAG_OUTPUT(2L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_META_COMMAND_PARAMETER_FLAGS = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_META_COMMAND_PARAMETER_FLAGS value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_META_COMMAND_PARAMETER_STAGE}
+ */
+enum class D3D12_META_COMMAND_PARAMETER_STAGE(val value: Long) {
+    D3D12_META_COMMAND_PARAMETER_STAGE_CREATION(0L), D3D12_META_COMMAND_PARAMETER_STAGE_INITIALIZATION(1L), D3D12_META_COMMAND_PARAMETER_STAGE_EXECUTION(2L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_META_COMMAND_PARAMETER_STAGE = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_META_COMMAND_PARAMETER_STAGE value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_GRAPHICS_STATES}
+ */
+enum class D3D12_GRAPHICS_STATES(val value: Long) {
+    D3D12_GRAPHICS_STATE_NONE(0L), D3D12_GRAPHICS_STATE_IA_VERTEX_BUFFERS(1L), D3D12_GRAPHICS_STATE_IA_INDEX_BUFFER(2L), D3D12_GRAPHICS_STATE_IA_PRIMITIVE_TOPOLOGY(4L), D3D12_GRAPHICS_STATE_DESCRIPTOR_HEAP(8L), D3D12_GRAPHICS_STATE_GRAPHICS_ROOT_SIGNATURE(16L), D3D12_GRAPHICS_STATE_COMPUTE_ROOT_SIGNATURE(32L), D3D12_GRAPHICS_STATE_RS_VIEWPORTS(64L), D3D12_GRAPHICS_STATE_RS_SCISSOR_RECTS(128L), D3D12_GRAPHICS_STATE_PREDICATION(256L), D3D12_GRAPHICS_STATE_OM_RENDER_TARGETS(512L), D3D12_GRAPHICS_STATE_OM_STENCIL_REF(1024L), D3D12_GRAPHICS_STATE_OM_BLEND_FACTOR(2048L), D3D12_GRAPHICS_STATE_PIPELINE_STATE(4096L), D3D12_GRAPHICS_STATE_SO_TARGETS(8192L), D3D12_GRAPHICS_STATE_OM_DEPTH_BOUNDS(16384L), D3D12_GRAPHICS_STATE_SAMPLE_POSITIONS(32768L), D3D12_GRAPHICS_STATE_VIEW_INSTANCE_MASK(65536L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_GRAPHICS_STATES = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_GRAPHICS_STATES value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_STATE_SUBOBJECT_TYPE}
+ */
+enum class D3D12_STATE_SUBOBJECT_TYPE(val value: Long) {
+    D3D12_STATE_SUBOBJECT_TYPE_STATE_OBJECT_CONFIG(0L), D3D12_STATE_SUBOBJECT_TYPE_GLOBAL_ROOT_SIGNATURE(1L), D3D12_STATE_SUBOBJECT_TYPE_LOCAL_ROOT_SIGNATURE(2L), D3D12_STATE_SUBOBJECT_TYPE_NODE_MASK(3L), D3D12_STATE_SUBOBJECT_TYPE_DXIL_LIBRARY(5L), D3D12_STATE_SUBOBJECT_TYPE_EXISTING_COLLECTION(6L), D3D12_STATE_SUBOBJECT_TYPE_SUBOBJECT_TO_EXPORTS_ASSOCIATION(7L), D3D12_STATE_SUBOBJECT_TYPE_DXIL_SUBOBJECT_TO_EXPORTS_ASSOCIATION(8L), D3D12_STATE_SUBOBJECT_TYPE_RAYTRACING_SHADER_CONFIG(9L), D3D12_STATE_SUBOBJECT_TYPE_RAYTRACING_PIPELINE_CONFIG(10L), D3D12_STATE_SUBOBJECT_TYPE_HIT_GROUP(11L), D3D12_STATE_SUBOBJECT_TYPE_RAYTRACING_PIPELINE_CONFIG1(12L), D3D12_STATE_SUBOBJECT_TYPE_WORK_GRAPH(13L), D3D12_STATE_SUBOBJECT_TYPE_STREAM_OUTPUT(14L), D3D12_STATE_SUBOBJECT_TYPE_BLEND(15L), D3D12_STATE_SUBOBJECT_TYPE_SAMPLE_MASK(16L), D3D12_STATE_SUBOBJECT_TYPE_RASTERIZER(17L), D3D12_STATE_SUBOBJECT_TYPE_DEPTH_STENCIL(18L), D3D12_STATE_SUBOBJECT_TYPE_INPUT_LAYOUT(19L), D3D12_STATE_SUBOBJECT_TYPE_IB_STRIP_CUT_VALUE(20L), D3D12_STATE_SUBOBJECT_TYPE_PRIMITIVE_TOPOLOGY(21L), D3D12_STATE_SUBOBJECT_TYPE_RENDER_TARGET_FORMATS(22L), D3D12_STATE_SUBOBJECT_TYPE_DEPTH_STENCIL_FORMAT(23L), D3D12_STATE_SUBOBJECT_TYPE_SAMPLE_DESC(24L), D3D12_STATE_SUBOBJECT_TYPE_FLAGS(26L), D3D12_STATE_SUBOBJECT_TYPE_DEPTH_STENCIL1(27L), D3D12_STATE_SUBOBJECT_TYPE_VIEW_INSTANCING(28L), D3D12_STATE_SUBOBJECT_TYPE_GENERIC_PROGRAM(29L), D3D12_STATE_SUBOBJECT_TYPE_DEPTH_STENCIL2(30L), D3D12_STATE_SUBOBJECT_TYPE_GLOBAL_SERIALIZED_ROOT_SIGNATURE(31L), D3D12_STATE_SUBOBJECT_TYPE_LOCAL_SERIALIZED_ROOT_SIGNATURE(32L), D3D12_STATE_SUBOBJECT_TYPE_COMPILER_EXISITING_COLLECTION(33L), D3D12_STATE_SUBOBJECT_TYPE_MAX_VALID(34L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_STATE_SUBOBJECT_TYPE = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_STATE_SUBOBJECT_TYPE value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_STATE_OBJECT_FLAGS}
+ */
+enum class D3D12_STATE_OBJECT_FLAGS(val value: Long) {
+    D3D12_STATE_OBJECT_FLAG_NONE(0L), D3D12_STATE_OBJECT_FLAG_ALLOW_LOCAL_DEPENDENCIES_ON_EXTERNAL_DEFINITIONS(1L), D3D12_STATE_OBJECT_FLAG_ALLOW_EXTERNAL_DEPENDENCIES_ON_LOCAL_DEFINITIONS(2L), D3D12_STATE_OBJECT_FLAG_ALLOW_STATE_OBJECT_ADDITIONS(4L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_STATE_OBJECT_FLAGS = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_STATE_OBJECT_FLAGS value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_EXPORT_FLAGS}
+ */
+enum class D3D12_EXPORT_FLAGS(val value: Long) {
+    D3D12_EXPORT_FLAG_NONE(0L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_EXPORT_FLAGS = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_EXPORT_FLAGS value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_HIT_GROUP_TYPE}
+ */
+enum class D3D12_HIT_GROUP_TYPE(val value: Long) {
+    D3D12_HIT_GROUP_TYPE_TRIANGLES(0L), D3D12_HIT_GROUP_TYPE_PROCEDURAL_PRIMITIVE(1L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_HIT_GROUP_TYPE = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_HIT_GROUP_TYPE value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_RAYTRACING_PIPELINE_FLAGS}
+ */
+enum class D3D12_RAYTRACING_PIPELINE_FLAGS(val value: Long) {
+    D3D12_RAYTRACING_PIPELINE_FLAG_NONE(0L), D3D12_RAYTRACING_PIPELINE_FLAG_SKIP_TRIANGLES(256L), D3D12_RAYTRACING_PIPELINE_FLAG_SKIP_PROCEDURAL_PRIMITIVES(512L), D3D12_RAYTRACING_PIPELINE_FLAG_ALLOW_OPACITY_MICROMAPS(1024L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_RAYTRACING_PIPELINE_FLAGS = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_RAYTRACING_PIPELINE_FLAGS value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_NODE_OVERRIDES_TYPE}
+ */
+enum class D3D12_NODE_OVERRIDES_TYPE(val value: Long) {
+    D3D12_NODE_OVERRIDES_TYPE_NONE(0L), D3D12_NODE_OVERRIDES_TYPE_BROADCASTING_LAUNCH(1L), D3D12_NODE_OVERRIDES_TYPE_COALESCING_LAUNCH(2L), D3D12_NODE_OVERRIDES_TYPE_THREAD_LAUNCH(3L), D3D12_NODE_OVERRIDES_TYPE_COMMON_COMPUTE(4L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_NODE_OVERRIDES_TYPE = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_NODE_OVERRIDES_TYPE value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_NODE_TYPE}
+ */
+enum class D3D12_NODE_TYPE(val value: Long) {
+    D3D12_NODE_TYPE_SHADER(0L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_NODE_TYPE = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_NODE_TYPE value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_WORK_GRAPH_FLAGS}
+ */
+enum class D3D12_WORK_GRAPH_FLAGS(val value: Long) {
+    D3D12_WORK_GRAPH_FLAG_NONE(0L), D3D12_WORK_GRAPH_FLAG_INCLUDE_ALL_AVAILABLE_NODES(1L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_WORK_GRAPH_FLAGS = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_WORK_GRAPH_FLAGS value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_STATE_OBJECT_TYPE}
+ */
+enum class D3D12_STATE_OBJECT_TYPE(val value: Long) {
+    D3D12_STATE_OBJECT_TYPE_COLLECTION(0L), D3D12_STATE_OBJECT_TYPE_RAYTRACING_PIPELINE(3L), D3D12_STATE_OBJECT_TYPE_EXECUTABLE(4L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_STATE_OBJECT_TYPE = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_STATE_OBJECT_TYPE value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_RAYTRACING_GEOMETRY_FLAGS}
+ */
+enum class D3D12_RAYTRACING_GEOMETRY_FLAGS(val value: Long) {
+    D3D12_RAYTRACING_GEOMETRY_FLAG_NONE(0L), D3D12_RAYTRACING_GEOMETRY_FLAG_OPAQUE(1L), D3D12_RAYTRACING_GEOMETRY_FLAG_NO_DUPLICATE_ANYHIT_INVOCATION(2L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_RAYTRACING_GEOMETRY_FLAGS = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_RAYTRACING_GEOMETRY_FLAGS value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_RAYTRACING_GEOMETRY_TYPE}
+ */
+enum class D3D12_RAYTRACING_GEOMETRY_TYPE(val value: Long) {
+    D3D12_RAYTRACING_GEOMETRY_TYPE_TRIANGLES(0L), D3D12_RAYTRACING_GEOMETRY_TYPE_PROCEDURAL_PRIMITIVE_AABBS(1L), D3D12_RAYTRACING_GEOMETRY_TYPE_OMM_TRIANGLES(2L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_RAYTRACING_GEOMETRY_TYPE = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_RAYTRACING_GEOMETRY_TYPE value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_RAYTRACING_INSTANCE_FLAGS}
+ */
+enum class D3D12_RAYTRACING_INSTANCE_FLAGS(val value: Long) {
+    D3D12_RAYTRACING_INSTANCE_FLAG_NONE(0L), D3D12_RAYTRACING_INSTANCE_FLAG_TRIANGLE_CULL_DISABLE(1L), D3D12_RAYTRACING_INSTANCE_FLAG_TRIANGLE_FRONT_COUNTERCLOCKWISE(2L), D3D12_RAYTRACING_INSTANCE_FLAG_FORCE_OPAQUE(4L), D3D12_RAYTRACING_INSTANCE_FLAG_FORCE_NON_OPAQUE(8L), D3D12_RAYTRACING_INSTANCE_FLAG_FORCE_OMM_2_STATE(16L), D3D12_RAYTRACING_INSTANCE_FLAG_DISABLE_OMMS(32L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_RAYTRACING_INSTANCE_FLAGS = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_RAYTRACING_INSTANCE_FLAGS value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_RAYTRACING_OPACITY_MICROMAP_SPECIAL_INDEX}
+ */
+enum class D3D12_RAYTRACING_OPACITY_MICROMAP_SPECIAL_INDEX(val value: Long) {
+    D3D12_RAYTRACING_OPACITY_MICROMAP_SPECIAL_INDEX_FULLY_TRANSPARENT(-1L), D3D12_RAYTRACING_OPACITY_MICROMAP_SPECIAL_INDEX_FULLY_OPAQUE(-2L), D3D12_RAYTRACING_OPACITY_MICROMAP_SPECIAL_INDEX_FULLY_UNKNOWN_TRANSPARENT(-3L), D3D12_RAYTRACING_OPACITY_MICROMAP_SPECIAL_INDEX_FULLY_UNKNOWN_OPAQUE(-4L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_RAYTRACING_OPACITY_MICROMAP_SPECIAL_INDEX = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_RAYTRACING_OPACITY_MICROMAP_SPECIAL_INDEX value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_RAYTRACING_OPACITY_MICROMAP_STATE}
+ */
+enum class D3D12_RAYTRACING_OPACITY_MICROMAP_STATE(val value: Long) {
+    D3D12_RAYTRACING_OPACITY_MICROMAP_STATE_TRANSPARENT(0L), D3D12_RAYTRACING_OPACITY_MICROMAP_STATE_OPAQUE(1L), D3D12_RAYTRACING_OPACITY_MICROMAP_STATE_UNKNOWN_TRANSPARENT(2L), D3D12_RAYTRACING_OPACITY_MICROMAP_STATE_UNKNOWN_OPAQUE(3L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_RAYTRACING_OPACITY_MICROMAP_STATE = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_RAYTRACING_OPACITY_MICROMAP_STATE value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_RAYTRACING_OPACITY_MICROMAP_FORMAT}
+ */
+enum class D3D12_RAYTRACING_OPACITY_MICROMAP_FORMAT(val value: Long) {
+    D3D12_RAYTRACING_OPACITY_MICROMAP_FORMAT_OC1_2_STATE(1L), D3D12_RAYTRACING_OPACITY_MICROMAP_FORMAT_OC1_4_STATE(2L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_RAYTRACING_OPACITY_MICROMAP_FORMAT = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_RAYTRACING_OPACITY_MICROMAP_FORMAT value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_RAYTRACING_ACCELERATION_STRUCTURE_BUILD_FLAGS}
+ */
+enum class D3D12_RAYTRACING_ACCELERATION_STRUCTURE_BUILD_FLAGS(val value: Long) {
+    D3D12_RAYTRACING_ACCELERATION_STRUCTURE_BUILD_FLAG_NONE(0L), D3D12_RAYTRACING_ACCELERATION_STRUCTURE_BUILD_FLAG_ALLOW_UPDATE(1L), D3D12_RAYTRACING_ACCELERATION_STRUCTURE_BUILD_FLAG_ALLOW_COMPACTION(2L), D3D12_RAYTRACING_ACCELERATION_STRUCTURE_BUILD_FLAG_PREFER_FAST_TRACE(4L), D3D12_RAYTRACING_ACCELERATION_STRUCTURE_BUILD_FLAG_PREFER_FAST_BUILD(8L), D3D12_RAYTRACING_ACCELERATION_STRUCTURE_BUILD_FLAG_MINIMIZE_MEMORY(16L), D3D12_RAYTRACING_ACCELERATION_STRUCTURE_BUILD_FLAG_PERFORM_UPDATE(32L), D3D12_RAYTRACING_ACCELERATION_STRUCTURE_BUILD_FLAG_ALLOW_OMM_UPDATE(64L), D3D12_RAYTRACING_ACCELERATION_STRUCTURE_BUILD_FLAG_ALLOW_DISABLE_OMMS(128L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_RAYTRACING_ACCELERATION_STRUCTURE_BUILD_FLAGS = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_RAYTRACING_ACCELERATION_STRUCTURE_BUILD_FLAGS value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_RAYTRACING_ACCELERATION_STRUCTURE_COPY_MODE}
+ */
+enum class D3D12_RAYTRACING_ACCELERATION_STRUCTURE_COPY_MODE(val value: Long) {
+    D3D12_RAYTRACING_ACCELERATION_STRUCTURE_COPY_MODE_CLONE(0L), D3D12_RAYTRACING_ACCELERATION_STRUCTURE_COPY_MODE_COMPACT(1L), D3D12_RAYTRACING_ACCELERATION_STRUCTURE_COPY_MODE_VISUALIZATION_DECODE_FOR_TOOLS(2L), D3D12_RAYTRACING_ACCELERATION_STRUCTURE_COPY_MODE_SERIALIZE(3L), D3D12_RAYTRACING_ACCELERATION_STRUCTURE_COPY_MODE_DESERIALIZE(4L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_RAYTRACING_ACCELERATION_STRUCTURE_COPY_MODE = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_RAYTRACING_ACCELERATION_STRUCTURE_COPY_MODE value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_RAYTRACING_ACCELERATION_STRUCTURE_TYPE}
+ */
+enum class D3D12_RAYTRACING_ACCELERATION_STRUCTURE_TYPE(val value: Long) {
+    D3D12_RAYTRACING_ACCELERATION_STRUCTURE_TYPE_TOP_LEVEL(0L), D3D12_RAYTRACING_ACCELERATION_STRUCTURE_TYPE_BOTTOM_LEVEL(1L), D3D12_RAYTRACING_ACCELERATION_STRUCTURE_TYPE_OPACITY_MICROMAP_ARRAY(2L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_RAYTRACING_ACCELERATION_STRUCTURE_TYPE = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_RAYTRACING_ACCELERATION_STRUCTURE_TYPE value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_ELEMENTS_LAYOUT}
+ */
+enum class D3D12_ELEMENTS_LAYOUT(val value: Long) {
+    D3D12_ELEMENTS_LAYOUT_ARRAY(0L), D3D12_ELEMENTS_LAYOUT_ARRAY_OF_POINTERS(1L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_ELEMENTS_LAYOUT = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_ELEMENTS_LAYOUT value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_RAYTRACING_ACCELERATION_STRUCTURE_POSTBUILD_INFO_TYPE}
+ */
+enum class D3D12_RAYTRACING_ACCELERATION_STRUCTURE_POSTBUILD_INFO_TYPE(val value: Long) {
+    D3D12_RAYTRACING_ACCELERATION_STRUCTURE_POSTBUILD_INFO_COMPACTED_SIZE(0L), D3D12_RAYTRACING_ACCELERATION_STRUCTURE_POSTBUILD_INFO_TOOLS_VISUALIZATION(1L), D3D12_RAYTRACING_ACCELERATION_STRUCTURE_POSTBUILD_INFO_SERIALIZATION(2L), D3D12_RAYTRACING_ACCELERATION_STRUCTURE_POSTBUILD_INFO_CURRENT_SIZE(3L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_RAYTRACING_ACCELERATION_STRUCTURE_POSTBUILD_INFO_TYPE = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_RAYTRACING_ACCELERATION_STRUCTURE_POSTBUILD_INFO_TYPE value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_SERIALIZED_DATA_TYPE}
+ */
+enum class D3D12_SERIALIZED_DATA_TYPE(val value: Long) {
+    D3D12_SERIALIZED_DATA_RAYTRACING_ACCELERATION_STRUCTURE(0L), D3D12_SERIALIZED_DATA_APPLICATION_SPECIFIC_DRIVER_STATE(1L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_SERIALIZED_DATA_TYPE = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_SERIALIZED_DATA_TYPE value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_DRIVER_MATCHING_IDENTIFIER_STATUS}
+ */
+enum class D3D12_DRIVER_MATCHING_IDENTIFIER_STATUS(val value: Long) {
+    D3D12_DRIVER_MATCHING_IDENTIFIER_COMPATIBLE_WITH_DEVICE(0L), D3D12_DRIVER_MATCHING_IDENTIFIER_UNSUPPORTED_TYPE(1L), D3D12_DRIVER_MATCHING_IDENTIFIER_UNRECOGNIZED(2L), D3D12_DRIVER_MATCHING_IDENTIFIER_INCOMPATIBLE_VERSION(3L), D3D12_DRIVER_MATCHING_IDENTIFIER_INCOMPATIBLE_TYPE(4L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_DRIVER_MATCHING_IDENTIFIER_STATUS = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_DRIVER_MATCHING_IDENTIFIER_STATUS value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_SERIALIZED_RAYTRACING_ACCELERATION_STRUCTURE_HEADER_POSTAMBLE_TYPE}
+ */
+enum class D3D12_SERIALIZED_RAYTRACING_ACCELERATION_STRUCTURE_HEADER_POSTAMBLE_TYPE(val value: Long) {
+    D3D12_SERIALIZED_RAYTRACING_ACCELERATION_STRUCTURE_HEADER_POSTAMBLE_TYPE_NONE(0L), D3D12_SERIALIZED_RAYTRACING_ACCELERATION_STRUCTURE_HEADER_POSTAMBLE_TYPE_BOTTOM_LEVEL_POINTERS(0L), D3D12_SERIALIZED_RAYTRACING_ACCELERATION_STRUCTURE_HEADER_POSTAMBLE_TYPE_BLOCKS(-1L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_SERIALIZED_RAYTRACING_ACCELERATION_STRUCTURE_HEADER_POSTAMBLE_TYPE = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_SERIALIZED_RAYTRACING_ACCELERATION_STRUCTURE_HEADER_POSTAMBLE_TYPE value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_SERIALIZED_BLOCK_TYPE}
+ */
+enum class D3D12_SERIALIZED_BLOCK_TYPE(val value: Long) {
+    D3D12_RAYTRACING_SERIALIZED_BLOCK_TYPE_OPACITY_MICROMAPS(0L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_SERIALIZED_BLOCK_TYPE = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_SERIALIZED_BLOCK_TYPE value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_RAYTRACING_OPACITY_MICROMAP_ARRAY_POSTBUILD_INFO_TYPE}
+ */
+enum class D3D12_RAYTRACING_OPACITY_MICROMAP_ARRAY_POSTBUILD_INFO_TYPE(val value: Long) {
+    D3D12_RAYTRACING_OPACITY_MICROMAP_ARRAY_POSTBUILD_INFO_CURRENT_SIZE(0L), D3D12_RAYTRACING_OPACITY_MICROMAP_ARRAY_POSTBUILD_INFO_TOOLS_VISUALIZATION(1L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_RAYTRACING_OPACITY_MICROMAP_ARRAY_POSTBUILD_INFO_TYPE = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_RAYTRACING_OPACITY_MICROMAP_ARRAY_POSTBUILD_INFO_TYPE value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_RAY_FLAGS}
+ */
+enum class D3D12_RAY_FLAGS(val value: Long) {
+    D3D12_RAY_FLAG_NONE(0L), D3D12_RAY_FLAG_FORCE_OPAQUE(1L), D3D12_RAY_FLAG_FORCE_NON_OPAQUE(2L), D3D12_RAY_FLAG_ACCEPT_FIRST_HIT_AND_END_SEARCH(4L), D3D12_RAY_FLAG_SKIP_CLOSEST_HIT_SHADER(8L), D3D12_RAY_FLAG_CULL_BACK_FACING_TRIANGLES(16L), D3D12_RAY_FLAG_CULL_FRONT_FACING_TRIANGLES(32L), D3D12_RAY_FLAG_CULL_OPAQUE(64L), D3D12_RAY_FLAG_CULL_NON_OPAQUE(128L), D3D12_RAY_FLAG_SKIP_TRIANGLES(256L), D3D12_RAY_FLAG_SKIP_PROCEDURAL_PRIMITIVES(512L), D3D12_RAY_FLAG_FORCE_OMM_2_STATE(1024L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_RAY_FLAGS = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_RAY_FLAGS value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_HIT_KIND}
+ */
+enum class D3D12_HIT_KIND(val value: Long) {
+    D3D12_HIT_KIND_TRIANGLE_FRONT_FACE(254L), D3D12_HIT_KIND_TRIANGLE_BACK_FACE(255L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_HIT_KIND = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_HIT_KIND value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_MARKER_API}
+ */
+enum class D3D12_MARKER_API(val value: Long) {
+    D3D12_MARKER_API_SETMARKER(0L), D3D12_MARKER_API_BEGINEVENT(1L), D3D12_MARKER_API_ENDEVENT(2L), D3D12_MARKER_API_DRAWINSTANCED(3L), D3D12_MARKER_API_DRAWINDEXEDINSTANCED(4L), D3D12_MARKER_API_EXECUTEINDIRECT(5L), D3D12_MARKER_API_DISPATCH(6L), D3D12_MARKER_API_COPYBUFFERREGION(7L), D3D12_MARKER_API_COPYTEXTUREREGION(8L), D3D12_MARKER_API_COPYRESOURCE(9L), D3D12_MARKER_API_COPYTILES(10L), D3D12_MARKER_API_RESOLVESUBRESOURCE(11L), D3D12_MARKER_API_CLEARRENDERTARGETVIEW(12L), D3D12_MARKER_API_CLEARUNORDEREDACCESSVIEW(13L), D3D12_MARKER_API_CLEARDEPTHSTENCILVIEW(14L), D3D12_MARKER_API_RESOURCEBARRIER(15L), D3D12_MARKER_API_EXECUTEBUNDLE(16L), D3D12_MARKER_API_PRESENT(17L), D3D12_MARKER_API_RESOLVEQUERYDATA(18L), D3D12_MARKER_API_BEGINSUBMISSION(19L), D3D12_MARKER_API_ENDSUBMISSION(20L), D3D12_MARKER_API_DECODEFRAME(21L), D3D12_MARKER_API_PROCESSFRAMES(22L), D3D12_MARKER_API_ATOMICCOPYBUFFERUINT(23L), D3D12_MARKER_API_ATOMICCOPYBUFFERUINT64(24L), D3D12_MARKER_API_RESOLVESUBRESOURCEREGION(25L), D3D12_MARKER_API_WRITEBUFFERIMMEDIATE(26L), D3D12_MARKER_API_DECODEFRAME1(27L), D3D12_MARKER_API_SETPROTECTEDRESOURCESESSION(28L), D3D12_MARKER_API_DECODEFRAME2(29L), D3D12_MARKER_API_PROCESSFRAMES1(30L), D3D12_MARKER_API_BUILDRAYTRACINGACCELERATIONSTRUCTURE(31L), D3D12_MARKER_API_EMITRAYTRACINGACCELERATIONSTRUCTUREPOSTBUILDINFO(32L), D3D12_MARKER_API_COPYRAYTRACINGACCELERATIONSTRUCTURE(33L), D3D12_MARKER_API_DISPATCHRAYS(34L), D3D12_MARKER_API_INITIALIZEMETACOMMAND(35L), D3D12_MARKER_API_EXECUTEMETACOMMAND(36L), D3D12_MARKER_API_ESTIMATEMOTION(37L), D3D12_MARKER_API_RESOLVEMOTIONVECTORHEAP(38L), D3D12_MARKER_API_SETPIPELINESTATE1(39L), D3D12_MARKER_API_INITIALIZEEXTENSIONCOMMAND(40L), D3D12_MARKER_API_EXECUTEEXTENSIONCOMMAND(41L), D3D12_MARKER_API_DISPATCHMESH(42L), D3D12_MARKER_API_ENCODEFRAME(43L), D3D12_MARKER_API_RESOLVEENCODEROUTPUTMETADATA(44L), D3D12_MARKER_API_BARRIER(45L), D3D12_MARKER_API_BEGIN_COMMAND_LIST(46L), D3D12_MARKER_API_DISPATCHGRAPH(47L), D3D12_MARKER_API_SETPROGRAM(48L), D3D12_MARKER_API_ENCODEFRAME1(49L), D3D12_MARKER_API_RESOLVEENCODEROUTPUTMETADATA1(50L), D3D12_MARKER_API_RESOLVEINPUTPARAMLAYOUT(51L), D3D12_MARKER_API_PROCESSFRAMES2(52L), D3D12_MARKER_API_SET_WORK_GRAPH_MAXIMUM_GPU_INPUT_RECORDS(53L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_MARKER_API = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_MARKER_API value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_AUTO_BREADCRUMB_OP}
+ */
+enum class D3D12_AUTO_BREADCRUMB_OP(val value: Long) {
+    D3D12_AUTO_BREADCRUMB_OP_SETMARKER(0L), D3D12_AUTO_BREADCRUMB_OP_BEGINEVENT(1L), D3D12_AUTO_BREADCRUMB_OP_ENDEVENT(2L), D3D12_AUTO_BREADCRUMB_OP_DRAWINSTANCED(3L), D3D12_AUTO_BREADCRUMB_OP_DRAWINDEXEDINSTANCED(4L), D3D12_AUTO_BREADCRUMB_OP_EXECUTEINDIRECT(5L), D3D12_AUTO_BREADCRUMB_OP_DISPATCH(6L), D3D12_AUTO_BREADCRUMB_OP_COPYBUFFERREGION(7L), D3D12_AUTO_BREADCRUMB_OP_COPYTEXTUREREGION(8L), D3D12_AUTO_BREADCRUMB_OP_COPYRESOURCE(9L), D3D12_AUTO_BREADCRUMB_OP_COPYTILES(10L), D3D12_AUTO_BREADCRUMB_OP_RESOLVESUBRESOURCE(11L), D3D12_AUTO_BREADCRUMB_OP_CLEARRENDERTARGETVIEW(12L), D3D12_AUTO_BREADCRUMB_OP_CLEARUNORDEREDACCESSVIEW(13L), D3D12_AUTO_BREADCRUMB_OP_CLEARDEPTHSTENCILVIEW(14L), D3D12_AUTO_BREADCRUMB_OP_RESOURCEBARRIER(15L), D3D12_AUTO_BREADCRUMB_OP_EXECUTEBUNDLE(16L), D3D12_AUTO_BREADCRUMB_OP_PRESENT(17L), D3D12_AUTO_BREADCRUMB_OP_RESOLVEQUERYDATA(18L), D3D12_AUTO_BREADCRUMB_OP_BEGINSUBMISSION(19L), D3D12_AUTO_BREADCRUMB_OP_ENDSUBMISSION(20L), D3D12_AUTO_BREADCRUMB_OP_DECODEFRAME(21L), D3D12_AUTO_BREADCRUMB_OP_PROCESSFRAMES(22L), D3D12_AUTO_BREADCRUMB_OP_ATOMICCOPYBUFFERUINT(23L), D3D12_AUTO_BREADCRUMB_OP_ATOMICCOPYBUFFERUINT64(24L), D3D12_AUTO_BREADCRUMB_OP_RESOLVESUBRESOURCEREGION(25L), D3D12_AUTO_BREADCRUMB_OP_WRITEBUFFERIMMEDIATE(26L), D3D12_AUTO_BREADCRUMB_OP_DECODEFRAME1(27L), D3D12_AUTO_BREADCRUMB_OP_SETPROTECTEDRESOURCESESSION(28L), D3D12_AUTO_BREADCRUMB_OP_DECODEFRAME2(29L), D3D12_AUTO_BREADCRUMB_OP_PROCESSFRAMES1(30L), D3D12_AUTO_BREADCRUMB_OP_BUILDRAYTRACINGACCELERATIONSTRUCTURE(31L), D3D12_AUTO_BREADCRUMB_OP_EMITRAYTRACINGACCELERATIONSTRUCTUREPOSTBUILDINFO(32L), D3D12_AUTO_BREADCRUMB_OP_COPYRAYTRACINGACCELERATIONSTRUCTURE(33L), D3D12_AUTO_BREADCRUMB_OP_DISPATCHRAYS(34L), D3D12_AUTO_BREADCRUMB_OP_INITIALIZEMETACOMMAND(35L), D3D12_AUTO_BREADCRUMB_OP_EXECUTEMETACOMMAND(36L), D3D12_AUTO_BREADCRUMB_OP_ESTIMATEMOTION(37L), D3D12_AUTO_BREADCRUMB_OP_RESOLVEMOTIONVECTORHEAP(38L), D3D12_AUTO_BREADCRUMB_OP_SETPIPELINESTATE1(39L), D3D12_AUTO_BREADCRUMB_OP_INITIALIZEEXTENSIONCOMMAND(40L), D3D12_AUTO_BREADCRUMB_OP_EXECUTEEXTENSIONCOMMAND(41L), D3D12_AUTO_BREADCRUMB_OP_DISPATCHMESH(42L), D3D12_AUTO_BREADCRUMB_OP_ENCODEFRAME(43L), D3D12_AUTO_BREADCRUMB_OP_RESOLVEENCODEROUTPUTMETADATA(44L), D3D12_AUTO_BREADCRUMB_OP_BARRIER(45L), D3D12_AUTO_BREADCRUMB_OP_BEGIN_COMMAND_LIST(46L), D3D12_AUTO_BREADCRUMB_OP_DISPATCHGRAPH(47L), D3D12_AUTO_BREADCRUMB_OP_SETPROGRAM(48L), D3D12_AUTO_BREADCRUMB_OP_ENCODEFRAME1(49L), D3D12_AUTO_BREADCRUMB_OP_RESOLVEENCODEROUTPUTMETADATA1(50L), D3D12_AUTO_BREADCRUMB_OP_RESOLVEINPUTPARAMLAYOUT(51L), D3D12_AUTO_BREADCRUMB_OP_PROCESSFRAMES2(52L), D3D12_AUTO_BREADCRUMB_OP_SET_WORK_GRAPH_MAXIMUM_GPU_INPUT_RECORDS(53L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_AUTO_BREADCRUMB_OP = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_AUTO_BREADCRUMB_OP value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_DRED_VERSION}
+ */
+enum class D3D12_DRED_VERSION(val value: Long) {
+    D3D12_DRED_VERSION_1_0(1L), D3D12_DRED_VERSION_1_1(2L), D3D12_DRED_VERSION_1_2(3L), D3D12_DRED_VERSION_1_3(4L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_DRED_VERSION = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_DRED_VERSION value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_DRED_FLAGS}
+ */
+enum class D3D12_DRED_FLAGS(val value: Long) {
+    D3D12_DRED_FLAG_NONE(0L), D3D12_DRED_FLAG_FORCE_ENABLE(1L), D3D12_DRED_FLAG_DISABLE_AUTOBREADCRUMBS(2L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_DRED_FLAGS = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_DRED_FLAGS value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_DRED_ENABLEMENT}
+ */
+enum class D3D12_DRED_ENABLEMENT(val value: Long) {
+    D3D12_DRED_ENABLEMENT_SYSTEM_CONTROLLED(0L), D3D12_DRED_ENABLEMENT_FORCED_OFF(1L), D3D12_DRED_ENABLEMENT_FORCED_ON(2L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_DRED_ENABLEMENT = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_DRED_ENABLEMENT value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_DRED_ALLOCATION_TYPE}
+ */
+enum class D3D12_DRED_ALLOCATION_TYPE(val value: Long) {
+    D3D12_DRED_ALLOCATION_TYPE_COMMAND_QUEUE(19L), D3D12_DRED_ALLOCATION_TYPE_COMMAND_ALLOCATOR(20L), D3D12_DRED_ALLOCATION_TYPE_PIPELINE_STATE(21L), D3D12_DRED_ALLOCATION_TYPE_COMMAND_LIST(22L), D3D12_DRED_ALLOCATION_TYPE_FENCE(23L), D3D12_DRED_ALLOCATION_TYPE_DESCRIPTOR_HEAP(24L), D3D12_DRED_ALLOCATION_TYPE_HEAP(25L), D3D12_DRED_ALLOCATION_TYPE_QUERY_HEAP(27L), D3D12_DRED_ALLOCATION_TYPE_COMMAND_SIGNATURE(28L), D3D12_DRED_ALLOCATION_TYPE_PIPELINE_LIBRARY(29L), D3D12_DRED_ALLOCATION_TYPE_VIDEO_DECODER(30L), D3D12_DRED_ALLOCATION_TYPE_VIDEO_PROCESSOR(32L), D3D12_DRED_ALLOCATION_TYPE_RESOURCE(34L), D3D12_DRED_ALLOCATION_TYPE_PASS(35L), D3D12_DRED_ALLOCATION_TYPE_CRYPTOSESSION(36L), D3D12_DRED_ALLOCATION_TYPE_CRYPTOSESSIONPOLICY(37L), D3D12_DRED_ALLOCATION_TYPE_PROTECTEDRESOURCESESSION(38L), D3D12_DRED_ALLOCATION_TYPE_VIDEO_DECODER_HEAP(39L), D3D12_DRED_ALLOCATION_TYPE_COMMAND_POOL(40L), D3D12_DRED_ALLOCATION_TYPE_COMMAND_RECORDER(41L), D3D12_DRED_ALLOCATION_TYPE_STATE_OBJECT(42L), D3D12_DRED_ALLOCATION_TYPE_METACOMMAND(43L), D3D12_DRED_ALLOCATION_TYPE_SCHEDULINGGROUP(44L), D3D12_DRED_ALLOCATION_TYPE_VIDEO_MOTION_ESTIMATOR(45L), D3D12_DRED_ALLOCATION_TYPE_VIDEO_MOTION_VECTOR_HEAP(46L), D3D12_DRED_ALLOCATION_TYPE_VIDEO_EXTENSION_COMMAND(47L), D3D12_DRED_ALLOCATION_TYPE_VIDEO_ENCODER(48L), D3D12_DRED_ALLOCATION_TYPE_VIDEO_ENCODER_HEAP(49L), D3D12_DRED_ALLOCATION_TYPE_INVALID(-1L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_DRED_ALLOCATION_TYPE = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_DRED_ALLOCATION_TYPE value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_DRED_PAGE_FAULT_FLAGS}
+ */
+enum class D3D12_DRED_PAGE_FAULT_FLAGS(val value: Long) {
+    D3D12_DRED_PAGE_FAULT_FLAGS_NONE(0L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_DRED_PAGE_FAULT_FLAGS = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_DRED_PAGE_FAULT_FLAGS value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_DRED_DEVICE_STATE}
+ */
+enum class D3D12_DRED_DEVICE_STATE(val value: Long) {
+    D3D12_DRED_DEVICE_STATE_UNKNOWN(0L), D3D12_DRED_DEVICE_STATE_HUNG(3L), D3D12_DRED_DEVICE_STATE_FAULT(6L), D3D12_DRED_DEVICE_STATE_PAGEFAULT(7L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_DRED_DEVICE_STATE = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_DRED_DEVICE_STATE value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_BACKGROUND_PROCESSING_MODE}
+ */
+enum class D3D12_BACKGROUND_PROCESSING_MODE(val value: Long) {
+    D3D12_BACKGROUND_PROCESSING_MODE_ALLOWED(0L), D3D12_BACKGROUND_PROCESSING_MODE_ALLOW_INTRUSIVE_MEASUREMENTS(1L), D3D12_BACKGROUND_PROCESSING_MODE_DISABLE_BACKGROUND_WORK(2L), D3D12_BACKGROUND_PROCESSING_MODE_DISABLE_PROFILING_BY_SYSTEM(3L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_BACKGROUND_PROCESSING_MODE = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_BACKGROUND_PROCESSING_MODE value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_MEASUREMENTS_ACTION}
+ */
+enum class D3D12_MEASUREMENTS_ACTION(val value: Long) {
+    D3D12_MEASUREMENTS_ACTION_KEEP_ALL(0L), D3D12_MEASUREMENTS_ACTION_COMMIT_RESULTS(1L), D3D12_MEASUREMENTS_ACTION_COMMIT_RESULTS_HIGH_PRIORITY(2L), D3D12_MEASUREMENTS_ACTION_DISCARD_PREVIOUS(3L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_MEASUREMENTS_ACTION = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_MEASUREMENTS_ACTION value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_RENDER_PASS_BEGINNING_ACCESS_TYPE}
+ */
+enum class D3D12_RENDER_PASS_BEGINNING_ACCESS_TYPE(val value: Long) {
+    D3D12_RENDER_PASS_BEGINNING_ACCESS_TYPE_DISCARD(0L), D3D12_RENDER_PASS_BEGINNING_ACCESS_TYPE_PRESERVE(1L), D3D12_RENDER_PASS_BEGINNING_ACCESS_TYPE_CLEAR(2L), D3D12_RENDER_PASS_BEGINNING_ACCESS_TYPE_NO_ACCESS(3L), D3D12_RENDER_PASS_BEGINNING_ACCESS_TYPE_PRESERVE_LOCAL_RENDER(4L), D3D12_RENDER_PASS_BEGINNING_ACCESS_TYPE_PRESERVE_LOCAL_SRV(5L), D3D12_RENDER_PASS_BEGINNING_ACCESS_TYPE_PRESERVE_LOCAL_UAV(6L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_RENDER_PASS_BEGINNING_ACCESS_TYPE = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_RENDER_PASS_BEGINNING_ACCESS_TYPE value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_RENDER_PASS_ENDING_ACCESS_TYPE}
+ */
+enum class D3D12_RENDER_PASS_ENDING_ACCESS_TYPE(val value: Long) {
+    D3D12_RENDER_PASS_ENDING_ACCESS_TYPE_DISCARD(0L), D3D12_RENDER_PASS_ENDING_ACCESS_TYPE_PRESERVE(1L), D3D12_RENDER_PASS_ENDING_ACCESS_TYPE_RESOLVE(2L), D3D12_RENDER_PASS_ENDING_ACCESS_TYPE_NO_ACCESS(3L), D3D12_RENDER_PASS_ENDING_ACCESS_TYPE_PRESERVE_LOCAL_RENDER(4L), D3D12_RENDER_PASS_ENDING_ACCESS_TYPE_PRESERVE_LOCAL_SRV(5L), D3D12_RENDER_PASS_ENDING_ACCESS_TYPE_PRESERVE_LOCAL_UAV(6L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_RENDER_PASS_ENDING_ACCESS_TYPE = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_RENDER_PASS_ENDING_ACCESS_TYPE value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_RENDER_PASS_FLAGS}
+ */
+enum class D3D12_RENDER_PASS_FLAGS(val value: Long) {
+    D3D12_RENDER_PASS_FLAG_NONE(0L), D3D12_RENDER_PASS_FLAG_ALLOW_UAV_WRITES(1L), D3D12_RENDER_PASS_FLAG_SUSPENDING_PASS(2L), D3D12_RENDER_PASS_FLAG_RESUMING_PASS(4L), D3D12_RENDER_PASS_FLAG_BIND_READ_ONLY_DEPTH(8L), D3D12_RENDER_PASS_FLAG_BIND_READ_ONLY_STENCIL(16L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_RENDER_PASS_FLAGS = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_RENDER_PASS_FLAGS value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_SET_WORK_GRAPH_FLAGS}
+ */
+enum class D3D12_SET_WORK_GRAPH_FLAGS(val value: Long) {
+    D3D12_SET_WORK_GRAPH_FLAG_NONE(0L), D3D12_SET_WORK_GRAPH_FLAG_INITIALIZE(1L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_SET_WORK_GRAPH_FLAGS = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_SET_WORK_GRAPH_FLAGS value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_PROGRAM_TYPE}
+ */
+enum class D3D12_PROGRAM_TYPE(val value: Long) {
+    D3D12_PROGRAM_TYPE_GENERIC_PIPELINE(1L), D3D12_PROGRAM_TYPE_RAYTRACING_PIPELINE(4L), D3D12_PROGRAM_TYPE_WORK_GRAPH(5L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_PROGRAM_TYPE = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_PROGRAM_TYPE value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_DISPATCH_MODE}
+ */
+enum class D3D12_DISPATCH_MODE(val value: Long) {
+    D3D12_DISPATCH_MODE_NODE_CPU_INPUT(0L), D3D12_DISPATCH_MODE_NODE_GPU_INPUT(1L), D3D12_DISPATCH_MODE_MULTI_NODE_CPU_INPUT(2L), D3D12_DISPATCH_MODE_MULTI_NODE_GPU_INPUT(3L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_DISPATCH_MODE = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_DISPATCH_MODE value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_SHADER_CACHE_MODE}
+ */
+enum class D3D12_SHADER_CACHE_MODE(val value: Long) {
+    D3D12_SHADER_CACHE_MODE_MEMORY(0L), D3D12_SHADER_CACHE_MODE_DISK(1L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_SHADER_CACHE_MODE = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_SHADER_CACHE_MODE value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_SHADER_CACHE_FLAGS}
+ */
+enum class D3D12_SHADER_CACHE_FLAGS(val value: Long) {
+    D3D12_SHADER_CACHE_FLAG_NONE(0L), D3D12_SHADER_CACHE_FLAG_DRIVER_VERSIONED(1L), D3D12_SHADER_CACHE_FLAG_USE_WORKING_DIR(2L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_SHADER_CACHE_FLAGS = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_SHADER_CACHE_FLAGS value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_BARRIER_LAYOUT}
+ */
+enum class D3D12_BARRIER_LAYOUT(val value: Long) {
+    D3D12_BARRIER_LAYOUT_UNDEFINED(-1L), D3D12_BARRIER_LAYOUT_COMMON(0L), D3D12_BARRIER_LAYOUT_PRESENT(0L), D3D12_BARRIER_LAYOUT_GENERIC_READ(1L), D3D12_BARRIER_LAYOUT_RENDER_TARGET(2L), D3D12_BARRIER_LAYOUT_UNORDERED_ACCESS(3L), D3D12_BARRIER_LAYOUT_DEPTH_STENCIL_WRITE(4L), D3D12_BARRIER_LAYOUT_DEPTH_STENCIL_READ(5L), D3D12_BARRIER_LAYOUT_SHADER_RESOURCE(6L), D3D12_BARRIER_LAYOUT_COPY_SOURCE(7L), D3D12_BARRIER_LAYOUT_COPY_DEST(8L), D3D12_BARRIER_LAYOUT_RESOLVE_SOURCE(9L), D3D12_BARRIER_LAYOUT_RESOLVE_DEST(10L), D3D12_BARRIER_LAYOUT_SHADING_RATE_SOURCE(11L), D3D12_BARRIER_LAYOUT_VIDEO_DECODE_READ(12L), D3D12_BARRIER_LAYOUT_VIDEO_DECODE_WRITE(13L), D3D12_BARRIER_LAYOUT_VIDEO_PROCESS_READ(14L), D3D12_BARRIER_LAYOUT_VIDEO_PROCESS_WRITE(15L), D3D12_BARRIER_LAYOUT_VIDEO_ENCODE_READ(16L), D3D12_BARRIER_LAYOUT_VIDEO_ENCODE_WRITE(17L), D3D12_BARRIER_LAYOUT_DIRECT_QUEUE_COMMON(18L), D3D12_BARRIER_LAYOUT_DIRECT_QUEUE_GENERIC_READ(19L), D3D12_BARRIER_LAYOUT_DIRECT_QUEUE_UNORDERED_ACCESS(20L), D3D12_BARRIER_LAYOUT_DIRECT_QUEUE_SHADER_RESOURCE(21L), D3D12_BARRIER_LAYOUT_DIRECT_QUEUE_COPY_SOURCE(22L), D3D12_BARRIER_LAYOUT_DIRECT_QUEUE_COPY_DEST(23L), D3D12_BARRIER_LAYOUT_COMPUTE_QUEUE_COMMON(24L), D3D12_BARRIER_LAYOUT_COMPUTE_QUEUE_GENERIC_READ(25L), D3D12_BARRIER_LAYOUT_COMPUTE_QUEUE_UNORDERED_ACCESS(26L), D3D12_BARRIER_LAYOUT_COMPUTE_QUEUE_SHADER_RESOURCE(27L), D3D12_BARRIER_LAYOUT_COMPUTE_QUEUE_COPY_SOURCE(28L), D3D12_BARRIER_LAYOUT_COMPUTE_QUEUE_COPY_DEST(29L), D3D12_BARRIER_LAYOUT_DIRECT_QUEUE_GENERIC_READ_COMPUTE_QUEUE_ACCESSIBLE(31L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_BARRIER_LAYOUT = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_BARRIER_LAYOUT value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_BARRIER_SYNC}
+ */
+enum class D3D12_BARRIER_SYNC(val value: Long) {
+    D3D12_BARRIER_SYNC_NONE(0L), D3D12_BARRIER_SYNC_ALL(1L), D3D12_BARRIER_SYNC_DRAW(2L), D3D12_BARRIER_SYNC_INDEX_INPUT(4L), D3D12_BARRIER_SYNC_VERTEX_SHADING(8L), D3D12_BARRIER_SYNC_PIXEL_SHADING(16L), D3D12_BARRIER_SYNC_DEPTH_STENCIL(32L), D3D12_BARRIER_SYNC_RENDER_TARGET(64L), D3D12_BARRIER_SYNC_COMPUTE_SHADING(128L), D3D12_BARRIER_SYNC_RAYTRACING(256L), D3D12_BARRIER_SYNC_COPY(512L), D3D12_BARRIER_SYNC_RESOLVE(1024L), D3D12_BARRIER_SYNC_EXECUTE_INDIRECT(2048L), D3D12_BARRIER_SYNC_PREDICATION(2048L), D3D12_BARRIER_SYNC_ALL_SHADING(4096L), D3D12_BARRIER_SYNC_NON_PIXEL_SHADING(8192L), D3D12_BARRIER_SYNC_EMIT_RAYTRACING_ACCELERATION_STRUCTURE_POSTBUILD_INFO(16384L), D3D12_BARRIER_SYNC_CLEAR_UNORDERED_ACCESS_VIEW(32768L), D3D12_BARRIER_SYNC_VIDEO_DECODE(1048576L), D3D12_BARRIER_SYNC_VIDEO_PROCESS(2097152L), D3D12_BARRIER_SYNC_VIDEO_ENCODE(4194304L), D3D12_BARRIER_SYNC_BUILD_RAYTRACING_ACCELERATION_STRUCTURE(8388608L), D3D12_BARRIER_SYNC_COPY_RAYTRACING_ACCELERATION_STRUCTURE(16777216L), D3D12_BARRIER_SYNC_SPLIT(-2147483648L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_BARRIER_SYNC = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_BARRIER_SYNC value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_BARRIER_ACCESS}
+ */
+enum class D3D12_BARRIER_ACCESS(val value: Long) {
+    D3D12_BARRIER_ACCESS_COMMON(0L), D3D12_BARRIER_ACCESS_VERTEX_BUFFER(1L), D3D12_BARRIER_ACCESS_CONSTANT_BUFFER(2L), D3D12_BARRIER_ACCESS_INDEX_BUFFER(4L), D3D12_BARRIER_ACCESS_RENDER_TARGET(8L), D3D12_BARRIER_ACCESS_UNORDERED_ACCESS(16L), D3D12_BARRIER_ACCESS_DEPTH_STENCIL_WRITE(32L), D3D12_BARRIER_ACCESS_DEPTH_STENCIL_READ(64L), D3D12_BARRIER_ACCESS_SHADER_RESOURCE(128L), D3D12_BARRIER_ACCESS_STREAM_OUTPUT(256L), D3D12_BARRIER_ACCESS_INDIRECT_ARGUMENT(512L), D3D12_BARRIER_ACCESS_PREDICATION(512L), D3D12_BARRIER_ACCESS_COPY_DEST(1024L), D3D12_BARRIER_ACCESS_COPY_SOURCE(2048L), D3D12_BARRIER_ACCESS_RESOLVE_DEST(4096L), D3D12_BARRIER_ACCESS_RESOLVE_SOURCE(8192L), D3D12_BARRIER_ACCESS_RAYTRACING_ACCELERATION_STRUCTURE_READ(16384L), D3D12_BARRIER_ACCESS_RAYTRACING_ACCELERATION_STRUCTURE_WRITE(32768L), D3D12_BARRIER_ACCESS_SHADING_RATE_SOURCE(65536L), D3D12_BARRIER_ACCESS_VIDEO_DECODE_READ(131072L), D3D12_BARRIER_ACCESS_VIDEO_DECODE_WRITE(262144L), D3D12_BARRIER_ACCESS_VIDEO_PROCESS_READ(524288L), D3D12_BARRIER_ACCESS_VIDEO_PROCESS_WRITE(1048576L), D3D12_BARRIER_ACCESS_VIDEO_ENCODE_READ(2097152L), D3D12_BARRIER_ACCESS_VIDEO_ENCODE_WRITE(4194304L), D3D12_BARRIER_ACCESS_NO_ACCESS(-2147483648L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_BARRIER_ACCESS = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_BARRIER_ACCESS value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_BARRIER_TYPE}
+ */
+enum class D3D12_BARRIER_TYPE(val value: Long) {
+    D3D12_BARRIER_TYPE_GLOBAL(0L), D3D12_BARRIER_TYPE_TEXTURE(1L), D3D12_BARRIER_TYPE_BUFFER(2L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_BARRIER_TYPE = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_BARRIER_TYPE value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_TEXTURE_BARRIER_FLAGS}
+ */
+enum class D3D12_TEXTURE_BARRIER_FLAGS(val value: Long) {
+    D3D12_TEXTURE_BARRIER_FLAG_NONE(0L), D3D12_TEXTURE_BARRIER_FLAG_DISCARD(1L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_TEXTURE_BARRIER_FLAGS = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_TEXTURE_BARRIER_FLAGS value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_SHADER_CACHE_KIND_FLAGS}
+ */
+enum class D3D12_SHADER_CACHE_KIND_FLAGS(val value: Long) {
+    D3D12_SHADER_CACHE_KIND_FLAG_IMPLICIT_D3D_CACHE_FOR_DRIVER(1L), D3D12_SHADER_CACHE_KIND_FLAG_IMPLICIT_D3D_CONVERSIONS(2L), D3D12_SHADER_CACHE_KIND_FLAG_IMPLICIT_DRIVER_MANAGED(4L), D3D12_SHADER_CACHE_KIND_FLAG_APPLICATION_MANAGED(8L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_SHADER_CACHE_KIND_FLAGS = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_SHADER_CACHE_KIND_FLAGS value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_SHADER_CACHE_CONTROL_FLAGS}
+ */
+enum class D3D12_SHADER_CACHE_CONTROL_FLAGS(val value: Long) {
+    D3D12_SHADER_CACHE_CONTROL_FLAG_DISABLE(1L), D3D12_SHADER_CACHE_CONTROL_FLAG_ENABLE(2L), D3D12_SHADER_CACHE_CONTROL_FLAG_CLEAR(4L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_SHADER_CACHE_CONTROL_FLAGS = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_SHADER_CACHE_CONTROL_FLAGS value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_APPLICATION_SPECIFIC_DRIVER_BLOB_STATUS}
+ */
+enum class D3D12_APPLICATION_SPECIFIC_DRIVER_BLOB_STATUS(val value: Long) {
+    D3D12_APPLICATION_SPECIFIC_DRIVER_BLOB_UNKNOWN(1L), D3D12_APPLICATION_SPECIFIC_DRIVER_BLOB_USED(2L), D3D12_APPLICATION_SPECIFIC_DRIVER_BLOB_IGNORED(3L), D3D12_APPLICATION_SPECIFIC_DRIVER_BLOB_NOT_SPECIFIED(4L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_APPLICATION_SPECIFIC_DRIVER_BLOB_STATUS = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_APPLICATION_SPECIFIC_DRIVER_BLOB_STATUS value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_GPU_BASED_VALIDATION_FLAGS}
+ */
+enum class D3D12_GPU_BASED_VALIDATION_FLAGS(val value: Long) {
+    D3D12_GPU_BASED_VALIDATION_FLAGS_NONE(0L), D3D12_GPU_BASED_VALIDATION_FLAGS_DISABLE_STATE_TRACKING(1L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_GPU_BASED_VALIDATION_FLAGS = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_GPU_BASED_VALIDATION_FLAGS value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_RLDO_FLAGS}
+ */
+enum class D3D12_RLDO_FLAGS(val value: Long) {
+    D3D12_RLDO_NONE(0L), D3D12_RLDO_SUMMARY(1L), D3D12_RLDO_DETAIL(2L), D3D12_RLDO_IGNORE_INTERNAL(4L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_RLDO_FLAGS = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_RLDO_FLAGS value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_DEBUG_DEVICE_PARAMETER_TYPE}
+ */
+enum class D3D12_DEBUG_DEVICE_PARAMETER_TYPE(val value: Long) {
+    D3D12_DEBUG_DEVICE_PARAMETER_FEATURE_FLAGS(0L), D3D12_DEBUG_DEVICE_PARAMETER_GPU_BASED_VALIDATION_SETTINGS(1L), D3D12_DEBUG_DEVICE_PARAMETER_GPU_SLOWDOWN_PERFORMANCE_FACTOR(2L), D3D12_DEBUG_DEVICE_PARAMETER_BYTECODE_VALIDATION_MODE(3L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_DEBUG_DEVICE_PARAMETER_TYPE = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_DEBUG_DEVICE_PARAMETER_TYPE value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_DEBUG_FEATURE}
+ */
+enum class D3D12_DEBUG_FEATURE(val value: Long) {
+    D3D12_DEBUG_FEATURE_NONE(0L), D3D12_DEBUG_FEATURE_ALLOW_BEHAVIOR_CHANGING_DEBUG_AIDS(1L), D3D12_DEBUG_FEATURE_CONSERVATIVE_RESOURCE_STATE_TRACKING(2L), D3D12_DEBUG_FEATURE_DISABLE_VIRTUALIZED_BUNDLES_VALIDATION(4L), D3D12_DEBUG_FEATURE_EMULATE_WINDOWS7(8L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_DEBUG_FEATURE = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_DEBUG_FEATURE value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_GPU_BASED_VALIDATION_SHADER_PATCH_MODE}
+ */
+enum class D3D12_GPU_BASED_VALIDATION_SHADER_PATCH_MODE(val value: Long) {
+    D3D12_GPU_BASED_VALIDATION_SHADER_PATCH_MODE_NONE(0L), D3D12_GPU_BASED_VALIDATION_SHADER_PATCH_MODE_STATE_TRACKING_ONLY(1L), D3D12_GPU_BASED_VALIDATION_SHADER_PATCH_MODE_UNGUARDED_VALIDATION(2L), D3D12_GPU_BASED_VALIDATION_SHADER_PATCH_MODE_GUARDED_VALIDATION(3L), NUM_D3D12_GPU_BASED_VALIDATION_SHADER_PATCH_MODES(4L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_GPU_BASED_VALIDATION_SHADER_PATCH_MODE = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_GPU_BASED_VALIDATION_SHADER_PATCH_MODE value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_GPU_BASED_VALIDATION_PIPELINE_STATE_CREATE_FLAGS}
+ */
+enum class D3D12_GPU_BASED_VALIDATION_PIPELINE_STATE_CREATE_FLAGS(val value: Long) {
+    D3D12_GPU_BASED_VALIDATION_PIPELINE_STATE_CREATE_FLAG_NONE(0L), D3D12_GPU_BASED_VALIDATION_PIPELINE_STATE_CREATE_FLAG_FRONT_LOAD_CREATE_TRACKING_ONLY_SHADERS(1L), D3D12_GPU_BASED_VALIDATION_PIPELINE_STATE_CREATE_FLAG_FRONT_LOAD_CREATE_UNGUARDED_VALIDATION_SHADERS(2L), D3D12_GPU_BASED_VALIDATION_PIPELINE_STATE_CREATE_FLAG_FRONT_LOAD_CREATE_GUARDED_VALIDATION_SHADERS(4L), D3D12_GPU_BASED_VALIDATION_PIPELINE_STATE_CREATE_FLAGS_VALID_MASK(7L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_GPU_BASED_VALIDATION_PIPELINE_STATE_CREATE_FLAGS = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_GPU_BASED_VALIDATION_PIPELINE_STATE_CREATE_FLAGS value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_DEBUG_DEVICE_BYTECODE_VALIDATION_MODE}
+ */
+enum class D3D12_DEBUG_DEVICE_BYTECODE_VALIDATION_MODE(val value: Long) {
+    D3D12_DEBUG_DEVICE_BYTECODE_VALIDATION_DISABLED(0L), D3D12_DEBUG_DEVICE_BYTECODE_VALIDATION_WHEN_HASH_BYPASSED(1L), D3D12_DEBUG_DEVICE_BYTECODE_VALIDATION_ALL_BYTECODE(2L), D3D12_DEBUG_DEVICE_BYTECODE_VALIDATION_MODE_DEFAULT(1L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_DEBUG_DEVICE_BYTECODE_VALIDATION_MODE = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_DEBUG_DEVICE_BYTECODE_VALIDATION_MODE value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_DEBUG_COMMAND_LIST_PARAMETER_TYPE}
+ */
+enum class D3D12_DEBUG_COMMAND_LIST_PARAMETER_TYPE(val value: Long) {
+    D3D12_DEBUG_COMMAND_LIST_PARAMETER_GPU_BASED_VALIDATION_SETTINGS(0L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_DEBUG_COMMAND_LIST_PARAMETER_TYPE = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_DEBUG_COMMAND_LIST_PARAMETER_TYPE value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_MESSAGE_CATEGORY}
+ */
+enum class D3D12_MESSAGE_CATEGORY(val value: Long) {
+    D3D12_MESSAGE_CATEGORY_APPLICATION_DEFINED(0L), D3D12_MESSAGE_CATEGORY_MISCELLANEOUS(1L), D3D12_MESSAGE_CATEGORY_INITIALIZATION(2L), D3D12_MESSAGE_CATEGORY_CLEANUP(3L), D3D12_MESSAGE_CATEGORY_COMPILATION(4L), D3D12_MESSAGE_CATEGORY_STATE_CREATION(5L), D3D12_MESSAGE_CATEGORY_STATE_SETTING(6L), D3D12_MESSAGE_CATEGORY_STATE_GETTING(7L), D3D12_MESSAGE_CATEGORY_RESOURCE_MANIPULATION(8L), D3D12_MESSAGE_CATEGORY_EXECUTION(9L), D3D12_MESSAGE_CATEGORY_SHADER(10L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_MESSAGE_CATEGORY = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_MESSAGE_CATEGORY value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_MESSAGE_SEVERITY}
+ */
+enum class D3D12_MESSAGE_SEVERITY(val value: Long) {
+    D3D12_MESSAGE_SEVERITY_CORRUPTION(0L), D3D12_MESSAGE_SEVERITY_ERROR(1L), D3D12_MESSAGE_SEVERITY_WARNING(2L), D3D12_MESSAGE_SEVERITY_INFO(3L), D3D12_MESSAGE_SEVERITY_MESSAGE(4L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_MESSAGE_SEVERITY = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_MESSAGE_SEVERITY value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_MESSAGE_ID}
+ */
+enum class D3D12_MESSAGE_ID(val value: Long) {
+    D3D12_MESSAGE_ID_UNKNOWN(0L), D3D12_MESSAGE_ID_STRING_FROM_APPLICATION(1L), D3D12_MESSAGE_ID_CORRUPTED_THIS(2L), D3D12_MESSAGE_ID_CORRUPTED_PARAMETER1(3L), D3D12_MESSAGE_ID_CORRUPTED_PARAMETER2(4L), D3D12_MESSAGE_ID_CORRUPTED_PARAMETER3(5L), D3D12_MESSAGE_ID_CORRUPTED_PARAMETER4(6L), D3D12_MESSAGE_ID_CORRUPTED_PARAMETER5(7L), D3D12_MESSAGE_ID_CORRUPTED_PARAMETER6(8L), D3D12_MESSAGE_ID_CORRUPTED_PARAMETER7(9L), D3D12_MESSAGE_ID_CORRUPTED_PARAMETER8(10L), D3D12_MESSAGE_ID_CORRUPTED_PARAMETER9(11L), D3D12_MESSAGE_ID_CORRUPTED_PARAMETER10(12L), D3D12_MESSAGE_ID_CORRUPTED_PARAMETER11(13L), D3D12_MESSAGE_ID_CORRUPTED_PARAMETER12(14L), D3D12_MESSAGE_ID_CORRUPTED_PARAMETER13(15L), D3D12_MESSAGE_ID_CORRUPTED_PARAMETER14(16L), D3D12_MESSAGE_ID_CORRUPTED_PARAMETER15(17L), D3D12_MESSAGE_ID_CORRUPTED_MULTITHREADING(18L), D3D12_MESSAGE_ID_MESSAGE_REPORTING_OUTOFMEMORY(19L), D3D12_MESSAGE_ID_GETPRIVATEDATA_MOREDATA(20L), D3D12_MESSAGE_ID_SETPRIVATEDATA_INVALIDFREEDATA(21L), D3D12_MESSAGE_ID_SETPRIVATEDATA_CHANGINGPARAMS(24L), D3D12_MESSAGE_ID_SETPRIVATEDATA_OUTOFMEMORY(25L), D3D12_MESSAGE_ID_CREATESHADERRESOURCEVIEW_UNRECOGNIZEDFORMAT(26L), D3D12_MESSAGE_ID_CREATESHADERRESOURCEVIEW_INVALIDDESC(27L), D3D12_MESSAGE_ID_CREATESHADERRESOURCEVIEW_INVALIDFORMAT(28L), D3D12_MESSAGE_ID_CREATESHADERRESOURCEVIEW_INVALIDVIDEOPLANESLICE(29L), D3D12_MESSAGE_ID_CREATESHADERRESOURCEVIEW_INVALIDPLANESLICE(30L), D3D12_MESSAGE_ID_CREATESHADERRESOURCEVIEW_INVALIDDIMENSIONS(31L), D3D12_MESSAGE_ID_CREATESHADERRESOURCEVIEW_INVALIDRESOURCE(32L), D3D12_MESSAGE_ID_CREATERENDERTARGETVIEW_UNRECOGNIZEDFORMAT(35L), D3D12_MESSAGE_ID_CREATERENDERTARGETVIEW_UNSUPPORTEDFORMAT(36L), D3D12_MESSAGE_ID_CREATERENDERTARGETVIEW_INVALIDDESC(37L), D3D12_MESSAGE_ID_CREATERENDERTARGETVIEW_INVALIDFORMAT(38L), D3D12_MESSAGE_ID_CREATERENDERTARGETVIEW_INVALIDVIDEOPLANESLICE(39L), D3D12_MESSAGE_ID_CREATERENDERTARGETVIEW_INVALIDPLANESLICE(40L), D3D12_MESSAGE_ID_CREATERENDERTARGETVIEW_INVALIDDIMENSIONS(41L), D3D12_MESSAGE_ID_CREATERENDERTARGETVIEW_INVALIDRESOURCE(42L), D3D12_MESSAGE_ID_CREATEDEPTHSTENCILVIEW_UNRECOGNIZEDFORMAT(45L), D3D12_MESSAGE_ID_CREATEDEPTHSTENCILVIEW_INVALIDDESC(46L), D3D12_MESSAGE_ID_CREATEDEPTHSTENCILVIEW_INVALIDFORMAT(47L), D3D12_MESSAGE_ID_CREATEDEPTHSTENCILVIEW_INVALIDDIMENSIONS(48L), D3D12_MESSAGE_ID_CREATEDEPTHSTENCILVIEW_INVALIDRESOURCE(49L), D3D12_MESSAGE_ID_CREATEINPUTLAYOUT_OUTOFMEMORY(52L), D3D12_MESSAGE_ID_CREATEINPUTLAYOUT_TOOMANYELEMENTS(53L), D3D12_MESSAGE_ID_CREATEINPUTLAYOUT_INVALIDFORMAT(54L), D3D12_MESSAGE_ID_CREATEINPUTLAYOUT_INCOMPATIBLEFORMAT(55L), D3D12_MESSAGE_ID_CREATEINPUTLAYOUT_INVALIDSLOT(56L), D3D12_MESSAGE_ID_CREATEINPUTLAYOUT_INVALIDINPUTSLOTCLASS(57L), D3D12_MESSAGE_ID_CREATEINPUTLAYOUT_STEPRATESLOTCLASSMISMATCH(58L), D3D12_MESSAGE_ID_CREATEINPUTLAYOUT_INVALIDSLOTCLASSCHANGE(59L), D3D12_MESSAGE_ID_CREATEINPUTLAYOUT_INVALIDSTEPRATECHANGE(60L), D3D12_MESSAGE_ID_CREATEINPUTLAYOUT_INVALIDALIGNMENT(61L), D3D12_MESSAGE_ID_CREATEINPUTLAYOUT_DUPLICATESEMANTIC(62L), D3D12_MESSAGE_ID_CREATEINPUTLAYOUT_UNPARSEABLEINPUTSIGNATURE(63L), D3D12_MESSAGE_ID_CREATEINPUTLAYOUT_NULLSEMANTIC(64L), D3D12_MESSAGE_ID_CREATEINPUTLAYOUT_MISSINGELEMENT(65L), D3D12_MESSAGE_ID_CREATEVERTEXSHADER_OUTOFMEMORY(66L), D3D12_MESSAGE_ID_CREATEVERTEXSHADER_INVALIDSHADERBYTECODE(67L), D3D12_MESSAGE_ID_CREATEVERTEXSHADER_INVALIDSHADERTYPE(68L), D3D12_MESSAGE_ID_CREATEGEOMETRYSHADER_OUTOFMEMORY(69L), D3D12_MESSAGE_ID_CREATEGEOMETRYSHADER_INVALIDSHADERBYTECODE(70L), D3D12_MESSAGE_ID_CREATEGEOMETRYSHADER_INVALIDSHADERTYPE(71L), D3D12_MESSAGE_ID_CREATEGEOMETRYSHADERWITHSTREAMOUTPUT_OUTOFMEMORY(72L), D3D12_MESSAGE_ID_CREATEGEOMETRYSHADERWITHSTREAMOUTPUT_INVALIDSHADERBYTECODE(73L), D3D12_MESSAGE_ID_CREATEGEOMETRYSHADERWITHSTREAMOUTPUT_INVALIDSHADERTYPE(74L), D3D12_MESSAGE_ID_CREATEGEOMETRYSHADERWITHSTREAMOUTPUT_INVALIDNUMENTRIES(75L), D3D12_MESSAGE_ID_CREATEGEOMETRYSHADERWITHSTREAMOUTPUT_OUTPUTSTREAMSTRIDEUNUSED(76L), D3D12_MESSAGE_ID_CREATEGEOMETRYSHADERWITHSTREAMOUTPUT_OUTPUTSLOT0EXPECTED(79L), D3D12_MESSAGE_ID_CREATEGEOMETRYSHADERWITHSTREAMOUTPUT_INVALIDOUTPUTSLOT(80L), D3D12_MESSAGE_ID_CREATEGEOMETRYSHADERWITHSTREAMOUTPUT_ONLYONEELEMENTPERSLOT(81L), D3D12_MESSAGE_ID_CREATEGEOMETRYSHADERWITHSTREAMOUTPUT_INVALIDCOMPONENTCOUNT(82L), D3D12_MESSAGE_ID_CREATEGEOMETRYSHADERWITHSTREAMOUTPUT_INVALIDSTARTCOMPONENTANDCOMPONENTCOUNT(83L), D3D12_MESSAGE_ID_CREATEGEOMETRYSHADERWITHSTREAMOUTPUT_INVALIDGAPDEFINITION(84L), D3D12_MESSAGE_ID_CREATEGEOMETRYSHADERWITHSTREAMOUTPUT_REPEATEDOUTPUT(85L), D3D12_MESSAGE_ID_CREATEGEOMETRYSHADERWITHSTREAMOUTPUT_INVALIDOUTPUTSTREAMSTRIDE(86L), D3D12_MESSAGE_ID_CREATEGEOMETRYSHADERWITHSTREAMOUTPUT_MISSINGSEMANTIC(87L), D3D12_MESSAGE_ID_CREATEGEOMETRYSHADERWITHSTREAMOUTPUT_MASKMISMATCH(88L), D3D12_MESSAGE_ID_CREATEGEOMETRYSHADERWITHSTREAMOUTPUT_CANTHAVEONLYGAPS(89L), D3D12_MESSAGE_ID_CREATEGEOMETRYSHADERWITHSTREAMOUTPUT_DECLTOOCOMPLEX(90L), D3D12_MESSAGE_ID_CREATEGEOMETRYSHADERWITHSTREAMOUTPUT_MISSINGOUTPUTSIGNATURE(91L), D3D12_MESSAGE_ID_CREATEPIXELSHADER_OUTOFMEMORY(92L), D3D12_MESSAGE_ID_CREATEPIXELSHADER_INVALIDSHADERBYTECODE(93L), D3D12_MESSAGE_ID_CREATEPIXELSHADER_INVALIDSHADERTYPE(94L), D3D12_MESSAGE_ID_CREATERASTERIZERSTATE_INVALIDFILLMODE(95L), D3D12_MESSAGE_ID_CREATERASTERIZERSTATE_INVALIDCULLMODE(96L), D3D12_MESSAGE_ID_CREATERASTERIZERSTATE_INVALIDDEPTHBIASCLAMP(97L), D3D12_MESSAGE_ID_CREATERASTERIZERSTATE_INVALIDSLOPESCALEDDEPTHBIAS(98L), D3D12_MESSAGE_ID_CREATEDEPTHSTENCILSTATE_INVALIDDEPTHWRITEMASK(100L), D3D12_MESSAGE_ID_CREATEDEPTHSTENCILSTATE_INVALIDDEPTHFUNC(101L), D3D12_MESSAGE_ID_CREATEDEPTHSTENCILSTATE_INVALIDFRONTFACESTENCILFAILOP(102L), D3D12_MESSAGE_ID_CREATEDEPTHSTENCILSTATE_INVALIDFRONTFACESTENCILZFAILOP(103L), D3D12_MESSAGE_ID_CREATEDEPTHSTENCILSTATE_INVALIDFRONTFACESTENCILPASSOP(104L), D3D12_MESSAGE_ID_CREATEDEPTHSTENCILSTATE_INVALIDFRONTFACESTENCILFUNC(105L), D3D12_MESSAGE_ID_CREATEDEPTHSTENCILSTATE_INVALIDBACKFACESTENCILFAILOP(106L), D3D12_MESSAGE_ID_CREATEDEPTHSTENCILSTATE_INVALIDBACKFACESTENCILZFAILOP(107L), D3D12_MESSAGE_ID_CREATEDEPTHSTENCILSTATE_INVALIDBACKFACESTENCILPASSOP(108L), D3D12_MESSAGE_ID_CREATEDEPTHSTENCILSTATE_INVALIDBACKFACESTENCILFUNC(109L), D3D12_MESSAGE_ID_CREATEBLENDSTATE_INVALIDSRCBLEND(111L), D3D12_MESSAGE_ID_CREATEBLENDSTATE_INVALIDDESTBLEND(112L), D3D12_MESSAGE_ID_CREATEBLENDSTATE_INVALIDBLENDOP(113L), D3D12_MESSAGE_ID_CREATEBLENDSTATE_INVALIDSRCBLENDALPHA(114L), D3D12_MESSAGE_ID_CREATEBLENDSTATE_INVALIDDESTBLENDALPHA(115L), D3D12_MESSAGE_ID_CREATEBLENDSTATE_INVALIDBLENDOPALPHA(116L), D3D12_MESSAGE_ID_CREATEBLENDSTATE_INVALIDRENDERTARGETWRITEMASK(117L), D3D12_MESSAGE_ID_GET_PROGRAM_IDENTIFIER_ERROR(118L), D3D12_MESSAGE_ID_GET_WORK_GRAPH_PROPERTIES_ERROR(119L), D3D12_MESSAGE_ID_SET_PROGRAM_ERROR(120L), D3D12_MESSAGE_ID_CLEARDEPTHSTENCILVIEW_INVALID(135L), D3D12_MESSAGE_ID_COMMAND_LIST_DRAW_ROOT_SIGNATURE_NOT_SET(200L), D3D12_MESSAGE_ID_COMMAND_LIST_DRAW_ROOT_SIGNATURE_MISMATCH(201L), D3D12_MESSAGE_ID_COMMAND_LIST_DRAW_VERTEX_BUFFER_NOT_SET(202L), D3D12_MESSAGE_ID_COMMAND_LIST_DRAW_VERTEX_BUFFER_STRIDE_TOO_SMALL(209L), D3D12_MESSAGE_ID_COMMAND_LIST_DRAW_VERTEX_BUFFER_TOO_SMALL(210L), D3D12_MESSAGE_ID_COMMAND_LIST_DRAW_INDEX_BUFFER_NOT_SET(211L), D3D12_MESSAGE_ID_COMMAND_LIST_DRAW_INDEX_BUFFER_FORMAT_INVALID(212L), D3D12_MESSAGE_ID_COMMAND_LIST_DRAW_INDEX_BUFFER_TOO_SMALL(213L), D3D12_MESSAGE_ID_COMMAND_LIST_DRAW_INVALID_PRIMITIVETOPOLOGY(219L), D3D12_MESSAGE_ID_COMMAND_LIST_DRAW_VERTEX_STRIDE_UNALIGNED(221L), D3D12_MESSAGE_ID_COMMAND_LIST_DRAW_INDEX_OFFSET_UNALIGNED(222L), D3D12_MESSAGE_ID_DEVICE_REMOVAL_PROCESS_AT_FAULT(232L), D3D12_MESSAGE_ID_DEVICE_REMOVAL_PROCESS_POSSIBLY_AT_FAULT(233L), D3D12_MESSAGE_ID_DEVICE_REMOVAL_PROCESS_NOT_AT_FAULT(234L), D3D12_MESSAGE_ID_CREATEINPUTLAYOUT_TRAILING_DIGIT_IN_SEMANTIC(239L), D3D12_MESSAGE_ID_CREATEGEOMETRYSHADERWITHSTREAMOUTPUT_TRAILING_DIGIT_IN_SEMANTIC(240L), D3D12_MESSAGE_ID_CREATEINPUTLAYOUT_TYPE_MISMATCH(245L), D3D12_MESSAGE_ID_CREATEINPUTLAYOUT_EMPTY_LAYOUT(253L), D3D12_MESSAGE_ID_LIVE_OBJECT_SUMMARY(255L), D3D12_MESSAGE_ID_LIVE_DEVICE(274L), D3D12_MESSAGE_ID_LIVE_SWAPCHAIN(275L), D3D12_MESSAGE_ID_CREATEDEPTHSTENCILVIEW_INVALIDFLAGS(276L), D3D12_MESSAGE_ID_CREATEVERTEXSHADER_INVALIDCLASSLINKAGE(277L), D3D12_MESSAGE_ID_CREATEGEOMETRYSHADER_INVALIDCLASSLINKAGE(278L), D3D12_MESSAGE_ID_CREATEGEOMETRYSHADERWITHSTREAMOUTPUT_INVALIDSTREAMTORASTERIZER(280L), D3D12_MESSAGE_ID_CREATEPIXELSHADER_INVALIDCLASSLINKAGE(283L), D3D12_MESSAGE_ID_CREATEGEOMETRYSHADERWITHSTREAMOUTPUT_INVALIDSTREAM(284L), D3D12_MESSAGE_ID_CREATEGEOMETRYSHADERWITHSTREAMOUTPUT_UNEXPECTEDENTRIES(285L), D3D12_MESSAGE_ID_CREATEGEOMETRYSHADERWITHSTREAMOUTPUT_UNEXPECTEDSTRIDES(286L), D3D12_MESSAGE_ID_CREATEGEOMETRYSHADERWITHSTREAMOUTPUT_INVALIDNUMSTRIDES(287L), D3D12_MESSAGE_ID_CREATEHULLSHADER_OUTOFMEMORY(289L), D3D12_MESSAGE_ID_CREATEHULLSHADER_INVALIDSHADERBYTECODE(290L), D3D12_MESSAGE_ID_CREATEHULLSHADER_INVALIDSHADERTYPE(291L), D3D12_MESSAGE_ID_CREATEHULLSHADER_INVALIDCLASSLINKAGE(292L), D3D12_MESSAGE_ID_CREATEDOMAINSHADER_OUTOFMEMORY(294L), D3D12_MESSAGE_ID_CREATEDOMAINSHADER_INVALIDSHADERBYTECODE(295L), D3D12_MESSAGE_ID_CREATEDOMAINSHADER_INVALIDSHADERTYPE(296L), D3D12_MESSAGE_ID_CREATEDOMAINSHADER_INVALIDCLASSLINKAGE(297L), D3D12_MESSAGE_ID_RESOURCE_UNMAP_NOTMAPPED(310L), D3D12_MESSAGE_ID_DEVICE_CHECKFEATURESUPPORT_MISMATCHED_DATA_SIZE(318L), D3D12_MESSAGE_ID_CREATECOMPUTESHADER_OUTOFMEMORY(321L), D3D12_MESSAGE_ID_CREATECOMPUTESHADER_INVALIDSHADERBYTECODE(322L), D3D12_MESSAGE_ID_CREATECOMPUTESHADER_INVALIDCLASSLINKAGE(323L), D3D12_MESSAGE_ID_DEVICE_CREATEVERTEXSHADER_DOUBLEFLOATOPSNOTSUPPORTED(331L), D3D12_MESSAGE_ID_DEVICE_CREATEHULLSHADER_DOUBLEFLOATOPSNOTSUPPORTED(332L), D3D12_MESSAGE_ID_DEVICE_CREATEDOMAINSHADER_DOUBLEFLOATOPSNOTSUPPORTED(333L), D3D12_MESSAGE_ID_DEVICE_CREATEGEOMETRYSHADER_DOUBLEFLOATOPSNOTSUPPORTED(334L), D3D12_MESSAGE_ID_DEVICE_CREATEGEOMETRYSHADERWITHSTREAMOUTPUT_DOUBLEFLOATOPSNOTSUPPORTED(335L), D3D12_MESSAGE_ID_DEVICE_CREATEPIXELSHADER_DOUBLEFLOATOPSNOTSUPPORTED(336L), D3D12_MESSAGE_ID_DEVICE_CREATECOMPUTESHADER_DOUBLEFLOATOPSNOTSUPPORTED(337L), D3D12_MESSAGE_ID_CREATEUNORDEREDACCESSVIEW_INVALIDRESOURCE(340L), D3D12_MESSAGE_ID_CREATEUNORDEREDACCESSVIEW_INVALIDDESC(341L), D3D12_MESSAGE_ID_CREATEUNORDEREDACCESSVIEW_INVALIDFORMAT(342L), D3D12_MESSAGE_ID_CREATEUNORDEREDACCESSVIEW_INVALIDVIDEOPLANESLICE(343L), D3D12_MESSAGE_ID_CREATEUNORDEREDACCESSVIEW_INVALIDPLANESLICE(344L), D3D12_MESSAGE_ID_CREATEUNORDEREDACCESSVIEW_INVALIDDIMENSIONS(345L), D3D12_MESSAGE_ID_CREATEUNORDEREDACCESSVIEW_UNRECOGNIZEDFORMAT(346L), D3D12_MESSAGE_ID_CREATEUNORDEREDACCESSVIEW_INVALIDFLAGS(354L), D3D12_MESSAGE_ID_CREATERASTERIZERSTATE_INVALIDFORCEDSAMPLECOUNT(401L), D3D12_MESSAGE_ID_CREATEBLENDSTATE_INVALIDLOGICOPS(403L), D3D12_MESSAGE_ID_DEVICE_CREATEVERTEXSHADER_DOUBLEEXTENSIONSNOTSUPPORTED(410L), D3D12_MESSAGE_ID_DEVICE_CREATEHULLSHADER_DOUBLEEXTENSIONSNOTSUPPORTED(412L), D3D12_MESSAGE_ID_DEVICE_CREATEDOMAINSHADER_DOUBLEEXTENSIONSNOTSUPPORTED(414L), D3D12_MESSAGE_ID_DEVICE_CREATEGEOMETRYSHADER_DOUBLEEXTENSIONSNOTSUPPORTED(416L), D3D12_MESSAGE_ID_DEVICE_CREATEGEOMETRYSHADERWITHSTREAMOUTPUT_DOUBLEEXTENSIONSNOTSUPPORTED(418L), D3D12_MESSAGE_ID_DEVICE_CREATEPIXELSHADER_DOUBLEEXTENSIONSNOTSUPPORTED(420L), D3D12_MESSAGE_ID_DEVICE_CREATECOMPUTESHADER_DOUBLEEXTENSIONSNOTSUPPORTED(422L), D3D12_MESSAGE_ID_DEVICE_CREATEVERTEXSHADER_UAVSNOTSUPPORTED(425L), D3D12_MESSAGE_ID_DEVICE_CREATEHULLSHADER_UAVSNOTSUPPORTED(426L), D3D12_MESSAGE_ID_DEVICE_CREATEDOMAINSHADER_UAVSNOTSUPPORTED(427L), D3D12_MESSAGE_ID_DEVICE_CREATEGEOMETRYSHADER_UAVSNOTSUPPORTED(428L), D3D12_MESSAGE_ID_DEVICE_CREATEGEOMETRYSHADERWITHSTREAMOUTPUT_UAVSNOTSUPPORTED(429L), D3D12_MESSAGE_ID_DEVICE_CREATEPIXELSHADER_UAVSNOTSUPPORTED(430L), D3D12_MESSAGE_ID_DEVICE_CREATECOMPUTESHADER_UAVSNOTSUPPORTED(431L), D3D12_MESSAGE_ID_DEVICE_CLEARVIEW_INVALIDSOURCERECT(447L), D3D12_MESSAGE_ID_DEVICE_CLEARVIEW_EMPTYRECT(448L), D3D12_MESSAGE_ID_UPDATETILEMAPPINGS_INVALID_PARAMETER(493L), D3D12_MESSAGE_ID_COPYTILEMAPPINGS_INVALID_PARAMETER(494L), D3D12_MESSAGE_ID_CREATEDEVICE_INVALIDARGS(506L), D3D12_MESSAGE_ID_CREATEDEVICE_WARNING(507L), D3D12_MESSAGE_ID_RESOURCE_BARRIER_INVALID_TYPE(519L), D3D12_MESSAGE_ID_RESOURCE_BARRIER_NULL_POINTER(520L), D3D12_MESSAGE_ID_RESOURCE_BARRIER_INVALID_SUBRESOURCE(521L), D3D12_MESSAGE_ID_RESOURCE_BARRIER_RESERVED_BITS(522L), D3D12_MESSAGE_ID_RESOURCE_BARRIER_MISSING_BIND_FLAGS(523L), D3D12_MESSAGE_ID_RESOURCE_BARRIER_MISMATCHING_MISC_FLAGS(524L), D3D12_MESSAGE_ID_RESOURCE_BARRIER_MATCHING_STATES(525L), D3D12_MESSAGE_ID_RESOURCE_BARRIER_INVALID_COMBINATION(526L), D3D12_MESSAGE_ID_RESOURCE_BARRIER_BEFORE_AFTER_MISMATCH(527L), D3D12_MESSAGE_ID_RESOURCE_BARRIER_INVALID_RESOURCE(528L), D3D12_MESSAGE_ID_RESOURCE_BARRIER_SAMPLE_COUNT(529L), D3D12_MESSAGE_ID_RESOURCE_BARRIER_INVALID_FLAGS(530L), D3D12_MESSAGE_ID_RESOURCE_BARRIER_INVALID_COMBINED_FLAGS(531L), D3D12_MESSAGE_ID_RESOURCE_BARRIER_INVALID_FLAGS_FOR_FORMAT(532L), D3D12_MESSAGE_ID_RESOURCE_BARRIER_INVALID_SPLIT_BARRIER(533L), D3D12_MESSAGE_ID_RESOURCE_BARRIER_UNMATCHED_END(534L), D3D12_MESSAGE_ID_RESOURCE_BARRIER_UNMATCHED_BEGIN(535L), D3D12_MESSAGE_ID_RESOURCE_BARRIER_INVALID_FLAG(536L), D3D12_MESSAGE_ID_RESOURCE_BARRIER_INVALID_COMMAND_LIST_TYPE(537L), D3D12_MESSAGE_ID_INVALID_SUBRESOURCE_STATE(538L), D3D12_MESSAGE_ID_COMMAND_ALLOCATOR_CONTENTION(540L), D3D12_MESSAGE_ID_COMMAND_ALLOCATOR_RESET(541L), D3D12_MESSAGE_ID_COMMAND_ALLOCATOR_RESET_BUNDLE(542L), D3D12_MESSAGE_ID_COMMAND_ALLOCATOR_CANNOT_RESET(543L), D3D12_MESSAGE_ID_COMMAND_LIST_OPEN(544L), D3D12_MESSAGE_ID_INVALID_BUNDLE_API(546L), D3D12_MESSAGE_ID_COMMAND_LIST_CLOSED(547L), D3D12_MESSAGE_ID_WRONG_COMMAND_ALLOCATOR_TYPE(549L), D3D12_MESSAGE_ID_COMMAND_ALLOCATOR_SYNC(552L), D3D12_MESSAGE_ID_COMMAND_LIST_SYNC(553L), D3D12_MESSAGE_ID_SET_DESCRIPTOR_HEAP_INVALID(554L), D3D12_MESSAGE_ID_CREATE_COMMANDQUEUE(557L), D3D12_MESSAGE_ID_CREATE_COMMANDALLOCATOR(558L), D3D12_MESSAGE_ID_CREATE_PIPELINESTATE(559L), D3D12_MESSAGE_ID_CREATE_COMMANDLIST12(560L), D3D12_MESSAGE_ID_CREATE_RESOURCE(562L), D3D12_MESSAGE_ID_CREATE_DESCRIPTORHEAP(563L), D3D12_MESSAGE_ID_CREATE_ROOTSIGNATURE(564L), D3D12_MESSAGE_ID_CREATE_LIBRARY(565L), D3D12_MESSAGE_ID_CREATE_HEAP(566L), D3D12_MESSAGE_ID_CREATE_MONITOREDFENCE(567L), D3D12_MESSAGE_ID_CREATE_QUERYHEAP(568L), D3D12_MESSAGE_ID_CREATE_COMMANDSIGNATURE(569L), D3D12_MESSAGE_ID_LIVE_COMMANDQUEUE(570L), D3D12_MESSAGE_ID_LIVE_COMMANDALLOCATOR(571L), D3D12_MESSAGE_ID_LIVE_PIPELINESTATE(572L), D3D12_MESSAGE_ID_LIVE_COMMANDLIST12(573L), D3D12_MESSAGE_ID_LIVE_RESOURCE(575L), D3D12_MESSAGE_ID_LIVE_DESCRIPTORHEAP(576L), D3D12_MESSAGE_ID_LIVE_ROOTSIGNATURE(577L), D3D12_MESSAGE_ID_LIVE_LIBRARY(578L), D3D12_MESSAGE_ID_LIVE_HEAP(579L), D3D12_MESSAGE_ID_LIVE_MONITOREDFENCE(580L), D3D12_MESSAGE_ID_LIVE_QUERYHEAP(581L), D3D12_MESSAGE_ID_LIVE_COMMANDSIGNATURE(582L), D3D12_MESSAGE_ID_DESTROY_COMMANDQUEUE(583L), D3D12_MESSAGE_ID_DESTROY_COMMANDALLOCATOR(584L), D3D12_MESSAGE_ID_DESTROY_PIPELINESTATE(585L), D3D12_MESSAGE_ID_DESTROY_COMMANDLIST12(586L), D3D12_MESSAGE_ID_DESTROY_RESOURCE(588L), D3D12_MESSAGE_ID_DESTROY_DESCRIPTORHEAP(589L), D3D12_MESSAGE_ID_DESTROY_ROOTSIGNATURE(590L), D3D12_MESSAGE_ID_DESTROY_LIBRARY(591L), D3D12_MESSAGE_ID_DESTROY_HEAP(592L), D3D12_MESSAGE_ID_DESTROY_MONITOREDFENCE(593L), D3D12_MESSAGE_ID_DESTROY_QUERYHEAP(594L), D3D12_MESSAGE_ID_DESTROY_COMMANDSIGNATURE(595L), D3D12_MESSAGE_ID_CREATERESOURCE_INVALIDDIMENSIONS(597L), D3D12_MESSAGE_ID_CREATERESOURCE_INVALIDMISCFLAGS(599L), D3D12_MESSAGE_ID_CREATERESOURCE_INVALIDARG_RETURN(602L), D3D12_MESSAGE_ID_CREATERESOURCE_OUTOFMEMORY_RETURN(603L), D3D12_MESSAGE_ID_CREATERESOURCE_INVALIDDESC(604L), D3D12_MESSAGE_ID_POSSIBLY_INVALID_SUBRESOURCE_STATE(607L), D3D12_MESSAGE_ID_INVALID_USE_OF_NON_RESIDENT_RESOURCE(608L), D3D12_MESSAGE_ID_POSSIBLE_INVALID_USE_OF_NON_RESIDENT_RESOURCE(609L), D3D12_MESSAGE_ID_BUNDLE_PIPELINE_STATE_MISMATCH(610L), D3D12_MESSAGE_ID_PRIMITIVE_TOPOLOGY_MISMATCH_PIPELINE_STATE(611L), D3D12_MESSAGE_ID_RENDER_TARGET_FORMAT_MISMATCH_PIPELINE_STATE(613L), D3D12_MESSAGE_ID_RENDER_TARGET_SAMPLE_DESC_MISMATCH_PIPELINE_STATE(614L), D3D12_MESSAGE_ID_DEPTH_STENCIL_FORMAT_MISMATCH_PIPELINE_STATE(615L), D3D12_MESSAGE_ID_DEPTH_STENCIL_SAMPLE_DESC_MISMATCH_PIPELINE_STATE(616L), D3D12_MESSAGE_ID_CREATESHADER_INVALIDBYTECODE(622L), D3D12_MESSAGE_ID_CREATEHEAP_NULLDESC(623L), D3D12_MESSAGE_ID_CREATEHEAP_INVALIDSIZE(624L), D3D12_MESSAGE_ID_CREATEHEAP_UNRECOGNIZEDHEAPTYPE(625L), D3D12_MESSAGE_ID_CREATEHEAP_UNRECOGNIZEDCPUPAGEPROPERTIES(626L), D3D12_MESSAGE_ID_CREATEHEAP_UNRECOGNIZEDMEMORYPOOL(627L), D3D12_MESSAGE_ID_CREATEHEAP_INVALIDPROPERTIES(628L), D3D12_MESSAGE_ID_CREATEHEAP_INVALIDALIGNMENT(629L), D3D12_MESSAGE_ID_CREATEHEAP_UNRECOGNIZEDMISCFLAGS(630L), D3D12_MESSAGE_ID_CREATEHEAP_INVALIDMISCFLAGS(631L), D3D12_MESSAGE_ID_CREATEHEAP_INVALIDARG_RETURN(632L), D3D12_MESSAGE_ID_CREATEHEAP_OUTOFMEMORY_RETURN(633L), D3D12_MESSAGE_ID_CREATERESOURCEANDHEAP_NULLHEAPPROPERTIES(634L), D3D12_MESSAGE_ID_CREATERESOURCEANDHEAP_UNRECOGNIZEDHEAPTYPE(635L), D3D12_MESSAGE_ID_CREATERESOURCEANDHEAP_UNRECOGNIZEDCPUPAGEPROPERTIES(636L), D3D12_MESSAGE_ID_CREATERESOURCEANDHEAP_UNRECOGNIZEDMEMORYPOOL(637L), D3D12_MESSAGE_ID_CREATERESOURCEANDHEAP_INVALIDHEAPPROPERTIES(638L), D3D12_MESSAGE_ID_CREATERESOURCEANDHEAP_UNRECOGNIZEDHEAPMISCFLAGS(639L), D3D12_MESSAGE_ID_CREATERESOURCEANDHEAP_INVALIDHEAPMISCFLAGS(640L), D3D12_MESSAGE_ID_CREATERESOURCEANDHEAP_INVALIDARG_RETURN(641L), D3D12_MESSAGE_ID_CREATERESOURCEANDHEAP_OUTOFMEMORY_RETURN(642L), D3D12_MESSAGE_ID_GETCUSTOMHEAPPROPERTIES_UNRECOGNIZEDHEAPTYPE(643L), D3D12_MESSAGE_ID_GETCUSTOMHEAPPROPERTIES_INVALIDHEAPTYPE(644L), D3D12_MESSAGE_ID_CREATE_DESCRIPTOR_HEAP_INVALID_DESC(645L), D3D12_MESSAGE_ID_INVALID_DESCRIPTOR_HANDLE(646L), D3D12_MESSAGE_ID_CREATERASTERIZERSTATE_INVALID_CONSERVATIVERASTERMODE(647L), D3D12_MESSAGE_ID_CREATE_CONSTANT_BUFFER_VIEW_INVALID_RESOURCE(649L), D3D12_MESSAGE_ID_CREATE_CONSTANT_BUFFER_VIEW_INVALID_DESC(650L), D3D12_MESSAGE_ID_CREATE_UNORDEREDACCESS_VIEW_INVALID_COUNTER_USAGE(652L), D3D12_MESSAGE_ID_COPY_DESCRIPTORS_INVALID_RANGES(653L), D3D12_MESSAGE_ID_COPY_DESCRIPTORS_WRITE_ONLY_DESCRIPTOR(654L), D3D12_MESSAGE_ID_CREATEGRAPHICSPIPELINESTATE_RTV_FORMAT_NOT_UNKNOWN(655L), D3D12_MESSAGE_ID_CREATEGRAPHICSPIPELINESTATE_INVALID_RENDER_TARGET_COUNT(656L), D3D12_MESSAGE_ID_CREATEGRAPHICSPIPELINESTATE_VERTEX_SHADER_NOT_SET(657L), D3D12_MESSAGE_ID_CREATEGRAPHICSPIPELINESTATE_INPUTLAYOUT_NOT_SET(658L), D3D12_MESSAGE_ID_CREATEGRAPHICSPIPELINESTATE_SHADER_LINKAGE_HS_DS_SIGNATURE_MISMATCH(659L), D3D12_MESSAGE_ID_CREATEGRAPHICSPIPELINESTATE_SHADER_LINKAGE_REGISTERINDEX(660L), D3D12_MESSAGE_ID_CREATEGRAPHICSPIPELINESTATE_SHADER_LINKAGE_COMPONENTTYPE(661L), D3D12_MESSAGE_ID_CREATEGRAPHICSPIPELINESTATE_SHADER_LINKAGE_REGISTERMASK(662L), D3D12_MESSAGE_ID_CREATEGRAPHICSPIPELINESTATE_SHADER_LINKAGE_SYSTEMVALUE(663L), D3D12_MESSAGE_ID_CREATEGRAPHICSPIPELINESTATE_SHADER_LINKAGE_NEVERWRITTEN_ALWAYSREADS(664L), D3D12_MESSAGE_ID_CREATEGRAPHICSPIPELINESTATE_SHADER_LINKAGE_MINPRECISION(665L), D3D12_MESSAGE_ID_CREATEGRAPHICSPIPELINESTATE_SHADER_LINKAGE_SEMANTICNAME_NOT_FOUND(666L), D3D12_MESSAGE_ID_CREATEGRAPHICSPIPELINESTATE_HS_XOR_DS_MISMATCH(667L), D3D12_MESSAGE_ID_CREATEGRAPHICSPIPELINESTATE_HULL_SHADER_INPUT_TOPOLOGY_MISMATCH(668L), D3D12_MESSAGE_ID_CREATEGRAPHICSPIPELINESTATE_HS_DS_CONTROL_POINT_COUNT_MISMATCH(669L), D3D12_MESSAGE_ID_CREATEGRAPHICSPIPELINESTATE_HS_DS_TESSELLATOR_DOMAIN_MISMATCH(670L), D3D12_MESSAGE_ID_CREATEGRAPHICSPIPELINESTATE_INVALID_USE_OF_CENTER_MULTISAMPLE_PATTERN(671L), D3D12_MESSAGE_ID_CREATEGRAPHICSPIPELINESTATE_INVALID_USE_OF_FORCED_SAMPLE_COUNT(672L), D3D12_MESSAGE_ID_CREATEGRAPHICSPIPELINESTATE_INVALID_PRIMITIVETOPOLOGY(673L), D3D12_MESSAGE_ID_CREATEGRAPHICSPIPELINESTATE_INVALID_SYSTEMVALUE(674L), D3D12_MESSAGE_ID_CREATEGRAPHICSPIPELINESTATE_OM_DUAL_SOURCE_BLENDING_CAN_ONLY_HAVE_RENDER_TARGET_0(675L), D3D12_MESSAGE_ID_CREATEGRAPHICSPIPELINESTATE_OM_RENDER_TARGET_DOES_NOT_SUPPORT_BLENDING(676L), D3D12_MESSAGE_ID_CREATEGRAPHICSPIPELINESTATE_PS_OUTPUT_TYPE_MISMATCH(677L), D3D12_MESSAGE_ID_CREATEGRAPHICSPIPELINESTATE_OM_RENDER_TARGET_DOES_NOT_SUPPORT_LOGIC_OPS(678L), D3D12_MESSAGE_ID_CREATEGRAPHICSPIPELINESTATE_RENDERTARGETVIEW_NOT_SET(679L), D3D12_MESSAGE_ID_CREATEGRAPHICSPIPELINESTATE_DEPTHSTENCILVIEW_NOT_SET(680L), D3D12_MESSAGE_ID_CREATEGRAPHICSPIPELINESTATE_GS_INPUT_PRIMITIVE_MISMATCH(681L), D3D12_MESSAGE_ID_CREATEGRAPHICSPIPELINESTATE_POSITION_NOT_PRESENT(682L), D3D12_MESSAGE_ID_CREATEGRAPHICSPIPELINESTATE_MISSING_ROOT_SIGNATURE_FLAGS(683L), D3D12_MESSAGE_ID_CREATEGRAPHICSPIPELINESTATE_INVALID_INDEX_BUFFER_PROPERTIES(684L), D3D12_MESSAGE_ID_CREATEGRAPHICSPIPELINESTATE_INVALID_SAMPLE_DESC(685L), D3D12_MESSAGE_ID_CREATEGRAPHICSPIPELINESTATE_HS_ROOT_SIGNATURE_MISMATCH(686L), D3D12_MESSAGE_ID_CREATEGRAPHICSPIPELINESTATE_DS_ROOT_SIGNATURE_MISMATCH(687L), D3D12_MESSAGE_ID_CREATEGRAPHICSPIPELINESTATE_VS_ROOT_SIGNATURE_MISMATCH(688L), D3D12_MESSAGE_ID_CREATEGRAPHICSPIPELINESTATE_GS_ROOT_SIGNATURE_MISMATCH(689L), D3D12_MESSAGE_ID_CREATEGRAPHICSPIPELINESTATE_PS_ROOT_SIGNATURE_MISMATCH(690L), D3D12_MESSAGE_ID_CREATEGRAPHICSPIPELINESTATE_MISSING_ROOT_SIGNATURE(691L), D3D12_MESSAGE_ID_EXECUTE_BUNDLE_OPEN_BUNDLE(692L), D3D12_MESSAGE_ID_EXECUTE_BUNDLE_DESCRIPTOR_HEAP_MISMATCH(693L), D3D12_MESSAGE_ID_EXECUTE_BUNDLE_TYPE(694L), D3D12_MESSAGE_ID_DRAW_EMPTY_SCISSOR_RECTANGLE(695L), D3D12_MESSAGE_ID_CREATE_ROOT_SIGNATURE_BLOB_NOT_FOUND(696L), D3D12_MESSAGE_ID_CREATE_ROOT_SIGNATURE_DESERIALIZE_FAILED(697L), D3D12_MESSAGE_ID_CREATE_ROOT_SIGNATURE_INVALID_CONFIGURATION(698L), D3D12_MESSAGE_ID_CREATE_ROOT_SIGNATURE_NOT_SUPPORTED_ON_DEVICE(699L), D3D12_MESSAGE_ID_CREATERESOURCEANDHEAP_NULLRESOURCEPROPERTIES(700L), D3D12_MESSAGE_ID_CREATERESOURCEANDHEAP_NULLHEAP(701L), D3D12_MESSAGE_ID_GETRESOURCEALLOCATIONINFO_INVALIDRDESCS(702L), D3D12_MESSAGE_ID_MAKERESIDENT_NULLOBJECTARRAY(703L), D3D12_MESSAGE_ID_EVICT_NULLOBJECTARRAY(705L), D3D12_MESSAGE_ID_SET_DESCRIPTOR_TABLE_INVALID(708L), D3D12_MESSAGE_ID_SET_ROOT_CONSTANT_INVALID(709L), D3D12_MESSAGE_ID_SET_ROOT_CONSTANT_BUFFER_VIEW_INVALID(710L), D3D12_MESSAGE_ID_SET_ROOT_SHADER_RESOURCE_VIEW_INVALID(711L), D3D12_MESSAGE_ID_SET_ROOT_UNORDERED_ACCESS_VIEW_INVALID(712L), D3D12_MESSAGE_ID_SET_VERTEX_BUFFERS_INVALID_DESC(713L), D3D12_MESSAGE_ID_SET_INDEX_BUFFER_INVALID_DESC(715L), D3D12_MESSAGE_ID_SET_STREAM_OUTPUT_BUFFERS_INVALID_DESC(717L), D3D12_MESSAGE_ID_CREATERESOURCE_UNRECOGNIZEDDIMENSIONALITY(718L), D3D12_MESSAGE_ID_CREATERESOURCE_UNRECOGNIZEDLAYOUT(719L), D3D12_MESSAGE_ID_CREATERESOURCE_INVALIDDIMENSIONALITY(720L), D3D12_MESSAGE_ID_CREATERESOURCE_INVALIDALIGNMENT(721L), D3D12_MESSAGE_ID_CREATERESOURCE_INVALIDMIPLEVELS(722L), D3D12_MESSAGE_ID_CREATERESOURCE_INVALIDSAMPLEDESC(723L), D3D12_MESSAGE_ID_CREATERESOURCE_INVALIDLAYOUT(724L), D3D12_MESSAGE_ID_SET_INDEX_BUFFER_INVALID(725L), D3D12_MESSAGE_ID_SET_VERTEX_BUFFERS_INVALID(726L), D3D12_MESSAGE_ID_SET_STREAM_OUTPUT_BUFFERS_INVALID(727L), D3D12_MESSAGE_ID_SET_RENDER_TARGETS_INVALID(728L), D3D12_MESSAGE_ID_CREATEQUERY_HEAP_INVALID_PARAMETERS(729L), D3D12_MESSAGE_ID_BEGIN_END_QUERY_INVALID_PARAMETERS(731L), D3D12_MESSAGE_ID_CLOSE_COMMAND_LIST_OPEN_QUERY(732L), D3D12_MESSAGE_ID_RESOLVE_QUERY_DATA_INVALID_PARAMETERS(733L), D3D12_MESSAGE_ID_SET_PREDICATION_INVALID_PARAMETERS(734L), D3D12_MESSAGE_ID_TIMESTAMPS_NOT_SUPPORTED(735L), D3D12_MESSAGE_ID_CREATERESOURCE_UNRECOGNIZEDFORMAT(737L), D3D12_MESSAGE_ID_CREATERESOURCE_INVALIDFORMAT(738L), D3D12_MESSAGE_ID_GETCOPYABLEFOOTPRINTS_INVALIDSUBRESOURCERANGE(739L), D3D12_MESSAGE_ID_GETCOPYABLEFOOTPRINTS_INVALIDBASEOFFSET(740L), D3D12_MESSAGE_ID_GETCOPYABLELAYOUT_INVALIDSUBRESOURCERANGE(739L), D3D12_MESSAGE_ID_GETCOPYABLELAYOUT_INVALIDBASEOFFSET(740L), D3D12_MESSAGE_ID_RESOURCE_BARRIER_INVALID_HEAP(741L), D3D12_MESSAGE_ID_CREATE_SAMPLER_INVALID(742L), D3D12_MESSAGE_ID_CREATECOMMANDSIGNATURE_INVALID(743L), D3D12_MESSAGE_ID_EXECUTE_INDIRECT_INVALID_PARAMETERS(744L), D3D12_MESSAGE_ID_GETGPUVIRTUALADDRESS_INVALID_RESOURCE_DIMENSION(745L), D3D12_MESSAGE_ID_CREATERESOURCE_INVALIDCLEARVALUE(815L), D3D12_MESSAGE_ID_CREATERESOURCE_UNRECOGNIZEDCLEARVALUEFORMAT(816L), D3D12_MESSAGE_ID_CREATERESOURCE_INVALIDCLEARVALUEFORMAT(817L), D3D12_MESSAGE_ID_CREATERESOURCE_CLEARVALUEDENORMFLUSH(818L), D3D12_MESSAGE_ID_CLEARRENDERTARGETVIEW_MISMATCHINGCLEARVALUE(820L), D3D12_MESSAGE_ID_CLEARDEPTHSTENCILVIEW_MISMATCHINGCLEARVALUE(821L), D3D12_MESSAGE_ID_MAP_INVALIDHEAP(822L), D3D12_MESSAGE_ID_UNMAP_INVALIDHEAP(823L), D3D12_MESSAGE_ID_MAP_INVALIDRESOURCE(824L), D3D12_MESSAGE_ID_UNMAP_INVALIDRESOURCE(825L), D3D12_MESSAGE_ID_MAP_INVALIDSUBRESOURCE(826L), D3D12_MESSAGE_ID_UNMAP_INVALIDSUBRESOURCE(827L), D3D12_MESSAGE_ID_MAP_INVALIDRANGE(828L), D3D12_MESSAGE_ID_UNMAP_INVALIDRANGE(829L), D3D12_MESSAGE_ID_MAP_INVALIDDATAPOINTER(832L), D3D12_MESSAGE_ID_MAP_INVALIDARG_RETURN(833L), D3D12_MESSAGE_ID_MAP_OUTOFMEMORY_RETURN(834L), D3D12_MESSAGE_ID_EXECUTECOMMANDLISTS_BUNDLENOTSUPPORTED(835L), D3D12_MESSAGE_ID_EXECUTECOMMANDLISTS_COMMANDLISTMISMATCH(836L), D3D12_MESSAGE_ID_EXECUTECOMMANDLISTS_OPENCOMMANDLIST(837L), D3D12_MESSAGE_ID_EXECUTECOMMANDLISTS_FAILEDCOMMANDLIST(838L), D3D12_MESSAGE_ID_COPYBUFFERREGION_NULLDST(839L), D3D12_MESSAGE_ID_COPYBUFFERREGION_INVALIDDSTRESOURCEDIMENSION(840L), D3D12_MESSAGE_ID_COPYBUFFERREGION_DSTRANGEOUTOFBOUNDS(841L), D3D12_MESSAGE_ID_COPYBUFFERREGION_NULLSRC(842L), D3D12_MESSAGE_ID_COPYBUFFERREGION_INVALIDSRCRESOURCEDIMENSION(843L), D3D12_MESSAGE_ID_COPYBUFFERREGION_SRCRANGEOUTOFBOUNDS(844L), D3D12_MESSAGE_ID_COPYBUFFERREGION_INVALIDCOPYFLAGS(845L), D3D12_MESSAGE_ID_COPYTEXTUREREGION_NULLDST(846L), D3D12_MESSAGE_ID_COPYTEXTUREREGION_UNRECOGNIZEDDSTTYPE(847L), D3D12_MESSAGE_ID_COPYTEXTUREREGION_INVALIDDSTRESOURCEDIMENSION(848L), D3D12_MESSAGE_ID_COPYTEXTUREREGION_INVALIDDSTRESOURCE(849L), D3D12_MESSAGE_ID_COPYTEXTUREREGION_INVALIDDSTSUBRESOURCE(850L), D3D12_MESSAGE_ID_COPYTEXTUREREGION_INVALIDDSTOFFSET(851L), D3D12_MESSAGE_ID_COPYTEXTUREREGION_UNRECOGNIZEDDSTFORMAT(852L), D3D12_MESSAGE_ID_COPYTEXTUREREGION_INVALIDDSTFORMAT(853L), D3D12_MESSAGE_ID_COPYTEXTUREREGION_INVALIDDSTDIMENSIONS(854L), D3D12_MESSAGE_ID_COPYTEXTUREREGION_INVALIDDSTROWPITCH(855L), D3D12_MESSAGE_ID_COPYTEXTUREREGION_INVALIDDSTPLACEMENT(856L), D3D12_MESSAGE_ID_COPYTEXTUREREGION_INVALIDDSTDSPLACEDFOOTPRINTFORMAT(857L), D3D12_MESSAGE_ID_COPYTEXTUREREGION_DSTREGIONOUTOFBOUNDS(858L), D3D12_MESSAGE_ID_COPYTEXTUREREGION_NULLSRC(859L), D3D12_MESSAGE_ID_COPYTEXTUREREGION_UNRECOGNIZEDSRCTYPE(860L), D3D12_MESSAGE_ID_COPYTEXTUREREGION_INVALIDSRCRESOURCEDIMENSION(861L), D3D12_MESSAGE_ID_COPYTEXTUREREGION_INVALIDSRCRESOURCE(862L), D3D12_MESSAGE_ID_COPYTEXTUREREGION_INVALIDSRCSUBRESOURCE(863L), D3D12_MESSAGE_ID_COPYTEXTUREREGION_INVALIDSRCOFFSET(864L), D3D12_MESSAGE_ID_COPYTEXTUREREGION_UNRECOGNIZEDSRCFORMAT(865L), D3D12_MESSAGE_ID_COPYTEXTUREREGION_INVALIDSRCFORMAT(866L), D3D12_MESSAGE_ID_COPYTEXTUREREGION_INVALIDSRCDIMENSIONS(867L), D3D12_MESSAGE_ID_COPYTEXTUREREGION_INVALIDSRCROWPITCH(868L), D3D12_MESSAGE_ID_COPYTEXTUREREGION_INVALIDSRCPLACEMENT(869L), D3D12_MESSAGE_ID_COPYTEXTUREREGION_INVALIDSRCDSPLACEDFOOTPRINTFORMAT(870L), D3D12_MESSAGE_ID_COPYTEXTUREREGION_SRCREGIONOUTOFBOUNDS(871L), D3D12_MESSAGE_ID_COPYTEXTUREREGION_INVALIDDSTCOORDINATES(872L), D3D12_MESSAGE_ID_COPYTEXTUREREGION_INVALIDSRCBOX(873L), D3D12_MESSAGE_ID_COPYTEXTUREREGION_FORMATMISMATCH(874L), D3D12_MESSAGE_ID_COPYTEXTUREREGION_EMPTYBOX(875L), D3D12_MESSAGE_ID_COPYTEXTUREREGION_INVALIDCOPYFLAGS(876L), D3D12_MESSAGE_ID_RESOLVESUBRESOURCE_INVALID_SUBRESOURCE_INDEX(877L), D3D12_MESSAGE_ID_RESOLVESUBRESOURCE_INVALID_FORMAT(878L), D3D12_MESSAGE_ID_RESOLVESUBRESOURCE_RESOURCE_MISMATCH(879L), D3D12_MESSAGE_ID_RESOLVESUBRESOURCE_INVALID_SAMPLE_COUNT(880L), D3D12_MESSAGE_ID_CREATECOMPUTEPIPELINESTATE_INVALID_SHADER(881L), D3D12_MESSAGE_ID_CREATECOMPUTEPIPELINESTATE_CS_ROOT_SIGNATURE_MISMATCH(882L), D3D12_MESSAGE_ID_CREATECOMPUTEPIPELINESTATE_MISSING_ROOT_SIGNATURE(883L), D3D12_MESSAGE_ID_CREATEPIPELINESTATE_INVALIDCACHEDBLOB(884L), D3D12_MESSAGE_ID_CREATEPIPELINESTATE_CACHEDBLOBADAPTERMISMATCH(885L), D3D12_MESSAGE_ID_CREATEPIPELINESTATE_CACHEDBLOBDRIVERVERSIONMISMATCH(886L), D3D12_MESSAGE_ID_CREATEPIPELINESTATE_CACHEDBLOBDESCMISMATCH(887L), D3D12_MESSAGE_ID_CREATEPIPELINESTATE_CACHEDBLOBIGNORED(888L), D3D12_MESSAGE_ID_WRITETOSUBRESOURCE_INVALIDHEAP(889L), D3D12_MESSAGE_ID_WRITETOSUBRESOURCE_INVALIDRESOURCE(890L), D3D12_MESSAGE_ID_WRITETOSUBRESOURCE_INVALIDBOX(891L), D3D12_MESSAGE_ID_WRITETOSUBRESOURCE_INVALIDSUBRESOURCE(892L), D3D12_MESSAGE_ID_WRITETOSUBRESOURCE_EMPTYBOX(893L), D3D12_MESSAGE_ID_READFROMSUBRESOURCE_INVALIDHEAP(894L), D3D12_MESSAGE_ID_READFROMSUBRESOURCE_INVALIDRESOURCE(895L), D3D12_MESSAGE_ID_READFROMSUBRESOURCE_INVALIDBOX(896L), D3D12_MESSAGE_ID_READFROMSUBRESOURCE_INVALIDSUBRESOURCE(897L), D3D12_MESSAGE_ID_READFROMSUBRESOURCE_EMPTYBOX(898L), D3D12_MESSAGE_ID_TOO_MANY_NODES_SPECIFIED(899L), D3D12_MESSAGE_ID_INVALID_NODE_INDEX(900L), D3D12_MESSAGE_ID_GETHEAPPROPERTIES_INVALIDRESOURCE(901L), D3D12_MESSAGE_ID_NODE_MASK_MISMATCH(902L), D3D12_MESSAGE_ID_COMMAND_LIST_OUTOFMEMORY(903L), D3D12_MESSAGE_ID_COMMAND_LIST_MULTIPLE_SWAPCHAIN_BUFFER_REFERENCES(904L), D3D12_MESSAGE_ID_COMMAND_LIST_TOO_MANY_SWAPCHAIN_REFERENCES(905L), D3D12_MESSAGE_ID_COMMAND_QUEUE_TOO_MANY_SWAPCHAIN_REFERENCES(906L), D3D12_MESSAGE_ID_EXECUTECOMMANDLISTS_WRONGSWAPCHAINBUFFERREFERENCE(907L), D3D12_MESSAGE_ID_COMMAND_LIST_SETRENDERTARGETS_INVALIDNUMRENDERTARGETS(908L), D3D12_MESSAGE_ID_CREATE_QUEUE_INVALID_TYPE(909L), D3D12_MESSAGE_ID_CREATE_QUEUE_INVALID_FLAGS(910L), D3D12_MESSAGE_ID_CREATESHAREDRESOURCE_INVALIDFLAGS(911L), D3D12_MESSAGE_ID_CREATESHAREDRESOURCE_INVALIDFORMAT(912L), D3D12_MESSAGE_ID_CREATESHAREDHEAP_INVALIDFLAGS(913L), D3D12_MESSAGE_ID_REFLECTSHAREDPROPERTIES_UNRECOGNIZEDPROPERTIES(914L), D3D12_MESSAGE_ID_REFLECTSHAREDPROPERTIES_INVALIDSIZE(915L), D3D12_MESSAGE_ID_REFLECTSHAREDPROPERTIES_INVALIDOBJECT(916L), D3D12_MESSAGE_ID_KEYEDMUTEX_INVALIDOBJECT(917L), D3D12_MESSAGE_ID_KEYEDMUTEX_INVALIDKEY(918L), D3D12_MESSAGE_ID_KEYEDMUTEX_WRONGSTATE(919L), D3D12_MESSAGE_ID_CREATE_QUEUE_INVALID_PRIORITY(920L), D3D12_MESSAGE_ID_OBJECT_DELETED_WHILE_STILL_IN_USE(921L), D3D12_MESSAGE_ID_CREATEPIPELINESTATE_INVALID_FLAGS(922L), D3D12_MESSAGE_ID_HEAP_ADDRESS_RANGE_HAS_NO_RESOURCE(923L), D3D12_MESSAGE_ID_COMMAND_LIST_DRAW_RENDER_TARGET_DELETED(924L), D3D12_MESSAGE_ID_CREATEGRAPHICSPIPELINESTATE_ALL_RENDER_TARGETS_HAVE_UNKNOWN_FORMAT(925L), D3D12_MESSAGE_ID_HEAP_ADDRESS_RANGE_INTERSECTS_MULTIPLE_BUFFERS(926L), D3D12_MESSAGE_ID_EXECUTECOMMANDLISTS_GPU_WRITTEN_READBACK_RESOURCE_MAPPED(927L), D3D12_MESSAGE_ID_UNMAP_RANGE_NOT_EMPTY(929L), D3D12_MESSAGE_ID_MAP_INVALID_NULLRANGE(930L), D3D12_MESSAGE_ID_UNMAP_INVALID_NULLRANGE(931L), D3D12_MESSAGE_ID_NO_GRAPHICS_API_SUPPORT(932L), D3D12_MESSAGE_ID_NO_COMPUTE_API_SUPPORT(933L), D3D12_MESSAGE_ID_RESOLVESUBRESOURCE_RESOURCE_FLAGS_NOT_SUPPORTED(934L), D3D12_MESSAGE_ID_GPU_BASED_VALIDATION_ROOT_ARGUMENT_UNINITIALIZED(935L), D3D12_MESSAGE_ID_GPU_BASED_VALIDATION_DESCRIPTOR_HEAP_INDEX_OUT_OF_BOUNDS(936L), D3D12_MESSAGE_ID_GPU_BASED_VALIDATION_DESCRIPTOR_TABLE_REGISTER_INDEX_OUT_OF_BOUNDS(937L), D3D12_MESSAGE_ID_GPU_BASED_VALIDATION_DESCRIPTOR_UNINITIALIZED(938L), D3D12_MESSAGE_ID_GPU_BASED_VALIDATION_DESCRIPTOR_TYPE_MISMATCH(939L), D3D12_MESSAGE_ID_GPU_BASED_VALIDATION_SRV_RESOURCE_DIMENSION_MISMATCH(940L), D3D12_MESSAGE_ID_GPU_BASED_VALIDATION_UAV_RESOURCE_DIMENSION_MISMATCH(941L), D3D12_MESSAGE_ID_GPU_BASED_VALIDATION_INCOMPATIBLE_RESOURCE_STATE(942L), D3D12_MESSAGE_ID_COPYRESOURCE_NULLDST(943L), D3D12_MESSAGE_ID_COPYRESOURCE_INVALIDDSTRESOURCE(944L), D3D12_MESSAGE_ID_COPYRESOURCE_NULLSRC(945L), D3D12_MESSAGE_ID_COPYRESOURCE_INVALIDSRCRESOURCE(946L), D3D12_MESSAGE_ID_RESOLVESUBRESOURCE_NULLDST(947L), D3D12_MESSAGE_ID_RESOLVESUBRESOURCE_INVALIDDSTRESOURCE(948L), D3D12_MESSAGE_ID_RESOLVESUBRESOURCE_NULLSRC(949L), D3D12_MESSAGE_ID_RESOLVESUBRESOURCE_INVALIDSRCRESOURCE(950L), D3D12_MESSAGE_ID_PIPELINE_STATE_TYPE_MISMATCH(951L), D3D12_MESSAGE_ID_COMMAND_LIST_DISPATCH_ROOT_SIGNATURE_NOT_SET(952L), D3D12_MESSAGE_ID_COMMAND_LIST_DISPATCH_ROOT_SIGNATURE_MISMATCH(953L), D3D12_MESSAGE_ID_RESOURCE_BARRIER_ZERO_BARRIERS(954L), D3D12_MESSAGE_ID_BEGIN_END_EVENT_MISMATCH(955L), D3D12_MESSAGE_ID_RESOURCE_BARRIER_POSSIBLE_BEFORE_AFTER_MISMATCH(956L), D3D12_MESSAGE_ID_RESOURCE_BARRIER_MISMATCHING_BEGIN_END(957L), D3D12_MESSAGE_ID_GPU_BASED_VALIDATION_INVALID_RESOURCE(958L), D3D12_MESSAGE_ID_USE_OF_ZERO_REFCOUNT_OBJECT(959L), D3D12_MESSAGE_ID_OBJECT_EVICTED_WHILE_STILL_IN_USE(960L), D3D12_MESSAGE_ID_GPU_BASED_VALIDATION_ROOT_DESCRIPTOR_ACCESS_OUT_OF_BOUNDS(961L), D3D12_MESSAGE_ID_CREATEPIPELINELIBRARY_INVALIDLIBRARYBLOB(962L), D3D12_MESSAGE_ID_CREATEPIPELINELIBRARY_DRIVERVERSIONMISMATCH(963L), D3D12_MESSAGE_ID_CREATEPIPELINELIBRARY_ADAPTERVERSIONMISMATCH(964L), D3D12_MESSAGE_ID_CREATEPIPELINELIBRARY_UNSUPPORTED(965L), D3D12_MESSAGE_ID_CREATE_PIPELINELIBRARY(966L), D3D12_MESSAGE_ID_LIVE_PIPELINELIBRARY(967L), D3D12_MESSAGE_ID_DESTROY_PIPELINELIBRARY(968L), D3D12_MESSAGE_ID_STOREPIPELINE_NONAME(969L), D3D12_MESSAGE_ID_STOREPIPELINE_DUPLICATENAME(970L), D3D12_MESSAGE_ID_LOADPIPELINE_NAMENOTFOUND(971L), D3D12_MESSAGE_ID_LOADPIPELINE_INVALIDDESC(972L), D3D12_MESSAGE_ID_PIPELINELIBRARY_SERIALIZE_NOTENOUGHMEMORY(973L), D3D12_MESSAGE_ID_CREATEGRAPHICSPIPELINESTATE_PS_OUTPUT_RT_OUTPUT_MISMATCH(974L), D3D12_MESSAGE_ID_SETEVENTONMULTIPLEFENCECOMPLETION_INVALIDFLAGS(975L), D3D12_MESSAGE_ID_CREATE_QUEUE_VIDEO_NOT_SUPPORTED(976L), D3D12_MESSAGE_ID_CREATE_COMMAND_ALLOCATOR_VIDEO_NOT_SUPPORTED(977L), D3D12_MESSAGE_ID_CREATEQUERY_HEAP_VIDEO_DECODE_STATISTICS_NOT_SUPPORTED(978L), D3D12_MESSAGE_ID_CREATE_VIDEODECODECOMMANDLIST(979L), D3D12_MESSAGE_ID_CREATE_VIDEODECODER(980L), D3D12_MESSAGE_ID_CREATE_VIDEODECODESTREAM(981L), D3D12_MESSAGE_ID_LIVE_VIDEODECODECOMMANDLIST(982L), D3D12_MESSAGE_ID_LIVE_VIDEODECODER(983L), D3D12_MESSAGE_ID_LIVE_VIDEODECODESTREAM(984L), D3D12_MESSAGE_ID_DESTROY_VIDEODECODECOMMANDLIST(985L), D3D12_MESSAGE_ID_DESTROY_VIDEODECODER(986L), D3D12_MESSAGE_ID_DESTROY_VIDEODECODESTREAM(987L), D3D12_MESSAGE_ID_DECODE_FRAME_INVALID_PARAMETERS(988L), D3D12_MESSAGE_ID_DEPRECATED_API(989L), D3D12_MESSAGE_ID_RESOURCE_BARRIER_MISMATCHING_COMMAND_LIST_TYPE(990L), D3D12_MESSAGE_ID_COMMAND_LIST_DESCRIPTOR_TABLE_NOT_SET(991L), D3D12_MESSAGE_ID_COMMAND_LIST_ROOT_CONSTANT_BUFFER_VIEW_NOT_SET(992L), D3D12_MESSAGE_ID_COMMAND_LIST_ROOT_SHADER_RESOURCE_VIEW_NOT_SET(993L), D3D12_MESSAGE_ID_COMMAND_LIST_ROOT_UNORDERED_ACCESS_VIEW_NOT_SET(994L), D3D12_MESSAGE_ID_DISCARD_INVALID_SUBRESOURCE_RANGE(995L), D3D12_MESSAGE_ID_DISCARD_ONE_SUBRESOURCE_FOR_MIPS_WITH_RECTS(996L), D3D12_MESSAGE_ID_DISCARD_NO_RECTS_FOR_NON_TEXTURE2D(997L), D3D12_MESSAGE_ID_COPY_ON_SAME_SUBRESOURCE(998L), D3D12_MESSAGE_ID_SETRESIDENCYPRIORITY_INVALID_PAGEABLE(999L), D3D12_MESSAGE_ID_GPU_BASED_VALIDATION_UNSUPPORTED(1000L), D3D12_MESSAGE_ID_STATIC_DESCRIPTOR_INVALID_DESCRIPTOR_CHANGE(1001L), D3D12_MESSAGE_ID_DATA_STATIC_DESCRIPTOR_INVALID_DATA_CHANGE(1002L), D3D12_MESSAGE_ID_DATA_STATIC_WHILE_SET_AT_EXECUTE_DESCRIPTOR_INVALID_DATA_CHANGE(1003L), D3D12_MESSAGE_ID_EXECUTE_BUNDLE_STATIC_DESCRIPTOR_DATA_STATIC_NOT_SET(1004L), D3D12_MESSAGE_ID_GPU_BASED_VALIDATION_RESOURCE_ACCESS_OUT_OF_BOUNDS(1005L), D3D12_MESSAGE_ID_GPU_BASED_VALIDATION_SAMPLER_MODE_MISMATCH(1006L), D3D12_MESSAGE_ID_CREATE_FENCE_INVALID_FLAGS(1007L), D3D12_MESSAGE_ID_RESOURCE_BARRIER_DUPLICATE_SUBRESOURCE_TRANSITIONS(1008L), D3D12_MESSAGE_ID_SETRESIDENCYPRIORITY_INVALID_PRIORITY(1009L), D3D12_MESSAGE_ID_CREATE_DESCRIPTOR_HEAP_LARGE_NUM_DESCRIPTORS(1013L), D3D12_MESSAGE_ID_BEGIN_EVENT(1014L), D3D12_MESSAGE_ID_END_EVENT(1015L), D3D12_MESSAGE_ID_CREATEDEVICE_DEBUG_LAYER_STARTUP_OPTIONS(1016L), D3D12_MESSAGE_ID_CREATEDEPTHSTENCILSTATE_DEPTHBOUNDSTEST_UNSUPPORTED(1017L), D3D12_MESSAGE_ID_CREATEPIPELINESTATE_DUPLICATE_SUBOBJECT(1018L), D3D12_MESSAGE_ID_CREATEPIPELINESTATE_UNKNOWN_SUBOBJECT(1019L), D3D12_MESSAGE_ID_CREATEPIPELINESTATE_ZERO_SIZE_STREAM(1020L), D3D12_MESSAGE_ID_CREATEPIPELINESTATE_INVALID_STREAM(1021L), D3D12_MESSAGE_ID_CREATEPIPELINESTATE_CANNOT_DEDUCE_TYPE(1022L), D3D12_MESSAGE_ID_COMMAND_LIST_STATIC_DESCRIPTOR_RESOURCE_DIMENSION_MISMATCH(1023L), D3D12_MESSAGE_ID_CREATE_COMMAND_QUEUE_INSUFFICIENT_PRIVILEGE_FOR_GLOBAL_REALTIME(1024L), D3D12_MESSAGE_ID_CREATE_COMMAND_QUEUE_INSUFFICIENT_HARDWARE_SUPPORT_FOR_GLOBAL_REALTIME(1025L), D3D12_MESSAGE_ID_ATOMICCOPYBUFFER_INVALID_ARCHITECTURE(1026L), D3D12_MESSAGE_ID_ATOMICCOPYBUFFER_NULL_DST(1027L), D3D12_MESSAGE_ID_ATOMICCOPYBUFFER_INVALID_DST_RESOURCE_DIMENSION(1028L), D3D12_MESSAGE_ID_ATOMICCOPYBUFFER_DST_RANGE_OUT_OF_BOUNDS(1029L), D3D12_MESSAGE_ID_ATOMICCOPYBUFFER_NULL_SRC(1030L), D3D12_MESSAGE_ID_ATOMICCOPYBUFFER_INVALID_SRC_RESOURCE_DIMENSION(1031L), D3D12_MESSAGE_ID_ATOMICCOPYBUFFER_SRC_RANGE_OUT_OF_BOUNDS(1032L), D3D12_MESSAGE_ID_ATOMICCOPYBUFFER_INVALID_OFFSET_ALIGNMENT(1033L), D3D12_MESSAGE_ID_ATOMICCOPYBUFFER_NULL_DEPENDENT_RESOURCES(1034L), D3D12_MESSAGE_ID_ATOMICCOPYBUFFER_NULL_DEPENDENT_SUBRESOURCE_RANGES(1035L), D3D12_MESSAGE_ID_ATOMICCOPYBUFFER_INVALID_DEPENDENT_RESOURCE(1036L), D3D12_MESSAGE_ID_ATOMICCOPYBUFFER_INVALID_DEPENDENT_SUBRESOURCE_RANGE(1037L), D3D12_MESSAGE_ID_ATOMICCOPYBUFFER_DEPENDENT_SUBRESOURCE_OUT_OF_BOUNDS(1038L), D3D12_MESSAGE_ID_ATOMICCOPYBUFFER_DEPENDENT_RANGE_OUT_OF_BOUNDS(1039L), D3D12_MESSAGE_ID_ATOMICCOPYBUFFER_ZERO_DEPENDENCIES(1040L), D3D12_MESSAGE_ID_DEVICE_CREATE_SHARED_HANDLE_INVALIDARG(1041L), D3D12_MESSAGE_ID_DESCRIPTOR_HANDLE_WITH_INVALID_RESOURCE(1042L), D3D12_MESSAGE_ID_SETDEPTHBOUNDS_INVALIDARGS(1043L), D3D12_MESSAGE_ID_GPU_BASED_VALIDATION_RESOURCE_STATE_IMPRECISE(1044L), D3D12_MESSAGE_ID_COMMAND_LIST_PIPELINE_STATE_NOT_SET(1045L), D3D12_MESSAGE_ID_CREATEGRAPHICSPIPELINESTATE_SHADER_MODEL_MISMATCH(1046L), D3D12_MESSAGE_ID_OBJECT_ACCESSED_WHILE_STILL_IN_USE(1047L), D3D12_MESSAGE_ID_PROGRAMMABLE_MSAA_UNSUPPORTED(1048L), D3D12_MESSAGE_ID_SETSAMPLEPOSITIONS_INVALIDARGS(1049L), D3D12_MESSAGE_ID_RESOLVESUBRESOURCEREGION_INVALID_RECT(1050L), D3D12_MESSAGE_ID_CREATE_VIDEODECODECOMMANDQUEUE(1051L), D3D12_MESSAGE_ID_CREATE_VIDEOPROCESSCOMMANDLIST(1052L), D3D12_MESSAGE_ID_CREATE_VIDEOPROCESSCOMMANDQUEUE(1053L), D3D12_MESSAGE_ID_LIVE_VIDEODECODECOMMANDQUEUE(1054L), D3D12_MESSAGE_ID_LIVE_VIDEOPROCESSCOMMANDLIST(1055L), D3D12_MESSAGE_ID_LIVE_VIDEOPROCESSCOMMANDQUEUE(1056L), D3D12_MESSAGE_ID_DESTROY_VIDEODECODECOMMANDQUEUE(1057L), D3D12_MESSAGE_ID_DESTROY_VIDEOPROCESSCOMMANDLIST(1058L), D3D12_MESSAGE_ID_DESTROY_VIDEOPROCESSCOMMANDQUEUE(1059L), D3D12_MESSAGE_ID_CREATE_VIDEOPROCESSOR(1060L), D3D12_MESSAGE_ID_CREATE_VIDEOPROCESSSTREAM(1061L), D3D12_MESSAGE_ID_LIVE_VIDEOPROCESSOR(1062L), D3D12_MESSAGE_ID_LIVE_VIDEOPROCESSSTREAM(1063L), D3D12_MESSAGE_ID_DESTROY_VIDEOPROCESSOR(1064L), D3D12_MESSAGE_ID_DESTROY_VIDEOPROCESSSTREAM(1065L), D3D12_MESSAGE_ID_PROCESS_FRAME_INVALID_PARAMETERS(1066L), D3D12_MESSAGE_ID_COPY_INVALIDLAYOUT(1067L), D3D12_MESSAGE_ID_CREATE_CRYPTO_SESSION(1068L), D3D12_MESSAGE_ID_CREATE_CRYPTO_SESSION_POLICY(1069L), D3D12_MESSAGE_ID_CREATE_PROTECTED_RESOURCE_SESSION(1070L), D3D12_MESSAGE_ID_LIVE_CRYPTO_SESSION(1071L), D3D12_MESSAGE_ID_LIVE_CRYPTO_SESSION_POLICY(1072L), D3D12_MESSAGE_ID_LIVE_PROTECTED_RESOURCE_SESSION(1073L), D3D12_MESSAGE_ID_DESTROY_CRYPTO_SESSION(1074L), D3D12_MESSAGE_ID_DESTROY_CRYPTO_SESSION_POLICY(1075L), D3D12_MESSAGE_ID_DESTROY_PROTECTED_RESOURCE_SESSION(1076L), D3D12_MESSAGE_ID_PROTECTED_RESOURCE_SESSION_UNSUPPORTED(1077L), D3D12_MESSAGE_ID_FENCE_INVALIDOPERATION(1078L), D3D12_MESSAGE_ID_CREATEQUERY_HEAP_COPY_QUEUE_TIMESTAMPS_NOT_SUPPORTED(1079L), D3D12_MESSAGE_ID_SAMPLEPOSITIONS_MISMATCH_DEFERRED(1080L), D3D12_MESSAGE_ID_SAMPLEPOSITIONS_MISMATCH_RECORDTIME_ASSUMEDFROMFIRSTUSE(1081L), D3D12_MESSAGE_ID_SAMPLEPOSITIONS_MISMATCH_RECORDTIME_ASSUMEDFROMCLEAR(1082L), D3D12_MESSAGE_ID_CREATE_VIDEODECODERHEAP(1083L), D3D12_MESSAGE_ID_LIVE_VIDEODECODERHEAP(1084L), D3D12_MESSAGE_ID_DESTROY_VIDEODECODERHEAP(1085L), D3D12_MESSAGE_ID_OPENEXISTINGHEAP_INVALIDARG_RETURN(1086L), D3D12_MESSAGE_ID_OPENEXISTINGHEAP_OUTOFMEMORY_RETURN(1087L), D3D12_MESSAGE_ID_OPENEXISTINGHEAP_INVALIDADDRESS(1088L), D3D12_MESSAGE_ID_OPENEXISTINGHEAP_INVALIDHANDLE(1089L), D3D12_MESSAGE_ID_WRITEBUFFERIMMEDIATE_INVALID_DEST(1090L), D3D12_MESSAGE_ID_WRITEBUFFERIMMEDIATE_INVALID_MODE(1091L), D3D12_MESSAGE_ID_WRITEBUFFERIMMEDIATE_INVALID_ALIGNMENT(1092L), D3D12_MESSAGE_ID_WRITEBUFFERIMMEDIATE_NOT_SUPPORTED(1093L), D3D12_MESSAGE_ID_SETVIEWINSTANCEMASK_INVALIDARGS(1094L), D3D12_MESSAGE_ID_VIEW_INSTANCING_UNSUPPORTED(1095L), D3D12_MESSAGE_ID_VIEW_INSTANCING_INVALIDARGS(1096L), D3D12_MESSAGE_ID_COPYTEXTUREREGION_MISMATCH_DECODE_REFERENCE_ONLY_FLAG(1097L), D3D12_MESSAGE_ID_COPYRESOURCE_MISMATCH_DECODE_REFERENCE_ONLY_FLAG(1098L), D3D12_MESSAGE_ID_CREATE_VIDEO_DECODE_HEAP_CAPS_FAILURE(1099L), D3D12_MESSAGE_ID_CREATE_VIDEO_DECODE_HEAP_CAPS_UNSUPPORTED(1100L), D3D12_MESSAGE_ID_VIDEO_DECODE_SUPPORT_INVALID_INPUT(1101L), D3D12_MESSAGE_ID_CREATE_VIDEO_DECODER_UNSUPPORTED(1102L), D3D12_MESSAGE_ID_CREATEGRAPHICSPIPELINESTATE_METADATA_ERROR(1103L), D3D12_MESSAGE_ID_CREATEGRAPHICSPIPELINESTATE_VIEW_INSTANCING_VERTEX_SIZE_EXCEEDED(1104L), D3D12_MESSAGE_ID_CREATEGRAPHICSPIPELINESTATE_RUNTIME_INTERNAL_ERROR(1105L), D3D12_MESSAGE_ID_NO_VIDEO_API_SUPPORT(1106L), D3D12_MESSAGE_ID_VIDEO_PROCESS_SUPPORT_INVALID_INPUT(1107L), D3D12_MESSAGE_ID_CREATE_VIDEO_PROCESSOR_CAPS_FAILURE(1108L), D3D12_MESSAGE_ID_VIDEO_PROCESS_SUPPORT_UNSUPPORTED_FORMAT(1109L), D3D12_MESSAGE_ID_VIDEO_DECODE_FRAME_INVALID_ARGUMENT(1110L), D3D12_MESSAGE_ID_ENQUEUE_MAKE_RESIDENT_INVALID_FLAGS(1111L), D3D12_MESSAGE_ID_OPENEXISTINGHEAP_UNSUPPORTED(1112L), D3D12_MESSAGE_ID_VIDEO_PROCESS_FRAMES_INVALID_ARGUMENT(1113L), D3D12_MESSAGE_ID_VIDEO_DECODE_SUPPORT_UNSUPPORTED(1114L), D3D12_MESSAGE_ID_CREATE_COMMANDRECORDER(1115L), D3D12_MESSAGE_ID_LIVE_COMMANDRECORDER(1116L), D3D12_MESSAGE_ID_DESTROY_COMMANDRECORDER(1117L), D3D12_MESSAGE_ID_CREATE_COMMAND_RECORDER_VIDEO_NOT_SUPPORTED(1118L), D3D12_MESSAGE_ID_CREATE_COMMAND_RECORDER_INVALID_SUPPORT_FLAGS(1119L), D3D12_MESSAGE_ID_CREATE_COMMAND_RECORDER_INVALID_FLAGS(1120L), D3D12_MESSAGE_ID_CREATE_COMMAND_RECORDER_MORE_RECORDERS_THAN_LOGICAL_PROCESSORS(1121L), D3D12_MESSAGE_ID_CREATE_COMMANDPOOL(1122L), D3D12_MESSAGE_ID_LIVE_COMMANDPOOL(1123L), D3D12_MESSAGE_ID_DESTROY_COMMANDPOOL(1124L), D3D12_MESSAGE_ID_CREATE_COMMAND_POOL_INVALID_FLAGS(1125L), D3D12_MESSAGE_ID_CREATE_COMMAND_LIST_VIDEO_NOT_SUPPORTED(1126L), D3D12_MESSAGE_ID_COMMAND_RECORDER_SUPPORT_FLAGS_MISMATCH(1127L), D3D12_MESSAGE_ID_COMMAND_RECORDER_CONTENTION(1128L), D3D12_MESSAGE_ID_COMMAND_RECORDER_USAGE_WITH_CREATECOMMANDLIST_COMMAND_LIST(1129L), D3D12_MESSAGE_ID_COMMAND_ALLOCATOR_USAGE_WITH_CREATECOMMANDLIST1_COMMAND_LIST(1130L), D3D12_MESSAGE_ID_CANNOT_EXECUTE_EMPTY_COMMAND_LIST(1131L), D3D12_MESSAGE_ID_CANNOT_RESET_COMMAND_POOL_WITH_OPEN_COMMAND_LISTS(1132L), D3D12_MESSAGE_ID_CANNOT_USE_COMMAND_RECORDER_WITHOUT_CURRENT_TARGET(1133L), D3D12_MESSAGE_ID_CANNOT_CHANGE_COMMAND_RECORDER_TARGET_WHILE_RECORDING(1134L), D3D12_MESSAGE_ID_COMMAND_POOL_SYNC(1135L), D3D12_MESSAGE_ID_EVICT_UNDERFLOW(1136L), D3D12_MESSAGE_ID_CREATE_META_COMMAND(1137L), D3D12_MESSAGE_ID_LIVE_META_COMMAND(1138L), D3D12_MESSAGE_ID_DESTROY_META_COMMAND(1139L), D3D12_MESSAGE_ID_COPYBUFFERREGION_INVALID_DST_RESOURCE(1140L), D3D12_MESSAGE_ID_COPYBUFFERREGION_INVALID_SRC_RESOURCE(1141L), D3D12_MESSAGE_ID_ATOMICCOPYBUFFER_INVALID_DST_RESOURCE(1142L), D3D12_MESSAGE_ID_ATOMICCOPYBUFFER_INVALID_SRC_RESOURCE(1143L), D3D12_MESSAGE_ID_CREATEPLACEDRESOURCEONBUFFER_NULL_BUFFER(1144L), D3D12_MESSAGE_ID_CREATEPLACEDRESOURCEONBUFFER_NULL_RESOURCE_DESC(1145L), D3D12_MESSAGE_ID_CREATEPLACEDRESOURCEONBUFFER_UNSUPPORTED(1146L), D3D12_MESSAGE_ID_CREATEPLACEDRESOURCEONBUFFER_INVALID_BUFFER_DIMENSION(1147L), D3D12_MESSAGE_ID_CREATEPLACEDRESOURCEONBUFFER_INVALID_BUFFER_FLAGS(1148L), D3D12_MESSAGE_ID_CREATEPLACEDRESOURCEONBUFFER_INVALID_BUFFER_OFFSET(1149L), D3D12_MESSAGE_ID_CREATEPLACEDRESOURCEONBUFFER_INVALID_RESOURCE_DIMENSION(1150L), D3D12_MESSAGE_ID_CREATEPLACEDRESOURCEONBUFFER_INVALID_RESOURCE_FLAGS(1151L), D3D12_MESSAGE_ID_CREATEPLACEDRESOURCEONBUFFER_OUTOFMEMORY_RETURN(1152L), D3D12_MESSAGE_ID_CANNOT_CREATE_GRAPHICS_AND_VIDEO_COMMAND_RECORDER(1153L), D3D12_MESSAGE_ID_UPDATETILEMAPPINGS_POSSIBLY_MISMATCHING_PROPERTIES(1154L), D3D12_MESSAGE_ID_CREATE_COMMAND_LIST_INVALID_COMMAND_LIST_TYPE(1155L), D3D12_MESSAGE_ID_CLEARUNORDEREDACCESSVIEW_INCOMPATIBLE_WITH_STRUCTURED_BUFFERS(1156L), D3D12_MESSAGE_ID_COMPUTE_ONLY_DEVICE_OPERATION_UNSUPPORTED(1157L), D3D12_MESSAGE_ID_BUILD_RAYTRACING_ACCELERATION_STRUCTURE_INVALID(1158L), D3D12_MESSAGE_ID_EMIT_RAYTRACING_ACCELERATION_STRUCTURE_POSTBUILD_INFO_INVALID(1159L), D3D12_MESSAGE_ID_COPY_RAYTRACING_ACCELERATION_STRUCTURE_INVALID(1160L), D3D12_MESSAGE_ID_DISPATCH_RAYS_INVALID(1161L), D3D12_MESSAGE_ID_GET_RAYTRACING_ACCELERATION_STRUCTURE_PREBUILD_INFO_INVALID(1162L), D3D12_MESSAGE_ID_CREATE_LIFETIMETRACKER(1163L), D3D12_MESSAGE_ID_LIVE_LIFETIMETRACKER(1164L), D3D12_MESSAGE_ID_DESTROY_LIFETIMETRACKER(1165L), D3D12_MESSAGE_ID_DESTROYOWNEDOBJECT_OBJECTNOTOWNED(1166L), D3D12_MESSAGE_ID_CREATE_TRACKEDWORKLOAD(1167L), D3D12_MESSAGE_ID_LIVE_TRACKEDWORKLOAD(1168L), D3D12_MESSAGE_ID_DESTROY_TRACKEDWORKLOAD(1169L), D3D12_MESSAGE_ID_RENDER_PASS_ERROR(1170L), D3D12_MESSAGE_ID_META_COMMAND_ID_INVALID(1171L), D3D12_MESSAGE_ID_META_COMMAND_UNSUPPORTED_PARAMS(1172L), D3D12_MESSAGE_ID_META_COMMAND_FAILED_ENUMERATION(1173L), D3D12_MESSAGE_ID_META_COMMAND_PARAMETER_SIZE_MISMATCH(1174L), D3D12_MESSAGE_ID_UNINITIALIZED_META_COMMAND(1175L), D3D12_MESSAGE_ID_META_COMMAND_INVALID_GPU_VIRTUAL_ADDRESS(1176L), D3D12_MESSAGE_ID_CREATE_VIDEOENCODECOMMANDLIST(1177L), D3D12_MESSAGE_ID_LIVE_VIDEOENCODECOMMANDLIST(1178L), D3D12_MESSAGE_ID_DESTROY_VIDEOENCODECOMMANDLIST(1179L), D3D12_MESSAGE_ID_CREATE_VIDEOENCODECOMMANDQUEUE(1180L), D3D12_MESSAGE_ID_LIVE_VIDEOENCODECOMMANDQUEUE(1181L), D3D12_MESSAGE_ID_DESTROY_VIDEOENCODECOMMANDQUEUE(1182L), D3D12_MESSAGE_ID_CREATE_VIDEOMOTIONESTIMATOR(1183L), D3D12_MESSAGE_ID_LIVE_VIDEOMOTIONESTIMATOR(1184L), D3D12_MESSAGE_ID_DESTROY_VIDEOMOTIONESTIMATOR(1185L), D3D12_MESSAGE_ID_CREATE_VIDEOMOTIONVECTORHEAP(1186L), D3D12_MESSAGE_ID_LIVE_VIDEOMOTIONVECTORHEAP(1187L), D3D12_MESSAGE_ID_DESTROY_VIDEOMOTIONVECTORHEAP(1188L), D3D12_MESSAGE_ID_MULTIPLE_TRACKED_WORKLOADS(1189L), D3D12_MESSAGE_ID_MULTIPLE_TRACKED_WORKLOAD_PAIRS(1190L), D3D12_MESSAGE_ID_OUT_OF_ORDER_TRACKED_WORKLOAD_PAIR(1191L), D3D12_MESSAGE_ID_CANNOT_ADD_TRACKED_WORKLOAD(1192L), D3D12_MESSAGE_ID_INCOMPLETE_TRACKED_WORKLOAD_PAIR(1193L), D3D12_MESSAGE_ID_CREATE_STATE_OBJECT_ERROR(1194L), D3D12_MESSAGE_ID_GET_SHADER_IDENTIFIER_ERROR(1195L), D3D12_MESSAGE_ID_GET_SHADER_STACK_SIZE_ERROR(1196L), D3D12_MESSAGE_ID_GET_PIPELINE_STACK_SIZE_ERROR(1197L), D3D12_MESSAGE_ID_SET_PIPELINE_STACK_SIZE_ERROR(1198L), D3D12_MESSAGE_ID_GET_SHADER_IDENTIFIER_SIZE_INVALID(1199L), D3D12_MESSAGE_ID_CHECK_DRIVER_MATCHING_IDENTIFIER_INVALID(1200L), D3D12_MESSAGE_ID_CHECK_DRIVER_MATCHING_IDENTIFIER_DRIVER_REPORTED_ISSUE(1201L), D3D12_MESSAGE_ID_RENDER_PASS_INVALID_RESOURCE_BARRIER(1202L), D3D12_MESSAGE_ID_RENDER_PASS_DISALLOWED_API_CALLED(1203L), D3D12_MESSAGE_ID_RENDER_PASS_CANNOT_NEST_RENDER_PASSES(1204L), D3D12_MESSAGE_ID_RENDER_PASS_CANNOT_END_WITHOUT_BEGIN(1205L), D3D12_MESSAGE_ID_RENDER_PASS_CANNOT_CLOSE_COMMAND_LIST(1206L), D3D12_MESSAGE_ID_RENDER_PASS_GPU_WORK_WHILE_SUSPENDED(1207L), D3D12_MESSAGE_ID_RENDER_PASS_MISMATCHING_SUSPEND_RESUME(1208L), D3D12_MESSAGE_ID_RENDER_PASS_NO_PRIOR_SUSPEND_WITHIN_EXECUTECOMMANDLISTS(1209L), D3D12_MESSAGE_ID_RENDER_PASS_NO_SUBSEQUENT_RESUME_WITHIN_EXECUTECOMMANDLISTS(1210L), D3D12_MESSAGE_ID_TRACKED_WORKLOAD_COMMAND_QUEUE_MISMATCH(1211L), D3D12_MESSAGE_ID_TRACKED_WORKLOAD_NOT_SUPPORTED(1212L), D3D12_MESSAGE_ID_RENDER_PASS_MISMATCHING_NO_ACCESS(1213L), D3D12_MESSAGE_ID_RENDER_PASS_UNSUPPORTED_RESOLVE(1214L), D3D12_MESSAGE_ID_CLEARUNORDEREDACCESSVIEW_INVALID_RESOURCE_PTR(1215L), D3D12_MESSAGE_ID_WINDOWS7_FENCE_OUTOFORDER_SIGNAL(1216L), D3D12_MESSAGE_ID_WINDOWS7_FENCE_OUTOFORDER_WAIT(1217L), D3D12_MESSAGE_ID_VIDEO_CREATE_MOTION_ESTIMATOR_INVALID_ARGUMENT(1218L), D3D12_MESSAGE_ID_VIDEO_CREATE_MOTION_VECTOR_HEAP_INVALID_ARGUMENT(1219L), D3D12_MESSAGE_ID_ESTIMATE_MOTION_INVALID_ARGUMENT(1220L), D3D12_MESSAGE_ID_RESOLVE_MOTION_VECTOR_HEAP_INVALID_ARGUMENT(1221L), D3D12_MESSAGE_ID_GETGPUVIRTUALADDRESS_INVALID_HEAP_TYPE(1222L), D3D12_MESSAGE_ID_SET_BACKGROUND_PROCESSING_MODE_INVALID_ARGUMENT(1223L), D3D12_MESSAGE_ID_CREATE_COMMAND_LIST_INVALID_COMMAND_LIST_TYPE_FOR_FEATURE_LEVEL(1224L), D3D12_MESSAGE_ID_CREATE_VIDEOEXTENSIONCOMMAND(1225L), D3D12_MESSAGE_ID_LIVE_VIDEOEXTENSIONCOMMAND(1226L), D3D12_MESSAGE_ID_DESTROY_VIDEOEXTENSIONCOMMAND(1227L), D3D12_MESSAGE_ID_INVALID_VIDEO_EXTENSION_COMMAND_ID(1228L), D3D12_MESSAGE_ID_VIDEO_EXTENSION_COMMAND_INVALID_ARGUMENT(1229L), D3D12_MESSAGE_ID_CREATE_ROOT_SIGNATURE_NOT_UNIQUE_IN_DXIL_LIBRARY(1230L), D3D12_MESSAGE_ID_VARIABLE_SHADING_RATE_NOT_ALLOWED_WITH_TIR(1231L), D3D12_MESSAGE_ID_GEOMETRY_SHADER_OUTPUTTING_BOTH_VIEWPORT_ARRAY_INDEX_AND_SHADING_RATE_NOT_SUPPORTED_ON_DEVICE(1232L), D3D12_MESSAGE_ID_RSSETSHADING_RATE_INVALID_SHADING_RATE(1233L), D3D12_MESSAGE_ID_RSSETSHADING_RATE_SHADING_RATE_NOT_PERMITTED_BY_CAP(1234L), D3D12_MESSAGE_ID_RSSETSHADING_RATE_INVALID_COMBINER(1235L), D3D12_MESSAGE_ID_RSSETSHADINGRATEIMAGE_REQUIRES_TIER_2(1236L), D3D12_MESSAGE_ID_RSSETSHADINGRATE_REQUIRES_TIER_1(1237L), D3D12_MESSAGE_ID_SHADING_RATE_IMAGE_INCORRECT_FORMAT(1238L), D3D12_MESSAGE_ID_SHADING_RATE_IMAGE_INCORRECT_ARRAY_SIZE(1239L), D3D12_MESSAGE_ID_SHADING_RATE_IMAGE_INCORRECT_MIP_LEVEL(1240L), D3D12_MESSAGE_ID_SHADING_RATE_IMAGE_INCORRECT_SAMPLE_COUNT(1241L), D3D12_MESSAGE_ID_SHADING_RATE_IMAGE_INCORRECT_SAMPLE_QUALITY(1242L), D3D12_MESSAGE_ID_NON_RETAIL_SHADER_MODEL_WONT_VALIDATE(1243L), D3D12_MESSAGE_ID_CREATEGRAPHICSPIPELINESTATE_AS_ROOT_SIGNATURE_MISMATCH(1244L), D3D12_MESSAGE_ID_CREATEGRAPHICSPIPELINESTATE_MS_ROOT_SIGNATURE_MISMATCH(1245L), D3D12_MESSAGE_ID_ADD_TO_STATE_OBJECT_ERROR(1246L), D3D12_MESSAGE_ID_CREATE_PROTECTED_RESOURCE_SESSION_INVALID_ARGUMENT(1247L), D3D12_MESSAGE_ID_CREATEGRAPHICSPIPELINESTATE_MS_PSO_DESC_MISMATCH(1248L), D3D12_MESSAGE_ID_CREATEPIPELINESTATE_MS_INCOMPLETE_TYPE(1249L), D3D12_MESSAGE_ID_CREATEGRAPHICSPIPELINESTATE_AS_NOT_MS_MISMATCH(1250L), D3D12_MESSAGE_ID_CREATEGRAPHICSPIPELINESTATE_MS_NOT_PS_MISMATCH(1251L), D3D12_MESSAGE_ID_NONZERO_SAMPLER_FEEDBACK_MIP_REGION_WITH_INCOMPATIBLE_FORMAT(1252L), D3D12_MESSAGE_ID_CREATEGRAPHICSPIPELINESTATE_INPUTLAYOUT_SHADER_MISMATCH(1253L), D3D12_MESSAGE_ID_EMPTY_DISPATCH(1254L), D3D12_MESSAGE_ID_RESOURCE_FORMAT_REQUIRES_SAMPLER_FEEDBACK_CAPABILITY(1255L), D3D12_MESSAGE_ID_SAMPLER_FEEDBACK_MAP_INVALID_MIP_REGION(1256L), D3D12_MESSAGE_ID_SAMPLER_FEEDBACK_MAP_INVALID_DIMENSION(1257L), D3D12_MESSAGE_ID_SAMPLER_FEEDBACK_MAP_INVALID_SAMPLE_COUNT(1258L), D3D12_MESSAGE_ID_SAMPLER_FEEDBACK_MAP_INVALID_SAMPLE_QUALITY(1259L), D3D12_MESSAGE_ID_SAMPLER_FEEDBACK_MAP_INVALID_LAYOUT(1260L), D3D12_MESSAGE_ID_SAMPLER_FEEDBACK_MAP_REQUIRES_UNORDERED_ACCESS_FLAG(1261L), D3D12_MESSAGE_ID_SAMPLER_FEEDBACK_CREATE_UAV_NULL_ARGUMENTS(1262L), D3D12_MESSAGE_ID_SAMPLER_FEEDBACK_UAV_REQUIRES_SAMPLER_FEEDBACK_CAPABILITY(1263L), D3D12_MESSAGE_ID_SAMPLER_FEEDBACK_CREATE_UAV_REQUIRES_FEEDBACK_MAP_FORMAT(1264L), D3D12_MESSAGE_ID_CREATEMESHSHADER_INVALIDSHADERBYTECODE(1265L), D3D12_MESSAGE_ID_CREATEMESHSHADER_OUTOFMEMORY(1266L), D3D12_MESSAGE_ID_CREATEMESHSHADERWITHSTREAMOUTPUT_INVALIDSHADERTYPE(1267L), D3D12_MESSAGE_ID_RESOLVESUBRESOURCE_SAMPLER_FEEDBACK_TRANSCODE_INVALID_FORMAT(1268L), D3D12_MESSAGE_ID_RESOLVESUBRESOURCE_SAMPLER_FEEDBACK_INVALID_MIP_LEVEL_COUNT(1269L), D3D12_MESSAGE_ID_RESOLVESUBRESOURCE_SAMPLER_FEEDBACK_TRANSCODE_ARRAY_SIZE_MISMATCH(1270L), D3D12_MESSAGE_ID_SAMPLER_FEEDBACK_CREATE_UAV_MISMATCHING_TARGETED_RESOURCE(1271L), D3D12_MESSAGE_ID_CREATEMESHSHADER_OUTPUTEXCEEDSMAXSIZE(1272L), D3D12_MESSAGE_ID_CREATEMESHSHADER_GROUPSHAREDEXCEEDSMAXSIZE(1273L), D3D12_MESSAGE_ID_VERTEX_SHADER_OUTPUTTING_BOTH_VIEWPORT_ARRAY_INDEX_AND_SHADING_RATE_NOT_SUPPORTED_ON_DEVICE(1274L), D3D12_MESSAGE_ID_MESH_SHADER_OUTPUTTING_BOTH_VIEWPORT_ARRAY_INDEX_AND_SHADING_RATE_NOT_SUPPORTED_ON_DEVICE(1275L), D3D12_MESSAGE_ID_CREATEMESHSHADER_MISMATCHEDASMSPAYLOADSIZE(1276L), D3D12_MESSAGE_ID_CREATE_ROOT_SIGNATURE_UNBOUNDED_STATIC_DESCRIPTORS(1277L), D3D12_MESSAGE_ID_CREATEAMPLIFICATIONSHADER_INVALIDSHADERBYTECODE(1278L), D3D12_MESSAGE_ID_CREATEAMPLIFICATIONSHADER_OUTOFMEMORY(1279L), D3D12_MESSAGE_ID_CREATE_SHADERCACHESESSION(1280L), D3D12_MESSAGE_ID_LIVE_SHADERCACHESESSION(1281L), D3D12_MESSAGE_ID_DESTROY_SHADERCACHESESSION(1282L), D3D12_MESSAGE_ID_CREATESHADERCACHESESSION_INVALIDARGS(1283L), D3D12_MESSAGE_ID_CREATESHADERCACHESESSION_DISABLED(1284L), D3D12_MESSAGE_ID_CREATESHADERCACHESESSION_ALREADYOPEN(1285L), D3D12_MESSAGE_ID_SHADERCACHECONTROL_DEVELOPERMODE(1286L), D3D12_MESSAGE_ID_SHADERCACHECONTROL_INVALIDFLAGS(1287L), D3D12_MESSAGE_ID_SHADERCACHECONTROL_STATEALREADYSET(1288L), D3D12_MESSAGE_ID_SHADERCACHECONTROL_IGNOREDFLAG(1289L), D3D12_MESSAGE_ID_SHADERCACHESESSION_STOREVALUE_ALREADYPRESENT(1290L), D3D12_MESSAGE_ID_SHADERCACHESESSION_STOREVALUE_HASHCOLLISION(1291L), D3D12_MESSAGE_ID_SHADERCACHESESSION_STOREVALUE_CACHEFULL(1292L), D3D12_MESSAGE_ID_SHADERCACHESESSION_FINDVALUE_NOTFOUND(1293L), D3D12_MESSAGE_ID_SHADERCACHESESSION_CORRUPT(1294L), D3D12_MESSAGE_ID_SHADERCACHESESSION_DISABLED(1295L), D3D12_MESSAGE_ID_OVERSIZED_DISPATCH(1296L), D3D12_MESSAGE_ID_CREATE_VIDEOENCODER(1297L), D3D12_MESSAGE_ID_LIVE_VIDEOENCODER(1298L), D3D12_MESSAGE_ID_DESTROY_VIDEOENCODER(1299L), D3D12_MESSAGE_ID_CREATE_VIDEOENCODERHEAP(1300L), D3D12_MESSAGE_ID_LIVE_VIDEOENCODERHEAP(1301L), D3D12_MESSAGE_ID_DESTROY_VIDEOENCODERHEAP(1302L), D3D12_MESSAGE_ID_COPYTEXTUREREGION_MISMATCH_ENCODE_REFERENCE_ONLY_FLAG(1303L), D3D12_MESSAGE_ID_COPYRESOURCE_MISMATCH_ENCODE_REFERENCE_ONLY_FLAG(1304L), D3D12_MESSAGE_ID_ENCODE_FRAME_INVALID_PARAMETERS(1305L), D3D12_MESSAGE_ID_ENCODE_FRAME_UNSUPPORTED_PARAMETERS(1306L), D3D12_MESSAGE_ID_RESOLVE_ENCODER_OUTPUT_METADATA_INVALID_PARAMETERS(1307L), D3D12_MESSAGE_ID_RESOLVE_ENCODER_OUTPUT_METADATA_UNSUPPORTED_PARAMETERS(1308L), D3D12_MESSAGE_ID_CREATE_VIDEO_ENCODER_INVALID_PARAMETERS(1309L), D3D12_MESSAGE_ID_CREATE_VIDEO_ENCODER_UNSUPPORTED_PARAMETERS(1310L), D3D12_MESSAGE_ID_CREATE_VIDEO_ENCODER_HEAP_INVALID_PARAMETERS(1311L), D3D12_MESSAGE_ID_CREATE_VIDEO_ENCODER_HEAP_UNSUPPORTED_PARAMETERS(1312L), D3D12_MESSAGE_ID_CREATECOMMANDLIST_NULL_COMMANDALLOCATOR(1313L), D3D12_MESSAGE_ID_CLEAR_UNORDERED_ACCESS_VIEW_INVALID_DESCRIPTOR_HANDLE(1314L), D3D12_MESSAGE_ID_DESCRIPTOR_HEAP_NOT_SHADER_VISIBLE(1315L), D3D12_MESSAGE_ID_CREATEBLENDSTATE_BLENDOP_WARNING(1316L), D3D12_MESSAGE_ID_CREATEBLENDSTATE_BLENDOPALPHA_WARNING(1317L), D3D12_MESSAGE_ID_WRITE_COMBINE_PERFORMANCE_WARNING(1318L), D3D12_MESSAGE_ID_RESOLVE_QUERY_INVALID_QUERY_STATE(1319L), D3D12_MESSAGE_ID_SETPRIVATEDATA_NO_ACCESS(1320L), D3D12_MESSAGE_ID_COMMAND_LIST_STATIC_DESCRIPTOR_SAMPLER_MODE_MISMATCH(1321L), D3D12_MESSAGE_ID_GETCOPYABLEFOOTPRINTS_UNSUPPORTED_BUFFER_WIDTH(1322L), D3D12_MESSAGE_ID_CREATEMESHSHADER_TOPOLOGY_MISMATCH(1323L), D3D12_MESSAGE_ID_VRS_SUM_COMBINER_REQUIRES_CAPABILITY(1324L), D3D12_MESSAGE_ID_SETTING_SHADING_RATE_FROM_MS_REQUIRES_CAPABILITY(1325L), D3D12_MESSAGE_ID_SHADERCACHESESSION_SHADERCACHEDELETE_NOTSUPPORTED(1326L), D3D12_MESSAGE_ID_SHADERCACHECONTROL_SHADERCACHECLEAR_NOTSUPPORTED(1327L), D3D12_MESSAGE_ID_CREATERESOURCE_STATE_IGNORED(1328L), D3D12_MESSAGE_ID_UNUSED_CROSS_EXECUTE_SPLIT_BARRIER(1329L), D3D12_MESSAGE_ID_DEVICE_OPEN_SHARED_HANDLE_ACCESS_DENIED(1330L), D3D12_MESSAGE_ID_INCOMPATIBLE_BARRIER_VALUES(1331L), D3D12_MESSAGE_ID_INCOMPATIBLE_BARRIER_ACCESS(1332L), D3D12_MESSAGE_ID_INCOMPATIBLE_BARRIER_SYNC(1333L), D3D12_MESSAGE_ID_INCOMPATIBLE_BARRIER_LAYOUT(1334L), D3D12_MESSAGE_ID_INCOMPATIBLE_BARRIER_TYPE(1335L), D3D12_MESSAGE_ID_OUT_OF_BOUNDS_BARRIER_SUBRESOURCE_RANGE(1336L), D3D12_MESSAGE_ID_INCOMPATIBLE_BARRIER_RESOURCE_DIMENSION(1337L), D3D12_MESSAGE_ID_SET_SCISSOR_RECTS_INVALID_RECT(1338L), D3D12_MESSAGE_ID_SHADING_RATE_SOURCE_REQUIRES_DIMENSION_TEXTURE2D(1339L), D3D12_MESSAGE_ID_BUFFER_BARRIER_SUBREGION_OUT_OF_BOUNDS(1340L), D3D12_MESSAGE_ID_UNSUPPORTED_BARRIER_LAYOUT(1341L), D3D12_MESSAGE_ID_CREATERESOURCEANDHEAP_INVALID_PARAMETERS(1342L), D3D12_MESSAGE_ID_ENHANCED_BARRIERS_NOT_SUPPORTED(1343L), D3D12_MESSAGE_ID_LEGACY_BARRIER_VALIDATION_FORCED_ON(1346L), D3D12_MESSAGE_ID_EMPTY_ROOT_DESCRIPTOR_TABLE(1347L), D3D12_MESSAGE_ID_COMMAND_LIST_DRAW_ELEMENT_OFFSET_UNALIGNED(1348L), D3D12_MESSAGE_ID_ALPHA_BLEND_FACTOR_NOT_SUPPORTED(1349L), D3D12_MESSAGE_ID_BARRIER_INTEROP_INVALID_LAYOUT(1350L), D3D12_MESSAGE_ID_BARRIER_INTEROP_INVALID_STATE(1351L), D3D12_MESSAGE_ID_GRAPHICS_PIPELINE_STATE_DESC_ZERO_SAMPLE_MASK(1352L), D3D12_MESSAGE_ID_INDEPENDENT_STENCIL_REF_NOT_SUPPORTED(1353L), D3D12_MESSAGE_ID_CREATEDEPTHSTENCILSTATE_INDEPENDENT_MASKS_UNSUPPORTED(1354L), D3D12_MESSAGE_ID_TEXTURE_BARRIER_SUBRESOURCES_OUT_OF_BOUNDS(1355L), D3D12_MESSAGE_ID_NON_OPTIMAL_BARRIER_ONLY_EXECUTE_COMMAND_LISTS(1356L), D3D12_MESSAGE_ID_EXECUTE_INDIRECT_ZERO_COMMAND_COUNT(1357L), D3D12_MESSAGE_ID_GPU_BASED_VALIDATION_INCOMPATIBLE_TEXTURE_LAYOUT(1358L), D3D12_MESSAGE_ID_DYNAMIC_INDEX_BUFFER_STRIP_CUT_NOT_SUPPORTED(1359L), D3D12_MESSAGE_ID_PRIMITIVE_TOPOLOGY_TRIANGLE_FANS_NOT_SUPPORTED(1360L), D3D12_MESSAGE_ID_CREATE_SAMPLER_COMPARISON_FUNC_IGNORED(1361L), D3D12_MESSAGE_ID_CREATEHEAP_INVALIDHEAPTYPE(1362L), D3D12_MESSAGE_ID_CREATERESOURCEANDHEAP_INVALIDHEAPTYPE(1363L), D3D12_MESSAGE_ID_DYNAMIC_DEPTH_BIAS_NOT_SUPPORTED(1364L), D3D12_MESSAGE_ID_CREATERASTERIZERSTATE_NON_WHOLE_DYNAMIC_DEPTH_BIAS(1365L), D3D12_MESSAGE_ID_DYNAMIC_DEPTH_BIAS_FLAG_MISSING(1366L), D3D12_MESSAGE_ID_DYNAMIC_DEPTH_BIAS_NO_PIPELINE(1367L), D3D12_MESSAGE_ID_DYNAMIC_INDEX_BUFFER_STRIP_CUT_FLAG_MISSING(1368L), D3D12_MESSAGE_ID_DYNAMIC_INDEX_BUFFER_STRIP_CUT_NO_PIPELINE(1369L), D3D12_MESSAGE_ID_NONNORMALIZED_COORDINATE_SAMPLING_NOT_SUPPORTED(1370L), D3D12_MESSAGE_ID_INVALID_CAST_TARGET(1371L), D3D12_MESSAGE_ID_RENDER_PASS_COMMANDLIST_INVALID_END_STATE(1372L), D3D12_MESSAGE_ID_RENDER_PASS_COMMANDLIST_INVALID_START_STATE(1373L), D3D12_MESSAGE_ID_RENDER_PASS_MISMATCHING_ACCESS(1374L), D3D12_MESSAGE_ID_RENDER_PASS_MISMATCHING_LOCAL_PRESERVE_PARAMETERS(1375L), D3D12_MESSAGE_ID_RENDER_PASS_LOCAL_PRESERVE_RENDER_PARAMETERS_ERROR(1376L), D3D12_MESSAGE_ID_RENDER_PASS_LOCAL_DEPTH_STENCIL_ERROR(1377L), D3D12_MESSAGE_ID_DRAW_POTENTIALLY_OUTSIDE_OF_VALID_RENDER_AREA(1378L), D3D12_MESSAGE_ID_CREATERASTERIZERSTATE_INVALID_LINERASTERIZATIONMODE(1379L), D3D12_MESSAGE_ID_CREATERESOURCE_INVALIDALIGNMENT_SMALLRESOURCE(1380L), D3D12_MESSAGE_ID_GENERIC_DEVICE_OPERATION_UNSUPPORTED(1381L), D3D12_MESSAGE_ID_CREATEGRAPHICSPIPELINESTATE_RENDER_TARGET_WRONG_WRITE_MASK(1382L), D3D12_MESSAGE_ID_PROBABLE_PIX_EVENT_LEAK(1383L), D3D12_MESSAGE_ID_PIX_EVENT_UNDERFLOW(1384L), D3D12_MESSAGE_ID_RECREATEAT_INVALID_TARGET(1385L), D3D12_MESSAGE_ID_RECREATEAT_INSUFFICIENT_SUPPORT(1386L), D3D12_MESSAGE_ID_GPU_BASED_VALIDATION_STRUCTURED_BUFFER_STRIDE_MISMATCH(1387L), D3D12_MESSAGE_ID_DISPATCH_GRAPH_INVALID(1388L), D3D12_MESSAGE_ID_DIRECTSR_SUPERRES_TARGET_FORMAT_INVALID(1389L), D3D12_MESSAGE_ID_DIRECTSR_SUPERRES_TARGET_DIMENSION_INVALID(1390L), D3D12_MESSAGE_ID_DIRECTSR_SUPERRES_SOURCE_COLOR_FORMAT_INVALID(1391L), D3D12_MESSAGE_ID_DIRECTSR_SUPERRES_SOURCE_DEPTH_FORMAT_INVALID(1392L), D3D12_MESSAGE_ID_DIRECTSR_SUPERRES_EXPOSURE_SCALE_FORMAT_INVALID(1393L), D3D12_MESSAGE_ID_DIRECTSR_SUPERRES_ENGINE_CREATE_FLAGS_INVALID(1394L), D3D12_MESSAGE_ID_DIRECTSR_SUPERRES_EXTENSION_INTERNAL_LOAD_FAILURE(1395L), D3D12_MESSAGE_ID_DIRECTSR_SUPERRES_EXTENSION_INTERNAL_ENGINE_CREATION_ERROR(1396L), D3D12_MESSAGE_ID_DIRECTSR_SUPERRES_EXTENSION_INTERNAL_UPSCALER_CREATION_ERROR(1397L), D3D12_MESSAGE_ID_DIRECTSR_SUPERRES_EXTENSION_INTERNAL_UPSCALER_EXECUTION_ERROR(1398L), D3D12_MESSAGE_ID_DIRECTSR_SUPERRES_UPSCALER_EXECUTE_REGION_INVALID(1399L), D3D12_MESSAGE_ID_DIRECTSR_SUPERRES_UPSCALER_EXECUTE_TIME_DELTA_INVALID(1400L), D3D12_MESSAGE_ID_DIRECTSR_SUPERRES_UPSCALER_EXECUTE_REQUIRED_TEXTURE_IS_NULL(1401L), D3D12_MESSAGE_ID_DIRECTSR_SUPERRES_UPSCALER_EXECUTE_MOTION_VECTORS_FORMAT_INVALID(1402L), D3D12_MESSAGE_ID_DIRECTSR_SUPERRES_UPSCALER_EXECUTE_FLAGS_INVALID(1403L), D3D12_MESSAGE_ID_DIRECTSR_SUPERRES_UPSCALER_EXECUTE_FORMAT_INVALID(1404L), D3D12_MESSAGE_ID_DIRECTSR_SUPERRES_UPSCALER_EXECUTE_EXPOSURE_SCALE_TEXTURE_SIZE_INVALID(1405L), D3D12_MESSAGE_ID_DIRECTSR_SUPERRES_VARIANT_INDEX_OUT_OF_BOUNDS(1406L), D3D12_MESSAGE_ID_DIRECTSR_SUPERRES_VARIANT_ID_NOT_FOUND(1407L), D3D12_MESSAGE_ID_DIRECTSR_SUPERRES_DUPLICATE_VARIANT_ID(1408L), D3D12_MESSAGE_ID_DIRECTSR_OUT_OF_MEMORY(1409L), D3D12_MESSAGE_ID_DIRECTSR_SUPERRES_UPSCALER_EXECUTE_UNEXPECTED_TEXTURE_IS_IGNORED(1410L), D3D12_MESSAGE_ID_DIRECTSR_SUPERRES_UPSCALER_EVICT_UNDERFLOW(1411L), D3D12_MESSAGE_ID_DIRECTSR_SUPERRES_UPSCALER_EXECUTE_OPTIONAL_TEXTURE_IS_NULL(1412L), D3D12_MESSAGE_ID_DIRECTSR_SUPERRES_UPSCALER_EXECUTE_INVALID_CAMERA_JITTER(1413L), D3D12_MESSAGE_ID_CREATE_STATE_OBJECT_WARNING(1414L), D3D12_MESSAGE_ID_GUID_TEXTURE_LAYOUT_UNSUPPORTED(1415L), D3D12_MESSAGE_ID_RESOLVE_ENCODER_INPUT_PARAM_LAYOUT_INVALID_PARAMETERS(1416L), D3D12_MESSAGE_ID_INVALID_BARRIER_ACCESS(1417L), D3D12_MESSAGE_ID_COMMAND_LIST_DRAW_INSTANCE_COUNT_ZERO(1418L), D3D12_MESSAGE_ID_DESCRIPTOR_HEAP_NOT_SET_BEFORE_ROOT_SIGNATURE_WITH_DIRECTLY_INDEXED_FLAG(1419L), D3D12_MESSAGE_ID_DIFFERENT_DESCRIPTOR_HEAP_SET_AFTER_ROOT_SIGNATURE_WITH_DIRECTLY_INDEXED_FLAG(1420L), D3D12_MESSAGE_ID_APPLICATION_SPECIFIC_DRIVER_STATE_NOT_SUPPORTED(1421L), D3D12_MESSAGE_ID_RENDER_TARGET_OR_DEPTH_STENCIL_RESOUCE_NOT_INITIALIZED(1422L), D3D12_MESSAGE_ID_BYTECODE_VALIDATION_ERROR(1423L), D3D12_MESSAGE_ID_FENCE_ZERO_WAIT(1424L), D3D12_MESSAGE_ID_NON_COMMON_RESOURCE_IN_COPY_QUEUE(1431L), D3D12_MESSAGE_ID_CREATEPIPELINESTATE_MULTIPLE_ROOT_SIGNATURES_DEFINED(1435L), D3D12_MESSAGE_ID_TEXTURE_BARRIER_INVALID_FLAGS(1436L), D3D12_MESSAGE_ID_D3D12_MESSAGES_END(1442L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_MESSAGE_ID = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_MESSAGE_ID value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_MESSAGE_CALLBACK_FLAGS}
+ */
+enum class D3D12_MESSAGE_CALLBACK_FLAGS(val value: Long) {
+    D3D12_MESSAGE_CALLBACK_FLAG_NONE(0L), D3D12_MESSAGE_CALLBACK_IGNORE_FILTERS(1L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_MESSAGE_CALLBACK_FLAGS = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_MESSAGE_CALLBACK_FLAGS value: $v")
+    }
+}
+
+/**
+ * {@snippet lang=c : D3D12CreateDevice typedef HRESULT = Long((typedef IUnknown = Declared(IUnknown))*,typedef D3D_FEATURE_LEVEL = Declared(D3D_FEATURE_LEVEL),(typedef IID = Declared(_GUID))*,((Void)*)*)
+ */
+private val D3D12CreateDevice_DESC: FunctionDescriptor = FunctionDescriptor.of(ValueLayout.JAVA_INT, ValueLayout.ADDRESS, ValueLayout.JAVA_INT, ValueLayout.ADDRESS, ValueLayout.ADDRESS)
+private var D3D12CreateDevice_HANDLE: MethodHandle? = null
+
+fun D3D12CreateDevice(arg0: MemorySegment, arg1: D3D_FEATURE_LEVEL, arg2: MemorySegment, arg3: MemorySegment): Int {
+    check(_initialized) { "Win32 D3D12CreateDevice called before init()" }
+    val _handle = D3D12CreateDevice_HANDLE ?: return 0
+    try {
+        return _handle.invokeExact(arg0, arg1.value.toInt(), arg2, arg3) as Int
+    } catch (ex: Error) {
+        throw ex
+    } catch (ex: RuntimeException) {
+        throw ex
+    } catch (ex: Throwable) {
+        return 0
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_DEVICE_FACTORY_FLAGS}
+ */
+enum class D3D12_DEVICE_FACTORY_FLAGS(val value: Long) {
+    D3D12_DEVICE_FACTORY_FLAG_NONE(0L), D3D12_DEVICE_FACTORY_FLAG_ALLOW_RETURNING_EXISTING_DEVICE(1L), D3D12_DEVICE_FACTORY_FLAG_ALLOW_RETURNING_INCOMPATIBLE_EXISTING_DEVICE(2L), D3D12_DEVICE_FACTORY_FLAG_DISALLOW_STORING_NEW_DEVICE_AS_SINGLETON(4L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_DEVICE_FACTORY_FLAGS = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_DEVICE_FACTORY_FLAGS value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_DEVICE_FLAGS}
+ */
+enum class D3D12_DEVICE_FLAGS(val value: Long) {
+    D3D12_DEVICE_FLAG_NONE(0L), D3D12_DEVICE_FLAG_DEBUG_LAYER_ENABLED(1L), D3D12_DEVICE_FLAG_GPU_BASED_VALIDATION_ENABLED(2L), D3D12_DEVICE_FLAG_SYNCHRONIZED_COMMAND_QUEUE_VALIDATION_DISABLED(4L), D3D12_DEVICE_FLAG_DRED_AUTO_BREADCRUMBS_ENABLED(8L), D3D12_DEVICE_FLAG_DRED_PAGE_FAULT_REPORTING_ENABLED(16L), D3D12_DEVICE_FLAG_DRED_WATSON_REPORTING_ENABLED(32L), D3D12_DEVICE_FLAG_DRED_BREADCRUMB_CONTEXT_ENABLED(64L), D3D12_DEVICE_FLAG_DRED_USE_MARKERS_ONLY_BREADCRUMBS(128L), D3D12_DEVICE_FLAG_SHADER_INSTRUMENTATION_ENABLED(256L), D3D12_DEVICE_FLAG_AUTO_DEBUG_NAME_ENABLED(512L), D3D12_DEVICE_FLAG_FORCE_LEGACY_STATE_VALIDATION(1024L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_DEVICE_FLAGS = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_DEVICE_FLAGS value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_AXIS_SHADING_RATE}
+ */
+enum class D3D12_AXIS_SHADING_RATE(val value: Long) {
+    D3D12_AXIS_SHADING_RATE_1X(0L), D3D12_AXIS_SHADING_RATE_2X(1L), D3D12_AXIS_SHADING_RATE_4X(2L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_AXIS_SHADING_RATE = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_AXIS_SHADING_RATE value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_SHADING_RATE}
+ */
+enum class D3D12_SHADING_RATE(val value: Long) {
+    D3D12_SHADING_RATE_1X1(0L), D3D12_SHADING_RATE_1X2(1L), D3D12_SHADING_RATE_2X1(4L), D3D12_SHADING_RATE_2X2(5L), D3D12_SHADING_RATE_2X4(6L), D3D12_SHADING_RATE_4X2(9L), D3D12_SHADING_RATE_4X4(10L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_SHADING_RATE = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_SHADING_RATE value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum D3D12_SHADING_RATE_COMBINER}
+ */
+enum class D3D12_SHADING_RATE_COMBINER(val value: Long) {
+    D3D12_SHADING_RATE_COMBINER_PASSTHROUGH(0L), D3D12_SHADING_RATE_COMBINER_OVERRIDE(1L), D3D12_SHADING_RATE_COMBINER_MIN(2L), D3D12_SHADING_RATE_COMBINER_MAX(3L), D3D12_SHADING_RATE_COMBINER_SUM(4L);
+
+    companion object {
+        fun fromValue(v: Long): D3D12_SHADING_RATE_COMBINER = entries.firstOrNull { it.value == v }
+            ?: error("Unknown D3D12_SHADING_RATE_COMBINER value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum DXGI_OUTDUPL_POINTER_SHAPE_TYPE}
+ */
+enum class DXGI_OUTDUPL_POINTER_SHAPE_TYPE(val value: Long) {
+    DXGI_OUTDUPL_POINTER_SHAPE_TYPE_MONOCHROME(1L), DXGI_OUTDUPL_POINTER_SHAPE_TYPE_COLOR(2L), DXGI_OUTDUPL_POINTER_SHAPE_TYPE_MASKED_COLOR(4L);
+
+    companion object {
+        fun fromValue(v: Long): DXGI_OUTDUPL_POINTER_SHAPE_TYPE = entries.firstOrNull { it.value == v }
+            ?: error("Unknown DXGI_OUTDUPL_POINTER_SHAPE_TYPE value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum DXGI_ALPHA_MODE}
+ */
+enum class DXGI_ALPHA_MODE(val value: Long) {
+    DXGI_ALPHA_MODE_UNSPECIFIED(0L), DXGI_ALPHA_MODE_PREMULTIPLIED(1L), DXGI_ALPHA_MODE_STRAIGHT(2L), DXGI_ALPHA_MODE_IGNORE(3L), DXGI_ALPHA_MODE_FORCE_DWORD(-1L);
+
+    companion object {
+        fun fromValue(v: Long): DXGI_ALPHA_MODE = entries.firstOrNull { it.value == v }
+            ?: error("Unknown DXGI_ALPHA_MODE value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum _DXGI_OFFER_RESOURCE_PRIORITY}
+ */
+enum class _DXGI_OFFER_RESOURCE_PRIORITY(val value: Long) {
+    DXGI_OFFER_RESOURCE_PRIORITY_LOW(1L), DXGI_OFFER_RESOURCE_PRIORITY_NORMAL(2L), DXGI_OFFER_RESOURCE_PRIORITY_HIGH(3L);
+
+    companion object {
+        fun fromValue(v: Long): _DXGI_OFFER_RESOURCE_PRIORITY = entries.firstOrNull { it.value == v }
+            ?: error("Unknown _DXGI_OFFER_RESOURCE_PRIORITY value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum DXGI_SCALING}
+ */
+enum class DXGI_SCALING(val value: Long) {
+    DXGI_SCALING_STRETCH(0L), DXGI_SCALING_NONE(1L), DXGI_SCALING_ASPECT_RATIO_STRETCH(2L);
+
+    companion object {
+        fun fromValue(v: Long): DXGI_SCALING = entries.firstOrNull { it.value == v }
+            ?: error("Unknown DXGI_SCALING value: $v")
+    }
+}
+
+/**
+ * {@snippet lang=c : STRUCT DXGI_SWAP_CHAIN_DESC1
+ */
+class DXGI_SWAP_CHAIN_DESC1 {
+    companion object {
+        val layout: GroupLayout = MemoryLayout.structLayout(
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("Width"),
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("Height"),
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("Format"),
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("Stereo"),
+            DXGI_SAMPLE_DESC.layout.withByteAlignment(4).withName("SampleDesc"),
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("BufferUsage"),
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("BufferCount"),
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("Scaling"),
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("SwapEffect"),
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("AlphaMode"),
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("Flags")
+        ).withByteAlignment(4L).withName("DXGI_SWAP_CHAIN_DESC1")
+
+        val byteSize: Long
+            get() = layout.byteSize()
+
+        fun allocate(allocator: SegmentAllocator): MemorySegment =
+            allocator.allocate(layout)
+
+        fun allocateArray(elementCount: Long, allocator: SegmentAllocator): MemorySegment =
+            allocator.allocate(MemoryLayout.sequenceLayout(elementCount, layout))
+
+        fun asSlice(array: MemorySegment, index: Long): MemorySegment =
+            array.asSlice(byteSize * index)
+
+        fun reinterpret(addr: MemorySegment): MemorySegment =
+            addr.reinterpret(byteSize)
+
+        fun reinterpret(addr: MemorySegment, elementCount: Long): MemorySegment =
+            addr.reinterpret(byteSize * elementCount)
+
+    } // End companion object
+
+    val Width_VH: VarHandle = layout.varHandle(groupElement("Width"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun Width(segment: MemorySegment): Int =
+        Width_VH.get(segment, 0L) as Int
+
+    fun Width(segment: MemorySegment, value: Int) =
+        Width_VH.set(segment, 0L, value)
+
+    val Height_VH: VarHandle = layout.varHandle(groupElement("Height"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun Height(segment: MemorySegment): Int =
+        Height_VH.get(segment, 0L) as Int
+
+    fun Height(segment: MemorySegment, value: Int) =
+        Height_VH.set(segment, 0L, value)
+
+    val Format_VH: VarHandle = layout.varHandle(groupElement("Format"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun Format(segment: MemorySegment): DXGI_FORMAT =
+        Format_VH.get(segment, 0L) as DXGI_FORMAT
+
+    fun Format(segment: MemorySegment, value: DXGI_FORMAT) =
+        Format_VH.set(segment, 0L, value)
+
+    val Stereo_VH: VarHandle = layout.varHandle(groupElement("Stereo"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun Stereo(segment: MemorySegment): Int =
+        Stereo_VH.get(segment, 0L) as Int
+
+    fun Stereo(segment: MemorySegment, value: Int) =
+        Stereo_VH.set(segment, 0L, value)
+
+    fun SampleDesc(segment: MemorySegment): MemorySegment =
+        segment.asSlice(layout.byteOffset(groupElement("SampleDesc")), layout.select(groupElement("SampleDesc")).byteSize())
+
+    val BufferUsage_VH: VarHandle = layout.varHandle(groupElement("BufferUsage"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun BufferUsage(segment: MemorySegment): Int =
+        BufferUsage_VH.get(segment, 0L) as Int
+
+    fun BufferUsage(segment: MemorySegment, value: Int) =
+        BufferUsage_VH.set(segment, 0L, value)
+
+    val BufferCount_VH: VarHandle = layout.varHandle(groupElement("BufferCount"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun BufferCount(segment: MemorySegment): Int =
+        BufferCount_VH.get(segment, 0L) as Int
+
+    fun BufferCount(segment: MemorySegment, value: Int) =
+        BufferCount_VH.set(segment, 0L, value)
+
+    val Scaling_VH: VarHandle = layout.varHandle(groupElement("Scaling"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun Scaling(segment: MemorySegment): DXGI_SCALING =
+        Scaling_VH.get(segment, 0L) as DXGI_SCALING
+
+    fun Scaling(segment: MemorySegment, value: DXGI_SCALING) =
+        Scaling_VH.set(segment, 0L, value)
+
+    val SwapEffect_VH: VarHandle = layout.varHandle(groupElement("SwapEffect"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun SwapEffect(segment: MemorySegment): DXGI_SWAP_EFFECT =
+        SwapEffect_VH.get(segment, 0L) as DXGI_SWAP_EFFECT
+
+    fun SwapEffect(segment: MemorySegment, value: DXGI_SWAP_EFFECT) =
+        SwapEffect_VH.set(segment, 0L, value)
+
+    val AlphaMode_VH: VarHandle = layout.varHandle(groupElement("AlphaMode"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun AlphaMode(segment: MemorySegment): DXGI_ALPHA_MODE =
+        AlphaMode_VH.get(segment, 0L) as DXGI_ALPHA_MODE
+
+    fun AlphaMode(segment: MemorySegment, value: DXGI_ALPHA_MODE) =
+        AlphaMode_VH.set(segment, 0L, value)
+
+    val Flags_VH: VarHandle = layout.varHandle(groupElement("Flags"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun Flags(segment: MemorySegment): Int =
+        Flags_VH.get(segment, 0L) as Int
+
+    fun Flags(segment: MemorySegment, value: Int) =
+        Flags_VH.set(segment, 0L, value)
+} // End class
+
+/**
+ * {@snippet lang=c : STRUCT DXGI_SWAP_CHAIN_FULLSCREEN_DESC
+ */
+class DXGI_SWAP_CHAIN_FULLSCREEN_DESC {
+    companion object {
+        val layout: GroupLayout = MemoryLayout.structLayout(
+            DXGI_RATIONAL.layout.withByteAlignment(4).withName("RefreshRate"),
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("ScanlineOrdering"),
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("Scaling"),
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("Windowed")
+        ).withByteAlignment(4L).withName("DXGI_SWAP_CHAIN_FULLSCREEN_DESC")
+
+        val byteSize: Long
+            get() = layout.byteSize()
+
+        fun allocate(allocator: SegmentAllocator): MemorySegment =
+            allocator.allocate(layout)
+
+        fun allocateArray(elementCount: Long, allocator: SegmentAllocator): MemorySegment =
+            allocator.allocate(MemoryLayout.sequenceLayout(elementCount, layout))
+
+        fun asSlice(array: MemorySegment, index: Long): MemorySegment =
+            array.asSlice(byteSize * index)
+
+        fun reinterpret(addr: MemorySegment): MemorySegment =
+            addr.reinterpret(byteSize)
+
+        fun reinterpret(addr: MemorySegment, elementCount: Long): MemorySegment =
+            addr.reinterpret(byteSize * elementCount)
+
+    } // End companion object
+
+    fun RefreshRate(segment: MemorySegment): MemorySegment =
+        segment.asSlice(layout.byteOffset(groupElement("RefreshRate")), layout.select(groupElement("RefreshRate")).byteSize())
+
+    val ScanlineOrdering_VH: VarHandle = layout.varHandle(groupElement("ScanlineOrdering"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun ScanlineOrdering(segment: MemorySegment): DXGI_MODE_SCANLINE_ORDER =
+        ScanlineOrdering_VH.get(segment, 0L) as DXGI_MODE_SCANLINE_ORDER
+
+    fun ScanlineOrdering(segment: MemorySegment, value: DXGI_MODE_SCANLINE_ORDER) =
+        ScanlineOrdering_VH.set(segment, 0L, value)
+
+    val Scaling_VH: VarHandle = layout.varHandle(groupElement("Scaling"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun Scaling(segment: MemorySegment): DXGI_MODE_SCALING =
+        Scaling_VH.get(segment, 0L) as DXGI_MODE_SCALING
+
+    fun Scaling(segment: MemorySegment, value: DXGI_MODE_SCALING) =
+        Scaling_VH.set(segment, 0L, value)
+
+    val Windowed_VH: VarHandle = layout.varHandle(groupElement("Windowed"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun Windowed(segment: MemorySegment): Int =
+        Windowed_VH.get(segment, 0L) as Int
+
+    fun Windowed(segment: MemorySegment, value: Int) =
+        Windowed_VH.set(segment, 0L, value)
+} // End class
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum DXGI_GRAPHICS_PREEMPTION_GRANULARITY}
+ */
+enum class DXGI_GRAPHICS_PREEMPTION_GRANULARITY(val value: Long) {
+    DXGI_GRAPHICS_PREEMPTION_DMA_BUFFER_BOUNDARY(0L), DXGI_GRAPHICS_PREEMPTION_PRIMITIVE_BOUNDARY(1L), DXGI_GRAPHICS_PREEMPTION_TRIANGLE_BOUNDARY(2L), DXGI_GRAPHICS_PREEMPTION_PIXEL_BOUNDARY(3L), DXGI_GRAPHICS_PREEMPTION_INSTRUCTION_BOUNDARY(4L);
+
+    companion object {
+        fun fromValue(v: Long): DXGI_GRAPHICS_PREEMPTION_GRANULARITY = entries.firstOrNull { it.value == v }
+            ?: error("Unknown DXGI_GRAPHICS_PREEMPTION_GRANULARITY value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum DXGI_COMPUTE_PREEMPTION_GRANULARITY}
+ */
+enum class DXGI_COMPUTE_PREEMPTION_GRANULARITY(val value: Long) {
+    DXGI_COMPUTE_PREEMPTION_DMA_BUFFER_BOUNDARY(0L), DXGI_COMPUTE_PREEMPTION_DISPATCH_BOUNDARY(1L), DXGI_COMPUTE_PREEMPTION_THREAD_GROUP_BOUNDARY(2L), DXGI_COMPUTE_PREEMPTION_THREAD_BOUNDARY(3L), DXGI_COMPUTE_PREEMPTION_INSTRUCTION_BOUNDARY(4L);
+
+    companion object {
+        fun fromValue(v: Long): DXGI_COMPUTE_PREEMPTION_GRANULARITY = entries.firstOrNull { it.value == v }
+            ?: error("Unknown DXGI_COMPUTE_PREEMPTION_GRANULARITY value: $v")
+    }
+}
+
+/**
  * {@snippet lang=c : CreateDirect3D11DeviceFromDXGIDevice typedef HRESULT = Long((typedef IDXGIDevice = Declared(IDXGIDevice))*,((typedef IInspectable = Declared(IInspectable))*)*)
  */
 private val CreateDirect3D11DeviceFromDXGIDevice_DESC: FunctionDescriptor = FunctionDescriptor.of(ValueLayout.JAVA_INT, ValueLayout.ADDRESS, ValueLayout.ADDRESS)
@@ -11543,6 +14141,11 @@ fun init() {
     }
     _DLL_D3D11_DLL = try {
         SymbolLookup.libraryLookup("d3d11.dll", Arena.global())
+    } catch (ex: Throwable) {
+        null
+    }
+    _DLL_D3D12_DLL = try {
+        SymbolLookup.libraryLookup("d3d12.dll", Arena.global())
     } catch (ex: Throwable) {
         null
     }
@@ -11714,6 +14317,7 @@ fun init() {
     WindowsGetStringRawBuffer_HANDLE = _lookup("WindowsGetStringRawBuffer").find("WindowsGetStringRawBuffer").map { Linker.nativeLinker().downcallHandle(it, WindowsGetStringRawBuffer_DESC) }.orElse(null)
     CreateDXGIFactory1_HANDLE = _lookup("CreateDXGIFactory1").find("CreateDXGIFactory1").map { Linker.nativeLinker().downcallHandle(it, CreateDXGIFactory1_DESC) }.orElse(null)
     D3D11CreateDevice_HANDLE = _lookup("D3D11CreateDevice").find("D3D11CreateDevice").map { Linker.nativeLinker().downcallHandle(it, D3D11CreateDevice_DESC) }.orElse(null)
+    D3D12CreateDevice_HANDLE = _lookup("D3D12CreateDevice").find("D3D12CreateDevice").map { Linker.nativeLinker().downcallHandle(it, D3D12CreateDevice_DESC) }.orElse(null)
     CreateDirect3D11DeviceFromDXGIDevice_HANDLE = _lookup("CreateDirect3D11DeviceFromDXGIDevice").find("CreateDirect3D11DeviceFromDXGIDevice").map { Linker.nativeLinker().downcallHandle(it, CreateDirect3D11DeviceFromDXGIDevice_DESC) }.orElse(null)
 
     _initialized = true

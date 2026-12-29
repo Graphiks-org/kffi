@@ -218,20 +218,29 @@ class Win32TextServicesIntegrationTest {
         } }
     }
 
-    @Test fun realTsfCompositionRebasesAndEndsWithoutASecondCommit() = persistentComposition(false)
-    @Test fun ownerTerminationPublishesTheNativeCompositionEnd() = persistentComposition(true)
+    @Test fun realTsfCompositionRebasesAndEndsWithoutASecondCommit() =
+        persistentComposition(CompositionEnding.NATIVE_END)
+    @Test fun ownerTerminationPublishesTheNativeCompositionEnd() =
+        persistentComposition(CompositionEnding.OWNER_TERMINATE)
+    @Test fun storeCancellationIsIdempotentAndAllowsFocusReuse() =
+        persistentComposition(CompositionEnding.STORE_CANCEL)
+    @Test fun focusLossCancelsActiveCompositionWithoutALateCommit() =
+        persistentComposition(CompositionEnding.FOCUS_LOSS)
 
-    private fun persistentComposition(terminateFromOwner: Boolean) {
+    private enum class CompositionEnding { NATIVE_END, OWNER_TERMINATE, STORE_CANCEL, FOCUS_LOSS }
+
+    private fun persistentComposition(cancellation: CompositionEnding) {
         window().use { window -> Win32TextServices.open().use { services ->
             val changes = mutableListOf<Win32TextChange>()
             services.createStore(window.hwnd, Win32TextSnapshot("ab", Win32TextRange(1, 1), 10),
                 configuration(), limits(), { changes += it; true }, { throw it }).use { store ->
                 store.activate()
+                store.setFocused(true)
                 val fixtureClient = fixtureClientId(services)
                 val composer = Win32TextComAbi.query(store.contextAddress, "d40c8aae-ac92-4fc7-9a11-0ee0e23aa39b")
                 val compositionSink = NativeEditSession(true) { 0 }
                 var composition = 0L
-                try {
+                compositionSink.use { try {
                     editSync(services, store, fixtureClient) { cookie -> Arena.ofConfined().use { arena ->
                         Win32ComResources().use { references ->
                             val selection = arena.allocate(16, 8)
@@ -260,16 +269,73 @@ class Win32TextServicesIntegrationTest {
                     }; 0 }
                     assertEquals(Win32TextChange.Composition(Win32TextRange(1, 1), "😀", Win32TextRange(2, 2), 10), changes.single())
                     store.apply(Win32TextSnapshot("a😀b", Win32TextRange(3, 3), 11))
-                    if (terminateFromOwner) {
-                        val ownerServices = Win32TextComAbi.query(store.contextAddress, "86462810-593b-4916-9764-19c08e9ce110")
-                        val view = Win32TextComAbi.query(composition, "d7540241-f9a1-4364-befc-dbcd2c4395b7")
-                        try { Win32TextComAbi.check(Win32TextComAbi.call(ownerServices, 7, "p", MemorySegment.ofAddress(view))) }
-                        finally { Win32TextComAbi.release(view); Win32TextComAbi.release(ownerServices) }
-                    } else editSync(services, store, fixtureClient) { cookie -> Win32TextComAbi.call(composition, 6, "i", cookie) }
+                    when (cancellation) {
+                        CompositionEnding.OWNER_TERMINATE -> {
+                            val ownerServices = Win32TextComAbi.query(store.contextAddress,
+                                Win32TextComAbi.CONTEXT_OWNER_COMPOSITION_SERVICES)
+                            val view = Win32TextComAbi.query(composition, "d7540241-f9a1-4364-befc-dbcd2c4395b7")
+                            try { Win32TextComAbi.check(Win32TextComAbi.call(ownerServices, 7, "p", MemorySegment.ofAddress(view))) }
+                            finally { Win32TextComAbi.release(view); Win32TextComAbi.release(ownerServices) }
+                        }
+                        CompositionEnding.STORE_CANCEL -> {
+                            store.cancelComposition()
+                            store.cancelComposition()
+                        }
+                        CompositionEnding.FOCUS_LOSS -> store.setFocused(false)
+                        CompositionEnding.NATIVE_END -> editSync(services, store, fixtureClient) { cookie ->
+                            Win32TextComAbi.call(composition, 6, "i", cookie)
+                        }
+                    }
                     assertEquals(2, changes.size)
                     assertEquals(Win32TextChange.Composition(null, "", null, 11), changes.last())
-                } finally { Win32TextComAbi.release(composition); Win32TextComAbi.release(composer); compositionSink.close() }
+                    if (cancellation == CompositionEnding.STORE_CANCEL || cancellation == CompositionEnding.FOCUS_LOSS) {
+                        assertEquals(0, activeCompositionCount(store.contextAddress))
+                        if (cancellation == CompositionEnding.STORE_CANCEL) store.setFocused(false)
+                        store.setFocused(true)
+                        store.handleCharacter(0x102, 'x'.code.toLong(), 1)
+                        assertEquals(3, changes.size)
+                        assertEquals(Win32TextChange.Replace(Win32TextRange(3, 3), "x", 11), changes.last())
+                        store.apply(Win32TextSnapshot("a😀xb", Win32TextRange(4, 4), 12))
+                        store.cancelComposition()
+                        assertEquals(3, changes.size)
+                        assertEquals(0, activeCompositionCount(store.contextAddress))
+                    }
+                } finally {
+                    Win32TextComAbi.release(composition)
+                    Win32TextComAbi.release(composer)
+                }
+                }
             }
+        } }
+    }
+
+    private fun activeCompositionCount(contextAddress: Long): Int = Arena.ofConfined().use { arena ->
+        Win32ComResources().use { references ->
+            val composer = references.own(
+                Win32TextComAbi.query(contextAddress, "d40c8aae-ac92-4fc7-9a11-0ee0e23aa39b"),
+                Win32TextComAbi::release,
+            )
+            val enumeratorOutput = arena.allocate(ValueLayout.ADDRESS)
+            Win32TextComAbi.check(Win32TextComAbi.call(composer, 4, "p", enumeratorOutput))
+            val enumerator = references.own(enumeratorOutput.get(ValueLayout.ADDRESS, 0).address(),
+                Win32TextComAbi::release)
+            val view = arena.allocate(ValueLayout.ADDRESS)
+            val fetched = arena.allocate(ValueLayout.JAVA_INT)
+            Win32TextComAbi.check(Win32TextComAbi.call(enumerator, 4, "ipp", 1, view, fetched))
+            val count = fetched.get(ValueLayout.JAVA_INT, 0)
+            if (count != 0) Win32TextComAbi.release(view.get(ValueLayout.ADDRESS, 0).address())
+            count
+        }
+    }
+
+    @Test fun cancellationAfterCloseIsAnIdempotentNoOp() {
+        window().use { window -> Win32TextServices.open().use { services ->
+            val store = store(services, window.hwnd)
+            store.activate()
+            store.close()
+            store.cancelComposition()
+            store.cancelComposition()
+            assertTrue(store.nativeClosed)
         } }
     }
 
