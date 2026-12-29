@@ -86,9 +86,34 @@ public class Win32TextStore internal constructor(
         if (GetFocus().address() == hwnd) setFocused(true)
     }
 
+    /**
+     * Terminates every active TSF composition in this store's context.
+     *
+     * The native owner callback publishes the composition end through the normal
+     * [Win32TextChange.Composition] path; no text commit is invented here. Pending
+     * partial characters are discarded so they cannot join a later focus epoch.
+     * The caller must already have adopted any pending application writeback: TSF
+     * requires a synchronous write lock and reports a typed failure when one is
+     * unavailable. The method is idempotent, including after revoke or close.
+     * Call it on the owner thread before focus loss, revoke or HWND destruction.
+     */
+    public fun cancelComposition() {
+        services.checkThread()
+        if (!admitted.get() || !active) return
+        Win32ComResources().use { references ->
+            val ownerServices = references.own(
+                Win32TextComAbi.query(contextAddress, Win32TextComAbi.CONTEXT_OWNER_COMPOSITION_SERVICES),
+                Win32TextComAbi::release,
+            )
+            Win32TextComAbi.check(Win32TextComAbi.call(ownerServices, 7, "p", MemorySegment.NULL))
+        }
+        clearPendingCharacters()
+    }
+
     public fun setFocused(focused: Boolean) {
         services.checkThread()
         if (!admitted.get() || !active || this.focused == focused) return
+        if (!focused) cancelComposition()
         Arena.ofConfined().use { arena ->
             val output = arena.allocate(ValueLayout.ADDRESS)
             Win32TextComAbi.check(Win32TextComAbi.call(services.managerAddress, 7, "p", output))
@@ -104,11 +129,7 @@ public class Win32TextStore internal constructor(
             }
         }
         this.focused = focused
-        if (!focused) {
-            characters.forEach(::finish); characters.clear()
-            highSurrogate?.let(::finish); highSurrogate = null
-            processingCharacter?.let(::finish)
-        }
+        if (!focused) clearPendingCharacters()
     }
 
     public fun apply(snapshot: Win32TextSnapshot) {
@@ -255,6 +276,15 @@ public class Win32TextStore internal constructor(
         }
         if (admitted.get() && com.sink == sink && before.selection != after.selection && com.sinkMask and 2 != 0)
             Win32TextComAbi.check(Win32TextComAbi.call(sink, 4, ""))
+    }
+
+    private fun clearPendingCharacters() {
+        characters.forEach(::finish)
+        characters.clear()
+        highSurrogate?.let(::finish)
+        highSurrogate = null
+        processingCharacter?.let(::finish)
+        processingCharacter = null
     }
 
     private fun retain(bytes: Long): AutoCloseable = limits.payloadBudget.retain(bytes)

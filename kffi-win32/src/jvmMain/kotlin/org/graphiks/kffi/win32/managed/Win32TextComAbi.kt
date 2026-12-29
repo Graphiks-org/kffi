@@ -13,6 +13,7 @@ internal object Win32TextComAbi {
     const val TEXT_STORE = "28888fe3-c2a0-483a-a3ea-8cb1ce51ff3d"
     const val TEXT_SINK = "22d44c94-a419-4542-a272-ae26093ececf"
     const val COMPOSITION_SINK = "5f20aa40-b57a-4f34-96ab-3576f377cc79"
+    const val CONTEXT_OWNER_COMPOSITION_SERVICES = "86462810-593b-4916-9764-19c08e9ce110"
     const val INPUT_SCOPE = "fde1eaee-6924-4cdf-91e7-da38cff5559d"
     const val INPUT_SCOPE_ATTRIBUTE = "1713dd5a-68e7-4a5b-9af6-592a595c778d"
     const val THREAD_MANAGER = "aa80e801-2021-11d2-93e0-0060b067b86e"
