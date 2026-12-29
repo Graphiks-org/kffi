@@ -35,6 +35,15 @@ internal class Win32ComResources : AutoCloseable {
         return address
     }
     fun defer(release: () -> Unit) { check(!closed); releases.addFirst(release) }
+
+    /** Keeps unresolved native work alive until this owner releases its own references. */
+    fun adopt(pending: Win32ComResources) {
+        check(!closed && !pending.closed)
+        releases.addAll(0, pending.releases)
+        pending.releases.clear()
+        pending.closed = true
+    }
+
     override fun close() {
         if (closed) return
         closed = true

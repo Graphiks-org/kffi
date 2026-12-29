@@ -81,7 +81,7 @@ internal object Win32D3D12GeneratedPort : Win32D3D12NativePort {
         MemorySegment.ofAddress(commandQueue),
         MemorySegment.ofAddress(hwnd),
         description,
-        MemorySegment.NULL, // No fullscreen description: this owner never enters exclusive mode.
+        MemorySegment.NULL, // Creation is windowed; fullscreen state changes require an explicit call.
         MemorySegment.NULL,
         output,
     )
@@ -108,9 +108,9 @@ internal object Win32D3D12GeneratedPort : Win32D3D12NativePort {
 /**
  * One owner-thread D3D12 device, direct command queue and windowed HWND swapchain.
  *
- * Creation and resize certify the native `GetDesc1` readback. The owner never calls
- * `SetFullscreenState` and passes no fullscreen description, so it cannot change the
- * display mode. Addresses are borrowed and become invalid after [close]. Resources
+ * Creation and resize certify the native `GetDesc1` readback. Creation passes no
+ * fullscreen description and remains windowed; only an explicit [setFullscreen] call
+ * can request a state change. Addresses are borrowed and become invalid after [close]. Resources
  * are released in reverse acquisition order: swapchain, factory, queue, device.
  */
 public class Win32D3D12Swapchain private constructor(
@@ -151,6 +151,61 @@ public class Win32D3D12Swapchain private constructor(
         return result
     }
 
+    /** Clears the current back buffer and returns a detached RGBA8 readback. */
+    public fun readClearedFrame(
+        clearColor: Win32D3D12ClearColor,
+        timeoutMillis: Long = 5_000L,
+    ): Win32D3D12Frame {
+        checkOpen()
+        return Win32D3D12Readback.read(resources, Win32D3D12ReadbackGeneratedPort,
+            deviceAddress, commandQueueAddress, swapchainAddress, description(), clearColor, timeoutMillis)
+    }
+
+    internal fun readClearedFrameForTesting(
+        clearColor: Win32D3D12ClearColor,
+        timeoutMillis: Long,
+        port: Win32D3D12ReadbackNativePort,
+    ): Win32D3D12Frame {
+        checkOpen()
+        return Win32D3D12Readback.read(resources, port, deviceAddress, commandQueueAddress,
+            swapchainAddress, description(), clearColor, timeoutMillis)
+    }
+
+    /** Reads fullscreen state without acquiring a target-output reference. */
+    public fun fullscreenState(): Boolean {
+        checkOpen()
+        return Win32DxgiSwapchainState.fullscreenState(Win32DxgiGeneratedPort, swapchainAddress)
+    }
+
+    /** Explicitly requests a fullscreen transition, optionally on a target output. */
+    public fun setFullscreen(enabled: Boolean, targetOutput: Win32DxgiOutput? = null) {
+        checkOpen()
+        targetOutput?.checkOpen()
+        Win32DxgiSwapchainState.setFullscreen(Win32DxgiGeneratedPort, swapchainAddress,
+            enabled, targetOutput?.address ?: 0L)
+    }
+
+    /** Acquires the output containing this swapchain's HWND. */
+    public fun containingOutput(): Win32DxgiOutput {
+        checkOpen()
+        return Win32DxgiSwapchainState.containingOutput(Win32DxgiGeneratedPort, swapchainAddress)
+    }
+
+    internal fun fullscreenStateForTesting(port: Win32DxgiNativePort): Boolean {
+        checkOpen()
+        return Win32DxgiSwapchainState.fullscreenState(port, swapchainAddress)
+    }
+
+    internal fun setFullscreenForTesting(enabled: Boolean, targetOutput: Long, port: Win32DxgiNativePort) {
+        checkOpen()
+        Win32DxgiSwapchainState.setFullscreen(port, swapchainAddress, enabled, targetOutput)
+    }
+
+    internal fun containingOutputForTesting(port: Win32DxgiNativePort): Win32DxgiOutput {
+        checkOpen()
+        return Win32DxgiSwapchainState.containingOutput(port, swapchainAddress)
+    }
+
     override fun close() {
         checkThread()
         if (isClosed) return
@@ -173,10 +228,38 @@ public class Win32D3D12Swapchain private constructor(
         internal const val SLOT_PRESENT: Int = 8
         internal const val SLOT_RESIZE_BUFFERS: Int = 13
         internal const val SLOT_GET_DESC1: Int = 18
+        internal const val SLOT_GET_BUFFER: Int = 9
+        internal const val SLOT_GET_CURRENT_BACK_BUFFER_INDEX: Int = 36
+        internal const val SLOT_CREATE_COMMAND_ALLOCATOR: Int = 9
+        internal const val SLOT_CREATE_COMMAND_LIST: Int = 12
+        internal const val SLOT_CREATE_DESCRIPTOR_HEAP: Int = 14
+        internal const val SLOT_GET_DESCRIPTOR_INCREMENT_SIZE: Int = 15
+        internal const val SLOT_CREATE_RENDER_TARGET_VIEW: Int = 20
+        internal const val SLOT_CREATE_COMMITTED_RESOURCE: Int = 27
+        internal const val SLOT_CREATE_FENCE: Int = 36
+        internal const val SLOT_GET_COPYABLE_FOOTPRINTS: Int = 38
+        internal const val SLOT_GET_CPU_DESCRIPTOR_HANDLE_FOR_HEAP_START: Int = 9
+        internal const val SLOT_COPY_TEXTURE_REGION: Int = 16
+        internal const val SLOT_RESOURCE_BARRIER: Int = 26
+        internal const val SLOT_OM_SET_RENDER_TARGETS: Int = 46
+        internal const val SLOT_CLEAR_RENDER_TARGET_VIEW: Int = 48
+        internal const val SLOT_CLOSE_COMMAND_LIST: Int = 9
+        internal const val SLOT_EXECUTE_COMMAND_LISTS: Int = 10
+        internal const val SLOT_SIGNAL: Int = 14
+        internal const val SLOT_GET_COMPLETED_VALUE: Int = 8
+        internal const val SLOT_SET_EVENT_ON_COMPLETION: Int = 9
+        internal const val SLOT_MAP: Int = 8
+        internal const val SLOT_UNMAP: Int = 9
 
         internal const val ID_D3D12_DEVICE: String = "189819f1-1db6-4b57-be54-1821339b85f7"
         internal const val ID_D3D12_COMMAND_QUEUE: String = "0ec870a6-5d7e-4c22-8cfc-5baae07616ed"
+        internal const val ID_D3D12_COMMAND_ALLOCATOR: String = "6102dee4-af59-4b09-b999-b44d73f09b24"
+        internal const val ID_D3D12_GRAPHICS_COMMAND_LIST: String = "5b160d0f-ac1b-4185-8ba8-b3ae42a5a455"
+        internal const val ID_D3D12_DESCRIPTOR_HEAP: String = "8efb471d-616c-4f49-90f7-127bb763fa51"
+        internal const val ID_D3D12_RESOURCE: String = "696442be-a72e-4059-bc79-5b5c98040fad"
+        internal const val ID_D3D12_FENCE: String = "0a753dcf-c4d8-4b91-adf6-be5a60d95a76"
         internal const val ID_DXGI_FACTORY2: String = "50c83a1c-e072-4c48-87b0-3630fa36a6d0"
+        internal const val ID_DXGI_SWAPCHAIN3: String = "94d99bdb-f1f8-4ab0-b236-7da0170edab1"
 
         internal const val FORMAT_UNKNOWN: Int = 0
         internal const val FORMAT_RGBA8_UNORM: Int = 28
