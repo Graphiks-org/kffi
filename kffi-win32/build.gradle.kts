@@ -84,6 +84,8 @@ tasks.register<Test>("win32IntegrationTest") {
         includeTestsMatching("org.graphiks.kffi.win32.managed.Win32DisplayModeLeaseIntegrationTest")
         includeTestsMatching("org.graphiks.kffi.win32.managed.Win32ExclusiveWindowPresentationIntegrationTest")
         includeTestsMatching("org.graphiks.kffi.win32.managed.Win32GraphicsCaptureIntegrationTest")
+        includeTestsMatching("org.graphiks.kffi.win32.managed.Win32D3D12SwapchainIntegrationTest")
+        includeTestsMatching("org.graphiks.kffi.win32.managed.Win32XInputIntegrationTest")
         includeTestsMatching("org.graphiks.kffi.win32.managed.Win32PointerPacketsIntegrationTest")
         includeTestsMatching("org.graphiks.kffi.win32.managed.Win32InteractionContextIntegrationTest")
     }
