@@ -13,8 +13,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - `kffi-win32` adds generated D3D12/DXGI device, command-queue and HWND
   swapchain bindings plus `Win32D3D12Swapchain`, with detached description
-  readback, certified resize and checked presentation. The owner is windowed,
-  never calls `SetFullscreenState`, and does not apply or restore display modes.
+  readback, certified resize, checked presentation, real clear/pixel readback
+  and close/open recreation. Creation is windowed; fullscreen transitions require
+  an explicit call and real exclusive apply/restore is not certified by the
+  read-only native suite.
+- `Win32D3D12Readback` adds bounded fence synchronization, detached RGBA8 frames
+  and reverse-order temporary resource cleanup. `Win32DxgiOutput` adds owned
+  output descriptions, display-mode enumeration and closest-mode matching;
+  `Win32DisplayConfig` adds detached `QueryDisplayConfig` paths and bounded
+  topology-race retries. Native coverage uses hidden owned windows and never
+  activates exclusive fullscreen.
+- `Win32WindowCloaking`, `Win32PowerNotifications`,
+  `Win32DeviceNotificationRegistration` and `Win32PowerSettingRegistration` add
+  raw cloaking readback, suspend/resume classification, bounded power payloads
+  and owned notification handles. Power suspension is not presented as occlusion;
+  tests do not change system power, cloaking or monitor topology.
+- `Win32HidDevices` adds raw HID inventory with usage, optional VID/PID/version
+  and manufacturer/product/serial values, detached identities and explicit
+  per-device failures. Interface paths and serial numbers are not mapped to
+  XInput slots or presented as unconditional persistent identities; physical
+  gamepad connection and recovery remain hardware validations.
 - `Win32TextStore.cancelComposition()` adds reusable TSF composition
   cancellation through the context owner services. Focus loss cancels before
   native focus restoration, publishes the normal composition end without an

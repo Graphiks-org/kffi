@@ -286,8 +286,9 @@ image as a workflow artifact. The Gradle task can also be invoked directly with
 ### Win32 bindings
 
 `:kffi-win32` provides JVM-only Win32 bindings generated from the Windows SDK.
-The initial surface covers selected functions from `user32.dll`,
-`kernel32.dll`, `gdi32.dll` and `dwmapi.dll`, under the package
+The surface covers selected functions from `user32.dll`, `kernel32.dll`,
+`gdi32.dll`, `dwmapi.dll`, `d3d12.dll`, `dxgi.dll`, `hid.dll` and the other
+Win32 libraries listed in `kffi-win32/generation`, under the package
 `org.graphiks.kffi.win32.generated`.
 The generated Kotlin sources are versioned in this repository. Regeneration is
 a maintainer operation on Windows; CI compiles and tests the checked-in sources

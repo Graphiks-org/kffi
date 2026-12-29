@@ -29,15 +29,16 @@ private var _DLL_COMBASE_DLL: SymbolLookup? = null
 private var _DLL_D3D11_DLL: SymbolLookup? = null
 private var _DLL_D3D12_DLL: SymbolLookup? = null
 private var _DLL_DXGI_DLL: SymbolLookup? = null
+private var _DLL_HID_DLL: SymbolLookup? = null
 
 @Volatile private var _initialized: Boolean = false
 
 private fun _lookup(symbol: String): SymbolLookup {
     return when (symbol) {
-        "RegisterClassExW", "CreateWindowExW", "FindWindowExW", "GetDC", "ReleaseDC", "FillRect", "ShowWindow", "UpdateWindow", "DestroyWindow", "DefWindowProcW", "SetWindowTextW", "PostQuitMessage", "GetKeyState", "GetKeyboardState", "GetKeyboardLayout", "MapVirtualKeyExW", "ToUnicodeEx", "SystemParametersInfoW", "PeekMessageW", "GetMessageW", "TranslateMessage", "DispatchMessageW", "MsgWaitForMultipleObjectsEx", "LoadCursorW", "SetProcessDpiAwarenessContext", "SetThreadDpiAwarenessContext", "GetThreadDpiAwarenessContext", "AreDpiAwarenessContextsEqual", "GetDpiForWindow", "InvalidateRect", "ValidateRect", "TrackMouseEvent", "RegisterTouchWindow", "GetTouchInputInfo", "CloseTouchInputHandle", "GetGestureInfo", "CloseGestureInfoHandle", "ScreenToClient", "ClientToScreen", "GetCursorPos", "GetSystemMenu", "TrackPopupMenu", "EnableMenuItem", "SetMenuDefaultItem", "ReleaseCapture", "SetCapture", "EnableWindow", "GetClientRect", "GetWindowRect", "GetWindowPlacement", "SetWindowPlacement", "AdjustWindowRectExForDpi", "MonitorFromWindow", "GetMonitorInfoW", "SetWindowLongPtrW", "GetWindowLongPtrW", "IsZoomed", "IsIconic", "IsWindow", "IsWindowVisible", "GetWindowTextW", "GetWindowTextLengthW", "SetWindowPos", "GetForegroundWindow", "SetForegroundWindow", "MapVirtualKeyW", "SendInput", "SetCursorPos", "SetCursor", "ShowCursor", "ClipCursor", "PostMessageW", "SendMessageW", "CreateIcon", "DestroyIcon", "FlashWindowEx", "CreateIconIndirect", "DestroyCursor", "GetCursor", "GetCapture", "GetClipCursor", "GetSystemMetrics", "GetWindowDisplayAffinity", "SetWindowDisplayAffinity", "GetWindowThreadProcessId", "GetFocus", "GetPointerType", "GetPointerInfo", "GetPointerTouchInfo", "GetPointerPenInfo", "GetPointerFrameInfoHistory", "GetPointerFrameTouchInfoHistory", "GetPointerFramePenInfoHistory", "GetMessageExtraInfo", "InitializeTouchInjection", "InjectTouchInput", "WindowFromPoint", "RegisterClipboardFormatW", "GetPropW", "RegisterRawInputDevices", "GetRawInputData", "GetRawInputDeviceList", "GetRegisteredRawInputDevices", "EnumDisplayMonitors", "EnumDisplaySettingsExW", "ChangeDisplaySettingsExW" -> _DLL_USER32_DLL ?: SymbolLookup.loaderLookup()
-        "GetCurrentThreadId", "GetModuleHandleW", "SetLastError", "GetLastError", "GlobalAlloc", "GlobalLock", "GlobalUnlock", "GlobalSize" -> _DLL_KERNEL32_DLL ?: SymbolLookup.loaderLookup()
+        "RegisterClassExW", "CreateWindowExW", "FindWindowExW", "GetDC", "ReleaseDC", "FillRect", "ShowWindow", "UpdateWindow", "DestroyWindow", "DefWindowProcW", "SetWindowTextW", "PostQuitMessage", "GetKeyState", "GetKeyboardState", "GetKeyboardLayout", "MapVirtualKeyExW", "ToUnicodeEx", "SystemParametersInfoW", "PeekMessageW", "GetMessageW", "TranslateMessage", "DispatchMessageW", "MsgWaitForMultipleObjectsEx", "LoadCursorW", "SetProcessDpiAwarenessContext", "SetThreadDpiAwarenessContext", "GetThreadDpiAwarenessContext", "AreDpiAwarenessContextsEqual", "GetDpiForWindow", "InvalidateRect", "ValidateRect", "TrackMouseEvent", "RegisterTouchWindow", "GetTouchInputInfo", "CloseTouchInputHandle", "GetGestureInfo", "CloseGestureInfoHandle", "ScreenToClient", "ClientToScreen", "GetCursorPos", "GetSystemMenu", "TrackPopupMenu", "EnableMenuItem", "SetMenuDefaultItem", "ReleaseCapture", "SetCapture", "EnableWindow", "GetClientRect", "GetWindowRect", "GetWindowPlacement", "SetWindowPlacement", "AdjustWindowRectExForDpi", "MonitorFromWindow", "GetMonitorInfoW", "SetWindowLongPtrW", "GetWindowLongPtrW", "IsZoomed", "IsIconic", "IsWindow", "IsWindowVisible", "GetWindowTextW", "GetWindowTextLengthW", "SetWindowPos", "GetForegroundWindow", "SetForegroundWindow", "MapVirtualKeyW", "SendInput", "SetCursorPos", "SetCursor", "ShowCursor", "ClipCursor", "PostMessageW", "SendMessageW", "CreateIcon", "DestroyIcon", "FlashWindowEx", "CreateIconIndirect", "DestroyCursor", "GetCursor", "GetCapture", "GetClipCursor", "GetSystemMetrics", "GetWindowDisplayAffinity", "SetWindowDisplayAffinity", "GetWindowThreadProcessId", "GetFocus", "GetPointerType", "GetPointerInfo", "GetPointerTouchInfo", "GetPointerPenInfo", "GetPointerFrameInfoHistory", "GetPointerFrameTouchInfoHistory", "GetPointerFramePenInfoHistory", "GetMessageExtraInfo", "InitializeTouchInjection", "InjectTouchInput", "WindowFromPoint", "RegisterClipboardFormatW", "GetPropW", "RegisterRawInputDevices", "GetRawInputData", "GetRawInputDeviceList", "GetRegisteredRawInputDevices", "EnumDisplayMonitors", "EnumDisplaySettingsExW", "ChangeDisplaySettingsExW", "GetRawInputDeviceInfoW", "RegisterDeviceNotificationW", "UnregisterDeviceNotification", "RegisterPowerSettingNotification", "UnregisterPowerSettingNotification", "GetDisplayConfigBufferSizes", "QueryDisplayConfig", "DisplayConfigGetDeviceInfo" -> _DLL_USER32_DLL ?: SymbolLookup.loaderLookup()
+        "GetCurrentThreadId", "GetModuleHandleW", "SetLastError", "GetLastError", "GlobalAlloc", "GlobalLock", "GlobalUnlock", "GlobalSize", "CreateEventW", "WaitForSingleObject", "CloseHandle", "CreateFileW" -> _DLL_KERNEL32_DLL ?: SymbolLookup.loaderLookup()
         "CreateRectRgn", "CreateCompatibleDC", "CreateCompatibleBitmap", "CreateSolidBrush", "SelectObject", "BitBlt", "GetDIBits", "DeleteDC", "DeleteObject", "CreateBitmap", "CreateDIBSection" -> _DLL_GDI32_DLL ?: SymbolLookup.loaderLookup()
-        "DwmSetWindowAttribute", "DwmEnableBlurBehindWindow", "DwmExtendFrameIntoClientArea" -> _DLL_DWMAPI_DLL ?: SymbolLookup.loaderLookup()
+        "DwmSetWindowAttribute", "DwmGetWindowAttribute", "DwmEnableBlurBehindWindow", "DwmExtendFrameIntoClientArea" -> _DLL_DWMAPI_DLL ?: SymbolLookup.loaderLookup()
         "CoInitializeEx", "CoUninitialize", "CoCreateInstance", "CoTaskMemAlloc", "CoTaskMemFree", "OleInitialize", "OleUninitialize", "RegisterDragDrop", "RevokeDragDrop", "ReleaseStgMedium", "CreateStreamOnHGlobal" -> _DLL_OLE32_DLL ?: SymbolLookup.loaderLookup()
         "CreateInteractionContext", "DestroyInteractionContext", "SetInteractionConfigurationInteractionContext", "GetInteractionConfigurationInteractionContext", "SetPropertyInteractionContext", "GetPropertyInteractionContext", "RegisterOutputCallbackInteractionContext", "ProcessPointerFramesInteractionContext", "AddPointerInteractionContext", "RemovePointerInteractionContext", "ResetInteractionContext" -> _DLL_NINPUT_DLL ?: SymbolLookup.loaderLookup()
         "GetDpiForMonitor" -> _DLL_SHCORE_DLL ?: SymbolLookup.loaderLookup()
@@ -46,6 +47,7 @@ private fun _lookup(symbol: String): SymbolLookup {
         "D3D11CreateDevice", "CreateDirect3D11DeviceFromDXGIDevice" -> _DLL_D3D11_DLL ?: SymbolLookup.loaderLookup()
         "D3D12CreateDevice" -> _DLL_D3D12_DLL ?: SymbolLookup.loaderLookup()
         "CreateDXGIFactory1" -> _DLL_DXGI_DLL ?: SymbolLookup.loaderLookup()
+        "HidD_GetAttributes", "HidD_GetPreparsedData", "HidD_FreePreparsedData", "HidD_GetManufacturerString", "HidD_GetProductString", "HidD_GetSerialNumberString", "HidP_GetCaps" -> _DLL_HID_DLL ?: SymbolLookup.loaderLookup()
         else -> SymbolLookup.loaderLookup()
     }
 }
@@ -425,6 +427,55 @@ typealias RTL_REFERENCE_COUNT = Long
 typealias RTL_REFERENCE_COUNT32 = Int
 
 /**
+ * {@snippet lang=c : STRUCT _LUID
+ */
+class _LUID {
+    companion object {
+        val layout: GroupLayout = MemoryLayout.structLayout(
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("LowPart"),
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("HighPart")
+        ).withByteAlignment(4L).withName("_LUID")
+
+        val byteSize: Long
+            get() = layout.byteSize()
+
+        fun allocate(allocator: SegmentAllocator): MemorySegment =
+            allocator.allocate(layout)
+
+        fun allocateArray(elementCount: Long, allocator: SegmentAllocator): MemorySegment =
+            allocator.allocate(MemoryLayout.sequenceLayout(elementCount, layout))
+
+        fun asSlice(array: MemorySegment, index: Long): MemorySegment =
+            array.asSlice(byteSize * index)
+
+        fun reinterpret(addr: MemorySegment): MemorySegment =
+            addr.reinterpret(byteSize)
+
+        fun reinterpret(addr: MemorySegment, elementCount: Long): MemorySegment =
+            addr.reinterpret(byteSize * elementCount)
+
+    } // End companion object
+
+    val LowPart_VH: VarHandle = layout.varHandle(groupElement("LowPart"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun LowPart(segment: MemorySegment): Int =
+        LowPart_VH.get(segment, 0L) as Int
+
+    fun LowPart(segment: MemorySegment, value: Int) =
+        LowPart_VH.set(segment, 0L, value)
+
+    val HighPart_VH: VarHandle = layout.varHandle(groupElement("HighPart"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun HighPart(segment: MemorySegment): Int =
+        HighPart_VH.get(segment, 0L) as Int
+
+    fun HighPart(segment: MemorySegment, value: Int) =
+        HighPart_VH.set(segment, 0L, value)
+} // End class
+
+/**
  * {@snippet lang=c : typedef UNSIGNED = LongLong DWORDLONG;}
  */
 typealias DWORDLONG = Long
@@ -433,6 +484,69 @@ typealias DWORDLONG = Long
  * {@snippet lang=c : typedef UNSIGNED = Char BOOLEAN;}
  */
 typealias BOOLEAN = Byte
+
+/**
+ * {@snippet lang=c : STRUCT _GUID
+ */
+class _GUID {
+    companion object {
+        val layout: GroupLayout = MemoryLayout.structLayout(
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("Data1"),
+            ValueLayout.JAVA_SHORT.withByteAlignment(2).withName("Data2"),
+            ValueLayout.JAVA_SHORT.withByteAlignment(2).withName("Data3"),
+            MemoryLayout.sequenceLayout(8, ValueLayout.JAVA_BYTE.withByteAlignment(1)).withByteAlignment(1).withName("Data4")
+        ).withByteAlignment(4L).withName("_GUID")
+
+        val byteSize: Long
+            get() = layout.byteSize()
+
+        fun allocate(allocator: SegmentAllocator): MemorySegment =
+            allocator.allocate(layout)
+
+        fun allocateArray(elementCount: Long, allocator: SegmentAllocator): MemorySegment =
+            allocator.allocate(MemoryLayout.sequenceLayout(elementCount, layout))
+
+        fun asSlice(array: MemorySegment, index: Long): MemorySegment =
+            array.asSlice(byteSize * index)
+
+        fun reinterpret(addr: MemorySegment): MemorySegment =
+            addr.reinterpret(byteSize)
+
+        fun reinterpret(addr: MemorySegment, elementCount: Long): MemorySegment =
+            addr.reinterpret(byteSize * elementCount)
+
+    } // End companion object
+
+    val Data1_VH: VarHandle = layout.varHandle(groupElement("Data1"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun Data1(segment: MemorySegment): Int =
+        Data1_VH.get(segment, 0L) as Int
+
+    fun Data1(segment: MemorySegment, value: Int) =
+        Data1_VH.set(segment, 0L, value)
+
+    val Data2_VH: VarHandle = layout.varHandle(groupElement("Data2"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun Data2(segment: MemorySegment): Short =
+        Data2_VH.get(segment, 0L) as Short
+
+    fun Data2(segment: MemorySegment, value: Short) =
+        Data2_VH.set(segment, 0L, value)
+
+    val Data3_VH: VarHandle = layout.varHandle(groupElement("Data3"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun Data3(segment: MemorySegment): Short =
+        Data3_VH.get(segment, 0L) as Short
+
+    fun Data3(segment: MemorySegment, value: Short) =
+        Data3_VH.set(segment, 0L, value)
+
+    fun Data4(segment: MemorySegment): MemorySegment =
+        segment.asSlice(layout.byteOffset(groupElement("Data4")), layout.select(groupElement("Data4")).byteSize())
+} // End class
 
 /**
  * {@snippet lang=c : typedef UNSIGNED = LongLong KSPIN_LOCK;}
@@ -1680,6 +1794,26 @@ enum class _FILE_INFO_BY_NAME_CLASS(val value: Long) {
 }
 
 /**
+ * {@snippet lang=c : CreateFileW typedef HANDLE = (Void)*(typedef LPCWSTR = (UNSIGNED = Short)*,typedef DWORD = UNSIGNED = Long,typedef DWORD = UNSIGNED = Long,typedef LPSECURITY_ATTRIBUTES = (Declared(_SECURITY_ATTRIBUTES))*,typedef DWORD = UNSIGNED = Long,typedef DWORD = UNSIGNED = Long,typedef HANDLE = (Void)*)
+ */
+private val CreateFileW_DESC: FunctionDescriptor = FunctionDescriptor.of(ValueLayout.ADDRESS, ValueLayout.ADDRESS, ValueLayout.JAVA_INT, ValueLayout.JAVA_INT, ValueLayout.ADDRESS, ValueLayout.JAVA_INT, ValueLayout.JAVA_INT, ValueLayout.ADDRESS)
+private var CreateFileW_HANDLE: MethodHandle? = null
+
+fun CreateFileW(arg0: MemorySegment, arg1: Int, arg2: Int, arg3: MemorySegment, arg4: Int, arg5: Int, arg6: MemorySegment): MemorySegment {
+    check(_initialized) { "Win32 CreateFileW called before init()" }
+    val _handle = CreateFileW_HANDLE ?: return MemorySegment.NULL
+    try {
+        return _handle.invokeExact(arg0, arg1, arg2, arg3, arg4, arg5, arg6) as MemorySegment
+    } catch (ex: Error) {
+        throw ex
+    } catch (ex: RuntimeException) {
+        throw ex
+    } catch (ex: Throwable) {
+        return MemorySegment.NULL
+    }
+}
+
+/**
  * NS_ENUM: {@snippet lang=c : enum _STREAM_INFO_LEVELS}
  */
 enum class _STREAM_INFO_LEVELS(val value: Long) {
@@ -1700,6 +1834,26 @@ enum class DIRECTORY_FLAGS(val value: Long) {
     companion object {
         fun fromValue(v: Long): DIRECTORY_FLAGS = entries.firstOrNull { it.value == v }
             ?: error("Unknown DIRECTORY_FLAGS value: $v")
+    }
+}
+
+/**
+ * {@snippet lang=c : CloseHandle typedef BOOL = Int(typedef HANDLE = (Void)*)
+ */
+private val CloseHandle_DESC: FunctionDescriptor = FunctionDescriptor.of(ValueLayout.JAVA_INT, ValueLayout.ADDRESS)
+private var CloseHandle_HANDLE: MethodHandle? = null
+
+fun CloseHandle(arg0: MemorySegment): Int {
+    check(_initialized) { "Win32 CloseHandle called before init()" }
+    val _handle = CloseHandle_HANDLE ?: return 0
+    try {
+        return _handle.invokeExact(arg0) as Int
+    } catch (ex: Error) {
+        throw ex
+    } catch (ex: RuntimeException) {
+        throw ex
+    } catch (ex: Throwable) {
+        return 0
     }
 }
 
@@ -1740,6 +1894,46 @@ fun SetLastError(arg0: Int): Unit {
         throw ex
     } catch (ex: Throwable) {
         // ignore — null handle on non-Windows
+    }
+}
+
+/**
+ * {@snippet lang=c : WaitForSingleObject typedef DWORD = UNSIGNED = Long(typedef HANDLE = (Void)*,typedef DWORD = UNSIGNED = Long)
+ */
+private val WaitForSingleObject_DESC: FunctionDescriptor = FunctionDescriptor.of(ValueLayout.JAVA_INT, ValueLayout.ADDRESS, ValueLayout.JAVA_INT)
+private var WaitForSingleObject_HANDLE: MethodHandle? = null
+
+fun WaitForSingleObject(arg0: MemorySegment, arg1: Int): Int {
+    check(_initialized) { "Win32 WaitForSingleObject called before init()" }
+    val _handle = WaitForSingleObject_HANDLE ?: return 0
+    try {
+        return _handle.invokeExact(arg0, arg1) as Int
+    } catch (ex: Error) {
+        throw ex
+    } catch (ex: RuntimeException) {
+        throw ex
+    } catch (ex: Throwable) {
+        return 0
+    }
+}
+
+/**
+ * {@snippet lang=c : CreateEventW typedef HANDLE = (Void)*(typedef LPSECURITY_ATTRIBUTES = (Declared(_SECURITY_ATTRIBUTES))*,typedef BOOL = Int,typedef BOOL = Int,typedef LPCWSTR = (UNSIGNED = Short)*)
+ */
+private val CreateEventW_DESC: FunctionDescriptor = FunctionDescriptor.of(ValueLayout.ADDRESS, ValueLayout.ADDRESS, ValueLayout.JAVA_INT, ValueLayout.JAVA_INT, ValueLayout.ADDRESS)
+private var CreateEventW_HANDLE: MethodHandle? = null
+
+fun CreateEventW(arg0: MemorySegment, arg1: Int, arg2: Int, arg3: MemorySegment): MemorySegment {
+    check(_initialized) { "Win32 CreateEventW called before init()" }
+    val _handle = CreateEventW_HANDLE ?: return MemorySegment.NULL
+    try {
+        return _handle.invokeExact(arg0, arg1, arg2, arg3) as MemorySegment
+    } catch (ex: Error) {
+        throw ex
+    } catch (ex: RuntimeException) {
+        throw ex
+    } catch (ex: Throwable) {
+        return MemorySegment.NULL
     }
 }
 
@@ -2403,6 +2597,55 @@ class _devicemodeW {
 } // End class
 
 /**
+ * {@snippet lang=c : STRUCT DISPLAYCONFIG_RATIONAL
+ */
+class DISPLAYCONFIG_RATIONAL {
+    companion object {
+        val layout: GroupLayout = MemoryLayout.structLayout(
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("Numerator"),
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("Denominator")
+        ).withByteAlignment(4L).withName("DISPLAYCONFIG_RATIONAL")
+
+        val byteSize: Long
+            get() = layout.byteSize()
+
+        fun allocate(allocator: SegmentAllocator): MemorySegment =
+            allocator.allocate(layout)
+
+        fun allocateArray(elementCount: Long, allocator: SegmentAllocator): MemorySegment =
+            allocator.allocate(MemoryLayout.sequenceLayout(elementCount, layout))
+
+        fun asSlice(array: MemorySegment, index: Long): MemorySegment =
+            array.asSlice(byteSize * index)
+
+        fun reinterpret(addr: MemorySegment): MemorySegment =
+            addr.reinterpret(byteSize)
+
+        fun reinterpret(addr: MemorySegment, elementCount: Long): MemorySegment =
+            addr.reinterpret(byteSize * elementCount)
+
+    } // End companion object
+
+    val Numerator_VH: VarHandle = layout.varHandle(groupElement("Numerator"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun Numerator(segment: MemorySegment): Int =
+        Numerator_VH.get(segment, 0L) as Int
+
+    fun Numerator(segment: MemorySegment, value: Int) =
+        Numerator_VH.set(segment, 0L, value)
+
+    val Denominator_VH: VarHandle = layout.varHandle(groupElement("Denominator"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun Denominator(segment: MemorySegment): Int =
+        Denominator_VH.get(segment, 0L) as Int
+
+    fun Denominator(segment: MemorySegment, value: Int) =
+        Denominator_VH.set(segment, 0L, value)
+} // End class
+
+/**
  * NS_ENUM: {@snippet lang=c : enum DISPLAYCONFIG_VIDEO_OUTPUT_TECHNOLOGY}
  */
 enum class DISPLAYCONFIG_VIDEO_OUTPUT_TECHNOLOGY(val value: Long) {
@@ -2475,6 +2718,269 @@ enum class DISPLAYCONFIG_PIXELFORMAT(val value: Long) {
 }
 
 /**
+ * {@snippet lang=c : STRUCT DISPLAYCONFIG_MODE_INFO
+ */
+class DISPLAYCONFIG_MODE_INFO {
+    companion object {
+        val layout: GroupLayout = MemoryLayout.structLayout(
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("infoType"),
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("id"),
+            _LUID.layout.withByteAlignment(4).withName("adapterId"),
+            MemoryLayout.paddingLayout(48L)
+        ).withByteAlignment(8L).withName("DISPLAYCONFIG_MODE_INFO")
+
+        val byteSize: Long
+            get() = layout.byteSize()
+
+        fun allocate(allocator: SegmentAllocator): MemorySegment =
+            allocator.allocate(layout)
+
+        fun allocateArray(elementCount: Long, allocator: SegmentAllocator): MemorySegment =
+            allocator.allocate(MemoryLayout.sequenceLayout(elementCount, layout))
+
+        fun asSlice(array: MemorySegment, index: Long): MemorySegment =
+            array.asSlice(byteSize * index)
+
+        fun reinterpret(addr: MemorySegment): MemorySegment =
+            addr.reinterpret(byteSize)
+
+        fun reinterpret(addr: MemorySegment, elementCount: Long): MemorySegment =
+            addr.reinterpret(byteSize * elementCount)
+
+    } // End companion object
+
+    val infoType_VH: VarHandle = layout.varHandle(groupElement("infoType"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun infoType(segment: MemorySegment): DISPLAYCONFIG_MODE_INFO_TYPE =
+        infoType_VH.get(segment, 0L) as DISPLAYCONFIG_MODE_INFO_TYPE
+
+    fun infoType(segment: MemorySegment, value: DISPLAYCONFIG_MODE_INFO_TYPE) =
+        infoType_VH.set(segment, 0L, value)
+
+    val id_VH: VarHandle = layout.varHandle(groupElement("id"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun id(segment: MemorySegment): Int =
+        id_VH.get(segment, 0L) as Int
+
+    fun id(segment: MemorySegment, value: Int) =
+        id_VH.set(segment, 0L, value)
+
+    fun adapterId(segment: MemorySegment): MemorySegment =
+        segment.asSlice(layout.byteOffset(groupElement("adapterId")), layout.select(groupElement("adapterId")).byteSize())
+} // End class
+
+/**
+ * {@snippet lang=c : STRUCT DISPLAYCONFIG_PATH_SOURCE_INFO
+ */
+class DISPLAYCONFIG_PATH_SOURCE_INFO {
+    companion object {
+        val layout: GroupLayout = MemoryLayout.structLayout(
+            _LUID.layout.withByteAlignment(4).withName("adapterId"),
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("id"),
+            MemoryLayout.paddingLayout(4L),
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("statusFlags")
+        ).withByteAlignment(4L).withName("DISPLAYCONFIG_PATH_SOURCE_INFO")
+
+        val byteSize: Long
+            get() = layout.byteSize()
+
+        fun allocate(allocator: SegmentAllocator): MemorySegment =
+            allocator.allocate(layout)
+
+        fun allocateArray(elementCount: Long, allocator: SegmentAllocator): MemorySegment =
+            allocator.allocate(MemoryLayout.sequenceLayout(elementCount, layout))
+
+        fun asSlice(array: MemorySegment, index: Long): MemorySegment =
+            array.asSlice(byteSize * index)
+
+        fun reinterpret(addr: MemorySegment): MemorySegment =
+            addr.reinterpret(byteSize)
+
+        fun reinterpret(addr: MemorySegment, elementCount: Long): MemorySegment =
+            addr.reinterpret(byteSize * elementCount)
+
+    } // End companion object
+
+    fun adapterId(segment: MemorySegment): MemorySegment =
+        segment.asSlice(layout.byteOffset(groupElement("adapterId")), layout.select(groupElement("adapterId")).byteSize())
+
+    val id_VH: VarHandle = layout.varHandle(groupElement("id"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun id(segment: MemorySegment): Int =
+        id_VH.get(segment, 0L) as Int
+
+    fun id(segment: MemorySegment, value: Int) =
+        id_VH.set(segment, 0L, value)
+
+    val statusFlags_VH: VarHandle = layout.varHandle(groupElement("statusFlags"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun statusFlags(segment: MemorySegment): Int =
+        statusFlags_VH.get(segment, 0L) as Int
+
+    fun statusFlags(segment: MemorySegment, value: Int) =
+        statusFlags_VH.set(segment, 0L, value)
+} // End class
+
+/**
+ * {@snippet lang=c : STRUCT DISPLAYCONFIG_PATH_TARGET_INFO
+ */
+class DISPLAYCONFIG_PATH_TARGET_INFO {
+    companion object {
+        val layout: GroupLayout = MemoryLayout.structLayout(
+            _LUID.layout.withByteAlignment(4).withName("adapterId"),
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("id"),
+            MemoryLayout.paddingLayout(4L),
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("outputTechnology"),
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("rotation"),
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("scaling"),
+            DISPLAYCONFIG_RATIONAL.layout.withByteAlignment(4).withName("refreshRate"),
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("scanLineOrdering"),
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("targetAvailable"),
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("statusFlags")
+        ).withByteAlignment(4L).withName("DISPLAYCONFIG_PATH_TARGET_INFO")
+
+        val byteSize: Long
+            get() = layout.byteSize()
+
+        fun allocate(allocator: SegmentAllocator): MemorySegment =
+            allocator.allocate(layout)
+
+        fun allocateArray(elementCount: Long, allocator: SegmentAllocator): MemorySegment =
+            allocator.allocate(MemoryLayout.sequenceLayout(elementCount, layout))
+
+        fun asSlice(array: MemorySegment, index: Long): MemorySegment =
+            array.asSlice(byteSize * index)
+
+        fun reinterpret(addr: MemorySegment): MemorySegment =
+            addr.reinterpret(byteSize)
+
+        fun reinterpret(addr: MemorySegment, elementCount: Long): MemorySegment =
+            addr.reinterpret(byteSize * elementCount)
+
+    } // End companion object
+
+    fun adapterId(segment: MemorySegment): MemorySegment =
+        segment.asSlice(layout.byteOffset(groupElement("adapterId")), layout.select(groupElement("adapterId")).byteSize())
+
+    val id_VH: VarHandle = layout.varHandle(groupElement("id"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun id(segment: MemorySegment): Int =
+        id_VH.get(segment, 0L) as Int
+
+    fun id(segment: MemorySegment, value: Int) =
+        id_VH.set(segment, 0L, value)
+
+    val outputTechnology_VH: VarHandle = layout.varHandle(groupElement("outputTechnology"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun outputTechnology(segment: MemorySegment): DISPLAYCONFIG_VIDEO_OUTPUT_TECHNOLOGY =
+        outputTechnology_VH.get(segment, 0L) as DISPLAYCONFIG_VIDEO_OUTPUT_TECHNOLOGY
+
+    fun outputTechnology(segment: MemorySegment, value: DISPLAYCONFIG_VIDEO_OUTPUT_TECHNOLOGY) =
+        outputTechnology_VH.set(segment, 0L, value)
+
+    val rotation_VH: VarHandle = layout.varHandle(groupElement("rotation"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun rotation(segment: MemorySegment): DISPLAYCONFIG_ROTATION =
+        rotation_VH.get(segment, 0L) as DISPLAYCONFIG_ROTATION
+
+    fun rotation(segment: MemorySegment, value: DISPLAYCONFIG_ROTATION) =
+        rotation_VH.set(segment, 0L, value)
+
+    val scaling_VH: VarHandle = layout.varHandle(groupElement("scaling"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun scaling(segment: MemorySegment): DISPLAYCONFIG_SCALING =
+        scaling_VH.get(segment, 0L) as DISPLAYCONFIG_SCALING
+
+    fun scaling(segment: MemorySegment, value: DISPLAYCONFIG_SCALING) =
+        scaling_VH.set(segment, 0L, value)
+
+    fun refreshRate(segment: MemorySegment): MemorySegment =
+        segment.asSlice(layout.byteOffset(groupElement("refreshRate")), layout.select(groupElement("refreshRate")).byteSize())
+
+    val scanLineOrdering_VH: VarHandle = layout.varHandle(groupElement("scanLineOrdering"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun scanLineOrdering(segment: MemorySegment): DISPLAYCONFIG_SCANLINE_ORDERING =
+        scanLineOrdering_VH.get(segment, 0L) as DISPLAYCONFIG_SCANLINE_ORDERING
+
+    fun scanLineOrdering(segment: MemorySegment, value: DISPLAYCONFIG_SCANLINE_ORDERING) =
+        scanLineOrdering_VH.set(segment, 0L, value)
+
+    val targetAvailable_VH: VarHandle = layout.varHandle(groupElement("targetAvailable"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun targetAvailable(segment: MemorySegment): Int =
+        targetAvailable_VH.get(segment, 0L) as Int
+
+    fun targetAvailable(segment: MemorySegment, value: Int) =
+        targetAvailable_VH.set(segment, 0L, value)
+
+    val statusFlags_VH: VarHandle = layout.varHandle(groupElement("statusFlags"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun statusFlags(segment: MemorySegment): Int =
+        statusFlags_VH.get(segment, 0L) as Int
+
+    fun statusFlags(segment: MemorySegment, value: Int) =
+        statusFlags_VH.set(segment, 0L, value)
+} // End class
+
+/**
+ * {@snippet lang=c : STRUCT DISPLAYCONFIG_PATH_INFO
+ */
+class DISPLAYCONFIG_PATH_INFO {
+    companion object {
+        val layout: GroupLayout = MemoryLayout.structLayout(
+            DISPLAYCONFIG_PATH_SOURCE_INFO.layout.withByteAlignment(4).withName("sourceInfo"),
+            DISPLAYCONFIG_PATH_TARGET_INFO.layout.withByteAlignment(4).withName("targetInfo"),
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("flags")
+        ).withByteAlignment(4L).withName("DISPLAYCONFIG_PATH_INFO")
+
+        val byteSize: Long
+            get() = layout.byteSize()
+
+        fun allocate(allocator: SegmentAllocator): MemorySegment =
+            allocator.allocate(layout)
+
+        fun allocateArray(elementCount: Long, allocator: SegmentAllocator): MemorySegment =
+            allocator.allocate(MemoryLayout.sequenceLayout(elementCount, layout))
+
+        fun asSlice(array: MemorySegment, index: Long): MemorySegment =
+            array.asSlice(byteSize * index)
+
+        fun reinterpret(addr: MemorySegment): MemorySegment =
+            addr.reinterpret(byteSize)
+
+        fun reinterpret(addr: MemorySegment, elementCount: Long): MemorySegment =
+            addr.reinterpret(byteSize * elementCount)
+
+    } // End companion object
+
+    fun sourceInfo(segment: MemorySegment): MemorySegment =
+        segment.asSlice(layout.byteOffset(groupElement("sourceInfo")), layout.select(groupElement("sourceInfo")).byteSize())
+
+    fun targetInfo(segment: MemorySegment): MemorySegment =
+        segment.asSlice(layout.byteOffset(groupElement("targetInfo")), layout.select(groupElement("targetInfo")).byteSize())
+
+    val flags_VH: VarHandle = layout.varHandle(groupElement("flags"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun flags(segment: MemorySegment): Int =
+        flags_VH.get(segment, 0L) as Int
+
+    fun flags(segment: MemorySegment, value: Int) =
+        flags_VH.set(segment, 0L, value)
+} // End class
+
+/**
  * NS_ENUM: {@snippet lang=c : enum DISPLAYCONFIG_TOPOLOGY_ID}
  */
 enum class DISPLAYCONFIG_TOPOLOGY_ID(val value: Long) {
@@ -2497,6 +3003,184 @@ enum class DISPLAYCONFIG_DEVICE_INFO_TYPE(val value: Long) {
             ?: error("Unknown DISPLAYCONFIG_DEVICE_INFO_TYPE value: $v")
     }
 }
+
+/**
+ * {@snippet lang=c : STRUCT DISPLAYCONFIG_DEVICE_INFO_HEADER
+ */
+class DISPLAYCONFIG_DEVICE_INFO_HEADER {
+    companion object {
+        val layout: GroupLayout = MemoryLayout.structLayout(
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("type"),
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("size"),
+            _LUID.layout.withByteAlignment(4).withName("adapterId"),
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("id")
+        ).withByteAlignment(4L).withName("DISPLAYCONFIG_DEVICE_INFO_HEADER")
+
+        val byteSize: Long
+            get() = layout.byteSize()
+
+        fun allocate(allocator: SegmentAllocator): MemorySegment =
+            allocator.allocate(layout)
+
+        fun allocateArray(elementCount: Long, allocator: SegmentAllocator): MemorySegment =
+            allocator.allocate(MemoryLayout.sequenceLayout(elementCount, layout))
+
+        fun asSlice(array: MemorySegment, index: Long): MemorySegment =
+            array.asSlice(byteSize * index)
+
+        fun reinterpret(addr: MemorySegment): MemorySegment =
+            addr.reinterpret(byteSize)
+
+        fun reinterpret(addr: MemorySegment, elementCount: Long): MemorySegment =
+            addr.reinterpret(byteSize * elementCount)
+
+    } // End companion object
+
+    val type_VH: VarHandle = layout.varHandle(groupElement("type"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun type(segment: MemorySegment): DISPLAYCONFIG_DEVICE_INFO_TYPE =
+        type_VH.get(segment, 0L) as DISPLAYCONFIG_DEVICE_INFO_TYPE
+
+    fun type(segment: MemorySegment, value: DISPLAYCONFIG_DEVICE_INFO_TYPE) =
+        type_VH.set(segment, 0L, value)
+
+    val size_VH: VarHandle = layout.varHandle(groupElement("size"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun size(segment: MemorySegment): Int =
+        size_VH.get(segment, 0L) as Int
+
+    fun size(segment: MemorySegment, value: Int) =
+        size_VH.set(segment, 0L, value)
+
+    fun adapterId(segment: MemorySegment): MemorySegment =
+        segment.asSlice(layout.byteOffset(groupElement("adapterId")), layout.select(groupElement("adapterId")).byteSize())
+
+    val id_VH: VarHandle = layout.varHandle(groupElement("id"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun id(segment: MemorySegment): Int =
+        id_VH.get(segment, 0L) as Int
+
+    fun id(segment: MemorySegment, value: Int) =
+        id_VH.set(segment, 0L, value)
+} // End class
+
+/**
+ * {@snippet lang=c : STRUCT DISPLAYCONFIG_TARGET_DEVICE_NAME_FLAGS
+ */
+class DISPLAYCONFIG_TARGET_DEVICE_NAME_FLAGS {
+    companion object {
+        val layout: GroupLayout = MemoryLayout.structLayout(
+            MemoryLayout.paddingLayout(4L)
+        ).withByteAlignment(4L).withName("DISPLAYCONFIG_TARGET_DEVICE_NAME_FLAGS")
+
+        val byteSize: Long
+            get() = layout.byteSize()
+
+        fun allocate(allocator: SegmentAllocator): MemorySegment =
+            allocator.allocate(layout)
+
+        fun allocateArray(elementCount: Long, allocator: SegmentAllocator): MemorySegment =
+            allocator.allocate(MemoryLayout.sequenceLayout(elementCount, layout))
+
+        fun asSlice(array: MemorySegment, index: Long): MemorySegment =
+            array.asSlice(byteSize * index)
+
+        fun reinterpret(addr: MemorySegment): MemorySegment =
+            addr.reinterpret(byteSize)
+
+        fun reinterpret(addr: MemorySegment, elementCount: Long): MemorySegment =
+            addr.reinterpret(byteSize * elementCount)
+
+    } // End companion object
+} // End class
+
+/**
+ * {@snippet lang=c : STRUCT DISPLAYCONFIG_TARGET_DEVICE_NAME
+ */
+class DISPLAYCONFIG_TARGET_DEVICE_NAME {
+    companion object {
+        val layout: GroupLayout = MemoryLayout.structLayout(
+            DISPLAYCONFIG_DEVICE_INFO_HEADER.layout.withByteAlignment(4).withName("header"),
+            DISPLAYCONFIG_TARGET_DEVICE_NAME_FLAGS.layout.withByteAlignment(4).withName("flags"),
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("outputTechnology"),
+            ValueLayout.JAVA_SHORT.withByteAlignment(2).withName("edidManufactureId"),
+            ValueLayout.JAVA_SHORT.withByteAlignment(2).withName("edidProductCodeId"),
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("connectorInstance"),
+            MemoryLayout.sequenceLayout(64, ValueLayout.JAVA_CHAR.withByteAlignment(2)).withByteAlignment(2).withName("monitorFriendlyDeviceName"),
+            MemoryLayout.sequenceLayout(128, ValueLayout.JAVA_CHAR.withByteAlignment(2)).withByteAlignment(2).withName("monitorDevicePath")
+        ).withByteAlignment(4L).withName("DISPLAYCONFIG_TARGET_DEVICE_NAME")
+
+        val byteSize: Long
+            get() = layout.byteSize()
+
+        fun allocate(allocator: SegmentAllocator): MemorySegment =
+            allocator.allocate(layout)
+
+        fun allocateArray(elementCount: Long, allocator: SegmentAllocator): MemorySegment =
+            allocator.allocate(MemoryLayout.sequenceLayout(elementCount, layout))
+
+        fun asSlice(array: MemorySegment, index: Long): MemorySegment =
+            array.asSlice(byteSize * index)
+
+        fun reinterpret(addr: MemorySegment): MemorySegment =
+            addr.reinterpret(byteSize)
+
+        fun reinterpret(addr: MemorySegment, elementCount: Long): MemorySegment =
+            addr.reinterpret(byteSize * elementCount)
+
+    } // End companion object
+
+    fun header(segment: MemorySegment): MemorySegment =
+        segment.asSlice(layout.byteOffset(groupElement("header")), layout.select(groupElement("header")).byteSize())
+
+    fun flags(segment: MemorySegment): MemorySegment =
+        segment.asSlice(layout.byteOffset(groupElement("flags")), layout.select(groupElement("flags")).byteSize())
+
+    val outputTechnology_VH: VarHandle = layout.varHandle(groupElement("outputTechnology"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun outputTechnology(segment: MemorySegment): DISPLAYCONFIG_VIDEO_OUTPUT_TECHNOLOGY =
+        outputTechnology_VH.get(segment, 0L) as DISPLAYCONFIG_VIDEO_OUTPUT_TECHNOLOGY
+
+    fun outputTechnology(segment: MemorySegment, value: DISPLAYCONFIG_VIDEO_OUTPUT_TECHNOLOGY) =
+        outputTechnology_VH.set(segment, 0L, value)
+
+    val edidManufactureId_VH: VarHandle = layout.varHandle(groupElement("edidManufactureId"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun edidManufactureId(segment: MemorySegment): Short =
+        edidManufactureId_VH.get(segment, 0L) as Short
+
+    fun edidManufactureId(segment: MemorySegment, value: Short) =
+        edidManufactureId_VH.set(segment, 0L, value)
+
+    val edidProductCodeId_VH: VarHandle = layout.varHandle(groupElement("edidProductCodeId"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun edidProductCodeId(segment: MemorySegment): Short =
+        edidProductCodeId_VH.get(segment, 0L) as Short
+
+    fun edidProductCodeId(segment: MemorySegment, value: Short) =
+        edidProductCodeId_VH.set(segment, 0L, value)
+
+    val connectorInstance_VH: VarHandle = layout.varHandle(groupElement("connectorInstance"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun connectorInstance(segment: MemorySegment): Int =
+        connectorInstance_VH.get(segment, 0L) as Int
+
+    fun connectorInstance(segment: MemorySegment, value: Int) =
+        connectorInstance_VH.set(segment, 0L, value)
+
+    fun monitorFriendlyDeviceName(segment: MemorySegment): MemorySegment =
+        segment.asSlice(layout.byteOffset(groupElement("monitorFriendlyDeviceName")), layout.select(groupElement("monitorFriendlyDeviceName")).byteSize())
+
+    fun monitorDevicePath(segment: MemorySegment): MemorySegment =
+        segment.asSlice(layout.byteOffset(groupElement("monitorDevicePath")), layout.select(groupElement("monitorDevicePath")).byteSize())
+} // End class
 
 /**
  * NS_ENUM: {@snippet lang=c : enum _DISPLAYCONFIG_COLOR_ENCODING}
@@ -2788,6 +3472,54 @@ fun GetKeyboardLayout(arg0: Int): MemorySegment {
 }
 
 /**
+ * {@snippet lang=c : STRUCT POWERBROADCAST_SETTING
+ */
+class POWERBROADCAST_SETTING {
+    companion object {
+        val layout: GroupLayout = MemoryLayout.structLayout(
+            _GUID.layout.withByteAlignment(4).withName("PowerSetting"),
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("DataLength"),
+            MemoryLayout.sequenceLayout(1, ValueLayout.JAVA_BYTE.withByteAlignment(1)).withByteAlignment(1).withName("Data"),
+            MemoryLayout.paddingLayout(3L)
+        ).withByteAlignment(4L).withName("POWERBROADCAST_SETTING")
+
+        val byteSize: Long
+            get() = layout.byteSize()
+
+        fun allocate(allocator: SegmentAllocator): MemorySegment =
+            allocator.allocate(layout)
+
+        fun allocateArray(elementCount: Long, allocator: SegmentAllocator): MemorySegment =
+            allocator.allocate(MemoryLayout.sequenceLayout(elementCount, layout))
+
+        fun asSlice(array: MemorySegment, index: Long): MemorySegment =
+            array.asSlice(byteSize * index)
+
+        fun reinterpret(addr: MemorySegment): MemorySegment =
+            addr.reinterpret(byteSize)
+
+        fun reinterpret(addr: MemorySegment, elementCount: Long): MemorySegment =
+            addr.reinterpret(byteSize * elementCount)
+
+    } // End companion object
+
+    fun PowerSetting(segment: MemorySegment): MemorySegment =
+        segment.asSlice(layout.byteOffset(groupElement("PowerSetting")), layout.select(groupElement("PowerSetting")).byteSize())
+
+    val DataLength_VH: VarHandle = layout.varHandle(groupElement("DataLength"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun DataLength(segment: MemorySegment): Int =
+        DataLength_VH.get(segment, 0L) as Int
+
+    fun DataLength(segment: MemorySegment, value: Int) =
+        DataLength_VH.set(segment, 0L, value)
+
+    fun Data(segment: MemorySegment): MemorySegment =
+        segment.asSlice(layout.byteOffset(groupElement("Data")), layout.select(groupElement("Data")).byteSize())
+} // End class
+
+/**
  * {@snippet lang=c : TrackMouseEvent typedef BOOL = Int(typedef LPTRACKMOUSEEVENT = (Declared(tagTRACKMOUSEEVENT))*)
  */
 private val TrackMouseEvent_DESC: FunctionDescriptor = FunctionDescriptor.of(ValueLayout.JAVA_INT, ValueLayout.ADDRESS)
@@ -2995,6 +3727,86 @@ fun SendMessageW(arg0: MemorySegment, arg1: Int, arg2: Long, arg3: Long): Long {
         throw ex
     } catch (ex: Throwable) {
         return 0L
+    }
+}
+
+/**
+ * {@snippet lang=c : RegisterDeviceNotificationW typedef HDEVNOTIFY = (Void)*(typedef HANDLE = (Void)*,typedef LPVOID = (Void)*,typedef DWORD = UNSIGNED = Long)
+ */
+private val RegisterDeviceNotificationW_DESC: FunctionDescriptor = FunctionDescriptor.of(ValueLayout.ADDRESS, ValueLayout.ADDRESS, ValueLayout.ADDRESS, ValueLayout.JAVA_INT)
+private var RegisterDeviceNotificationW_HANDLE: MethodHandle? = null
+
+fun RegisterDeviceNotificationW(arg0: MemorySegment, arg1: MemorySegment, arg2: Int): MemorySegment {
+    check(_initialized) { "Win32 RegisterDeviceNotificationW called before init()" }
+    val _handle = RegisterDeviceNotificationW_HANDLE ?: return MemorySegment.NULL
+    try {
+        return _handle.invokeExact(arg0, arg1, arg2) as MemorySegment
+    } catch (ex: Error) {
+        throw ex
+    } catch (ex: RuntimeException) {
+        throw ex
+    } catch (ex: Throwable) {
+        return MemorySegment.NULL
+    }
+}
+
+/**
+ * {@snippet lang=c : UnregisterDeviceNotification typedef BOOL = Int(typedef HDEVNOTIFY = (Void)*)
+ */
+private val UnregisterDeviceNotification_DESC: FunctionDescriptor = FunctionDescriptor.of(ValueLayout.JAVA_INT, ValueLayout.ADDRESS)
+private var UnregisterDeviceNotification_HANDLE: MethodHandle? = null
+
+fun UnregisterDeviceNotification(arg0: MemorySegment): Int {
+    check(_initialized) { "Win32 UnregisterDeviceNotification called before init()" }
+    val _handle = UnregisterDeviceNotification_HANDLE ?: return 0
+    try {
+        return _handle.invokeExact(arg0) as Int
+    } catch (ex: Error) {
+        throw ex
+    } catch (ex: RuntimeException) {
+        throw ex
+    } catch (ex: Throwable) {
+        return 0
+    }
+}
+
+/**
+ * {@snippet lang=c : RegisterPowerSettingNotification typedef HPOWERNOTIFY = (Void)*(typedef HANDLE = (Void)*,typedef LPCGUID = (Declared(_GUID))*,typedef DWORD = UNSIGNED = Long)
+ */
+private val RegisterPowerSettingNotification_DESC: FunctionDescriptor = FunctionDescriptor.of(ValueLayout.ADDRESS, ValueLayout.ADDRESS, ValueLayout.ADDRESS, ValueLayout.JAVA_INT)
+private var RegisterPowerSettingNotification_HANDLE: MethodHandle? = null
+
+fun RegisterPowerSettingNotification(arg0: MemorySegment, arg1: MemorySegment, arg2: Int): MemorySegment {
+    check(_initialized) { "Win32 RegisterPowerSettingNotification called before init()" }
+    val _handle = RegisterPowerSettingNotification_HANDLE ?: return MemorySegment.NULL
+    try {
+        return _handle.invokeExact(arg0, arg1, arg2) as MemorySegment
+    } catch (ex: Error) {
+        throw ex
+    } catch (ex: RuntimeException) {
+        throw ex
+    } catch (ex: Throwable) {
+        return MemorySegment.NULL
+    }
+}
+
+/**
+ * {@snippet lang=c : UnregisterPowerSettingNotification typedef BOOL = Int(typedef HPOWERNOTIFY = (Void)*)
+ */
+private val UnregisterPowerSettingNotification_DESC: FunctionDescriptor = FunctionDescriptor.of(ValueLayout.JAVA_INT, ValueLayout.ADDRESS)
+private var UnregisterPowerSettingNotification_HANDLE: MethodHandle? = null
+
+fun UnregisterPowerSettingNotification(arg0: MemorySegment): Int {
+    check(_initialized) { "Win32 UnregisterPowerSettingNotification called before init()" }
+    val _handle = UnregisterPowerSettingNotification_HANDLE ?: return 0
+    try {
+        return _handle.invokeExact(arg0) as Int
+    } catch (ex: Error) {
+        throw ex
+    } catch (ex: RuntimeException) {
+        throw ex
+    } catch (ex: Throwable) {
+        return 0
     }
 }
 
@@ -4770,6 +5582,66 @@ fun EnumDisplaySettingsExW(arg0: MemorySegment, arg1: Int, arg2: MemorySegment, 
 }
 
 /**
+ * {@snippet lang=c : GetDisplayConfigBufferSizes typedef LONG = Long(typedef UINT32 = UNSIGNED = Int,(typedef UINT32 = UNSIGNED = Int)*,(typedef UINT32 = UNSIGNED = Int)*)
+ */
+private val GetDisplayConfigBufferSizes_DESC: FunctionDescriptor = FunctionDescriptor.of(ValueLayout.JAVA_INT, ValueLayout.JAVA_INT, ValueLayout.ADDRESS, ValueLayout.ADDRESS)
+private var GetDisplayConfigBufferSizes_HANDLE: MethodHandle? = null
+
+fun GetDisplayConfigBufferSizes(arg0: Int, arg1: MemorySegment, arg2: MemorySegment): Int {
+    check(_initialized) { "Win32 GetDisplayConfigBufferSizes called before init()" }
+    val _handle = GetDisplayConfigBufferSizes_HANDLE ?: return 0
+    try {
+        return _handle.invokeExact(arg0, arg1, arg2) as Int
+    } catch (ex: Error) {
+        throw ex
+    } catch (ex: RuntimeException) {
+        throw ex
+    } catch (ex: Throwable) {
+        return 0
+    }
+}
+
+/**
+ * {@snippet lang=c : QueryDisplayConfig typedef LONG = Long(typedef UINT32 = UNSIGNED = Int,(typedef UINT32 = UNSIGNED = Int)*,(typedef DISPLAYCONFIG_PATH_INFO = Declared(DISPLAYCONFIG_PATH_INFO))*,(typedef UINT32 = UNSIGNED = Int)*,(typedef DISPLAYCONFIG_MODE_INFO = Declared(DISPLAYCONFIG_MODE_INFO))*,(typedef DISPLAYCONFIG_TOPOLOGY_ID = Declared(DISPLAYCONFIG_TOPOLOGY_ID))*)
+ */
+private val QueryDisplayConfig_DESC: FunctionDescriptor = FunctionDescriptor.of(ValueLayout.JAVA_INT, ValueLayout.JAVA_INT, ValueLayout.ADDRESS, ValueLayout.ADDRESS, ValueLayout.ADDRESS, ValueLayout.ADDRESS, ValueLayout.ADDRESS)
+private var QueryDisplayConfig_HANDLE: MethodHandle? = null
+
+fun QueryDisplayConfig(arg0: Int, arg1: MemorySegment, arg2: MemorySegment, arg3: MemorySegment, arg4: MemorySegment, arg5: MemorySegment): Int {
+    check(_initialized) { "Win32 QueryDisplayConfig called before init()" }
+    val _handle = QueryDisplayConfig_HANDLE ?: return 0
+    try {
+        return _handle.invokeExact(arg0, arg1, arg2, arg3, arg4, arg5) as Int
+    } catch (ex: Error) {
+        throw ex
+    } catch (ex: RuntimeException) {
+        throw ex
+    } catch (ex: Throwable) {
+        return 0
+    }
+}
+
+/**
+ * {@snippet lang=c : DisplayConfigGetDeviceInfo typedef LONG = Long((typedef DISPLAYCONFIG_DEVICE_INFO_HEADER = Declared(DISPLAYCONFIG_DEVICE_INFO_HEADER))*)
+ */
+private val DisplayConfigGetDeviceInfo_DESC: FunctionDescriptor = FunctionDescriptor.of(ValueLayout.JAVA_INT, ValueLayout.ADDRESS)
+private var DisplayConfigGetDeviceInfo_HANDLE: MethodHandle? = null
+
+fun DisplayConfigGetDeviceInfo(arg0: MemorySegment): Int {
+    check(_initialized) { "Win32 DisplayConfigGetDeviceInfo called before init()" }
+    val _handle = DisplayConfigGetDeviceInfo_HANDLE ?: return 0
+    try {
+        return _handle.invokeExact(arg0) as Int
+    } catch (ex: Error) {
+        throw ex
+    } catch (ex: RuntimeException) {
+        throw ex
+    } catch (ex: Throwable) {
+        return 0
+    }
+}
+
+/**
  * {@snippet lang=c : SystemParametersInfoW typedef BOOL = Int(typedef UINT = UNSIGNED = Int,typedef UINT = UNSIGNED = Int,typedef PVOID = (Void)*,typedef UINT = UNSIGNED = Int)
  */
 private val SystemParametersInfoW_DESC: FunctionDescriptor = FunctionDescriptor.of(ValueLayout.JAVA_INT, ValueLayout.JAVA_INT, ValueLayout.JAVA_INT, ValueLayout.ADDRESS, ValueLayout.JAVA_INT)
@@ -5252,6 +6124,26 @@ fun GetRawInputData(arg0: MemorySegment, arg1: Int, arg2: MemorySegment, arg3: M
     val _handle = GetRawInputData_HANDLE ?: return 0
     try {
         return _handle.invokeExact(arg0, arg1, arg2, arg3, arg4) as Int
+    } catch (ex: Error) {
+        throw ex
+    } catch (ex: RuntimeException) {
+        throw ex
+    } catch (ex: Throwable) {
+        return 0
+    }
+}
+
+/**
+ * {@snippet lang=c : GetRawInputDeviceInfoW typedef UINT = UNSIGNED = Int(typedef HANDLE = (Void)*,typedef UINT = UNSIGNED = Int,typedef LPVOID = (Void)*,typedef PUINT = (UNSIGNED = Int)*)
+ */
+private val GetRawInputDeviceInfoW_DESC: FunctionDescriptor = FunctionDescriptor.of(ValueLayout.JAVA_INT, ValueLayout.ADDRESS, ValueLayout.JAVA_INT, ValueLayout.ADDRESS, ValueLayout.ADDRESS)
+private var GetRawInputDeviceInfoW_HANDLE: MethodHandle? = null
+
+fun GetRawInputDeviceInfoW(arg0: MemorySegment, arg1: Int, arg2: MemorySegment, arg3: MemorySegment): Int {
+    check(_initialized) { "Win32 GetRawInputDeviceInfoW called before init()" }
+    val _handle = GetRawInputDeviceInfoW_HANDLE ?: return 0
+    try {
+        return _handle.invokeExact(arg0, arg1, arg2, arg3) as Int
     } catch (ex: Error) {
         throw ex
     } catch (ex: RuntimeException) {
@@ -5853,6 +6745,74 @@ enum class SERVICE_SHARED_DIRECTORY_TYPE(val value: Long) {
             ?: error("Unknown SERVICE_SHARED_DIRECTORY_TYPE value: $v")
     }
 }
+
+/**
+ * {@snippet lang=c : STRUCT _DEV_BROADCAST_DEVICEINTERFACE_W
+ */
+class _DEV_BROADCAST_DEVICEINTERFACE_W {
+    companion object {
+        val layout: GroupLayout = MemoryLayout.structLayout(
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("dbcc_size"),
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("dbcc_devicetype"),
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("dbcc_reserved"),
+            _GUID.layout.withByteAlignment(4).withName("dbcc_classguid"),
+            MemoryLayout.sequenceLayout(1, ValueLayout.JAVA_SHORT.withByteAlignment(2)).withByteAlignment(2).withName("dbcc_name"),
+            MemoryLayout.paddingLayout(2L)
+        ).withByteAlignment(4L).withName("_DEV_BROADCAST_DEVICEINTERFACE_W")
+
+        val byteSize: Long
+            get() = layout.byteSize()
+
+        fun allocate(allocator: SegmentAllocator): MemorySegment =
+            allocator.allocate(layout)
+
+        fun allocateArray(elementCount: Long, allocator: SegmentAllocator): MemorySegment =
+            allocator.allocate(MemoryLayout.sequenceLayout(elementCount, layout))
+
+        fun asSlice(array: MemorySegment, index: Long): MemorySegment =
+            array.asSlice(byteSize * index)
+
+        fun reinterpret(addr: MemorySegment): MemorySegment =
+            addr.reinterpret(byteSize)
+
+        fun reinterpret(addr: MemorySegment, elementCount: Long): MemorySegment =
+            addr.reinterpret(byteSize * elementCount)
+
+    } // End companion object
+
+    val dbcc_size_VH: VarHandle = layout.varHandle(groupElement("dbcc_size"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun dbcc_size(segment: MemorySegment): Int =
+        dbcc_size_VH.get(segment, 0L) as Int
+
+    fun dbcc_size(segment: MemorySegment, value: Int) =
+        dbcc_size_VH.set(segment, 0L, value)
+
+    val dbcc_devicetype_VH: VarHandle = layout.varHandle(groupElement("dbcc_devicetype"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun dbcc_devicetype(segment: MemorySegment): Int =
+        dbcc_devicetype_VH.get(segment, 0L) as Int
+
+    fun dbcc_devicetype(segment: MemorySegment, value: Int) =
+        dbcc_devicetype_VH.set(segment, 0L, value)
+
+    val dbcc_reserved_VH: VarHandle = layout.varHandle(groupElement("dbcc_reserved"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun dbcc_reserved(segment: MemorySegment): Int =
+        dbcc_reserved_VH.get(segment, 0L) as Int
+
+    fun dbcc_reserved(segment: MemorySegment, value: Int) =
+        dbcc_reserved_VH.set(segment, 0L, value)
+
+    fun dbcc_classguid(segment: MemorySegment): MemorySegment =
+        segment.asSlice(layout.byteOffset(groupElement("dbcc_classguid")), layout.select(groupElement("dbcc_classguid")).byteSize())
+
+    fun dbcc_name(segment: MemorySegment): MemorySegment =
+        segment.asSlice(layout.byteOffset(groupElement("dbcc_name")), layout.select(groupElement("dbcc_name")).byteSize())
+} // End class
 
 /**
  * {@snippet lang=c : typedef Long RPC_STATUS;}
@@ -6640,6 +7600,26 @@ fun DwmExtendFrameIntoClientArea(arg0: MemorySegment, arg1: MemorySegment): Int 
     val _handle = DwmExtendFrameIntoClientArea_HANDLE ?: return 0
     try {
         return _handle.invokeExact(arg0, arg1) as Int
+    } catch (ex: Error) {
+        throw ex
+    } catch (ex: RuntimeException) {
+        throw ex
+    } catch (ex: Throwable) {
+        return 0
+    }
+}
+
+/**
+ * {@snippet lang=c : DwmGetWindowAttribute typedef HRESULT = Long(typedef HWND = (Declared(HWND__))*,typedef DWORD = UNSIGNED = Long,typedef PVOID = (Void)*,typedef DWORD = UNSIGNED = Long)
+ */
+private val DwmGetWindowAttribute_DESC: FunctionDescriptor = FunctionDescriptor.of(ValueLayout.JAVA_INT, ValueLayout.ADDRESS, ValueLayout.JAVA_INT, ValueLayout.ADDRESS, ValueLayout.JAVA_INT)
+private var DwmGetWindowAttribute_HANDLE: MethodHandle? = null
+
+fun DwmGetWindowAttribute(arg0: MemorySegment, arg1: Int, arg2: MemorySegment, arg3: Int): Int {
+    check(_initialized) { "Win32 DwmGetWindowAttribute called before init()" }
+    val _handle = DwmGetWindowAttribute_HANDLE ?: return 0
+    try {
+        return _handle.invokeExact(arg0, arg1, arg2, arg3) as Int
     } catch (ex: Error) {
         throw ex
     } catch (ex: RuntimeException) {
@@ -9730,9 +10710,159 @@ enum class DXGI_MODE_ROTATION(val value: Long) {
 }
 
 /**
+ * {@snippet lang=c : STRUCT DXGI_MODE_DESC
+ */
+class DXGI_MODE_DESC {
+    companion object {
+        val layout: GroupLayout = MemoryLayout.structLayout(
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("Width"),
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("Height"),
+            DXGI_RATIONAL.layout.withByteAlignment(4).withName("RefreshRate"),
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("Format"),
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("ScanlineOrdering"),
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("Scaling")
+        ).withByteAlignment(4L).withName("DXGI_MODE_DESC")
+
+        val byteSize: Long
+            get() = layout.byteSize()
+
+        fun allocate(allocator: SegmentAllocator): MemorySegment =
+            allocator.allocate(layout)
+
+        fun allocateArray(elementCount: Long, allocator: SegmentAllocator): MemorySegment =
+            allocator.allocate(MemoryLayout.sequenceLayout(elementCount, layout))
+
+        fun asSlice(array: MemorySegment, index: Long): MemorySegment =
+            array.asSlice(byteSize * index)
+
+        fun reinterpret(addr: MemorySegment): MemorySegment =
+            addr.reinterpret(byteSize)
+
+        fun reinterpret(addr: MemorySegment, elementCount: Long): MemorySegment =
+            addr.reinterpret(byteSize * elementCount)
+
+    } // End companion object
+
+    val Width_VH: VarHandle = layout.varHandle(groupElement("Width"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun Width(segment: MemorySegment): Int =
+        Width_VH.get(segment, 0L) as Int
+
+    fun Width(segment: MemorySegment, value: Int) =
+        Width_VH.set(segment, 0L, value)
+
+    val Height_VH: VarHandle = layout.varHandle(groupElement("Height"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun Height(segment: MemorySegment): Int =
+        Height_VH.get(segment, 0L) as Int
+
+    fun Height(segment: MemorySegment, value: Int) =
+        Height_VH.set(segment, 0L, value)
+
+    fun RefreshRate(segment: MemorySegment): MemorySegment =
+        segment.asSlice(layout.byteOffset(groupElement("RefreshRate")), layout.select(groupElement("RefreshRate")).byteSize())
+
+    val Format_VH: VarHandle = layout.varHandle(groupElement("Format"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun Format(segment: MemorySegment): DXGI_FORMAT =
+        Format_VH.get(segment, 0L) as DXGI_FORMAT
+
+    fun Format(segment: MemorySegment, value: DXGI_FORMAT) =
+        Format_VH.set(segment, 0L, value)
+
+    val ScanlineOrdering_VH: VarHandle = layout.varHandle(groupElement("ScanlineOrdering"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun ScanlineOrdering(segment: MemorySegment): DXGI_MODE_SCANLINE_ORDER =
+        ScanlineOrdering_VH.get(segment, 0L) as DXGI_MODE_SCANLINE_ORDER
+
+    fun ScanlineOrdering(segment: MemorySegment, value: DXGI_MODE_SCANLINE_ORDER) =
+        ScanlineOrdering_VH.set(segment, 0L, value)
+
+    val Scaling_VH: VarHandle = layout.varHandle(groupElement("Scaling"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun Scaling(segment: MemorySegment): DXGI_MODE_SCALING =
+        Scaling_VH.get(segment, 0L) as DXGI_MODE_SCALING
+
+    fun Scaling(segment: MemorySegment, value: DXGI_MODE_SCALING) =
+        Scaling_VH.set(segment, 0L, value)
+} // End class
+
+/**
  * {@snippet lang=c : typedef UNSIGNED = Int DXGI_USAGE;}
  */
 typealias DXGI_USAGE = Int
+
+/**
+ * {@snippet lang=c : STRUCT DXGI_OUTPUT_DESC
+ */
+class DXGI_OUTPUT_DESC {
+    companion object {
+        val layout: GroupLayout = MemoryLayout.structLayout(
+            MemoryLayout.sequenceLayout(32, ValueLayout.JAVA_CHAR.withByteAlignment(2)).withByteAlignment(2).withName("DeviceName"),
+            tagRECT.layout.withByteAlignment(4).withName("DesktopCoordinates"),
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("AttachedToDesktop"),
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("Rotation"),
+            ValueLayout.ADDRESS.withByteAlignment(8).withName("Monitor")
+        ).withByteAlignment(8L).withName("DXGI_OUTPUT_DESC")
+
+        val byteSize: Long
+            get() = layout.byteSize()
+
+        fun allocate(allocator: SegmentAllocator): MemorySegment =
+            allocator.allocate(layout)
+
+        fun allocateArray(elementCount: Long, allocator: SegmentAllocator): MemorySegment =
+            allocator.allocate(MemoryLayout.sequenceLayout(elementCount, layout))
+
+        fun asSlice(array: MemorySegment, index: Long): MemorySegment =
+            array.asSlice(byteSize * index)
+
+        fun reinterpret(addr: MemorySegment): MemorySegment =
+            addr.reinterpret(byteSize)
+
+        fun reinterpret(addr: MemorySegment, elementCount: Long): MemorySegment =
+            addr.reinterpret(byteSize * elementCount)
+
+    } // End companion object
+
+    fun DeviceName(segment: MemorySegment): MemorySegment =
+        segment.asSlice(layout.byteOffset(groupElement("DeviceName")), layout.select(groupElement("DeviceName")).byteSize())
+
+    fun DesktopCoordinates(segment: MemorySegment): MemorySegment =
+        segment.asSlice(layout.byteOffset(groupElement("DesktopCoordinates")), layout.select(groupElement("DesktopCoordinates")).byteSize())
+
+    val AttachedToDesktop_VH: VarHandle = layout.varHandle(groupElement("AttachedToDesktop"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun AttachedToDesktop(segment: MemorySegment): Int =
+        AttachedToDesktop_VH.get(segment, 0L) as Int
+
+    fun AttachedToDesktop(segment: MemorySegment, value: Int) =
+        AttachedToDesktop_VH.set(segment, 0L, value)
+
+    val Rotation_VH: VarHandle = layout.varHandle(groupElement("Rotation"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun Rotation(segment: MemorySegment): DXGI_MODE_ROTATION =
+        Rotation_VH.get(segment, 0L) as DXGI_MODE_ROTATION
+
+    fun Rotation(segment: MemorySegment, value: DXGI_MODE_ROTATION) =
+        Rotation_VH.set(segment, 0L, value)
+
+    val Monitor_VH: VarHandle = layout.varHandle(groupElement("Monitor"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun Monitor(segment: MemorySegment): MemorySegment =
+        Monitor_VH.get(segment, 0L) as MemorySegment
+
+    fun Monitor(segment: MemorySegment, value: MemorySegment) =
+        Monitor_VH.set(segment, 0L, value)
+} // End class
 
 /**
  * NS_ENUM: {@snippet lang=c : enum DXGI_RESIDENCY}
@@ -11726,6 +12856,95 @@ enum class D3D12_CULL_MODE(val value: Long) {
 }
 
 /**
+ * {@snippet lang=c : STRUCT D3D12_BOX
+ */
+class D3D12_BOX {
+    companion object {
+        val layout: GroupLayout = MemoryLayout.structLayout(
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("left"),
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("top"),
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("front"),
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("right"),
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("bottom"),
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("back")
+        ).withByteAlignment(4L).withName("D3D12_BOX")
+
+        val byteSize: Long
+            get() = layout.byteSize()
+
+        fun allocate(allocator: SegmentAllocator): MemorySegment =
+            allocator.allocate(layout)
+
+        fun allocateArray(elementCount: Long, allocator: SegmentAllocator): MemorySegment =
+            allocator.allocate(MemoryLayout.sequenceLayout(elementCount, layout))
+
+        fun asSlice(array: MemorySegment, index: Long): MemorySegment =
+            array.asSlice(byteSize * index)
+
+        fun reinterpret(addr: MemorySegment): MemorySegment =
+            addr.reinterpret(byteSize)
+
+        fun reinterpret(addr: MemorySegment, elementCount: Long): MemorySegment =
+            addr.reinterpret(byteSize * elementCount)
+
+    } // End companion object
+
+    val left_VH: VarHandle = layout.varHandle(groupElement("left"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun left(segment: MemorySegment): Int =
+        left_VH.get(segment, 0L) as Int
+
+    fun left(segment: MemorySegment, value: Int) =
+        left_VH.set(segment, 0L, value)
+
+    val top_VH: VarHandle = layout.varHandle(groupElement("top"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun top(segment: MemorySegment): Int =
+        top_VH.get(segment, 0L) as Int
+
+    fun top(segment: MemorySegment, value: Int) =
+        top_VH.set(segment, 0L, value)
+
+    val front_VH: VarHandle = layout.varHandle(groupElement("front"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun front(segment: MemorySegment): Int =
+        front_VH.get(segment, 0L) as Int
+
+    fun front(segment: MemorySegment, value: Int) =
+        front_VH.set(segment, 0L, value)
+
+    val right_VH: VarHandle = layout.varHandle(groupElement("right"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun right(segment: MemorySegment): Int =
+        right_VH.get(segment, 0L) as Int
+
+    fun right(segment: MemorySegment, value: Int) =
+        right_VH.set(segment, 0L, value)
+
+    val bottom_VH: VarHandle = layout.varHandle(groupElement("bottom"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun bottom(segment: MemorySegment): Int =
+        bottom_VH.get(segment, 0L) as Int
+
+    fun bottom(segment: MemorySegment, value: Int) =
+        bottom_VH.set(segment, 0L, value)
+
+    val back_VH: VarHandle = layout.varHandle(groupElement("back"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun back(segment: MemorySegment): Int =
+        back_VH.get(segment, 0L) as Int
+
+    fun back(segment: MemorySegment, value: Int) =
+        back_VH.set(segment, 0L, value)
+} // End class
+
+/**
  * NS_ENUM: {@snippet lang=c : enum D3D12_COMPARISON_FUNC}
  */
 enum class D3D12_COMPARISON_FUNC(val value: Long) {
@@ -12266,6 +13485,85 @@ enum class D3D12_MEMORY_POOL(val value: Long) {
 }
 
 /**
+ * {@snippet lang=c : STRUCT D3D12_HEAP_PROPERTIES
+ */
+class D3D12_HEAP_PROPERTIES {
+    companion object {
+        val layout: GroupLayout = MemoryLayout.structLayout(
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("Type"),
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("CPUPageProperty"),
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("MemoryPoolPreference"),
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("CreationNodeMask"),
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("VisibleNodeMask")
+        ).withByteAlignment(4L).withName("D3D12_HEAP_PROPERTIES")
+
+        val byteSize: Long
+            get() = layout.byteSize()
+
+        fun allocate(allocator: SegmentAllocator): MemorySegment =
+            allocator.allocate(layout)
+
+        fun allocateArray(elementCount: Long, allocator: SegmentAllocator): MemorySegment =
+            allocator.allocate(MemoryLayout.sequenceLayout(elementCount, layout))
+
+        fun asSlice(array: MemorySegment, index: Long): MemorySegment =
+            array.asSlice(byteSize * index)
+
+        fun reinterpret(addr: MemorySegment): MemorySegment =
+            addr.reinterpret(byteSize)
+
+        fun reinterpret(addr: MemorySegment, elementCount: Long): MemorySegment =
+            addr.reinterpret(byteSize * elementCount)
+
+    } // End companion object
+
+    val Type_VH: VarHandle = layout.varHandle(groupElement("Type"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun Type(segment: MemorySegment): D3D12_HEAP_TYPE =
+        Type_VH.get(segment, 0L) as D3D12_HEAP_TYPE
+
+    fun Type(segment: MemorySegment, value: D3D12_HEAP_TYPE) =
+        Type_VH.set(segment, 0L, value)
+
+    val CPUPageProperty_VH: VarHandle = layout.varHandle(groupElement("CPUPageProperty"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun CPUPageProperty(segment: MemorySegment): D3D12_CPU_PAGE_PROPERTY =
+        CPUPageProperty_VH.get(segment, 0L) as D3D12_CPU_PAGE_PROPERTY
+
+    fun CPUPageProperty(segment: MemorySegment, value: D3D12_CPU_PAGE_PROPERTY) =
+        CPUPageProperty_VH.set(segment, 0L, value)
+
+    val MemoryPoolPreference_VH: VarHandle = layout.varHandle(groupElement("MemoryPoolPreference"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun MemoryPoolPreference(segment: MemorySegment): D3D12_MEMORY_POOL =
+        MemoryPoolPreference_VH.get(segment, 0L) as D3D12_MEMORY_POOL
+
+    fun MemoryPoolPreference(segment: MemorySegment, value: D3D12_MEMORY_POOL) =
+        MemoryPoolPreference_VH.set(segment, 0L, value)
+
+    val CreationNodeMask_VH: VarHandle = layout.varHandle(groupElement("CreationNodeMask"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun CreationNodeMask(segment: MemorySegment): Int =
+        CreationNodeMask_VH.get(segment, 0L) as Int
+
+    fun CreationNodeMask(segment: MemorySegment, value: Int) =
+        CreationNodeMask_VH.set(segment, 0L, value)
+
+    val VisibleNodeMask_VH: VarHandle = layout.varHandle(groupElement("VisibleNodeMask"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun VisibleNodeMask(segment: MemorySegment): Int =
+        VisibleNodeMask_VH.get(segment, 0L) as Int
+
+    fun VisibleNodeMask(segment: MemorySegment, value: Int) =
+        VisibleNodeMask_VH.set(segment, 0L, value)
+} // End class
+
+/**
  * NS_ENUM: {@snippet lang=c : enum D3D12_HEAP_FLAGS}
  */
 enum class D3D12_HEAP_FLAGS(val value: Long) {
@@ -12312,6 +13610,180 @@ enum class D3D12_RESOURCE_FLAGS(val value: Long) {
             ?: error("Unknown D3D12_RESOURCE_FLAGS value: $v")
     }
 }
+
+/**
+ * {@snippet lang=c : STRUCT D3D12_RESOURCE_DESC
+ */
+class D3D12_RESOURCE_DESC {
+    companion object {
+        val layout: GroupLayout = MemoryLayout.structLayout(
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("Dimension"),
+            MemoryLayout.paddingLayout(4L),
+            ValueLayout.JAVA_LONG.withByteAlignment(8).withName("Alignment"),
+            ValueLayout.JAVA_LONG.withByteAlignment(8).withName("Width"),
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("Height"),
+            ValueLayout.JAVA_SHORT.withByteAlignment(2).withName("DepthOrArraySize"),
+            ValueLayout.JAVA_SHORT.withByteAlignment(2).withName("MipLevels"),
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("Format"),
+            DXGI_SAMPLE_DESC.layout.withByteAlignment(4).withName("SampleDesc"),
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("Layout"),
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("Flags"),
+            MemoryLayout.paddingLayout(4L)
+        ).withByteAlignment(8L).withName("D3D12_RESOURCE_DESC")
+
+        val byteSize: Long
+            get() = layout.byteSize()
+
+        fun allocate(allocator: SegmentAllocator): MemorySegment =
+            allocator.allocate(layout)
+
+        fun allocateArray(elementCount: Long, allocator: SegmentAllocator): MemorySegment =
+            allocator.allocate(MemoryLayout.sequenceLayout(elementCount, layout))
+
+        fun asSlice(array: MemorySegment, index: Long): MemorySegment =
+            array.asSlice(byteSize * index)
+
+        fun reinterpret(addr: MemorySegment): MemorySegment =
+            addr.reinterpret(byteSize)
+
+        fun reinterpret(addr: MemorySegment, elementCount: Long): MemorySegment =
+            addr.reinterpret(byteSize * elementCount)
+
+    } // End companion object
+
+    val Dimension_VH: VarHandle = layout.varHandle(groupElement("Dimension"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun Dimension(segment: MemorySegment): D3D12_RESOURCE_DIMENSION =
+        Dimension_VH.get(segment, 0L) as D3D12_RESOURCE_DIMENSION
+
+    fun Dimension(segment: MemorySegment, value: D3D12_RESOURCE_DIMENSION) =
+        Dimension_VH.set(segment, 0L, value)
+
+    val Alignment_VH: VarHandle = layout.varHandle(groupElement("Alignment"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun Alignment(segment: MemorySegment): Long =
+        Alignment_VH.get(segment, 0L) as Long
+
+    fun Alignment(segment: MemorySegment, value: Long) =
+        Alignment_VH.set(segment, 0L, value)
+
+    val Width_VH: VarHandle = layout.varHandle(groupElement("Width"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun Width(segment: MemorySegment): Long =
+        Width_VH.get(segment, 0L) as Long
+
+    fun Width(segment: MemorySegment, value: Long) =
+        Width_VH.set(segment, 0L, value)
+
+    val Height_VH: VarHandle = layout.varHandle(groupElement("Height"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun Height(segment: MemorySegment): Int =
+        Height_VH.get(segment, 0L) as Int
+
+    fun Height(segment: MemorySegment, value: Int) =
+        Height_VH.set(segment, 0L, value)
+
+    val DepthOrArraySize_VH: VarHandle = layout.varHandle(groupElement("DepthOrArraySize"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun DepthOrArraySize(segment: MemorySegment): Short =
+        DepthOrArraySize_VH.get(segment, 0L) as Short
+
+    fun DepthOrArraySize(segment: MemorySegment, value: Short) =
+        DepthOrArraySize_VH.set(segment, 0L, value)
+
+    val MipLevels_VH: VarHandle = layout.varHandle(groupElement("MipLevels"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun MipLevels(segment: MemorySegment): Short =
+        MipLevels_VH.get(segment, 0L) as Short
+
+    fun MipLevels(segment: MemorySegment, value: Short) =
+        MipLevels_VH.set(segment, 0L, value)
+
+    val Format_VH: VarHandle = layout.varHandle(groupElement("Format"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun Format(segment: MemorySegment): DXGI_FORMAT =
+        Format_VH.get(segment, 0L) as DXGI_FORMAT
+
+    fun Format(segment: MemorySegment, value: DXGI_FORMAT) =
+        Format_VH.set(segment, 0L, value)
+
+    fun SampleDesc(segment: MemorySegment): MemorySegment =
+        segment.asSlice(layout.byteOffset(groupElement("SampleDesc")), layout.select(groupElement("SampleDesc")).byteSize())
+
+    val Layout_VH: VarHandle = layout.varHandle(groupElement("Layout"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun Layout(segment: MemorySegment): D3D12_TEXTURE_LAYOUT =
+        Layout_VH.get(segment, 0L) as D3D12_TEXTURE_LAYOUT
+
+    fun Layout(segment: MemorySegment, value: D3D12_TEXTURE_LAYOUT) =
+        Layout_VH.set(segment, 0L, value)
+
+    val Flags_VH: VarHandle = layout.varHandle(groupElement("Flags"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun Flags(segment: MemorySegment): D3D12_RESOURCE_FLAGS =
+        Flags_VH.get(segment, 0L) as D3D12_RESOURCE_FLAGS
+
+    fun Flags(segment: MemorySegment, value: D3D12_RESOURCE_FLAGS) =
+        Flags_VH.set(segment, 0L, value)
+} // End class
+
+/**
+ * {@snippet lang=c : STRUCT D3D12_RANGE
+ */
+class D3D12_RANGE {
+    companion object {
+        val layout: GroupLayout = MemoryLayout.structLayout(
+            ValueLayout.JAVA_LONG.withByteAlignment(8).withName("Begin"),
+            ValueLayout.JAVA_LONG.withByteAlignment(8).withName("End")
+        ).withByteAlignment(8L).withName("D3D12_RANGE")
+
+        val byteSize: Long
+            get() = layout.byteSize()
+
+        fun allocate(allocator: SegmentAllocator): MemorySegment =
+            allocator.allocate(layout)
+
+        fun allocateArray(elementCount: Long, allocator: SegmentAllocator): MemorySegment =
+            allocator.allocate(MemoryLayout.sequenceLayout(elementCount, layout))
+
+        fun asSlice(array: MemorySegment, index: Long): MemorySegment =
+            array.asSlice(byteSize * index)
+
+        fun reinterpret(addr: MemorySegment): MemorySegment =
+            addr.reinterpret(byteSize)
+
+        fun reinterpret(addr: MemorySegment, elementCount: Long): MemorySegment =
+            addr.reinterpret(byteSize * elementCount)
+
+    } // End companion object
+
+    val Begin_VH: VarHandle = layout.varHandle(groupElement("Begin"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun Begin(segment: MemorySegment): Long =
+        Begin_VH.get(segment, 0L) as Long
+
+    fun Begin(segment: MemorySegment, value: Long) =
+        Begin_VH.set(segment, 0L, value)
+
+    val End_VH: VarHandle = layout.varHandle(groupElement("End"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun End(segment: MemorySegment): Long =
+        End_VH.get(segment, 0L) as Long
+
+    fun End(segment: MemorySegment, value: Long) =
+        End_VH.set(segment, 0L, value)
+} // End class
 
 /**
  * NS_ENUM: {@snippet lang=c : enum D3D12_TILE_RANGE_FLAGS}
@@ -12374,6 +13846,76 @@ enum class D3D12_RESOURCE_BARRIER_TYPE(val value: Long) {
 }
 
 /**
+ * {@snippet lang=c : STRUCT D3D12_RESOURCE_TRANSITION_BARRIER
+ */
+class D3D12_RESOURCE_TRANSITION_BARRIER {
+    companion object {
+        val layout: GroupLayout = MemoryLayout.structLayout(
+            ValueLayout.ADDRESS.withByteAlignment(8).withName("pResource"),
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("Subresource"),
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("StateBefore"),
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("StateAfter"),
+            MemoryLayout.paddingLayout(4L)
+        ).withByteAlignment(8L).withName("D3D12_RESOURCE_TRANSITION_BARRIER")
+
+        val byteSize: Long
+            get() = layout.byteSize()
+
+        fun allocate(allocator: SegmentAllocator): MemorySegment =
+            allocator.allocate(layout)
+
+        fun allocateArray(elementCount: Long, allocator: SegmentAllocator): MemorySegment =
+            allocator.allocate(MemoryLayout.sequenceLayout(elementCount, layout))
+
+        fun asSlice(array: MemorySegment, index: Long): MemorySegment =
+            array.asSlice(byteSize * index)
+
+        fun reinterpret(addr: MemorySegment): MemorySegment =
+            addr.reinterpret(byteSize)
+
+        fun reinterpret(addr: MemorySegment, elementCount: Long): MemorySegment =
+            addr.reinterpret(byteSize * elementCount)
+
+    } // End companion object
+
+    val pResource_VH: VarHandle = layout.varHandle(groupElement("pResource"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun pResource(segment: MemorySegment): MemorySegment =
+        pResource_VH.get(segment, 0L) as MemorySegment
+
+    fun pResource(segment: MemorySegment, value: MemorySegment) =
+        pResource_VH.set(segment, 0L, value)
+
+    val Subresource_VH: VarHandle = layout.varHandle(groupElement("Subresource"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun Subresource(segment: MemorySegment): Int =
+        Subresource_VH.get(segment, 0L) as Int
+
+    fun Subresource(segment: MemorySegment, value: Int) =
+        Subresource_VH.set(segment, 0L, value)
+
+    val StateBefore_VH: VarHandle = layout.varHandle(groupElement("StateBefore"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun StateBefore(segment: MemorySegment): D3D12_RESOURCE_STATES =
+        StateBefore_VH.get(segment, 0L) as D3D12_RESOURCE_STATES
+
+    fun StateBefore(segment: MemorySegment, value: D3D12_RESOURCE_STATES) =
+        StateBefore_VH.set(segment, 0L, value)
+
+    val StateAfter_VH: VarHandle = layout.varHandle(groupElement("StateAfter"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun StateAfter(segment: MemorySegment): D3D12_RESOURCE_STATES =
+        StateAfter_VH.get(segment, 0L) as D3D12_RESOURCE_STATES
+
+    fun StateAfter(segment: MemorySegment, value: D3D12_RESOURCE_STATES) =
+        StateAfter_VH.set(segment, 0L, value)
+} // End class
+
+/**
  * NS_ENUM: {@snippet lang=c : enum D3D12_RESOURCE_BARRIER_FLAGS}
  */
 enum class D3D12_RESOURCE_BARRIER_FLAGS(val value: Long) {
@@ -12386,6 +13928,179 @@ enum class D3D12_RESOURCE_BARRIER_FLAGS(val value: Long) {
 }
 
 /**
+ * {@snippet lang=c : STRUCT D3D12_RESOURCE_BARRIER
+ */
+class D3D12_RESOURCE_BARRIER {
+    companion object {
+        val layout: GroupLayout = MemoryLayout.structLayout(
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("Type"),
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("Flags"),
+            MemoryLayout.paddingLayout(24L)
+        ).withByteAlignment(8L).withName("D3D12_RESOURCE_BARRIER")
+
+        val byteSize: Long
+            get() = layout.byteSize()
+
+        fun allocate(allocator: SegmentAllocator): MemorySegment =
+            allocator.allocate(layout)
+
+        fun allocateArray(elementCount: Long, allocator: SegmentAllocator): MemorySegment =
+            allocator.allocate(MemoryLayout.sequenceLayout(elementCount, layout))
+
+        fun asSlice(array: MemorySegment, index: Long): MemorySegment =
+            array.asSlice(byteSize * index)
+
+        fun reinterpret(addr: MemorySegment): MemorySegment =
+            addr.reinterpret(byteSize)
+
+        fun reinterpret(addr: MemorySegment, elementCount: Long): MemorySegment =
+            addr.reinterpret(byteSize * elementCount)
+
+    } // End companion object
+
+    val Type_VH: VarHandle = layout.varHandle(groupElement("Type"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun Type(segment: MemorySegment): D3D12_RESOURCE_BARRIER_TYPE =
+        Type_VH.get(segment, 0L) as D3D12_RESOURCE_BARRIER_TYPE
+
+    fun Type(segment: MemorySegment, value: D3D12_RESOURCE_BARRIER_TYPE) =
+        Type_VH.set(segment, 0L, value)
+
+    val Flags_VH: VarHandle = layout.varHandle(groupElement("Flags"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun Flags(segment: MemorySegment): D3D12_RESOURCE_BARRIER_FLAGS =
+        Flags_VH.get(segment, 0L) as D3D12_RESOURCE_BARRIER_FLAGS
+
+    fun Flags(segment: MemorySegment, value: D3D12_RESOURCE_BARRIER_FLAGS) =
+        Flags_VH.set(segment, 0L, value)
+} // End class
+
+/**
+ * {@snippet lang=c : STRUCT D3D12_SUBRESOURCE_FOOTPRINT
+ */
+class D3D12_SUBRESOURCE_FOOTPRINT {
+    companion object {
+        val layout: GroupLayout = MemoryLayout.structLayout(
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("Format"),
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("Width"),
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("Height"),
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("Depth"),
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("RowPitch")
+        ).withByteAlignment(4L).withName("D3D12_SUBRESOURCE_FOOTPRINT")
+
+        val byteSize: Long
+            get() = layout.byteSize()
+
+        fun allocate(allocator: SegmentAllocator): MemorySegment =
+            allocator.allocate(layout)
+
+        fun allocateArray(elementCount: Long, allocator: SegmentAllocator): MemorySegment =
+            allocator.allocate(MemoryLayout.sequenceLayout(elementCount, layout))
+
+        fun asSlice(array: MemorySegment, index: Long): MemorySegment =
+            array.asSlice(byteSize * index)
+
+        fun reinterpret(addr: MemorySegment): MemorySegment =
+            addr.reinterpret(byteSize)
+
+        fun reinterpret(addr: MemorySegment, elementCount: Long): MemorySegment =
+            addr.reinterpret(byteSize * elementCount)
+
+    } // End companion object
+
+    val Format_VH: VarHandle = layout.varHandle(groupElement("Format"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun Format(segment: MemorySegment): DXGI_FORMAT =
+        Format_VH.get(segment, 0L) as DXGI_FORMAT
+
+    fun Format(segment: MemorySegment, value: DXGI_FORMAT) =
+        Format_VH.set(segment, 0L, value)
+
+    val Width_VH: VarHandle = layout.varHandle(groupElement("Width"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun Width(segment: MemorySegment): Int =
+        Width_VH.get(segment, 0L) as Int
+
+    fun Width(segment: MemorySegment, value: Int) =
+        Width_VH.set(segment, 0L, value)
+
+    val Height_VH: VarHandle = layout.varHandle(groupElement("Height"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun Height(segment: MemorySegment): Int =
+        Height_VH.get(segment, 0L) as Int
+
+    fun Height(segment: MemorySegment, value: Int) =
+        Height_VH.set(segment, 0L, value)
+
+    val Depth_VH: VarHandle = layout.varHandle(groupElement("Depth"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun Depth(segment: MemorySegment): Int =
+        Depth_VH.get(segment, 0L) as Int
+
+    fun Depth(segment: MemorySegment, value: Int) =
+        Depth_VH.set(segment, 0L, value)
+
+    val RowPitch_VH: VarHandle = layout.varHandle(groupElement("RowPitch"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun RowPitch(segment: MemorySegment): Int =
+        RowPitch_VH.get(segment, 0L) as Int
+
+    fun RowPitch(segment: MemorySegment, value: Int) =
+        RowPitch_VH.set(segment, 0L, value)
+} // End class
+
+/**
+ * {@snippet lang=c : STRUCT D3D12_PLACED_SUBRESOURCE_FOOTPRINT
+ */
+class D3D12_PLACED_SUBRESOURCE_FOOTPRINT {
+    companion object {
+        val layout: GroupLayout = MemoryLayout.structLayout(
+            ValueLayout.JAVA_LONG.withByteAlignment(8).withName("Offset"),
+            D3D12_SUBRESOURCE_FOOTPRINT.layout.withByteAlignment(4).withName("Footprint"),
+            MemoryLayout.paddingLayout(4L)
+        ).withByteAlignment(8L).withName("D3D12_PLACED_SUBRESOURCE_FOOTPRINT")
+
+        val byteSize: Long
+            get() = layout.byteSize()
+
+        fun allocate(allocator: SegmentAllocator): MemorySegment =
+            allocator.allocate(layout)
+
+        fun allocateArray(elementCount: Long, allocator: SegmentAllocator): MemorySegment =
+            allocator.allocate(MemoryLayout.sequenceLayout(elementCount, layout))
+
+        fun asSlice(array: MemorySegment, index: Long): MemorySegment =
+            array.asSlice(byteSize * index)
+
+        fun reinterpret(addr: MemorySegment): MemorySegment =
+            addr.reinterpret(byteSize)
+
+        fun reinterpret(addr: MemorySegment, elementCount: Long): MemorySegment =
+            addr.reinterpret(byteSize * elementCount)
+
+    } // End companion object
+
+    val Offset_VH: VarHandle = layout.varHandle(groupElement("Offset"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun Offset(segment: MemorySegment): Long =
+        Offset_VH.get(segment, 0L) as Long
+
+    fun Offset(segment: MemorySegment, value: Long) =
+        Offset_VH.set(segment, 0L, value)
+
+    fun Footprint(segment: MemorySegment): MemorySegment =
+        segment.asSlice(layout.byteOffset(groupElement("Footprint")), layout.select(groupElement("Footprint")).byteSize())
+} // End class
+
+/**
  * NS_ENUM: {@snippet lang=c : enum D3D12_TEXTURE_COPY_TYPE}
  */
 enum class D3D12_TEXTURE_COPY_TYPE(val value: Long) {
@@ -12396,6 +14111,56 @@ enum class D3D12_TEXTURE_COPY_TYPE(val value: Long) {
             ?: error("Unknown D3D12_TEXTURE_COPY_TYPE value: $v")
     }
 }
+
+/**
+ * {@snippet lang=c : STRUCT D3D12_TEXTURE_COPY_LOCATION
+ */
+class D3D12_TEXTURE_COPY_LOCATION {
+    companion object {
+        val layout: GroupLayout = MemoryLayout.structLayout(
+            ValueLayout.ADDRESS.withByteAlignment(8).withName("pResource"),
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("Type"),
+            MemoryLayout.paddingLayout(36L)
+        ).withByteAlignment(8L).withName("D3D12_TEXTURE_COPY_LOCATION")
+
+        val byteSize: Long
+            get() = layout.byteSize()
+
+        fun allocate(allocator: SegmentAllocator): MemorySegment =
+            allocator.allocate(layout)
+
+        fun allocateArray(elementCount: Long, allocator: SegmentAllocator): MemorySegment =
+            allocator.allocate(MemoryLayout.sequenceLayout(elementCount, layout))
+
+        fun asSlice(array: MemorySegment, index: Long): MemorySegment =
+            array.asSlice(byteSize * index)
+
+        fun reinterpret(addr: MemorySegment): MemorySegment =
+            addr.reinterpret(byteSize)
+
+        fun reinterpret(addr: MemorySegment, elementCount: Long): MemorySegment =
+            addr.reinterpret(byteSize * elementCount)
+
+    } // End companion object
+
+    val pResource_VH: VarHandle = layout.varHandle(groupElement("pResource"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun pResource(segment: MemorySegment): MemorySegment =
+        pResource_VH.get(segment, 0L) as MemorySegment
+
+    fun pResource(segment: MemorySegment, value: MemorySegment) =
+        pResource_VH.set(segment, 0L, value)
+
+    val Type_VH: VarHandle = layout.varHandle(groupElement("Type"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun Type(segment: MemorySegment): D3D12_TEXTURE_COPY_TYPE =
+        Type_VH.get(segment, 0L) as D3D12_TEXTURE_COPY_TYPE
+
+    fun Type(segment: MemorySegment, value: D3D12_TEXTURE_COPY_TYPE) =
+        Type_VH.set(segment, 0L, value)
+} // End class
 
 /**
  * NS_ENUM: {@snippet lang=c : enum D3D12_RESOLVE_MODE}
@@ -12626,6 +14391,75 @@ enum class D3D12_DESCRIPTOR_HEAP_FLAGS(val value: Long) {
 }
 
 /**
+ * {@snippet lang=c : STRUCT D3D12_DESCRIPTOR_HEAP_DESC
+ */
+class D3D12_DESCRIPTOR_HEAP_DESC {
+    companion object {
+        val layout: GroupLayout = MemoryLayout.structLayout(
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("Type"),
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("NumDescriptors"),
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("Flags"),
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("NodeMask")
+        ).withByteAlignment(4L).withName("D3D12_DESCRIPTOR_HEAP_DESC")
+
+        val byteSize: Long
+            get() = layout.byteSize()
+
+        fun allocate(allocator: SegmentAllocator): MemorySegment =
+            allocator.allocate(layout)
+
+        fun allocateArray(elementCount: Long, allocator: SegmentAllocator): MemorySegment =
+            allocator.allocate(MemoryLayout.sequenceLayout(elementCount, layout))
+
+        fun asSlice(array: MemorySegment, index: Long): MemorySegment =
+            array.asSlice(byteSize * index)
+
+        fun reinterpret(addr: MemorySegment): MemorySegment =
+            addr.reinterpret(byteSize)
+
+        fun reinterpret(addr: MemorySegment, elementCount: Long): MemorySegment =
+            addr.reinterpret(byteSize * elementCount)
+
+    } // End companion object
+
+    val Type_VH: VarHandle = layout.varHandle(groupElement("Type"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun Type(segment: MemorySegment): D3D12_DESCRIPTOR_HEAP_TYPE =
+        Type_VH.get(segment, 0L) as D3D12_DESCRIPTOR_HEAP_TYPE
+
+    fun Type(segment: MemorySegment, value: D3D12_DESCRIPTOR_HEAP_TYPE) =
+        Type_VH.set(segment, 0L, value)
+
+    val NumDescriptors_VH: VarHandle = layout.varHandle(groupElement("NumDescriptors"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun NumDescriptors(segment: MemorySegment): Int =
+        NumDescriptors_VH.get(segment, 0L) as Int
+
+    fun NumDescriptors(segment: MemorySegment, value: Int) =
+        NumDescriptors_VH.set(segment, 0L, value)
+
+    val Flags_VH: VarHandle = layout.varHandle(groupElement("Flags"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun Flags(segment: MemorySegment): D3D12_DESCRIPTOR_HEAP_FLAGS =
+        Flags_VH.get(segment, 0L) as D3D12_DESCRIPTOR_HEAP_FLAGS
+
+    fun Flags(segment: MemorySegment, value: D3D12_DESCRIPTOR_HEAP_FLAGS) =
+        Flags_VH.set(segment, 0L, value)
+
+    val NodeMask_VH: VarHandle = layout.varHandle(groupElement("NodeMask"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun NodeMask(segment: MemorySegment): Int =
+        NodeMask_VH.get(segment, 0L) as Int
+
+    fun NodeMask(segment: MemorySegment, value: Int) =
+        NodeMask_VH.set(segment, 0L, value)
+} // End class
+
+/**
  * NS_ENUM: {@snippet lang=c : enum D3D12_DESCRIPTOR_RANGE_TYPE}
  */
 enum class D3D12_DESCRIPTOR_RANGE_TYPE(val value: Long) {
@@ -12708,6 +14542,84 @@ enum class D3D12_ROOT_DESCRIPTOR_FLAGS(val value: Long) {
             ?: error("Unknown D3D12_ROOT_DESCRIPTOR_FLAGS value: $v")
     }
 }
+
+/**
+ * {@snippet lang=c : STRUCT D3D12_CPU_DESCRIPTOR_HANDLE
+ */
+class D3D12_CPU_DESCRIPTOR_HANDLE {
+    companion object {
+        val layout: GroupLayout = MemoryLayout.structLayout(
+            ValueLayout.JAVA_LONG.withByteAlignment(8).withName("ptr")
+        ).withByteAlignment(8L).withName("D3D12_CPU_DESCRIPTOR_HANDLE")
+
+        val byteSize: Long
+            get() = layout.byteSize()
+
+        fun allocate(allocator: SegmentAllocator): MemorySegment =
+            allocator.allocate(layout)
+
+        fun allocateArray(elementCount: Long, allocator: SegmentAllocator): MemorySegment =
+            allocator.allocate(MemoryLayout.sequenceLayout(elementCount, layout))
+
+        fun asSlice(array: MemorySegment, index: Long): MemorySegment =
+            array.asSlice(byteSize * index)
+
+        fun reinterpret(addr: MemorySegment): MemorySegment =
+            addr.reinterpret(byteSize)
+
+        fun reinterpret(addr: MemorySegment, elementCount: Long): MemorySegment =
+            addr.reinterpret(byteSize * elementCount)
+
+    } // End companion object
+
+    val ptr_VH: VarHandle = layout.varHandle(groupElement("ptr"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun ptr(segment: MemorySegment): Long =
+        ptr_VH.get(segment, 0L) as Long
+
+    fun ptr(segment: MemorySegment, value: Long) =
+        ptr_VH.set(segment, 0L, value)
+} // End class
+
+/**
+ * {@snippet lang=c : STRUCT D3D12_GPU_DESCRIPTOR_HANDLE
+ */
+class D3D12_GPU_DESCRIPTOR_HANDLE {
+    companion object {
+        val layout: GroupLayout = MemoryLayout.structLayout(
+            ValueLayout.JAVA_LONG.withByteAlignment(8).withName("ptr")
+        ).withByteAlignment(8L).withName("D3D12_GPU_DESCRIPTOR_HANDLE")
+
+        val byteSize: Long
+            get() = layout.byteSize()
+
+        fun allocate(allocator: SegmentAllocator): MemorySegment =
+            allocator.allocate(layout)
+
+        fun allocateArray(elementCount: Long, allocator: SegmentAllocator): MemorySegment =
+            allocator.allocate(MemoryLayout.sequenceLayout(elementCount, layout))
+
+        fun asSlice(array: MemorySegment, index: Long): MemorySegment =
+            array.asSlice(byteSize * index)
+
+        fun reinterpret(addr: MemorySegment): MemorySegment =
+            addr.reinterpret(byteSize)
+
+        fun reinterpret(addr: MemorySegment, elementCount: Long): MemorySegment =
+            addr.reinterpret(byteSize * elementCount)
+
+    } // End companion object
+
+    val ptr_VH: VarHandle = layout.varHandle(groupElement("ptr"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun ptr(segment: MemorySegment): Long =
+        ptr_VH.get(segment, 0L) as Long
+
+    fun ptr(segment: MemorySegment, value: Long) =
+        ptr_VH.set(segment, 0L, value)
+} // End class
 
 /**
  * NS_ENUM: {@snippet lang=c : enum D3D12_QUERY_HEAP_TYPE}
@@ -14066,6 +15978,438 @@ enum class DXGI_COMPUTE_PREEMPTION_GRANULARITY(val value: Long) {
 }
 
 /**
+ * {@snippet lang=c : typedef Long NTSTATUS;}
+ */
+typealias NTSTATUS = Int
+
+/**
+ * {@snippet lang=c : typedef UNSIGNED = Short USAGE;}
+ */
+typealias USAGE = Short
+
+/**
+ * {@snippet lang=c : typedef Long USAGE_VALUE;}
+ */
+typealias USAGE_VALUE = Int
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum _HIDP_REPORT_TYPE}
+ */
+enum class _HIDP_REPORT_TYPE(val value: Long) {
+    HidP_Input(0L), HidP_Output(1L), HidP_Feature(2L);
+
+    companion object {
+        fun fromValue(v: Long): _HIDP_REPORT_TYPE = entries.firstOrNull { it.value == v }
+            ?: error("Unknown _HIDP_REPORT_TYPE value: $v")
+    }
+}
+
+/**
+ * {@snippet lang=c : STRUCT _HIDP_CAPS
+ */
+class _HIDP_CAPS {
+    companion object {
+        val layout: GroupLayout = MemoryLayout.structLayout(
+            ValueLayout.JAVA_SHORT.withByteAlignment(2).withName("Usage"),
+            ValueLayout.JAVA_SHORT.withByteAlignment(2).withName("UsagePage"),
+            ValueLayout.JAVA_SHORT.withByteAlignment(2).withName("InputReportByteLength"),
+            ValueLayout.JAVA_SHORT.withByteAlignment(2).withName("OutputReportByteLength"),
+            ValueLayout.JAVA_SHORT.withByteAlignment(2).withName("FeatureReportByteLength"),
+            MemoryLayout.sequenceLayout(17, ValueLayout.JAVA_SHORT.withByteAlignment(2)).withByteAlignment(2).withName("Reserved"),
+            ValueLayout.JAVA_SHORT.withByteAlignment(2).withName("NumberLinkCollectionNodes"),
+            ValueLayout.JAVA_SHORT.withByteAlignment(2).withName("NumberInputButtonCaps"),
+            ValueLayout.JAVA_SHORT.withByteAlignment(2).withName("NumberInputValueCaps"),
+            ValueLayout.JAVA_SHORT.withByteAlignment(2).withName("NumberInputDataIndices"),
+            ValueLayout.JAVA_SHORT.withByteAlignment(2).withName("NumberOutputButtonCaps"),
+            ValueLayout.JAVA_SHORT.withByteAlignment(2).withName("NumberOutputValueCaps"),
+            ValueLayout.JAVA_SHORT.withByteAlignment(2).withName("NumberOutputDataIndices"),
+            ValueLayout.JAVA_SHORT.withByteAlignment(2).withName("NumberFeatureButtonCaps"),
+            ValueLayout.JAVA_SHORT.withByteAlignment(2).withName("NumberFeatureValueCaps"),
+            ValueLayout.JAVA_SHORT.withByteAlignment(2).withName("NumberFeatureDataIndices")
+        ).withByteAlignment(2L).withName("_HIDP_CAPS")
+
+        val byteSize: Long
+            get() = layout.byteSize()
+
+        fun allocate(allocator: SegmentAllocator): MemorySegment =
+            allocator.allocate(layout)
+
+        fun allocateArray(elementCount: Long, allocator: SegmentAllocator): MemorySegment =
+            allocator.allocate(MemoryLayout.sequenceLayout(elementCount, layout))
+
+        fun asSlice(array: MemorySegment, index: Long): MemorySegment =
+            array.asSlice(byteSize * index)
+
+        fun reinterpret(addr: MemorySegment): MemorySegment =
+            addr.reinterpret(byteSize)
+
+        fun reinterpret(addr: MemorySegment, elementCount: Long): MemorySegment =
+            addr.reinterpret(byteSize * elementCount)
+
+    } // End companion object
+
+    val Usage_VH: VarHandle = layout.varHandle(groupElement("Usage"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun Usage(segment: MemorySegment): Short =
+        Usage_VH.get(segment, 0L) as Short
+
+    fun Usage(segment: MemorySegment, value: Short) =
+        Usage_VH.set(segment, 0L, value)
+
+    val UsagePage_VH: VarHandle = layout.varHandle(groupElement("UsagePage"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun UsagePage(segment: MemorySegment): Short =
+        UsagePage_VH.get(segment, 0L) as Short
+
+    fun UsagePage(segment: MemorySegment, value: Short) =
+        UsagePage_VH.set(segment, 0L, value)
+
+    val InputReportByteLength_VH: VarHandle = layout.varHandle(groupElement("InputReportByteLength"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun InputReportByteLength(segment: MemorySegment): Short =
+        InputReportByteLength_VH.get(segment, 0L) as Short
+
+    fun InputReportByteLength(segment: MemorySegment, value: Short) =
+        InputReportByteLength_VH.set(segment, 0L, value)
+
+    val OutputReportByteLength_VH: VarHandle = layout.varHandle(groupElement("OutputReportByteLength"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun OutputReportByteLength(segment: MemorySegment): Short =
+        OutputReportByteLength_VH.get(segment, 0L) as Short
+
+    fun OutputReportByteLength(segment: MemorySegment, value: Short) =
+        OutputReportByteLength_VH.set(segment, 0L, value)
+
+    val FeatureReportByteLength_VH: VarHandle = layout.varHandle(groupElement("FeatureReportByteLength"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun FeatureReportByteLength(segment: MemorySegment): Short =
+        FeatureReportByteLength_VH.get(segment, 0L) as Short
+
+    fun FeatureReportByteLength(segment: MemorySegment, value: Short) =
+        FeatureReportByteLength_VH.set(segment, 0L, value)
+
+    fun Reserved(segment: MemorySegment): MemorySegment =
+        segment.asSlice(layout.byteOffset(groupElement("Reserved")), layout.select(groupElement("Reserved")).byteSize())
+
+    val NumberLinkCollectionNodes_VH: VarHandle = layout.varHandle(groupElement("NumberLinkCollectionNodes"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun NumberLinkCollectionNodes(segment: MemorySegment): Short =
+        NumberLinkCollectionNodes_VH.get(segment, 0L) as Short
+
+    fun NumberLinkCollectionNodes(segment: MemorySegment, value: Short) =
+        NumberLinkCollectionNodes_VH.set(segment, 0L, value)
+
+    val NumberInputButtonCaps_VH: VarHandle = layout.varHandle(groupElement("NumberInputButtonCaps"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun NumberInputButtonCaps(segment: MemorySegment): Short =
+        NumberInputButtonCaps_VH.get(segment, 0L) as Short
+
+    fun NumberInputButtonCaps(segment: MemorySegment, value: Short) =
+        NumberInputButtonCaps_VH.set(segment, 0L, value)
+
+    val NumberInputValueCaps_VH: VarHandle = layout.varHandle(groupElement("NumberInputValueCaps"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun NumberInputValueCaps(segment: MemorySegment): Short =
+        NumberInputValueCaps_VH.get(segment, 0L) as Short
+
+    fun NumberInputValueCaps(segment: MemorySegment, value: Short) =
+        NumberInputValueCaps_VH.set(segment, 0L, value)
+
+    val NumberInputDataIndices_VH: VarHandle = layout.varHandle(groupElement("NumberInputDataIndices"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun NumberInputDataIndices(segment: MemorySegment): Short =
+        NumberInputDataIndices_VH.get(segment, 0L) as Short
+
+    fun NumberInputDataIndices(segment: MemorySegment, value: Short) =
+        NumberInputDataIndices_VH.set(segment, 0L, value)
+
+    val NumberOutputButtonCaps_VH: VarHandle = layout.varHandle(groupElement("NumberOutputButtonCaps"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun NumberOutputButtonCaps(segment: MemorySegment): Short =
+        NumberOutputButtonCaps_VH.get(segment, 0L) as Short
+
+    fun NumberOutputButtonCaps(segment: MemorySegment, value: Short) =
+        NumberOutputButtonCaps_VH.set(segment, 0L, value)
+
+    val NumberOutputValueCaps_VH: VarHandle = layout.varHandle(groupElement("NumberOutputValueCaps"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun NumberOutputValueCaps(segment: MemorySegment): Short =
+        NumberOutputValueCaps_VH.get(segment, 0L) as Short
+
+    fun NumberOutputValueCaps(segment: MemorySegment, value: Short) =
+        NumberOutputValueCaps_VH.set(segment, 0L, value)
+
+    val NumberOutputDataIndices_VH: VarHandle = layout.varHandle(groupElement("NumberOutputDataIndices"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun NumberOutputDataIndices(segment: MemorySegment): Short =
+        NumberOutputDataIndices_VH.get(segment, 0L) as Short
+
+    fun NumberOutputDataIndices(segment: MemorySegment, value: Short) =
+        NumberOutputDataIndices_VH.set(segment, 0L, value)
+
+    val NumberFeatureButtonCaps_VH: VarHandle = layout.varHandle(groupElement("NumberFeatureButtonCaps"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun NumberFeatureButtonCaps(segment: MemorySegment): Short =
+        NumberFeatureButtonCaps_VH.get(segment, 0L) as Short
+
+    fun NumberFeatureButtonCaps(segment: MemorySegment, value: Short) =
+        NumberFeatureButtonCaps_VH.set(segment, 0L, value)
+
+    val NumberFeatureValueCaps_VH: VarHandle = layout.varHandle(groupElement("NumberFeatureValueCaps"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun NumberFeatureValueCaps(segment: MemorySegment): Short =
+        NumberFeatureValueCaps_VH.get(segment, 0L) as Short
+
+    fun NumberFeatureValueCaps(segment: MemorySegment, value: Short) =
+        NumberFeatureValueCaps_VH.set(segment, 0L, value)
+
+    val NumberFeatureDataIndices_VH: VarHandle = layout.varHandle(groupElement("NumberFeatureDataIndices"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun NumberFeatureDataIndices(segment: MemorySegment): Short =
+        NumberFeatureDataIndices_VH.get(segment, 0L) as Short
+
+    fun NumberFeatureDataIndices(segment: MemorySegment, value: Short) =
+        NumberFeatureDataIndices_VH.set(segment, 0L, value)
+} // End class
+
+/**
+ * {@snippet lang=c : HidP_GetCaps typedef NTSTATUS = Long(typedef PHIDP_PREPARSED_DATA = (Declared(_HIDP_PREPARSED_DATA))*,typedef PHIDP_CAPS = (Declared(_HIDP_CAPS))*)
+ */
+private val HidP_GetCaps_DESC: FunctionDescriptor = FunctionDescriptor.of(ValueLayout.JAVA_INT, ValueLayout.ADDRESS, ValueLayout.ADDRESS)
+private var HidP_GetCaps_HANDLE: MethodHandle? = null
+
+fun HidP_GetCaps(arg0: MemorySegment, arg1: MemorySegment): Int {
+    check(_initialized) { "Win32 HidP_GetCaps called before init()" }
+    val _handle = HidP_GetCaps_HANDLE ?: return 0
+    try {
+        return _handle.invokeExact(arg0, arg1) as Int
+    } catch (ex: Error) {
+        throw ex
+    } catch (ex: RuntimeException) {
+        throw ex
+    } catch (ex: Throwable) {
+        return 0
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum _HIDP_KEYBOARD_DIRECTION}
+ */
+enum class _HIDP_KEYBOARD_DIRECTION(val value: Long) {
+    HidP_Keyboard_Break(0L), HidP_Keyboard_Make(1L);
+
+    companion object {
+        fun fromValue(v: Long): _HIDP_KEYBOARD_DIRECTION = entries.firstOrNull { it.value == v }
+            ?: error("Unknown _HIDP_KEYBOARD_DIRECTION value: $v")
+    }
+}
+
+/**
+ * {@snippet lang=c : STRUCT _HIDD_ATTRIBUTES
+ */
+class _HIDD_ATTRIBUTES {
+    companion object {
+        val layout: GroupLayout = MemoryLayout.structLayout(
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("Size"),
+            ValueLayout.JAVA_SHORT.withByteAlignment(2).withName("VendorID"),
+            ValueLayout.JAVA_SHORT.withByteAlignment(2).withName("ProductID"),
+            ValueLayout.JAVA_SHORT.withByteAlignment(2).withName("VersionNumber"),
+            MemoryLayout.paddingLayout(2L)
+        ).withByteAlignment(4L).withName("_HIDD_ATTRIBUTES")
+
+        val byteSize: Long
+            get() = layout.byteSize()
+
+        fun allocate(allocator: SegmentAllocator): MemorySegment =
+            allocator.allocate(layout)
+
+        fun allocateArray(elementCount: Long, allocator: SegmentAllocator): MemorySegment =
+            allocator.allocate(MemoryLayout.sequenceLayout(elementCount, layout))
+
+        fun asSlice(array: MemorySegment, index: Long): MemorySegment =
+            array.asSlice(byteSize * index)
+
+        fun reinterpret(addr: MemorySegment): MemorySegment =
+            addr.reinterpret(byteSize)
+
+        fun reinterpret(addr: MemorySegment, elementCount: Long): MemorySegment =
+            addr.reinterpret(byteSize * elementCount)
+
+    } // End companion object
+
+    val Size_VH: VarHandle = layout.varHandle(groupElement("Size"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun Size(segment: MemorySegment): Int =
+        Size_VH.get(segment, 0L) as Int
+
+    fun Size(segment: MemorySegment, value: Int) =
+        Size_VH.set(segment, 0L, value)
+
+    val VendorID_VH: VarHandle = layout.varHandle(groupElement("VendorID"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun VendorID(segment: MemorySegment): Short =
+        VendorID_VH.get(segment, 0L) as Short
+
+    fun VendorID(segment: MemorySegment, value: Short) =
+        VendorID_VH.set(segment, 0L, value)
+
+    val ProductID_VH: VarHandle = layout.varHandle(groupElement("ProductID"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun ProductID(segment: MemorySegment): Short =
+        ProductID_VH.get(segment, 0L) as Short
+
+    fun ProductID(segment: MemorySegment, value: Short) =
+        ProductID_VH.set(segment, 0L, value)
+
+    val VersionNumber_VH: VarHandle = layout.varHandle(groupElement("VersionNumber"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun VersionNumber(segment: MemorySegment): Short =
+        VersionNumber_VH.get(segment, 0L) as Short
+
+    fun VersionNumber(segment: MemorySegment, value: Short) =
+        VersionNumber_VH.set(segment, 0L, value)
+} // End class
+
+/**
+ * {@snippet lang=c : HidD_GetAttributes typedef BOOLEAN = UNSIGNED = Char(typedef HANDLE = (Void)*,typedef PHIDD_ATTRIBUTES = (Declared(_HIDD_ATTRIBUTES))*)
+ */
+private val HidD_GetAttributes_DESC: FunctionDescriptor = FunctionDescriptor.of(ValueLayout.JAVA_BYTE, ValueLayout.ADDRESS, ValueLayout.ADDRESS)
+private var HidD_GetAttributes_HANDLE: MethodHandle? = null
+
+fun HidD_GetAttributes(arg0: MemorySegment, arg1: MemorySegment): Byte {
+    check(_initialized) { "Win32 HidD_GetAttributes called before init()" }
+    val _handle = HidD_GetAttributes_HANDLE ?: return 0
+    try {
+        return _handle.invokeExact(arg0, arg1) as Byte
+    } catch (ex: Error) {
+        throw ex
+    } catch (ex: RuntimeException) {
+        throw ex
+    } catch (ex: Throwable) {
+        return 0
+    }
+}
+
+/**
+ * {@snippet lang=c : HidD_GetPreparsedData typedef BOOLEAN = UNSIGNED = Char(typedef HANDLE = (Void)*,(typedef PHIDP_PREPARSED_DATA = (Declared(_HIDP_PREPARSED_DATA))*)*)
+ */
+private val HidD_GetPreparsedData_DESC: FunctionDescriptor = FunctionDescriptor.of(ValueLayout.JAVA_BYTE, ValueLayout.ADDRESS, ValueLayout.ADDRESS)
+private var HidD_GetPreparsedData_HANDLE: MethodHandle? = null
+
+fun HidD_GetPreparsedData(arg0: MemorySegment, arg1: MemorySegment): Byte {
+    check(_initialized) { "Win32 HidD_GetPreparsedData called before init()" }
+    val _handle = HidD_GetPreparsedData_HANDLE ?: return 0
+    try {
+        return _handle.invokeExact(arg0, arg1) as Byte
+    } catch (ex: Error) {
+        throw ex
+    } catch (ex: RuntimeException) {
+        throw ex
+    } catch (ex: Throwable) {
+        return 0
+    }
+}
+
+/**
+ * {@snippet lang=c : HidD_FreePreparsedData typedef BOOLEAN = UNSIGNED = Char(typedef PHIDP_PREPARSED_DATA = (Declared(_HIDP_PREPARSED_DATA))*)
+ */
+private val HidD_FreePreparsedData_DESC: FunctionDescriptor = FunctionDescriptor.of(ValueLayout.JAVA_BYTE, ValueLayout.ADDRESS)
+private var HidD_FreePreparsedData_HANDLE: MethodHandle? = null
+
+fun HidD_FreePreparsedData(arg0: MemorySegment): Byte {
+    check(_initialized) { "Win32 HidD_FreePreparsedData called before init()" }
+    val _handle = HidD_FreePreparsedData_HANDLE ?: return 0
+    try {
+        return _handle.invokeExact(arg0) as Byte
+    } catch (ex: Error) {
+        throw ex
+    } catch (ex: RuntimeException) {
+        throw ex
+    } catch (ex: Throwable) {
+        return 0
+    }
+}
+
+/**
+ * {@snippet lang=c : HidD_GetManufacturerString typedef BOOLEAN = UNSIGNED = Char(typedef HANDLE = (Void)*,typedef PVOID = (Void)*,typedef ULONG = UNSIGNED = Long)
+ */
+private val HidD_GetManufacturerString_DESC: FunctionDescriptor = FunctionDescriptor.of(ValueLayout.JAVA_BYTE, ValueLayout.ADDRESS, ValueLayout.ADDRESS, ValueLayout.JAVA_INT)
+private var HidD_GetManufacturerString_HANDLE: MethodHandle? = null
+
+fun HidD_GetManufacturerString(arg0: MemorySegment, arg1: MemorySegment, arg2: Int): Byte {
+    check(_initialized) { "Win32 HidD_GetManufacturerString called before init()" }
+    val _handle = HidD_GetManufacturerString_HANDLE ?: return 0
+    try {
+        return _handle.invokeExact(arg0, arg1, arg2) as Byte
+    } catch (ex: Error) {
+        throw ex
+    } catch (ex: RuntimeException) {
+        throw ex
+    } catch (ex: Throwable) {
+        return 0
+    }
+}
+
+/**
+ * {@snippet lang=c : HidD_GetProductString typedef BOOLEAN = UNSIGNED = Char(typedef HANDLE = (Void)*,typedef PVOID = (Void)*,typedef ULONG = UNSIGNED = Long)
+ */
+private val HidD_GetProductString_DESC: FunctionDescriptor = FunctionDescriptor.of(ValueLayout.JAVA_BYTE, ValueLayout.ADDRESS, ValueLayout.ADDRESS, ValueLayout.JAVA_INT)
+private var HidD_GetProductString_HANDLE: MethodHandle? = null
+
+fun HidD_GetProductString(arg0: MemorySegment, arg1: MemorySegment, arg2: Int): Byte {
+    check(_initialized) { "Win32 HidD_GetProductString called before init()" }
+    val _handle = HidD_GetProductString_HANDLE ?: return 0
+    try {
+        return _handle.invokeExact(arg0, arg1, arg2) as Byte
+    } catch (ex: Error) {
+        throw ex
+    } catch (ex: RuntimeException) {
+        throw ex
+    } catch (ex: Throwable) {
+        return 0
+    }
+}
+
+/**
+ * {@snippet lang=c : HidD_GetSerialNumberString typedef BOOLEAN = UNSIGNED = Char(typedef HANDLE = (Void)*,typedef PVOID = (Void)*,typedef ULONG = UNSIGNED = Long)
+ */
+private val HidD_GetSerialNumberString_DESC: FunctionDescriptor = FunctionDescriptor.of(ValueLayout.JAVA_BYTE, ValueLayout.ADDRESS, ValueLayout.ADDRESS, ValueLayout.JAVA_INT)
+private var HidD_GetSerialNumberString_HANDLE: MethodHandle? = null
+
+fun HidD_GetSerialNumberString(arg0: MemorySegment, arg1: MemorySegment, arg2: Int): Byte {
+    check(_initialized) { "Win32 HidD_GetSerialNumberString called before init()" }
+    val _handle = HidD_GetSerialNumberString_HANDLE ?: return 0
+    try {
+        return _handle.invokeExact(arg0, arg1, arg2) as Byte
+    } catch (ex: Error) {
+        throw ex
+    } catch (ex: RuntimeException) {
+        throw ex
+    } catch (ex: Throwable) {
+        return 0
+    }
+}
+
+/**
  * {@snippet lang=c : CreateDirect3D11DeviceFromDXGIDevice typedef HRESULT = Long((typedef IDXGIDevice = Declared(IDXGIDevice))*,((typedef IInspectable = Declared(IInspectable))*)*)
  */
 private val CreateDirect3D11DeviceFromDXGIDevice_DESC: FunctionDescriptor = FunctionDescriptor.of(ValueLayout.JAVA_INT, ValueLayout.ADDRESS, ValueLayout.ADDRESS)
@@ -14154,8 +16498,17 @@ fun init() {
     } catch (ex: Throwable) {
         null
     }
+    _DLL_HID_DLL = try {
+        SymbolLookup.libraryLookup("hid.dll", Arena.global())
+    } catch (ex: Throwable) {
+        null
+    }
+    CreateFileW_HANDLE = _lookup("CreateFileW").find("CreateFileW").map { Linker.nativeLinker().downcallHandle(it, CreateFileW_DESC) }.orElse(null)
+    CloseHandle_HANDLE = _lookup("CloseHandle").find("CloseHandle").map { Linker.nativeLinker().downcallHandle(it, CloseHandle_DESC) }.orElse(null)
     GetLastError_HANDLE = _lookup("GetLastError").find("GetLastError").map { Linker.nativeLinker().downcallHandle(it, GetLastError_DESC) }.orElse(null)
     SetLastError_HANDLE = _lookup("SetLastError").find("SetLastError").map { Linker.nativeLinker().downcallHandle(it, SetLastError_DESC) }.orElse(null)
+    WaitForSingleObject_HANDLE = _lookup("WaitForSingleObject").find("WaitForSingleObject").map { Linker.nativeLinker().downcallHandle(it, WaitForSingleObject_DESC) }.orElse(null)
+    CreateEventW_HANDLE = _lookup("CreateEventW").find("CreateEventW").map { Linker.nativeLinker().downcallHandle(it, CreateEventW_DESC) }.orElse(null)
     GetCurrentThreadId_HANDLE = _lookup("GetCurrentThreadId").find("GetCurrentThreadId").map { Linker.nativeLinker().downcallHandle(it, GetCurrentThreadId_DESC) }.orElse(null)
     GetModuleHandleW_HANDLE = _lookup("GetModuleHandleW").find("GetModuleHandleW").map { Linker.nativeLinker().downcallHandle(it, GetModuleHandleW_DESC) }.orElse(null)
     GlobalAlloc_HANDLE = _lookup("GlobalAlloc").find("GlobalAlloc").map { Linker.nativeLinker().downcallHandle(it, GlobalAlloc_DESC) }.orElse(null)
@@ -14182,6 +16535,10 @@ fun init() {
     PeekMessageW_HANDLE = _lookup("PeekMessageW").find("PeekMessageW").map { Linker.nativeLinker().downcallHandle(it, PeekMessageW_DESC) }.orElse(null)
     GetMessageExtraInfo_HANDLE = _lookup("GetMessageExtraInfo").find("GetMessageExtraInfo").map { Linker.nativeLinker().downcallHandle(it, GetMessageExtraInfo_DESC) }.orElse(null)
     SendMessageW_HANDLE = _lookup("SendMessageW").find("SendMessageW").map { Linker.nativeLinker().downcallHandle(it, SendMessageW_DESC) }.orElse(null)
+    RegisterDeviceNotificationW_HANDLE = _lookup("RegisterDeviceNotificationW").find("RegisterDeviceNotificationW").map { Linker.nativeLinker().downcallHandle(it, RegisterDeviceNotificationW_DESC) }.orElse(null)
+    UnregisterDeviceNotification_HANDLE = _lookup("UnregisterDeviceNotification").find("UnregisterDeviceNotification").map { Linker.nativeLinker().downcallHandle(it, UnregisterDeviceNotification_DESC) }.orElse(null)
+    RegisterPowerSettingNotification_HANDLE = _lookup("RegisterPowerSettingNotification").find("RegisterPowerSettingNotification").map { Linker.nativeLinker().downcallHandle(it, RegisterPowerSettingNotification_DESC) }.orElse(null)
+    UnregisterPowerSettingNotification_HANDLE = _lookup("UnregisterPowerSettingNotification").find("UnregisterPowerSettingNotification").map { Linker.nativeLinker().downcallHandle(it, UnregisterPowerSettingNotification_DESC) }.orElse(null)
     PostMessageW_HANDLE = _lookup("PostMessageW").find("PostMessageW").map { Linker.nativeLinker().downcallHandle(it, PostMessageW_DESC) }.orElse(null)
     DefWindowProcW_HANDLE = _lookup("DefWindowProcW").find("DefWindowProcW").map { Linker.nativeLinker().downcallHandle(it, DefWindowProcW_DESC) }.orElse(null)
     PostQuitMessage_HANDLE = _lookup("PostQuitMessage").find("PostQuitMessage").map { Linker.nativeLinker().downcallHandle(it, PostQuitMessage_DESC) }.orElse(null)
@@ -14264,6 +16621,9 @@ fun init() {
     CreateIconIndirect_HANDLE = _lookup("CreateIconIndirect").find("CreateIconIndirect").map { Linker.nativeLinker().downcallHandle(it, CreateIconIndirect_DESC) }.orElse(null)
     ChangeDisplaySettingsExW_HANDLE = _lookup("ChangeDisplaySettingsExW").find("ChangeDisplaySettingsExW").map { Linker.nativeLinker().downcallHandle(it, ChangeDisplaySettingsExW_DESC) }.orElse(null)
     EnumDisplaySettingsExW_HANDLE = _lookup("EnumDisplaySettingsExW").find("EnumDisplaySettingsExW").map { Linker.nativeLinker().downcallHandle(it, EnumDisplaySettingsExW_DESC) }.orElse(null)
+    GetDisplayConfigBufferSizes_HANDLE = _lookup("GetDisplayConfigBufferSizes").find("GetDisplayConfigBufferSizes").map { Linker.nativeLinker().downcallHandle(it, GetDisplayConfigBufferSizes_DESC) }.orElse(null)
+    QueryDisplayConfig_HANDLE = _lookup("QueryDisplayConfig").find("QueryDisplayConfig").map { Linker.nativeLinker().downcallHandle(it, QueryDisplayConfig_DESC) }.orElse(null)
+    DisplayConfigGetDeviceInfo_HANDLE = _lookup("DisplayConfigGetDeviceInfo").find("DisplayConfigGetDeviceInfo").map { Linker.nativeLinker().downcallHandle(it, DisplayConfigGetDeviceInfo_DESC) }.orElse(null)
     SystemParametersInfoW_HANDLE = _lookup("SystemParametersInfoW").find("SystemParametersInfoW").map { Linker.nativeLinker().downcallHandle(it, SystemParametersInfoW_DESC) }.orElse(null)
     MonitorFromWindow_HANDLE = _lookup("MonitorFromWindow").find("MonitorFromWindow").map { Linker.nativeLinker().downcallHandle(it, MonitorFromWindow_DESC) }.orElse(null)
     GetMonitorInfoW_HANDLE = _lookup("GetMonitorInfoW").find("GetMonitorInfoW").map { Linker.nativeLinker().downcallHandle(it, GetMonitorInfoW_DESC) }.orElse(null)
@@ -14274,6 +16634,7 @@ fun init() {
     GetDpiForWindow_HANDLE = _lookup("GetDpiForWindow").find("GetDpiForWindow").map { Linker.nativeLinker().downcallHandle(it, GetDpiForWindow_DESC) }.orElse(null)
     SetProcessDpiAwarenessContext_HANDLE = _lookup("SetProcessDpiAwarenessContext").find("SetProcessDpiAwarenessContext").map { Linker.nativeLinker().downcallHandle(it, SetProcessDpiAwarenessContext_DESC) }.orElse(null)
     GetRawInputData_HANDLE = _lookup("GetRawInputData").find("GetRawInputData").map { Linker.nativeLinker().downcallHandle(it, GetRawInputData_DESC) }.orElse(null)
+    GetRawInputDeviceInfoW_HANDLE = _lookup("GetRawInputDeviceInfoW").find("GetRawInputDeviceInfoW").map { Linker.nativeLinker().downcallHandle(it, GetRawInputDeviceInfoW_DESC) }.orElse(null)
     RegisterRawInputDevices_HANDLE = _lookup("RegisterRawInputDevices").find("RegisterRawInputDevices").map { Linker.nativeLinker().downcallHandle(it, RegisterRawInputDevices_DESC) }.orElse(null)
     GetRegisteredRawInputDevices_HANDLE = _lookup("GetRegisteredRawInputDevices").find("GetRegisteredRawInputDevices").map { Linker.nativeLinker().downcallHandle(it, GetRegisteredRawInputDevices_DESC) }.orElse(null)
     GetRawInputDeviceList_HANDLE = _lookup("GetRawInputDeviceList").find("GetRawInputDeviceList").map { Linker.nativeLinker().downcallHandle(it, GetRawInputDeviceList_DESC) }.orElse(null)
@@ -14281,6 +16642,7 @@ fun init() {
     CloseGestureInfoHandle_HANDLE = _lookup("CloseGestureInfoHandle").find("CloseGestureInfoHandle").map { Linker.nativeLinker().downcallHandle(it, CloseGestureInfoHandle_DESC) }.orElse(null)
     DwmEnableBlurBehindWindow_HANDLE = _lookup("DwmEnableBlurBehindWindow").find("DwmEnableBlurBehindWindow").map { Linker.nativeLinker().downcallHandle(it, DwmEnableBlurBehindWindow_DESC) }.orElse(null)
     DwmExtendFrameIntoClientArea_HANDLE = _lookup("DwmExtendFrameIntoClientArea").find("DwmExtendFrameIntoClientArea").map { Linker.nativeLinker().downcallHandle(it, DwmExtendFrameIntoClientArea_DESC) }.orElse(null)
+    DwmGetWindowAttribute_HANDLE = _lookup("DwmGetWindowAttribute").find("DwmGetWindowAttribute").map { Linker.nativeLinker().downcallHandle(it, DwmGetWindowAttribute_DESC) }.orElse(null)
     DwmSetWindowAttribute_HANDLE = _lookup("DwmSetWindowAttribute").find("DwmSetWindowAttribute").map { Linker.nativeLinker().downcallHandle(it, DwmSetWindowAttribute_DESC) }.orElse(null)
     OleInitialize_HANDLE = _lookup("OleInitialize").find("OleInitialize").map { Linker.nativeLinker().downcallHandle(it, OleInitialize_DESC) }.orElse(null)
     OleUninitialize_HANDLE = _lookup("OleUninitialize").find("OleUninitialize").map { Linker.nativeLinker().downcallHandle(it, OleUninitialize_DESC) }.orElse(null)
@@ -14318,6 +16680,13 @@ fun init() {
     CreateDXGIFactory1_HANDLE = _lookup("CreateDXGIFactory1").find("CreateDXGIFactory1").map { Linker.nativeLinker().downcallHandle(it, CreateDXGIFactory1_DESC) }.orElse(null)
     D3D11CreateDevice_HANDLE = _lookup("D3D11CreateDevice").find("D3D11CreateDevice").map { Linker.nativeLinker().downcallHandle(it, D3D11CreateDevice_DESC) }.orElse(null)
     D3D12CreateDevice_HANDLE = _lookup("D3D12CreateDevice").find("D3D12CreateDevice").map { Linker.nativeLinker().downcallHandle(it, D3D12CreateDevice_DESC) }.orElse(null)
+    HidP_GetCaps_HANDLE = _lookup("HidP_GetCaps").find("HidP_GetCaps").map { Linker.nativeLinker().downcallHandle(it, HidP_GetCaps_DESC) }.orElse(null)
+    HidD_GetAttributes_HANDLE = _lookup("HidD_GetAttributes").find("HidD_GetAttributes").map { Linker.nativeLinker().downcallHandle(it, HidD_GetAttributes_DESC) }.orElse(null)
+    HidD_GetPreparsedData_HANDLE = _lookup("HidD_GetPreparsedData").find("HidD_GetPreparsedData").map { Linker.nativeLinker().downcallHandle(it, HidD_GetPreparsedData_DESC) }.orElse(null)
+    HidD_FreePreparsedData_HANDLE = _lookup("HidD_FreePreparsedData").find("HidD_FreePreparsedData").map { Linker.nativeLinker().downcallHandle(it, HidD_FreePreparsedData_DESC) }.orElse(null)
+    HidD_GetManufacturerString_HANDLE = _lookup("HidD_GetManufacturerString").find("HidD_GetManufacturerString").map { Linker.nativeLinker().downcallHandle(it, HidD_GetManufacturerString_DESC) }.orElse(null)
+    HidD_GetProductString_HANDLE = _lookup("HidD_GetProductString").find("HidD_GetProductString").map { Linker.nativeLinker().downcallHandle(it, HidD_GetProductString_DESC) }.orElse(null)
+    HidD_GetSerialNumberString_HANDLE = _lookup("HidD_GetSerialNumberString").find("HidD_GetSerialNumberString").map { Linker.nativeLinker().downcallHandle(it, HidD_GetSerialNumberString_DESC) }.orElse(null)
     CreateDirect3D11DeviceFromDXGIDevice_HANDLE = _lookup("CreateDirect3D11DeviceFromDXGIDevice").find("CreateDirect3D11DeviceFromDXGIDevice").map { Linker.nativeLinker().downcallHandle(it, CreateDirect3D11DeviceFromDXGIDevice_DESC) }.orElse(null)
 
     _initialized = true

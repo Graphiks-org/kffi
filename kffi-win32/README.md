@@ -43,8 +43,10 @@ stale-target invalidation), and
 handling, `XInputSetState` dual rumble, `XInputGetCapabilities` and
 `XInputGetBatteryInformation`), `Win32XInputMonitor` (detached connection and
 state observations from an interruptible daemon poller), `Win32D3D12Swapchain`
-(an owned windowed D3D12/DXGI HWND swapchain), `Win32DisplayNotifications`
-(classification of messages that require a fresh display inventory), and
+(an owned D3D12/DXGI HWND swapchain with pixel readback and output/mode state),
+`Win32DisplayConfig` and `Win32DisplayNotifications` (detached topology
+readback and classification of messages that require a fresh inventory),
+`Win32HidDevices` (raw HID inventory with explicit per-device failures), and
 `Win32GraphicsCapture` (managed Windows
 Graphics Capture: WinRT activation, interop CreateForWindow/CreateForMonitor,
 a free-threaded frame pool over a D3D11 BGRA device, and a bounded staging
@@ -214,6 +216,17 @@ checks the real monitor path and typed reads, but an empty snapshot is valid on
 a host without a controller; physical connection, reconnection and rumble still
 require hardware validation.
 
+`Win32HidDevices.snapshot()` separately enumerates raw HID interfaces through
+`GetRawInputDeviceList`, `GetRawInputDeviceInfoW`, `HidD_GetPreparsedData` and
+`HidP_GetCaps`. Each detached value contains the interface path, usage page and
+usage, optional VID/PID/version and optional manufacturer/product/serial strings.
+Per-device open, attribute, capability and cleanup failures are returned in
+`failures` instead of being hidden. `identity` uses the serial number when one is
+supplied and otherwise the interface path; neither form is an XInput user slot or
+an unconditional persistence guarantee. The native test proves real enumeration
+and cleanup on the host, but does not require or certify a physical gamepad,
+connection recovery, or a HID-to-XInput mapping.
+
 ## Checked window properties
 
 The native window API adds `Win32WindowOperations`, `Win32OwnedImage` and
@@ -293,25 +306,53 @@ The native integration coverage resolves and probes real modes without applying
 them. Apply/restore failure and recovery coverage uses portable DEVMODE ports;
 a real apply/restore result is not claimed by that read-only native suite.
 
-## D3D12 presentation and display-topology notifications
+## D3D12, display topology and desktop notifications
 
 `Win32D3D12Swapchain.open(hwnd, width, height)` owns a D3D12 device, a direct
 command queue, an `IDXGIFactory2` and a windowed HWND swapchain. `description()`
 returns a detached `GetDesc1` readback, `resize(width, height)` certifies the
 new extent, and `present(syncInterval, flags)` returns the native status after
 checking it. Addresses are borrowed handles and become invalid after `close()`;
-all calls stay on the owner thread. The owner passes no fullscreen description,
-never calls `SetFullscreenState`, and does not apply or restore a display mode.
-The native test uses an owned hidden HWND and verifies that display-mode
-signatures remain unchanged.
+all calls stay on the owner thread. Creation passes no fullscreen description.
 
-`Win32DisplayNotifications.classify(message, wParam)` classifies
-`WM_DISPLAYCHANGE`, `WM_SETTINGCHANGE` and the relevant `WM_DEVICECHANGE`
-reasons without dereferencing `lParam`. Device notifications can concern
-non-display devices, so consumers must take a fresh `Win32Displays.snapshot()`
-and compare the copied values. `DBT_DEVNODES_CHANGED` is broadcast to top-level
-windows and needs no registration; this API does not add
-`RegisterDeviceNotification` or `QueryDisplayConfig`.
+`readClearedFrame` acquires the current back buffer, clears it, copies it to a
+readback heap, waits on a fence with a caller-bounded timeout, and returns packed
+RGBA8 pixels detached from the native mapping. It currently accepts only the
+owner's non-multisampled RGBA8 swapchain. Temporary references are released in
+reverse order; work submitted without confirmed completion remains owned by the
+swapchain instead of being released under the GPU. The native test verifies real
+pixels at the corners and center, presentation after readback, and close/open
+recreation on an owned hidden HWND while display-mode signatures stay unchanged.
+
+`containingOutput()` owns an `IDXGIOutput` reference. Its `description()`,
+`modes(format)` and `findClosestMatchingMode` calls are read-only and return
+detached values. The optional concerned-device argument is forwarded unchanged;
+some DXGI runtimes reject a D3D12 device for matching, so the native matching
+test uses the documented `NULL` form. `fullscreenState()` reads state without
+acquiring a target reference. `setFullscreen` is the only explicit transition
+entry point; portable fakes cover its arguments and ownership, while the native
+suite never activates exclusive mode. Real exclusive activation and display-mode
+apply/restore are not certified by this suite.
+
+`Win32DisplayConfig.snapshot()` returns detached active or complete path values
+from `QueryDisplayConfig`: source/target adapters and IDs, raw mode-info union
+values, status flags, refresh rate, availability, friendly name and monitor device
+path. Buffer
+races are retried with fresh counts a bounded number of times.
+`Win32DeviceNotificationRegistration` owns its registration handle and closes it
+idempotently on the owner thread. `Win32DisplayNotifications.classify` still
+avoids dereferencing `lParam`; every notification requires a fresh display
+snapshot because device broadcasts can concern non-display devices. Registration
+and topology readback are tested natively, but a physical monitor unplug/replug
+is not.
+
+`Win32WindowCloaking.read()` returns the raw `DWMWA_CLOAKED` flags without
+inferring power state. `Win32PowerNotifications` classifies actual suspend and
+resume message values, reads bounded `POWERBROADCAST_SETTING` payloads, and
+`Win32PowerSettingRegistration` owns a power-setting registration. Power
+suspension is not treated as AppKit-style occlusion. Tests cover classification,
+payload copying and registration cleanup; they do not suspend the machine or
+change real cloaking state.
 
 ## Native text, pointer frames and interaction recognition
 
