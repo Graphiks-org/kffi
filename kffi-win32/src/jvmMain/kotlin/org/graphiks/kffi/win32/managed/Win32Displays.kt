@@ -8,6 +8,7 @@ import java.lang.foreign.MemorySegment
 import java.lang.foreign.ValueLayout
 import java.lang.invoke.MethodHandles
 import java.lang.invoke.MethodType
+import java.util.Locale
 import org.graphiks.kffi.win32.generated.EnumDisplayMonitors
 import org.graphiks.kffi.win32.generated.EnumDisplaySettingsExW
 import org.graphiks.kffi.win32.generated.GetDpiForMonitor
@@ -20,6 +21,23 @@ import org.graphiks.kffi.win32.generated.init
 /** Typed native failure for the display frontier; numeric HRESULT or Win32 error code only. */
 public class Win32DisplayException(public val code: Int) :
     RuntimeException("Win32 display failure 0x" + code.toUInt().toString(16))
+
+/** A QDC/GDI inventory that cannot provide one unambiguous identity per monitor. */
+public class Win32DisplayIdentityException(message: String, cause: Throwable? = null) :
+    RuntimeException(message, cause)
+
+/** Canonical, case-insensitive identity keys for display device and interface paths. */
+public object Win32DisplayIdentity {
+    internal const val MAX_IDENTITY_LENGTH = 2_048
+
+    @JvmStatic
+    public fun canonical(value: String): String {
+        require(value.isNotBlank()) { "a display identity must not be blank" }
+        require(value.length <= MAX_IDENTITY_LENGTH) { "a display identity is unreasonably long" }
+        require('\u0000' !in value) { "a display identity must not contain NUL" }
+        return value.lowercase(Locale.ROOT)
+    }
+}
 
 /** Stable display scalars for the win32 inventory. */
 public object Win32DisplayFlags {
@@ -65,6 +83,34 @@ public class Win32DisplaySnapshotValue(
     /** Whether Windows marked this monitor with MONITORINFOF_PRIMARY. */
     public var primary: Boolean = false
         internal set
+}
+
+/** One independent, immutable monitor observation joined to its canonical QDC identity. */
+public class Win32IdentifiedDisplaySnapshot private constructor(
+    source: Win32DisplaySnapshotValue,
+    public val identity: String,
+) {
+    public val monitor: Long = source.monitor
+    public val left: Int = source.left
+    public val top: Int = source.top
+    public val right: Int = source.right
+    public val bottom: Int = source.bottom
+    public val workLeft: Int = source.workLeft
+    public val workTop: Int = source.workTop
+    public val workRight: Int = source.workRight
+    public val workBottom: Int = source.workBottom
+    public val scale: Double = source.scale
+    public val modes: List<Win32DisplayModeValue> = java.util.List.copyOf(source.modes)
+    public val current: Win32DisplayModeValue? = source.current
+    public val deviceName: String? = source.deviceName
+    public val primary: Boolean = source.primary
+
+    companion object {
+        internal fun from(
+            source: Win32DisplaySnapshotValue,
+            identity: String,
+        ): Win32IdentifiedDisplaySnapshot = Win32IdentifiedDisplaySnapshot(source, identity)
+    }
 }
 
 /** Native display primitives behind an injectable port, provable without Windows. */
@@ -178,7 +224,10 @@ public class Win32Displays private constructor(private val port: Win32DisplayNat
         internal val DEVMODE_BITS_OFFSET: Long =
             _devicemodeW.layout.byteOffset(MemoryLayout.PathElement.groupElement("dmBitsPerPel"))
         internal const val MAX_MODES: Int = 256
-        internal const val E_NO_DISPLAYS: Int = -2147024895 // HRESULT_FROM_WIN32(ERROR_NOT_SUPPORTED)
+        private const val MAX_IDENTITY_ATTEMPTS = 3
+        private const val ERROR_INVALID_DATA = 13
+        private const val ERROR_GEN_FAILURE = 31
+        internal const val E_NO_DISPLAYS: Int = -2147024895 // Retained for ABI compatibility; empty reads no longer throw it.
         internal const val E_SCALE_UNAVAILABLE: Int = -2147024894 // HRESULT_FROM_WIN32(ERROR_NOT_FOUND)
 
         /** Assembles the full monitor inventory; requires Windows. */
@@ -191,6 +240,205 @@ public class Win32Displays private constructor(private val port: Win32DisplayNat
             return snapshot(Win32DisplayNativePort.native)
         }
 
+        /**
+         * Assembles an immutable inventory only when repeated QDC/GDI reads are coherent and
+         * every active monitor has one unambiguous device-interface identity. Clone, incomplete,
+         * duplicate and changing topologies are refused. Only wholly inactive database entries are
+         * excluded from a non-empty active join. Empty inventory requires zero QDC paths, topology
+         * zero and two consecutive coherent empty reads. These checks detect readback races; they
+         * do not certify physical hotplug or prove that an ABA transition cannot occur between calls.
+         */
+        @JvmStatic
+        public fun snapshotWithIdentities(): List<Win32IdentifiedDisplaySnapshot> {
+            check(Win32ControlWindow.isSupported()) { "Win32 display identities require Windows" }
+            init()
+            return snapshotWithIdentitiesForTesting(
+                readDisplays = { snapshot() },
+                readPaths = { Win32DisplayConfig.snapshotCurrentDatabase() },
+            )
+        }
+
+        internal fun snapshotWithIdentitiesForTesting(
+            readDisplays: () -> List<Win32DisplaySnapshotValue>,
+            readPaths: () -> Win32DisplayConfigRead,
+        ): List<Win32IdentifiedDisplaySnapshot> {
+            var stableEmpty = false
+            var lastFailure: Throwable? = null
+            repeat(MAX_IDENTITY_ATTEMPTS) {
+                lastFailure = null
+                try {
+                    val before = readPaths()
+                    val firstDisplays = readDisplays()
+                    val middle = readPaths()
+                    val secondDisplays = readDisplays()
+                    val after = readPaths()
+                    if (!samePaths(before, middle) || !samePaths(middle, after) ||
+                        !sameDisplays(firstDisplays, secondDisplays)
+                    ) {
+                        stableEmpty = false
+                        return@repeat
+                    }
+                    val joined = joinIdentities(secondDisplays, after)
+                    if (joined == null) {
+                        stableEmpty = false
+                        return@repeat
+                    }
+                    if (joined.isNotEmpty()) return joined
+                    if (stableEmpty) return joined
+                    stableEmpty = true
+                } catch (error: Win32DisplayException) {
+                    stableEmpty = false
+                    lastFailure = error
+                } catch (error: Win32DisplayConfigException) {
+                    stableEmpty = false
+                    lastFailure = error
+                }
+            }
+            throw Win32DisplayIdentityException(
+                "QDC/GDI display identities were missing, ambiguous or changed during readback",
+                lastFailure,
+            )
+        }
+
+        /** Returns null without publishing partial identities when the active one-to-one join is not exact. */
+        internal fun joinIdentities(
+            displays: List<Win32DisplaySnapshotValue>,
+            read: Win32DisplayConfigRead,
+        ): List<Win32IdentifiedDisplaySnapshot>? {
+            val activePaths = ArrayList<Win32DisplayConfigPathObservation>(read.paths.size)
+            val sourceEndpoints = HashSet<Pair<Long, Int>>()
+            val targetEndpoints = HashSet<Pair<Long, Int>>()
+            for (observation in read.paths) {
+                val path = observation.path
+                if (!sourceEndpoints.add(path.sourceAdapterId to path.sourceId) ||
+                    !targetEndpoints.add(path.targetAdapterId to path.targetId)
+                ) {
+                    return null
+                }
+                val whollyInactive = path.pathFlags and DISPLAYCONFIG_PATH_ACTIVE == 0 &&
+                    path.sourceStatusFlags and DISPLAYCONFIG_SOURCE_IN_USE == 0 &&
+                    path.targetStatusFlags and DISPLAYCONFIG_TARGET_IN_USE == 0
+                if (whollyInactive) continue
+                if (!path.targetAvailable ||
+                    path.pathFlags and DISPLAYCONFIG_PATH_ACTIVE == 0 ||
+                    path.sourceStatusFlags and DISPLAYCONFIG_SOURCE_IN_USE == 0 ||
+                    path.targetStatusFlags and DISPLAYCONFIG_TARGET_IN_USE == 0
+                ) {
+                    return null
+                }
+                activePaths += observation
+            }
+
+            if (displays.isEmpty() || activePaths.isEmpty()) {
+                return if (displays.isEmpty() && read.paths.isEmpty() && read.topologyId == 0) {
+                    emptyList()
+                } else {
+                    null
+                }
+            }
+            val identifiableTopologies = setOf(
+                DISPLAYCONFIG_TOPOLOGY_INTERNAL,
+                DISPLAYCONFIG_TOPOLOGY_EXTEND,
+                DISPLAYCONFIG_TOPOLOGY_EXTERNAL,
+            )
+            if (read.topologyId !in identifiableTopologies) return null
+
+            val pathsBySource = HashMap<String, String>()
+            val identities = HashSet<String>()
+            val cloneGroups = HashSet<Int>()
+            for (observation in activePaths) {
+                val path = observation.path
+                val source = canonicalOrNull(observation.sourceDeviceName) ?: return null
+                val identity = canonicalOrNull(path.monitorDevicePath) ?: return null
+                if (!identities.add(identity) || pathsBySource.containsKey(source)) return null
+                val cloneGroup = path.sourceCloneGroupId
+                if (cloneGroup != null && cloneGroup != DISPLAYCONFIG_PATH_CLONE_GROUP_INVALID &&
+                    !cloneGroups.add(cloneGroup)
+                ) {
+                    return null
+                }
+                pathsBySource[source] = identity
+            }
+            if (pathsBySource.size != displays.size) return null
+
+            val joinedDisplays = ArrayList<Win32IdentifiedDisplaySnapshot>(displays.size)
+            val displaySources = HashSet<String>()
+            val displayMonitors = HashSet<Long>()
+            val usedIdentities = HashSet<String>()
+            for (display in displays) {
+                if (!displayMonitors.add(display.monitor)) return null
+                val source = canonicalOrNull(display.deviceName) ?: return null
+                if (!displaySources.add(source)) return null
+                val identity = pathsBySource[source] ?: return null
+                if (!usedIdentities.add(identity)) return null
+                joinedDisplays += Win32IdentifiedDisplaySnapshot.from(display, identity)
+            }
+            return java.util.List.copyOf(joinedDisplays)
+        }
+
+        private fun samePaths(first: Win32DisplayConfigRead, second: Win32DisplayConfigRead): Boolean =
+            first.topologyId == second.topologyId &&
+                first.paths.groupingBy { it }.eachCount() == second.paths.groupingBy { it }.eachCount()
+
+        private fun sameDisplays(
+            first: List<Win32DisplaySnapshotValue>,
+            second: List<Win32DisplaySnapshotValue>,
+        ): Boolean = first.groupingBy { displayFingerprint(it) }.eachCount() ==
+            second.groupingBy { displayFingerprint(it) }.eachCount()
+
+        private fun displayFingerprint(display: Win32DisplaySnapshotValue): DisplayFingerprint =
+            DisplayFingerprint(
+                monitor = display.monitor,
+                deviceName = display.deviceName,
+                primary = display.primary,
+                left = display.left,
+                top = display.top,
+                right = display.right,
+                bottom = display.bottom,
+                workLeft = display.workLeft,
+                workTop = display.workTop,
+                workRight = display.workRight,
+                workBottom = display.workBottom,
+                scale = display.scale,
+                modes = display.modes.map {
+                    ModeFingerprint(it.key, it.width, it.height, it.hz, it.bits)
+                },
+                current = display.current?.let {
+                    ModeFingerprint(it.key, it.width, it.height, it.hz, it.bits)
+                },
+            )
+
+        private data class ModeFingerprint(
+            val key: Long,
+            val width: Int,
+            val height: Int,
+            val hz: Int,
+            val bits: Int,
+        )
+
+        private data class DisplayFingerprint(
+            val monitor: Long,
+            val deviceName: String?,
+            val primary: Boolean,
+            val left: Int,
+            val top: Int,
+            val right: Int,
+            val bottom: Int,
+            val workLeft: Int,
+            val workTop: Int,
+            val workRight: Int,
+            val workBottom: Int,
+            val scale: Double,
+            val modes: List<ModeFingerprint>,
+            val current: ModeFingerprint?,
+        )
+
+        private fun canonicalOrNull(value: String?): String? = try {
+            if (value.isNullOrBlank()) null else Win32DisplayIdentity.canonical(value)
+        } catch (_: IllegalArgumentException) {
+            null
+        }
+
         internal fun snapshot(port: Win32DisplayNativePort): List<Win32DisplaySnapshotValue> {
             Arena.ofConfined().use { arena ->
                 val collected = ArrayList<Long>()
@@ -200,7 +448,6 @@ public class Win32Displays private constructor(private val port: Win32DisplayNat
                     }) || failed[0] != null) {
                     throw Win32DisplayException(port.lastError())
                 }
-                if (collected.isEmpty()) throw Win32DisplayException(E_NO_DISPLAYS)
                 return collected.map { monitor -> copyMonitor(port, arena, monitor) }
             }
         }
@@ -219,7 +466,9 @@ public class Win32Displays private constructor(private val port: Win32DisplayNat
             val device = readDeviceName(info)
             val primary = info.get(ValueLayout.JAVA_INT, FLAGS_OFFSET) and
                 Win32DisplayFlags.MONITORINFOF_PRIMARY != 0
-            val current = readMode(port, device, Win32DisplayFlags.ENUM_CURRENT_SETTINGS, arena, modeKey(monitor, -1))
+            val current = checkNotNull(
+                readMode(port, device, Win32DisplayFlags.ENUM_CURRENT_SETTINGS, arena, modeKey(monitor, -1)),
+            )
             val modes = ArrayList<Win32DisplayModeValue>()
             for (index in 0 until MAX_MODES) {
                 val mode = readMode(port, device, index, arena, modeKey(monitor, index)) ?: break
@@ -236,7 +485,7 @@ public class Win32Displays private constructor(private val port: Win32DisplayNat
                 workRight = info.get(ValueLayout.JAVA_INT, RC_WORK_OFFSET + 8),
                 workBottom = info.get(ValueLayout.JAVA_INT, RC_WORK_OFFSET + 12),
                 scale = dpiX / 96.0,
-                modes = modes,
+                modes = java.util.List.copyOf(modes),
                 current = current,
             ).also { snapshot ->
                 snapshot.deviceName = device.ifEmpty { null }
@@ -253,7 +502,12 @@ public class Win32Displays private constructor(private val port: Win32DisplayNat
         ): Win32DisplayModeValue? {
             val devmode = _devicemodeW.allocate(arena)
             devmode.set(ValueLayout.JAVA_SHORT, DEVMODE_SIZE_OFFSET, _devicemodeW.byteSize.toShort())
-            if (!port.enumSettings(device, indexOrCurrent, devmode)) return null
+            if (!port.enumSettings(device, indexOrCurrent, devmode)) {
+                if (indexOrCurrent == Win32DisplayFlags.ENUM_CURRENT_SETTINGS || indexOrCurrent == 0) {
+                    throw Win32DisplayException(port.lastError().takeIf { it != 0 } ?: ERROR_GEN_FAILURE)
+                }
+                return null
+            }
             return Win32DisplayModeValue(
                 key = key,
                 width = devmode.get(ValueLayout.JAVA_INT, DEVMODE_PELSW_OFFSET),
@@ -265,11 +519,16 @@ public class Win32Displays private constructor(private val port: Win32DisplayNat
 
         private fun readDeviceName(info: MemorySegment): String {
             val characters = ArrayList<Char>(CCHDEVICENAME)
+            var terminated = false
             for (index in 0 until CCHDEVICENAME) {
                 val character = info.get(ValueLayout.JAVA_CHAR, SZ_DEVICE_OFFSET + index * 2L)
-                if (character == '\u0000') break
+                if (character == '\u0000') {
+                    terminated = true
+                    break
+                }
                 characters += character
             }
+            if (!terminated) throw Win32DisplayException(ERROR_INVALID_DATA)
             return characters.joinToString("")
         }
 

@@ -287,7 +287,11 @@ SDK value `((DPI_AWARENESS_CONTEXT)-4)`.
 
 `Win32Displays.snapshot()` also copies the MONITORINFOEXW device name into
 `deviceName` and the `MONITORINFOF_PRIMARY` flag into `primary`. Manually
-constructed snapshots keep the compatible defaults `null` and `false`.
+constructed snapshots keep the compatible defaults `null` and `false`. A
+successful enumeration of zero monitors returns `emptyList()`; a failed
+enumeration still throws. Device names must be null-terminated, and failure to
+read the current mode or the first enumerated mode fails the snapshot instead
+of publishing partial values.
 
 `Win32DisplaySettings.probe` enumerates a mode from a display snapshot and calls
 `ChangeDisplaySettingsExW` with `CDS_TEST`. It validates the mode without
@@ -334,17 +338,37 @@ entry point; portable fakes cover its arguments and ownership, while the native
 suite never activates exclusive mode. Real exclusive activation and display-mode
 apply/restore are not certified by this suite.
 
-`Win32DisplayConfig.snapshot()` returns detached active or complete path values
-from `QueryDisplayConfig`: source/target adapters and IDs, raw mode-info union
-values, status flags, refresh rate, availability, friendly name and monitor device
-path. Buffer
-races are retried with fresh counts a bounded number of times.
+`Win32DisplayConfig.snapshot()` keeps its existing detached active or complete
+`Win32DisplayConfigPath` values from `QueryDisplayConfig`: source/target adapters
+and IDs, raw mode-info union values, status flags, refresh rate, availability,
+friendly name and monitor device path. `snapshotWithSourceNames()` additionally
+returns `Win32DisplayConfigPathObservation` values containing the source
+`viewGdiDeviceName`. Buffer races are retried with fresh counts a bounded number
+of times.
+
+`Win32Displays.snapshotWithIdentities()` joins that source name to the GDI
+`deviceName` and returns immutable `Win32IdentifiedDisplaySnapshot` values whose
+`identity` is the lowercase canonical `monitorDevicePath`. Each result copies the
+monitor scalars and modes into independent read-only values and lists. The join
+never uses `HMONITOR`, friendly names or enumeration order as identity. The
+identified read uses the current QDC database topology and requires matching QDC
+fingerprints before, between and after two GDI reads. Clone topologies, duplicate
+clone groups, inconsistent active or unavailable paths, duplicate endpoints or
+identities, and unmatched inventories are refused. Only wholly inactive database
+entries are excluded from a non-empty active join. An empty result requires zero
+GDI monitors, zero QDC paths, topology zero and two consecutive coherent empty
+reads. These checks fail closed on observed changes; they do not prove that an ABA
+transition is impossible between native calls and do not certify physical hotplug.
+
 `Win32DeviceNotificationRegistration` owns its registration handle and closes it
-idempotently on the owner thread. `Win32DisplayNotifications.classify` still
-avoids dereferencing `lParam`; every notification requires a fresh display
-snapshot because device broadcasts can concern non-display devices. Registration
-and topology readback are tested natively, but a physical monitor unplug/replug
-is not.
+idempotently on the owner thread. `Win32DisplayNotifications.classify` avoids
+dereferencing `lParam`. For monitor arrival/removal, `readDeviceEvent` synchronously
+copies a detached reason and the same canonical identity, with bounded size,
+GUID, terminator and trailing-padding checks. The caller must invoke it inside
+the owning WNDPROC with the current native payload and contain its typed parsing
+failure at that callback boundary; no pointer is retained. Registration and
+topology readback are tested natively with owned windows and synthetic payloads,
+but a physical monitor unplug/replug is not.
 
 `Win32WindowCloaking.read()` returns the raw `DWMWA_CLOAKED` flags without
 inferring power state. `Win32PowerNotifications` classifies actual suspend and
