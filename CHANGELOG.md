@@ -44,6 +44,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `Win32DisplayNotifications` classifies display and device messages that
   require a fresh `Win32Displays.snapshot()`; it does not assume every device
   notification changed a monitor or dereference `lParam`.
+- `Win32DisplayConfig.snapshotWithSourceNames()` exposes the QDC source
+  `viewGdiDeviceName` in additive `Win32DisplayConfigPathObservation` values,
+  preserving the existing path constructor and `copy` ABI.
+  `Win32Displays.snapshotWithIdentities()` joins it to GDI device names before
+  returning independent read-only values with canonical `monitorDevicePath`
+  identities. Coherent before/after readback, active-path and topology checks
+  refuse clones, duplicates, unmatched inventories and observed changes; only
+  wholly inactive database entries are excluded from a non-empty join. Empty
+  inventory requires zero GDI monitors, zero QDC paths, topology zero and two
+  coherent reads. These checks do not claim ABA or physical-hotplug certification.
+- `Win32DisplayNotifications.readDeviceEvent` copies monitor arrival/removal
+  reasons and canonical interface identities from bounded native payloads. It
+  validates type, GUID, size, termination and trailing padding without retaining
+  the native pointer; callers contain parsing failures inside the owning WNDPROC.
 - `kffi-wayland` adds `WaylandClient.createViewport` and the managed
   `WaylandViewport` facade for the viewporter protocol. The client caches
   and destroys the `wp_viewporter` manager, `setDestination` scales the
@@ -156,6 +170,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- `Win32Displays.snapshot()` now returns `emptyList()` after a successful
+  zero-monitor enumeration instead of throwing before consumers can publish an
+  empty topology. Unterminated device names and unreadable current or first
+  modes fail explicitly rather than publishing partial inventory values.
 - `scripts/publish-win32-local.ps1` no longer shadows
   `MavenPublication.artifact(File)` and now emits the correct local dependency
   graph: `win32-jvm` depends on `kffi-jvm`, both JVM modules depend on the
