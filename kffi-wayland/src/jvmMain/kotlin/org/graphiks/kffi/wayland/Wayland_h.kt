@@ -353,18 +353,6 @@ val wlProxyMarshalFlagsUintString: MethodHandle? by lazy {
         ))
 }
 
-val wlProxyReceiveFd: MethodHandle? by lazy {
-    // wl_proxy_receive(proxy, mime) -> int fd: the static-inline
-    // wl_data_offer_receive helper delegates here (symbol present in
-    // libwayland-client); the fd is owned by the caller
-    libWaylandClient.downcall("wl_proxy_receive",
-        FunctionDescriptor.of(
-            ValueLayout.JAVA_INT,
-            ValueLayout.ADDRESS,
-            ValueLayout.ADDRESS,
-        ))
-}
-
 val wlProxyMarshalFlagsFourInt: MethodHandle? by lazy {
     libWaylandClient.downcall("wl_proxy_marshal_flags",
         FunctionDescriptor.ofVoid(

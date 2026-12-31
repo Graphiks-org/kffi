@@ -1,10 +1,13 @@
 package org.graphiks.kffi.wayland.managed
 
+import org.graphiks.kffi.wayland.O_CLOEXEC
 import org.graphiks.kffi.wayland.WL_DATA_OFFER_ACCEPT
 import org.graphiks.kffi.wayland.WL_DATA_OFFER_DESTROY
 import org.graphiks.kffi.wayland.WL_DATA_OFFER_FINISH
 import org.graphiks.kffi.wayland.WL_DATA_OFFER_RECEIVE
 import org.graphiks.kffi.wayland.WL_DATA_DEVICE_RELEASE
+import org.graphiks.kffi.wayland.nativeClose
+import org.graphiks.kffi.wayland.nativePipe2
 
 import java.lang.foreign.Arena
 import java.lang.foreign.FunctionDescriptor
@@ -81,15 +84,37 @@ public class WaylandDataOffer internal constructor(
     }
 
     /**
-     * `receive(mime)` — the static-inline helper delegates to
-     * `wl_proxy_receive`, which returns the read fd OWNED by the caller
-     * (-1 on error).
+     * `receive(mime)` — the real Wayland path: a `pipe2` pair, the
+     * `wl_data_offer.receive(mime, writeFd)` request through the generic
+     * marshal, then the client's `writeFd` closed right away (libwayland
+     * duplicates the fd into the request and closes the duplicate once sent,
+     * so the caller's read end reaches EOF once the compositor is done).
+     * Returns the read fd OWNED by the caller, who reads it to EOF then
+     * closes it; `-1` when a native handle is missing (one warning per
+     * process) or the pipe cannot be created.
      */
     public fun receive(mime: String): Int {
-        val handle = DataAccess.receiveFdHandle() ?: return -1
+        val marshal = DataAccess.receiveMarshalHandle()
+        val pipe = nativePipe2
+        val close = nativeClose
+        if (marshal == null || pipe == null || close == null) {
+            if (receiveUnavailableWarning.compareAndSet(false, true)) {
+                System.err.println("kffi: wl_data_offer receive unavailable")
+            }
+            return -1
+        }
         Arena.ofConfined().use { temp ->
+            val fds = temp.allocate(ValueLayout.JAVA_INT, 2)
+            val pipeRc = pipe.invoke(fds, O_CLOEXEC) as Int
+            if (pipeRc != 0) {
+                return -1
+            }
+            val readFd = fds.get(ValueLayout.JAVA_INT, 0)
+            val writeFd = fds.get(ValueLayout.JAVA_INT, 4)
             val mimePointer = temp.allocateFrom(mime)
-            return handle.invoke(proxy, mimePointer) as Int
+            marshal.invoke(proxy, WL_DATA_OFFER_RECEIVE, MemorySegment.NULL, 1, 0, mimePointer, writeFd)
+            close.invoke(writeFd)
+            return readFd
         }
     }
 
@@ -144,6 +169,11 @@ public class WaylandDataOffer internal constructor(
         val rc = add.invoke(proxy, struct, MemorySegment.NULL) as Int
         check(rc == 0) { "wl_data_offer listener installation failed with rc=$rc" }
     }
+
+    private companion object {
+        /** A missing native handle never comes back: warn once per process. */
+        val receiveUnavailableWarning = AtomicBoolean(false)
+    }
 }
 
 /** Managed facade over one `wl_data_device` bound to a seat. */
@@ -170,6 +200,17 @@ public class WaylandDataDevice internal constructor(
         }
         return WaylandDataListener(revoked)
     }
+
+    /**
+     * The managed [WaylandDataOffer] carried by [event]: the public bridge
+     * to `receive`/`accept`/`finish` for a `DataOffer`, `Enter` or
+     * `Selection` event. Every call for the same offer returns a new facade
+     * over the same client-owned proxy; the proxy lives until the offer is
+     * closed or the client disconnects. The event must carry an offer
+     * ([WaylandDataDeviceEvent.offerProxyAddress] is 0 for the other kinds).
+     */
+    public fun offerFor(event: WaylandDataDeviceEvent): WaylandDataOffer =
+        WaylandDataOffer(event.offerProxy, arena, lock)
 
     private fun deliver(event: WaylandDataDeviceEvent) {
         synchronized(lock) { ArrayList(consumers) }.forEach { it(event) }
@@ -246,8 +287,8 @@ internal object DataAccess {
     fun voidHandle(): java.lang.invoke.MethodHandle? =
         org.graphiks.kffi.wayland.wlProxyMarshalFlagsVoid
 
-    fun receiveFdHandle(): java.lang.invoke.MethodHandle? =
-        org.graphiks.kffi.wayland.wlProxyReceiveFd
+    fun receiveMarshalHandle(): java.lang.invoke.MethodHandle? =
+        org.graphiks.kffi.wayland.wlDataOfferReceive
 
     fun stringNullableHandle(): java.lang.invoke.MethodHandle? =
         org.graphiks.kffi.wayland.wlProxyMarshalFlagsUintString

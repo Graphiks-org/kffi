@@ -18,6 +18,7 @@ import org.graphiks.kffi.wayland.wlPointerInterface
 import org.graphiks.kffi.wayland.wlProxyMarshalArrayFlags
 import org.graphiks.kffi.wayland.wlDataDeviceInterface
 import org.graphiks.kffi.wayland.wlDataDeviceManagerInterface
+import org.graphiks.kffi.wayland.virtualKeyboardManagerInterfaceV1
 import org.graphiks.kffi.wayland.zwpTextInputManagerInterfaceV1
 import org.graphiks.kffi.wayland.zwpTextInputInterfaceV1
 import org.graphiks.kffi.wayland.wlSeatInterface
@@ -371,6 +372,8 @@ public class WaylandClient private constructor(
         "wl_seat" -> wlSeatInterface
         "wl_pointer" -> wlPointerInterface
         "wl_keyboard" -> wlKeyboardInterface
+        "wl_data_device_manager" -> wlDataDeviceManagerInterface
+        "zwp_virtual_keyboard_manager_v1" -> virtualKeyboardManagerInterfaceV1
         else -> null
     }
 
