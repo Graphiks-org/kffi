@@ -60,6 +60,22 @@ val wlProxyGetVersion: MethodHandle? by lazy {
         FunctionDescriptor.of(ValueLayout.JAVA_INT, ValueLayout.ADDRESS))
 }
 
+// uint32_t wl_proxy_get_id(struct wl_proxy *proxy): the 32-bit id travels in
+// a JAVA_INT (client object ids stay below 0xff000000, so it reads back as
+// an unsigned UInt)
+val wlProxyGetId: MethodHandle? by lazy {
+    libWaylandClient.downcall("wl_proxy_get_id",
+        FunctionDescriptor.of(ValueLayout.JAVA_INT, ValueLayout.ADDRESS))
+}
+
+// const char *wl_proxy_get_class(struct wl_proxy *proxy): the interface
+// name is owned by libwayland and only borrowed by the caller — copy it,
+// never free or store the segment
+val wlProxyGetClass: MethodHandle? by lazy {
+    libWaylandClient.downcall("wl_proxy_get_class",
+        FunctionDescriptor.of(ValueLayout.ADDRESS, ValueLayout.ADDRESS))
+}
+
 val wlDisplayRoundtrip: MethodHandle? by lazy {
     libWaylandClient.downcall("wl_display_roundtrip",
         FunctionDescriptor.of(ValueLayout.JAVA_INT, ValueLayout.ADDRESS))

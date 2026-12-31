@@ -21,6 +21,8 @@ import org.graphiks.kffi.wayland.managed.WaylandSeatCapabilities
 import org.graphiks.kffi.wayland.managed.WaylandXdgSurface
 import org.graphiks.kffi.wayland.managed.WaylandSurface
 import org.graphiks.kffi.wayland.managed.WaylandToplevel
+import org.graphiks.kffi.wayland.managed.proxyClassName
+import org.graphiks.kffi.wayland.managed.proxyObjectId
 
 /**
  * Child-process driver whose libwayland wire log is asserted by
@@ -35,7 +37,8 @@ import org.graphiks.kffi.wayland.managed.WaylandToplevel
  *
  * The `display-*` sequences cover `WaylandClient.checkError` on a healthy
  * display, on a compositor-posted protocol error and on a local socket
- * failure.
+ * failure; `display-diagnostics` also covers the proxy introspection
+ * (`proxyObjectId`/`proxyClassName`) on the seat it binds.
  */
 public object WaylandDataReceiveWireProbe {
 
@@ -224,16 +227,33 @@ public object WaylandDataReceiveWireProbe {
 
     /**
      * Healthy-display diagnostics: `checkError()` is `null` right after the
-     * connect and stays `null` across a roundtrip. The proxy introspection
-     * joins this sequence later (Task 3).
+     * connect and stays `null` across a roundtrip. The sequence then binds
+     * the seat and introspects its proxy: the id is positive and stable
+     * across two calls, and the class is the interface it was bound with.
+     * The report line lets the test match the id against the bind's wire
+     * line.
      */
     private fun displayDiagnostics() {
         val client = requireNotNull(WaylandClient.connect()) { "cannot connect to the test compositor" }
         try {
+            // the registry burst is dispatched by the roundtrip below: the
+            // seat-name listener has to be in place before it
+            val seatName = trackSeatName(client)
             check(client.checkError() == null) { "a fresh display reported ${client.checkError()}" }
             check(client.roundtrip()) { "roundtrip failed on a healthy display" }
             check(client.checkError() == null) { "a healthy display reported ${client.checkError()} after a roundtrip" }
             phase("diagnostics-ok")
+
+            val name = requireNotNull(seatName.get()) { "the compositor advertises no wl_seat" }
+            val seat = requireNotNull(client.bindSeat(name)) { "cannot bind wl_seat@$name" }
+            val id1 = proxyObjectId(seat.rawProxy)
+            check(id1 != null && id1 > 0u) { "proxyObjectId reported $id1 for wl_seat@$name" }
+            val id2 = proxyObjectId(seat.rawProxy)
+            check(id2 == id1) { "proxyObjectId is not stable on wl_seat@$name: $id1 then $id2" }
+            val className = proxyClassName(seat.rawProxy)
+            check(className == "wl_seat") { "proxyClassName reported \"$className\" for a wl_seat proxy" }
+            System.err.println("probe: introspection id=$id1 class=$className")
+            phase("introspection-ok")
             phase("client-close")
             client.close()
             phase("client-closed")
@@ -371,14 +391,26 @@ public object WaylandDataReceiveWireProbe {
     }
 
     private fun resolveSeatName(client: WaylandClient): Int {
-        var seatName: Int? = null
+        val seatName = trackSeatName(client)
+        check(client.roundtrip()) { "registry roundtrip failed" }
+        return requireNotNull(seatName.get()) { "the compositor advertises no wl_seat" }
+    }
+
+    /**
+     * Installs a globals listener recording the numeric name of the first
+     * advertised `wl_seat`. It has to be in place before the first roundtrip:
+     * the registry burst is dispatched only once, and a late listener never
+     * sees it.
+     */
+    private fun trackSeatName(client: WaylandClient): AtomicReference<Int?> {
+        val seatName = AtomicReference<Int?>(null)
         client.registry.addGlobalsListener(
             onGlobal = { name, interfaceName, _ ->
-                if (interfaceName == "wl_seat" && seatName == null) seatName = name
+                // the first advertised seat wins
+                if (interfaceName == "wl_seat") seatName.updateAndGet { first -> first ?: name }
             },
         )
-        check(client.roundtrip()) { "registry roundtrip failed" }
-        return requireNotNull(seatName) { "the compositor advertises no wl_seat" }
+        return seatName
     }
 
     /**

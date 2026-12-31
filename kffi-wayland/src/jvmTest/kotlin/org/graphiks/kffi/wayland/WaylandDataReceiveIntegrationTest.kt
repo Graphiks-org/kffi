@@ -70,6 +70,9 @@ private const val REGISTRY_PROTOCOL_ERROR_PATTERN = "wl_display@\\d+\\.error\\(w
 private const val BAD_BIND_PATTERN = "wl_registry@\\d+\\.bind\\(1073741824, \"wl_seat\", 1, new id \\[unknown\\]@\\d+\\)"
 private const val PROBE_REPORT_PATTERN = "probe: display-error kind=protocol code=(\\d+) interface=(\\S+) request-id=(\\d+) message=null"
 private const val PROBE_LOCAL_ERROR_LINE = "probe: display-error kind=local code=9"
+// proxy introspection: the seat's wire object id, and the probe's report of it
+private const val SEAT_BIND_PATTERN = "wl_registry@\\d+\\.bind\\(\\d+, \"wl_seat\", \\d+, new id (?:wl_seat|\\[unknown\\])@(\\d+)\\)"
+private const val PROBE_INTROSPECTION_PATTERN = "probe: introspection id=(\\d+) class=(\\S+)"
 
 /**
  * Integration proof that `WaylandDataOffer.receive` reads a selection payload
@@ -84,7 +87,9 @@ private const val PROBE_LOCAL_ERROR_LINE = "probe: display-error kind=local code
  *
  * The `display-*` sequences prove `WaylandClient.checkError` the same way:
  * `null` on a healthy display, the protocol code/interface/object id of a
- * compositor-posted error, and the errno of a local socket failure.
+ * compositor-posted error, and the errno of a local socket failure. The
+ * `display-diagnostics` sequence also proves the proxy introspection: the
+ * seat's reported id is the one on its `wl_registry.bind` wire line.
  */
 class WaylandDataReceiveIntegrationTest {
 
@@ -212,20 +217,38 @@ class WaylandDataReceiveIntegrationTest {
 
     /**
      * A healthy display reports nothing: `checkError()` stays `null` before
-     * and after a roundtrip, and the sequence closes cleanly.
+     * and after a roundtrip, and the sequence closes cleanly. The seat the
+     * sequence binds afterwards introspects to the very object id of its
+     * `wl_registry.bind` wire line and to the interface it was bound with.
      */
     @Test
     fun checkErrorReportsNothingOnAHealthyDisplay() {
         val log = runProbe("display-diagnostics")
         val lines = Files.readString(log).lines()
+        val seatId = singleMatch(lines, Regex(SEAT_BIND_PATTERN), "wl_registry.bind of wl_seat", log).groupValues[1]
+        val introspection = singleMatch(lines, Regex(PROBE_INTROSPECTION_PATTERN), "probe introspection report", log)
+        assertEquals(
+            seatId,
+            introspection.groupValues[1],
+            "proxyObjectId must report the object id of the wl_registry.bind wire line; log=$log\n${lines.joinToString("\n")}",
+        )
+        assertEquals(
+            "wl_seat",
+            introspection.groupValues[2],
+            "proxyClassName must report the interface the seat was bound with; log=$log\n${lines.joinToString("\n")}",
+        )
         assertStrictlyIncreasing(
             listOf(
                 firstIndex(lines, Regex(DISPLAY_SYNC_PATTERN)),
                 phaseIndex(lines, "diagnostics-ok"),
+                firstIndex(lines, Regex(SEAT_BIND_PATTERN)),
+                firstIndex(lines, Regex(PROBE_INTROSPECTION_PATTERN)),
+                phaseIndex(lines, "introspection-ok"),
                 phaseIndex(lines, "client-close"),
                 phaseIndex(lines, "client-closed"),
             ),
-            "wire order wl_display.sync < PHASE diagnostics-ok < PHASE client-close < PHASE client-closed",
+            "wire order wl_display.sync < PHASE diagnostics-ok < wl_registry.bind(wl_seat) < probe introspection report < " +
+                "PHASE introspection-ok < PHASE client-close < PHASE client-closed",
             log,
             lines,
         )
