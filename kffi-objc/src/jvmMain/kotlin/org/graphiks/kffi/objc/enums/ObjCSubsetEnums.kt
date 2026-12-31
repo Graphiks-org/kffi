@@ -447,6 +447,26 @@ fun SEVERITY_SUCCESS(): Int = (0).toInt()
 fun SEVERITY_ERROR(): Int = (1).toInt()
 
 /**
+ * {@snippet lang=c : #define MTLResourceCPUCacheModeShift 0
+ */
+fun MTLResourceCPUCacheModeShift(): Int = (0).toInt()
+
+/**
+ * {@snippet lang=c : #define MTLResourceStorageModeShift 4
+ */
+fun MTLResourceStorageModeShift(): Int = (4).toInt()
+
+/**
+ * {@snippet lang=c : #define MTLResourceHazardTrackingModeShift 8
+ */
+fun MTLResourceHazardTrackingModeShift(): Int = (8).toInt()
+
+/**
+ * {@snippet lang=c : #define MTL_TENSOR_MAX_RANK 16
+ */
+fun MTL_TENSOR_MAX_RANK(): Int = (16).toInt()
+
+/**
  * NS_ENUM: {@snippet lang=c : enum idtype_t}
  */
 enum class idtype_t(val value: Long) {
@@ -37387,6 +37407,3355 @@ enum class enum_unnamed_at_Applications_Xcode_app_Contents_Developer_Platforms_M
 }
 
 /**
+ * NS_ENUM: {@snippet lang=c : enum MTLContentionRelief}
+ */
+@PlatformAvailability(platform = "ios", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+@JvmInline
+value class MTLContentionRelief(val rawValue: Long) {
+    companion object {
+        @PlatformAvailability(platform = "ios", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+        val MTLContentionReliefAutomatic = MTLContentionRelief(0L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+        val MTLContentionReliefNone = MTLContentionRelief(1L)
+    }
+
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum MTLPurgeableState}
+ */
+@PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+@JvmInline
+value class MTLPurgeableState(val rawValue: Long) {
+    companion object {
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLPurgeableStateKeepCurrent = MTLPurgeableState(1L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLPurgeableStateNonVolatile = MTLPurgeableState(2L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLPurgeableStateVolatile = MTLPurgeableState(3L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLPurgeableStateEmpty = MTLPurgeableState(4L)
+    }
+
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum MTLCPUCacheMode}
+ */
+@PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+@JvmInline
+value class MTLCPUCacheMode(val rawValue: Long) {
+    companion object {
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLCPUCacheModeDefaultCache = MTLCPUCacheMode(0L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLCPUCacheModeWriteCombined = MTLCPUCacheMode(1L)
+    }
+
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum MTLStorageMode}
+ */
+@PlatformAvailability(platform = "ios", introducedMajor = 9, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+@JvmInline
+value class MTLStorageMode(val rawValue: Long) {
+    companion object {
+        @PlatformAvailability(platform = "ios", introducedMajor = 9, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLStorageModeShared = MTLStorageMode(0L)
+        @PlatformAvailability(platform = "ios", unavailable = true)
+        @PlatformAvailability(platform = "maccatalyst", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1, deprecated = true, deprecatedMajor = 27, deprecatedMinor = 0, deprecatedSubminor = -1, message = "Managed storage has no effect on Apple Silicon, use Shared storage instead")
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1, deprecated = true, deprecatedMajor = 27, deprecatedMinor = 0, deprecatedSubminor = -1, message = "Managed storage has no effect on Apple Silicon, use Shared storage instead")
+        val MTLStorageModeManaged = MTLStorageMode(1L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 9, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLStorageModePrivate = MTLStorageMode(2L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "maccatalyst", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+        val MTLStorageModeMemoryless = MTLStorageMode(3L)
+    }
+
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum MTLHazardTrackingMode}
+ */
+@PlatformAvailability(platform = "ios", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 15, introducedSubminor = -1)
+@JvmInline
+value class MTLHazardTrackingMode(val rawValue: Long) {
+    companion object {
+        @PlatformAvailability(platform = "ios", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 15, introducedSubminor = -1)
+        val MTLHazardTrackingModeDefault = MTLHazardTrackingMode(0L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 15, introducedSubminor = -1)
+        val MTLHazardTrackingModeUntracked = MTLHazardTrackingMode(1L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 15, introducedSubminor = -1)
+        val MTLHazardTrackingModeTracked = MTLHazardTrackingMode(2L)
+    }
+
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum MTLSparsePageSize}
+ */
+@PlatformAvailability(platform = "ios", introducedMajor = 16, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1)
+@JvmInline
+value class MTLSparsePageSize(val rawValue: Long) {
+    companion object {
+        @PlatformAvailability(platform = "ios", introducedMajor = 16, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1)
+        val MTLSparsePageSize16 = MTLSparsePageSize(101L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 16, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1)
+        val MTLSparsePageSize64 = MTLSparsePageSize(102L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 16, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1)
+        val MTLSparsePageSize256 = MTLSparsePageSize(103L)
+    }
+
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum MTLBufferSparseTier}
+ */
+@PlatformAvailability(platform = "ios", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
+@JvmInline
+value class MTLBufferSparseTier(val rawValue: Long) {
+    companion object {
+        @PlatformAvailability(platform = "ios", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
+        val MTLBufferSparseTierNone = MTLBufferSparseTier(0L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
+        val MTLBufferSparseTier1 = MTLBufferSparseTier(1L)
+    }
+
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum MTLTextureSparseTier}
+ */
+@PlatformAvailability(platform = "ios", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
+@JvmInline
+value class MTLTextureSparseTier(val rawValue: Long) {
+    companion object {
+        @PlatformAvailability(platform = "ios", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
+        val MTLTextureSparseTierNone = MTLTextureSparseTier(0L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
+        val MTLTextureSparseTier1 = MTLTextureSparseTier(1L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
+        val MTLTextureSparseTier2 = MTLTextureSparseTier(2L)
+    }
+
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum MTLDataType}
+ */
+@PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+@JvmInline
+value class MTLDataType(val rawValue: Long) {
+    companion object {
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLDataTypeNone = MTLDataType(0L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLDataTypeStruct = MTLDataType(1L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLDataTypeArray = MTLDataType(2L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLDataTypeFloat = MTLDataType(3L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLDataTypeFloat2 = MTLDataType(4L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLDataTypeFloat3 = MTLDataType(5L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLDataTypeFloat4 = MTLDataType(6L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLDataTypeFloat2x2 = MTLDataType(7L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLDataTypeFloat2x3 = MTLDataType(8L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLDataTypeFloat2x4 = MTLDataType(9L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLDataTypeFloat3x2 = MTLDataType(10L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLDataTypeFloat3x3 = MTLDataType(11L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLDataTypeFloat3x4 = MTLDataType(12L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLDataTypeFloat4x2 = MTLDataType(13L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLDataTypeFloat4x3 = MTLDataType(14L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLDataTypeFloat4x4 = MTLDataType(15L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLDataTypeHalf = MTLDataType(16L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLDataTypeHalf2 = MTLDataType(17L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLDataTypeHalf3 = MTLDataType(18L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLDataTypeHalf4 = MTLDataType(19L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLDataTypeHalf2x2 = MTLDataType(20L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLDataTypeHalf2x3 = MTLDataType(21L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLDataTypeHalf2x4 = MTLDataType(22L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLDataTypeHalf3x2 = MTLDataType(23L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLDataTypeHalf3x3 = MTLDataType(24L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLDataTypeHalf3x4 = MTLDataType(25L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLDataTypeHalf4x2 = MTLDataType(26L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLDataTypeHalf4x3 = MTLDataType(27L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLDataTypeHalf4x4 = MTLDataType(28L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLDataTypeInt = MTLDataType(29L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLDataTypeInt2 = MTLDataType(30L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLDataTypeInt3 = MTLDataType(31L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLDataTypeInt4 = MTLDataType(32L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLDataTypeUInt = MTLDataType(33L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLDataTypeUInt2 = MTLDataType(34L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLDataTypeUInt3 = MTLDataType(35L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLDataTypeUInt4 = MTLDataType(36L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLDataTypeShort = MTLDataType(37L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLDataTypeShort2 = MTLDataType(38L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLDataTypeShort3 = MTLDataType(39L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLDataTypeShort4 = MTLDataType(40L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLDataTypeUShort = MTLDataType(41L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLDataTypeUShort2 = MTLDataType(42L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLDataTypeUShort3 = MTLDataType(43L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLDataTypeUShort4 = MTLDataType(44L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLDataTypeChar = MTLDataType(45L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLDataTypeChar2 = MTLDataType(46L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLDataTypeChar3 = MTLDataType(47L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLDataTypeChar4 = MTLDataType(48L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLDataTypeUChar = MTLDataType(49L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLDataTypeUChar2 = MTLDataType(50L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLDataTypeUChar3 = MTLDataType(51L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLDataTypeUChar4 = MTLDataType(52L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLDataTypeBool = MTLDataType(53L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLDataTypeBool2 = MTLDataType(54L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLDataTypeBool3 = MTLDataType(55L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLDataTypeBool4 = MTLDataType(56L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 13, introducedSubminor = -1)
+        val MTLDataTypeTexture = MTLDataType(58L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 13, introducedSubminor = -1)
+        val MTLDataTypeSampler = MTLDataType(59L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 13, introducedSubminor = -1)
+        val MTLDataTypePointer = MTLDataType(60L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "maccatalyst", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "tvos", introducedMajor = 14, introducedMinor = 5, introducedSubminor = -1)
+        val MTLDataTypeR8Unorm = MTLDataType(62L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "maccatalyst", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "tvos", introducedMajor = 14, introducedMinor = 5, introducedSubminor = -1)
+        val MTLDataTypeR8Snorm = MTLDataType(63L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "maccatalyst", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "tvos", introducedMajor = 14, introducedMinor = 5, introducedSubminor = -1)
+        val MTLDataTypeR16Unorm = MTLDataType(64L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "maccatalyst", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "tvos", introducedMajor = 14, introducedMinor = 5, introducedSubminor = -1)
+        val MTLDataTypeR16Snorm = MTLDataType(65L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "maccatalyst", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "tvos", introducedMajor = 14, introducedMinor = 5, introducedSubminor = -1)
+        val MTLDataTypeRG8Unorm = MTLDataType(66L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "maccatalyst", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "tvos", introducedMajor = 14, introducedMinor = 5, introducedSubminor = -1)
+        val MTLDataTypeRG8Snorm = MTLDataType(67L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "maccatalyst", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "tvos", introducedMajor = 14, introducedMinor = 5, introducedSubminor = -1)
+        val MTLDataTypeRG16Unorm = MTLDataType(68L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "maccatalyst", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "tvos", introducedMajor = 14, introducedMinor = 5, introducedSubminor = -1)
+        val MTLDataTypeRG16Snorm = MTLDataType(69L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "maccatalyst", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "tvos", introducedMajor = 14, introducedMinor = 5, introducedSubminor = -1)
+        val MTLDataTypeRGBA8Unorm = MTLDataType(70L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "maccatalyst", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "tvos", introducedMajor = 14, introducedMinor = 5, introducedSubminor = -1)
+        val MTLDataTypeRGBA8Unorm_sRGB = MTLDataType(71L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "maccatalyst", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "tvos", introducedMajor = 14, introducedMinor = 5, introducedSubminor = -1)
+        val MTLDataTypeRGBA8Snorm = MTLDataType(72L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "maccatalyst", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "tvos", introducedMajor = 14, introducedMinor = 5, introducedSubminor = -1)
+        val MTLDataTypeRGBA16Unorm = MTLDataType(73L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "maccatalyst", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "tvos", introducedMajor = 14, introducedMinor = 5, introducedSubminor = -1)
+        val MTLDataTypeRGBA16Snorm = MTLDataType(74L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "maccatalyst", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "tvos", introducedMajor = 14, introducedMinor = 5, introducedSubminor = -1)
+        val MTLDataTypeRGB10A2Unorm = MTLDataType(75L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "maccatalyst", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "tvos", introducedMajor = 14, introducedMinor = 5, introducedSubminor = -1)
+        val MTLDataTypeRG11B10Float = MTLDataType(76L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "maccatalyst", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "tvos", introducedMajor = 14, introducedMinor = 5, introducedSubminor = -1)
+        val MTLDataTypeRGB9E5Float = MTLDataType(77L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 14, introducedSubminor = -1)
+        val MTLDataTypeRenderPipeline = MTLDataType(78L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "maccatalyst", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+        val MTLDataTypeComputePipeline = MTLDataType(79L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 12, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 14, introducedSubminor = -1)
+        val MTLDataTypeIndirectCommandBuffer = MTLDataType(80L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 12, introducedMinor = 0, introducedSubminor = -1)
+        val MTLDataTypeLong = MTLDataType(81L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 12, introducedMinor = 0, introducedSubminor = -1)
+        val MTLDataTypeLong2 = MTLDataType(82L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 12, introducedMinor = 0, introducedSubminor = -1)
+        val MTLDataTypeLong3 = MTLDataType(83L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 12, introducedMinor = 0, introducedSubminor = -1)
+        val MTLDataTypeLong4 = MTLDataType(84L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 12, introducedMinor = 0, introducedSubminor = -1)
+        val MTLDataTypeULong = MTLDataType(85L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 12, introducedMinor = 0, introducedSubminor = -1)
+        val MTLDataTypeULong2 = MTLDataType(86L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 12, introducedMinor = 0, introducedSubminor = -1)
+        val MTLDataTypeULong3 = MTLDataType(87L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 12, introducedMinor = 0, introducedSubminor = -1)
+        val MTLDataTypeULong4 = MTLDataType(88L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "tvos", introducedMajor = 16, introducedMinor = 0, introducedSubminor = -1)
+        val MTLDataTypeVisibleFunctionTable = MTLDataType(115L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "tvos", introducedMajor = 16, introducedMinor = 0, introducedSubminor = -1)
+        val MTLDataTypeIntersectionFunctionTable = MTLDataType(116L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "tvos", introducedMajor = 16, introducedMinor = 0, introducedSubminor = -1)
+        val MTLDataTypePrimitiveAccelerationStructure = MTLDataType(117L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "tvos", introducedMajor = 16, introducedMinor = 0, introducedSubminor = -1)
+        val MTLDataTypeInstanceAccelerationStructure = MTLDataType(118L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 17, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+        val MTLDataTypeBFloat = MTLDataType(121L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 17, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+        val MTLDataTypeBFloat2 = MTLDataType(122L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 17, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+        val MTLDataTypeBFloat3 = MTLDataType(123L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 17, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+        val MTLDataTypeBFloat4 = MTLDataType(124L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
+        val MTLDataTypeDepthStencilState = MTLDataType(139L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
+        val MTLDataTypeTensor = MTLDataType(140L)
+    }
+
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum MTLTensorDataType}
+ */
+@PlatformAvailability(platform = "ios", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
+@JvmInline
+value class MTLTensorDataType(val rawValue: Long) {
+    companion object {
+        @PlatformAvailability(platform = "ios", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
+        val MTLTensorDataTypeNone = MTLTensorDataType(0L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
+        val MTLTensorDataTypeFloat32 = MTLTensorDataType(3L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
+        val MTLTensorDataTypeFloat16 = MTLTensorDataType(16L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
+        val MTLTensorDataTypeBFloat16 = MTLTensorDataType(121L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
+        val MTLTensorDataTypeInt8 = MTLTensorDataType(45L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
+        val MTLTensorDataTypeUInt8 = MTLTensorDataType(49L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
+        val MTLTensorDataTypeInt16 = MTLTensorDataType(37L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
+        val MTLTensorDataTypeUInt16 = MTLTensorDataType(41L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
+        val MTLTensorDataTypeInt32 = MTLTensorDataType(29L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
+        val MTLTensorDataTypeUInt32 = MTLTensorDataType(33L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 26, introducedMinor = 4, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 26, introducedMinor = 4, introducedSubminor = -1)
+        val MTLTensorDataTypeInt4 = MTLTensorDataType(143L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 26, introducedMinor = 4, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 26, introducedMinor = 4, introducedSubminor = -1)
+        val MTLTensorDataTypeUInt4 = MTLTensorDataType(144L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+        val MTLTensorDataTypeMetalFloat8UE8M0 = MTLTensorDataType(145L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+        val MTLTensorDataTypeUInt2 = MTLTensorDataType(149L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+        val MTLTensorDataTypeInt2 = MTLTensorDataType(150L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+        val MTLTensorDataTypeMetalFloat8E5M2 = MTLTensorDataType(141L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+        val MTLTensorDataTypeMetalFloat8E4M3 = MTLTensorDataType(142L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+        val MTLTensorDataTypeMetalFloat4E2M1 = MTLTensorDataType(148L)
+    }
+
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum MTLTensorError}
+ */
+@PlatformAvailability(platform = "ios", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
+enum class MTLTensorError(val value: Long) {
+    @PlatformAvailability(platform = "ios", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
+    @PlatformAvailability(platform = "macos", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
+    MTLTensorErrorNone(0L),
+    @PlatformAvailability(platform = "ios", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
+    @PlatformAvailability(platform = "macos", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
+    MTLTensorErrorInternalError(1L),
+    @PlatformAvailability(platform = "ios", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
+    @PlatformAvailability(platform = "macos", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
+    MTLTensorErrorInvalidDescriptor(2L);
+
+    companion object {
+        fun fromValue(v: Long): MTLTensorError = entries.firstOrNull { it.value == v }
+            ?: error("Unknown MTLTensorError value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum MTLTensorPlaneType}
+ */
+@PlatformAvailability(platform = "ios", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+@JvmInline
+value class MTLTensorPlaneType(val rawValue: Long) {
+    companion object {
+        @PlatformAvailability(platform = "ios", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+        val MTLTensorPlaneTypeData = MTLTensorPlaneType(0L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+        val MTLTensorPlaneTypeScales = MTLTensorPlaneType(1L)
+    }
+
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum MTLTextureType}
+ */
+@PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+@JvmInline
+value class MTLTextureType(val rawValue: Long) {
+    companion object {
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLTextureType1D = MTLTextureType(0L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLTextureType1DArray = MTLTextureType(1L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLTextureType2D = MTLTextureType(2L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLTextureType2DArray = MTLTextureType(3L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLTextureType2DMultisample = MTLTextureType(4L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLTextureTypeCube = MTLTextureType(5L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLTextureTypeCubeArray = MTLTextureType(6L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLTextureType3D = MTLTextureType(7L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 14, introducedSubminor = -1)
+        @PlatformAvailability(platform = "tvos", introducedMajor = 16, introducedMinor = 0, introducedSubminor = -1)
+        val MTLTextureType2DMultisampleArray = MTLTextureType(8L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 12, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 14, introducedSubminor = -1)
+        val MTLTextureTypeTextureBuffer = MTLTextureType(9L)
+    }
+
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum MTLTextureSwizzle}
+ */
+@PlatformAvailability(platform = "ios", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 15, introducedSubminor = -1)
+@JvmInline
+value class MTLTextureSwizzle(val rawValue: Long) {
+    companion object {
+        @PlatformAvailability(platform = "ios", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 15, introducedSubminor = -1)
+        val MTLTextureSwizzleZero = MTLTextureSwizzle(0L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 15, introducedSubminor = -1)
+        val MTLTextureSwizzleOne = MTLTextureSwizzle(1L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 15, introducedSubminor = -1)
+        val MTLTextureSwizzleRed = MTLTextureSwizzle(2L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 15, introducedSubminor = -1)
+        val MTLTextureSwizzleGreen = MTLTextureSwizzle(3L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 15, introducedSubminor = -1)
+        val MTLTextureSwizzleBlue = MTLTextureSwizzle(4L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 15, introducedSubminor = -1)
+        val MTLTextureSwizzleAlpha = MTLTextureSwizzle(5L)
+    }
+
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum MTLTextureCompressionType}
+ */
+@PlatformAvailability(platform = "ios", introducedMajor = 15, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 12, introducedMinor = 5, introducedSubminor = -1)
+@PlatformAvailability(platform = "tvos", introducedMajor = 16, introducedMinor = 0, introducedSubminor = -1)
+@JvmInline
+value class MTLTextureCompressionType(val rawValue: Long) {
+    companion object {
+        @PlatformAvailability(platform = "ios", introducedMajor = 15, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 12, introducedMinor = 5, introducedSubminor = -1)
+        @PlatformAvailability(platform = "tvos", introducedMajor = 16, introducedMinor = 0, introducedSubminor = -1)
+        val MTLTextureCompressionTypeLossless = MTLTextureCompressionType(0L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 15, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 12, introducedMinor = 5, introducedSubminor = -1)
+        @PlatformAvailability(platform = "tvos", introducedMajor = 16, introducedMinor = 0, introducedSubminor = -1)
+        val MTLTextureCompressionTypeLossy = MTLTextureCompressionType(1L)
+    }
+
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum MTLIndexType}
+ */
+@PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+@JvmInline
+value class MTLIndexType(val rawValue: Long) {
+    companion object {
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLIndexTypeUInt16 = MTLIndexType(0L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLIndexTypeUInt32 = MTLIndexType(1L)
+    }
+
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum MTLBindingType}
+ */
+@PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+@JvmInline
+value class MTLBindingType(val rawValue: Long) {
+    companion object {
+        @PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+        val MTLBindingTypeBuffer = MTLBindingType(0L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+        val MTLBindingTypeThreadgroupMemory = MTLBindingType(1L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+        val MTLBindingTypeTexture = MTLBindingType(2L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+        val MTLBindingTypeSampler = MTLBindingType(3L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+        val MTLBindingTypeImageblockData = MTLBindingType(16L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+        val MTLBindingTypeImageblock = MTLBindingType(17L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+        val MTLBindingTypeVisibleFunctionTable = MTLBindingType(24L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+        val MTLBindingTypePrimitiveAccelerationStructure = MTLBindingType(25L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+        val MTLBindingTypeInstanceAccelerationStructure = MTLBindingType(26L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+        val MTLBindingTypeIntersectionFunctionTable = MTLBindingType(27L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+        val MTLBindingTypeObjectPayload = MTLBindingType(34L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
+        val MTLBindingTypeTensor = MTLBindingType(37L)
+    }
+
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum MTLArgumentType}
+ */
+@PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1, deprecated = true, deprecatedMajor = 16, deprecatedMinor = 0, deprecatedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1, deprecated = true, deprecatedMajor = 13, deprecatedMinor = 0, deprecatedSubminor = -1)
+@JvmInline
+value class MTLArgumentType(val rawValue: Long) {
+    companion object {
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1, deprecated = true, deprecatedMajor = 16, deprecatedMinor = 0, deprecatedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1, deprecated = true, deprecatedMajor = 13, deprecatedMinor = 0, deprecatedSubminor = -1)
+        val MTLArgumentTypeBuffer = MTLArgumentType(0L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1, deprecated = true, deprecatedMajor = 16, deprecatedMinor = 0, deprecatedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1, deprecated = true, deprecatedMajor = 13, deprecatedMinor = 0, deprecatedSubminor = -1)
+        val MTLArgumentTypeThreadgroupMemory = MTLArgumentType(1L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1, deprecated = true, deprecatedMajor = 16, deprecatedMinor = 0, deprecatedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1, deprecated = true, deprecatedMajor = 13, deprecatedMinor = 0, deprecatedSubminor = -1)
+        val MTLArgumentTypeTexture = MTLArgumentType(2L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1, deprecated = true, deprecatedMajor = 16, deprecatedMinor = 0, deprecatedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1, deprecated = true, deprecatedMajor = 13, deprecatedMinor = 0, deprecatedSubminor = -1)
+        val MTLArgumentTypeSampler = MTLArgumentType(3L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "maccatalyst", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "tvos", introducedMajor = 14, introducedMinor = 5, introducedSubminor = -1)
+        val MTLArgumentTypeImageblockData = MTLArgumentType(16L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "maccatalyst", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "tvos", introducedMajor = 14, introducedMinor = 5, introducedSubminor = -1)
+        val MTLArgumentTypeImageblock = MTLArgumentType(17L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "tvos", introducedMajor = 16, introducedMinor = 0, introducedSubminor = -1)
+        val MTLArgumentTypeVisibleFunctionTable = MTLArgumentType(24L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "tvos", introducedMajor = 16, introducedMinor = 0, introducedSubminor = -1)
+        val MTLArgumentTypePrimitiveAccelerationStructure = MTLArgumentType(25L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "tvos", introducedMajor = 16, introducedMinor = 0, introducedSubminor = -1)
+        val MTLArgumentTypeInstanceAccelerationStructure = MTLArgumentType(26L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "tvos", introducedMajor = 16, introducedMinor = 0, introducedSubminor = -1)
+        val MTLArgumentTypeIntersectionFunctionTable = MTLArgumentType(27L)
+    }
+
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum MTLBindingAccess}
+ */
+@JvmInline
+value class MTLBindingAccess(val rawValue: Long) {
+    companion object {
+        val MTLBindingAccessReadOnly = MTLBindingAccess(0L)
+        val MTLBindingAccessReadWrite = MTLBindingAccess(1L)
+        val MTLBindingAccessWriteOnly = MTLBindingAccess(2L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1, deprecated = true, deprecatedMajor = 17, deprecatedMinor = 0, deprecatedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 13, introducedSubminor = -1, deprecated = true, deprecatedMajor = 14, deprecatedMinor = 0, deprecatedSubminor = -1)
+        val MTLArgumentAccessReadOnly = MTLBindingAccess(0L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1, deprecated = true, deprecatedMajor = 17, deprecatedMinor = 0, deprecatedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 13, introducedSubminor = -1, deprecated = true, deprecatedMajor = 14, deprecatedMinor = 0, deprecatedSubminor = -1)
+        val MTLArgumentAccessReadWrite = MTLBindingAccess(1L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1, deprecated = true, deprecatedMajor = 17, deprecatedMinor = 0, deprecatedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 13, introducedSubminor = -1, deprecated = true, deprecatedMajor = 14, deprecatedMinor = 0, deprecatedSubminor = -1)
+        val MTLArgumentAccessWriteOnly = MTLBindingAccess(2L)
+    }
+
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum MTLPatchType}
+ */
+@PlatformAvailability(platform = "ios", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 12, introducedSubminor = -1)
+@JvmInline
+value class MTLPatchType(val rawValue: Long) {
+    companion object {
+        @PlatformAvailability(platform = "ios", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 12, introducedSubminor = -1)
+        val MTLPatchTypeNone = MTLPatchType(0L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 12, introducedSubminor = -1)
+        val MTLPatchTypeTriangle = MTLPatchType(1L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 12, introducedSubminor = -1)
+        val MTLPatchTypeQuad = MTLPatchType(2L)
+    }
+
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum MTLFunctionType}
+ */
+@PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+@JvmInline
+value class MTLFunctionType(val rawValue: Long) {
+    companion object {
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLFunctionTypeVertex = MTLFunctionType(1L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLFunctionTypeFragment = MTLFunctionType(2L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLFunctionTypeKernel = MTLFunctionType(3L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+        val MTLFunctionTypeVisible = MTLFunctionType(5L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "tvos", introducedMajor = 16, introducedMinor = 0, introducedSubminor = -1)
+        val MTLFunctionTypeIntersection = MTLFunctionType(6L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 16, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1)
+        val MTLFunctionTypeMesh = MTLFunctionType(7L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 16, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1)
+        val MTLFunctionTypeObject = MTLFunctionType(8L)
+    }
+
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum MTLLanguageVersion}
+ */
+@PlatformAvailability(platform = "ios", introducedMajor = 9, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+@JvmInline
+value class MTLLanguageVersion(val rawValue: Long) {
+    companion object {
+        @PlatformAvailability(platform = "ios", introducedMajor = 9, introducedMinor = 0, introducedSubminor = -1, deprecated = true, deprecatedMajor = 16, deprecatedMinor = 0, deprecatedSubminor = -1, message = "Use a newer language standard")
+        @PlatformAvailability(platform = "maccatalyst", unavailable = true)
+        @PlatformAvailability(platform = "macos", unavailable = true)
+        val MTLLanguageVersion1_0 = MTLLanguageVersion(65536L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 9, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLLanguageVersion1_1 = MTLLanguageVersion(65537L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 12, introducedSubminor = -1)
+        val MTLLanguageVersion1_2 = MTLLanguageVersion(65538L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 13, introducedSubminor = -1)
+        val MTLLanguageVersion2_0 = MTLLanguageVersion(131072L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 12, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 14, introducedSubminor = -1)
+        val MTLLanguageVersion2_1 = MTLLanguageVersion(131073L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 15, introducedSubminor = -1)
+        val MTLLanguageVersion2_2 = MTLLanguageVersion(131074L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+        val MTLLanguageVersion2_3 = MTLLanguageVersion(131075L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 15, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 12, introducedMinor = 0, introducedSubminor = -1)
+        val MTLLanguageVersion2_4 = MTLLanguageVersion(131076L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 16, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1)
+        val MTLLanguageVersion3_0 = MTLLanguageVersion(196608L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 17, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+        val MTLLanguageVersion3_1 = MTLLanguageVersion(196609L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 18, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 15, introducedMinor = 0, introducedSubminor = -1)
+        val MTLLanguageVersion3_2 = MTLLanguageVersion(196610L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
+        val MTLLanguageVersion4_0 = MTLLanguageVersion(262144L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+        val MTLLanguageVersion4_1 = MTLLanguageVersion(262145L)
+    }
+
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum MTLLibraryType}
+ */
+@PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+@JvmInline
+value class MTLLibraryType(val rawValue: Long) {
+    companion object {
+        @PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+        val MTLLibraryTypeExecutable = MTLLibraryType(0L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+        val MTLLibraryTypeDynamic = MTLLibraryType(1L)
+    }
+
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum MTLLibraryOptimizationLevel}
+ */
+@PlatformAvailability(platform = "ios", introducedMajor = 16, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1)
+@JvmInline
+value class MTLLibraryOptimizationLevel(val rawValue: Long) {
+    companion object {
+        @PlatformAvailability(platform = "ios", introducedMajor = 16, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1)
+        val MTLLibraryOptimizationLevelDefault = MTLLibraryOptimizationLevel(0L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 16, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1)
+        val MTLLibraryOptimizationLevelSize = MTLLibraryOptimizationLevel(1L)
+    }
+
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum MTLCompileSymbolVisibility}
+ */
+@PlatformAvailability(platform = "ios", introducedMajor = 16, introducedMinor = 4, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 13, introducedMinor = 3, introducedSubminor = -1)
+@JvmInline
+value class MTLCompileSymbolVisibility(val rawValue: Long) {
+    companion object {
+        @PlatformAvailability(platform = "ios", introducedMajor = 16, introducedMinor = 4, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 13, introducedMinor = 3, introducedSubminor = -1)
+        val MTLCompileSymbolVisibilityDefault = MTLCompileSymbolVisibility(0L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 16, introducedMinor = 4, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 13, introducedMinor = 3, introducedSubminor = -1)
+        val MTLCompileSymbolVisibilityHidden = MTLCompileSymbolVisibility(1L)
+    }
+
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum MTLMathMode}
+ */
+@JvmInline
+value class MTLMathMode(val rawValue: Long) {
+    companion object {
+        val MTLMathModeSafe = MTLMathMode(0L)
+        val MTLMathModeRelaxed = MTLMathMode(1L)
+        val MTLMathModeFast = MTLMathMode(2L)
+    }
+
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum MTLMathFloatingPointFunctions}
+ */
+@JvmInline
+value class MTLMathFloatingPointFunctions(val rawValue: Long) {
+    companion object {
+        val MTLMathFloatingPointFunctionsFast = MTLMathFloatingPointFunctions(0L)
+        val MTLMathFloatingPointFunctionsPrecise = MTLMathFloatingPointFunctions(1L)
+    }
+
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum MTLFloatingPointConversionRoundingMode}
+ */
+@JvmInline
+value class MTLFloatingPointConversionRoundingMode(val rawValue: Long) {
+    companion object {
+        val MTLFloatingPointConversionRoundingModeToNearestEven = MTLFloatingPointConversionRoundingMode(0L)
+        val MTLFloatingPointConversionRoundingModeTowardZero = MTLFloatingPointConversionRoundingMode(1L)
+    }
+
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum MTLLibraryError}
+ */
+@PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+enum class MTLLibraryError(val value: Long) {
+    @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+    @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+    MTLLibraryErrorUnsupported(1L),
+    @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+    @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+    MTLLibraryErrorInternal(2L),
+    @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+    @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+    MTLLibraryErrorCompileFailure(3L),
+    @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+    @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+    MTLLibraryErrorCompileWarning(4L),
+    @PlatformAvailability(platform = "ios", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
+    @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 12, introducedSubminor = -1)
+    MTLLibraryErrorFunctionNotFound(5L),
+    @PlatformAvailability(platform = "ios", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
+    @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 12, introducedSubminor = -1)
+    MTLLibraryErrorFileNotFound(6L);
+
+    companion object {
+        fun fromValue(v: Long): MTLLibraryError = entries.firstOrNull { it.value == v }
+            ?: error("Unknown MTLLibraryError value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum MTLCounterSampleBufferError}
+ */
+@PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 15, introducedSubminor = -1)
+enum class MTLCounterSampleBufferError(val value: Long) {
+    @PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+    @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 15, introducedSubminor = -1)
+    MTLCounterSampleBufferErrorOutOfMemory(0L),
+    @PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+    @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 15, introducedSubminor = -1)
+    MTLCounterSampleBufferErrorInvalid(1L),
+    @PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+    @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 15, introducedSubminor = -1)
+    MTLCounterSampleBufferErrorInternal(2L);
+
+    companion object {
+        fun fromValue(v: Long): MTLCounterSampleBufferError = entries.firstOrNull { it.value == v }
+            ?: error("Unknown MTLCounterSampleBufferError value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum MTL4CompilerTaskStatus}
+ */
+@JvmInline
+value class MTL4CompilerTaskStatus(val rawValue: Long) {
+    companion object {
+        val MTL4CompilerTaskStatusNone = MTL4CompilerTaskStatus(0L)
+        val MTL4CompilerTaskStatusScheduled = MTL4CompilerTaskStatus(1L)
+        val MTL4CompilerTaskStatusCompiling = MTL4CompilerTaskStatus(2L)
+        val MTL4CompilerTaskStatusFinished = MTL4CompilerTaskStatus(3L)
+    }
+
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum MTL4CounterHeapType}
+ */
+@PlatformAvailability(platform = "ios", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
+@JvmInline
+value class MTL4CounterHeapType(val rawValue: Long) {
+    companion object {
+        @PlatformAvailability(platform = "ios", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
+        val MTL4CounterHeapTypeInvalid = MTL4CounterHeapType(0L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
+        val MTL4CounterHeapTypeTimestamp = MTL4CounterHeapType(1L)
+    }
+
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum MTL4TimestampGranularity}
+ */
+@PlatformAvailability(platform = "ios", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
+@JvmInline
+value class MTL4TimestampGranularity(val rawValue: Long) {
+    companion object {
+        @PlatformAvailability(platform = "ios", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
+        val MTL4TimestampGranularityRelaxed = MTL4TimestampGranularity(0L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
+        val MTL4TimestampGranularityPrecise = MTL4TimestampGranularity(1L)
+    }
+
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum MTLIOCompressionMethod}
+ */
+@JvmInline
+value class MTLIOCompressionMethod(val rawValue: Long) {
+    companion object {
+        val MTLIOCompressionMethodZlib = MTLIOCompressionMethod(0L)
+        val MTLIOCompressionMethodLZFSE = MTLIOCompressionMethod(1L)
+        val MTLIOCompressionMethodLZ4 = MTLIOCompressionMethod(2L)
+        val MTLIOCompressionMethodLZMA = MTLIOCompressionMethod(3L)
+        val MTLIOCompressionMethodLZBitmap = MTLIOCompressionMethod(4L)
+    }
+
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum MTLFeatureSet}
+ */
+@PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1, deprecated = true, deprecatedMajor = 16, deprecatedMinor = 0, deprecatedSubminor = -1, message = "Use MTLGPUFamily instead")
+@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1, deprecated = true, deprecatedMajor = 13, deprecatedMinor = 0, deprecatedSubminor = -1, message = "Use MTLGPUFamily instead")
+@PlatformAvailability(platform = "tvos", introducedMajor = 9, introducedMinor = 0, introducedSubminor = -1, deprecated = true, deprecatedMajor = 16, deprecatedMinor = 0, deprecatedSubminor = -1, message = "Use MTLGPUFamily instead")
+@JvmInline
+value class MTLFeatureSet(val rawValue: Long) {
+    companion object {
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "maccatalyst", unavailable = true)
+        @PlatformAvailability(platform = "macos", unavailable = true)
+        @PlatformAvailability(platform = "tvos", unavailable = true)
+        val MTLFeatureSet_iOS_GPUFamily1_v1 = MTLFeatureSet(0L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "maccatalyst", unavailable = true)
+        @PlatformAvailability(platform = "macos", unavailable = true)
+        @PlatformAvailability(platform = "tvos", unavailable = true)
+        val MTLFeatureSet_iOS_GPUFamily2_v1 = MTLFeatureSet(1L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 9, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "maccatalyst", unavailable = true)
+        @PlatformAvailability(platform = "macos", unavailable = true)
+        @PlatformAvailability(platform = "tvos", unavailable = true)
+        val MTLFeatureSet_iOS_GPUFamily1_v2 = MTLFeatureSet(2L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 9, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "maccatalyst", unavailable = true)
+        @PlatformAvailability(platform = "macos", unavailable = true)
+        @PlatformAvailability(platform = "tvos", unavailable = true)
+        val MTLFeatureSet_iOS_GPUFamily2_v2 = MTLFeatureSet(3L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 9, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "maccatalyst", unavailable = true)
+        @PlatformAvailability(platform = "macos", unavailable = true)
+        @PlatformAvailability(platform = "tvos", unavailable = true)
+        val MTLFeatureSet_iOS_GPUFamily3_v1 = MTLFeatureSet(4L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "maccatalyst", unavailable = true)
+        @PlatformAvailability(platform = "macos", unavailable = true)
+        @PlatformAvailability(platform = "tvos", unavailable = true)
+        val MTLFeatureSet_iOS_GPUFamily1_v3 = MTLFeatureSet(5L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "maccatalyst", unavailable = true)
+        @PlatformAvailability(platform = "macos", unavailable = true)
+        @PlatformAvailability(platform = "tvos", unavailable = true)
+        val MTLFeatureSet_iOS_GPUFamily2_v3 = MTLFeatureSet(6L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "maccatalyst", unavailable = true)
+        @PlatformAvailability(platform = "macos", unavailable = true)
+        @PlatformAvailability(platform = "tvos", unavailable = true)
+        val MTLFeatureSet_iOS_GPUFamily3_v2 = MTLFeatureSet(7L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "maccatalyst", unavailable = true)
+        @PlatformAvailability(platform = "macos", unavailable = true)
+        @PlatformAvailability(platform = "tvos", unavailable = true)
+        val MTLFeatureSet_iOS_GPUFamily1_v4 = MTLFeatureSet(8L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "maccatalyst", unavailable = true)
+        @PlatformAvailability(platform = "macos", unavailable = true)
+        @PlatformAvailability(platform = "tvos", unavailable = true)
+        val MTLFeatureSet_iOS_GPUFamily2_v4 = MTLFeatureSet(9L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "maccatalyst", unavailable = true)
+        @PlatformAvailability(platform = "macos", unavailable = true)
+        @PlatformAvailability(platform = "tvos", unavailable = true)
+        val MTLFeatureSet_iOS_GPUFamily3_v3 = MTLFeatureSet(10L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "maccatalyst", unavailable = true)
+        @PlatformAvailability(platform = "macos", unavailable = true)
+        @PlatformAvailability(platform = "tvos", unavailable = true)
+        val MTLFeatureSet_iOS_GPUFamily4_v1 = MTLFeatureSet(11L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 12, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "maccatalyst", unavailable = true)
+        @PlatformAvailability(platform = "macos", unavailable = true)
+        @PlatformAvailability(platform = "tvos", unavailable = true)
+        val MTLFeatureSet_iOS_GPUFamily1_v5 = MTLFeatureSet(12L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 12, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "maccatalyst", unavailable = true)
+        @PlatformAvailability(platform = "macos", unavailable = true)
+        @PlatformAvailability(platform = "tvos", unavailable = true)
+        val MTLFeatureSet_iOS_GPUFamily2_v5 = MTLFeatureSet(13L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 12, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "maccatalyst", unavailable = true)
+        @PlatformAvailability(platform = "macos", unavailable = true)
+        @PlatformAvailability(platform = "tvos", unavailable = true)
+        val MTLFeatureSet_iOS_GPUFamily3_v4 = MTLFeatureSet(14L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 12, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "maccatalyst", unavailable = true)
+        @PlatformAvailability(platform = "macos", unavailable = true)
+        @PlatformAvailability(platform = "tvos", unavailable = true)
+        val MTLFeatureSet_iOS_GPUFamily4_v2 = MTLFeatureSet(15L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 12, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "maccatalyst", unavailable = true)
+        @PlatformAvailability(platform = "macos", unavailable = true)
+        @PlatformAvailability(platform = "tvos", unavailable = true)
+        val MTLFeatureSet_iOS_GPUFamily5_v1 = MTLFeatureSet(16L)
+        @PlatformAvailability(platform = "ios", unavailable = true)
+        @PlatformAvailability(platform = "maccatalyst", unavailable = true)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLFeatureSet_macOS_GPUFamily1_v1 = MTLFeatureSet(10000L)
+        @PlatformAvailability(platform = "ios", unavailable = true)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLFeatureSet_OSX_GPUFamily1_v1 = MTLFeatureSet(10000L)
+        @PlatformAvailability(platform = "ios", unavailable = true)
+        @PlatformAvailability(platform = "maccatalyst", unavailable = true)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 12, introducedSubminor = -1)
+        val MTLFeatureSet_macOS_GPUFamily1_v2 = MTLFeatureSet(10001L)
+        @PlatformAvailability(platform = "ios", unavailable = true)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 12, introducedSubminor = -1)
+        val MTLFeatureSet_OSX_GPUFamily1_v2 = MTLFeatureSet(10001L)
+        @PlatformAvailability(platform = "ios", unavailable = true)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 12, introducedSubminor = -1)
+        val MTLFeatureSet_macOS_ReadWriteTextureTier2 = MTLFeatureSet(10002L)
+        @PlatformAvailability(platform = "ios", unavailable = true)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 12, introducedSubminor = -1)
+        val MTLFeatureSet_OSX_ReadWriteTextureTier2 = MTLFeatureSet(10002L)
+        @PlatformAvailability(platform = "ios", unavailable = true)
+        @PlatformAvailability(platform = "maccatalyst", unavailable = true)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 13, introducedSubminor = -1)
+        val MTLFeatureSet_macOS_GPUFamily1_v3 = MTLFeatureSet(10003L)
+        @PlatformAvailability(platform = "ios", unavailable = true)
+        @PlatformAvailability(platform = "maccatalyst", unavailable = true)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 14, introducedSubminor = -1)
+        val MTLFeatureSet_macOS_GPUFamily1_v4 = MTLFeatureSet(10004L)
+        @PlatformAvailability(platform = "ios", unavailable = true)
+        @PlatformAvailability(platform = "maccatalyst", unavailable = true)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 14, introducedSubminor = -1)
+        val MTLFeatureSet_macOS_GPUFamily2_v1 = MTLFeatureSet(10005L)
+        @PlatformAvailability(platform = "ios", unavailable = true)
+        @PlatformAvailability(platform = "macos", unavailable = true)
+        @PlatformAvailability(platform = "tvos", introducedMajor = 9, introducedMinor = 0, introducedSubminor = -1)
+        val MTLFeatureSet_tvOS_GPUFamily1_v1 = MTLFeatureSet(30000L)
+        @PlatformAvailability(platform = "ios", unavailable = true)
+        @PlatformAvailability(platform = "macos", unavailable = true)
+        @PlatformAvailability(platform = "tvos", introducedMajor = 9, introducedMinor = 0, introducedSubminor = -1)
+        val MTLFeatureSet_TVOS_GPUFamily1_v1 = MTLFeatureSet(30000L)
+        @PlatformAvailability(platform = "ios", unavailable = true)
+        @PlatformAvailability(platform = "macos", unavailable = true)
+        @PlatformAvailability(platform = "tvos", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
+        val MTLFeatureSet_tvOS_GPUFamily1_v2 = MTLFeatureSet(30001L)
+        @PlatformAvailability(platform = "ios", unavailable = true)
+        @PlatformAvailability(platform = "macos", unavailable = true)
+        @PlatformAvailability(platform = "tvos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+        val MTLFeatureSet_tvOS_GPUFamily1_v3 = MTLFeatureSet(30002L)
+        @PlatformAvailability(platform = "ios", unavailable = true)
+        @PlatformAvailability(platform = "macos", unavailable = true)
+        @PlatformAvailability(platform = "tvos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+        val MTLFeatureSet_tvOS_GPUFamily2_v1 = MTLFeatureSet(30003L)
+        @PlatformAvailability(platform = "ios", unavailable = true)
+        @PlatformAvailability(platform = "macos", unavailable = true)
+        @PlatformAvailability(platform = "tvos", introducedMajor = 12, introducedMinor = 0, introducedSubminor = -1)
+        val MTLFeatureSet_tvOS_GPUFamily1_v4 = MTLFeatureSet(30004L)
+        @PlatformAvailability(platform = "ios", unavailable = true)
+        @PlatformAvailability(platform = "macos", unavailable = true)
+        @PlatformAvailability(platform = "tvos", introducedMajor = 12, introducedMinor = 0, introducedSubminor = -1)
+        val MTLFeatureSet_tvOS_GPUFamily2_v2 = MTLFeatureSet(30005L)
+    }
+
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum MTLGPUFamily}
+ */
+@PlatformAvailability(platform = "ios", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 15, introducedSubminor = -1)
+@JvmInline
+value class MTLGPUFamily(val rawValue: Long) {
+    companion object {
+        @PlatformAvailability(platform = "ios", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 15, introducedSubminor = -1)
+        val MTLGPUFamilyApple1 = MTLGPUFamily(1001L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 15, introducedSubminor = -1)
+        val MTLGPUFamilyApple2 = MTLGPUFamily(1002L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 15, introducedSubminor = -1)
+        val MTLGPUFamilyApple3 = MTLGPUFamily(1003L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 15, introducedSubminor = -1)
+        val MTLGPUFamilyApple4 = MTLGPUFamily(1004L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 15, introducedSubminor = -1)
+        val MTLGPUFamilyApple5 = MTLGPUFamily(1005L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 15, introducedSubminor = -1)
+        val MTLGPUFamilyApple6 = MTLGPUFamily(1006L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 15, introducedSubminor = -1)
+        val MTLGPUFamilyApple7 = MTLGPUFamily(1007L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 15, introducedSubminor = -1)
+        val MTLGPUFamilyApple8 = MTLGPUFamily(1008L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 15, introducedSubminor = -1)
+        val MTLGPUFamilyApple9 = MTLGPUFamily(1009L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 15, introducedSubminor = -1)
+        val MTLGPUFamilyApple10 = MTLGPUFamily(1010L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 15, introducedSubminor = -1)
+        val MTLGPUFamilyApple11 = MTLGPUFamily(1011L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1, deprecated = true, deprecatedMajor = 16, deprecatedMinor = 0, deprecatedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 15, introducedSubminor = -1, deprecated = true, deprecatedMajor = 13, deprecatedMinor = 0, deprecatedSubminor = -1)
+        val MTLGPUFamilyMac1 = MTLGPUFamily(2001L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1, deprecated = true, deprecatedMajor = 27, deprecatedMinor = 0, deprecatedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 15, introducedSubminor = -1, deprecated = true, deprecatedMajor = 27, deprecatedMinor = 0, deprecatedSubminor = -1)
+        val MTLGPUFamilyMac2 = MTLGPUFamily(2002L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1, deprecated = true, deprecatedMajor = 27, deprecatedMinor = 0, deprecatedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 15, introducedSubminor = -1, deprecated = true, deprecatedMajor = 27, deprecatedMinor = 0, deprecatedSubminor = -1)
+        val MTLGPUFamilyCommon1 = MTLGPUFamily(3001L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1, deprecated = true, deprecatedMajor = 27, deprecatedMinor = 0, deprecatedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 15, introducedSubminor = -1, deprecated = true, deprecatedMajor = 27, deprecatedMinor = 0, deprecatedSubminor = -1)
+        val MTLGPUFamilyCommon2 = MTLGPUFamily(3002L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1, deprecated = true, deprecatedMajor = 27, deprecatedMinor = 0, deprecatedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 15, introducedSubminor = -1, deprecated = true, deprecatedMajor = 27, deprecatedMinor = 0, deprecatedSubminor = -1)
+        val MTLGPUFamilyCommon3 = MTLGPUFamily(3003L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1, deprecated = true, deprecatedMajor = 16, deprecatedMinor = 0, deprecatedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 15, introducedSubminor = -1, deprecated = true, deprecatedMajor = 13, deprecatedMinor = 0, deprecatedSubminor = -1)
+        val MTLGPUFamilyMacCatalyst1 = MTLGPUFamily(4001L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1, deprecated = true, deprecatedMajor = 16, deprecatedMinor = 0, deprecatedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 15, introducedSubminor = -1, deprecated = true, deprecatedMajor = 13, deprecatedMinor = 0, deprecatedSubminor = -1)
+        val MTLGPUFamilyMacCatalyst2 = MTLGPUFamily(4002L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 16, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1)
+        val MTLGPUFamilyMetal3 = MTLGPUFamily(5001L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
+        val MTLGPUFamilyMetal4 = MTLGPUFamily(5002L)
+    }
+
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum MTLDeviceLocation}
+ */
+@PlatformAvailability(platform = "ios", unavailable = true)
+@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 15, introducedSubminor = -1, deprecated = true, deprecatedMajor = 27, deprecatedMinor = 0, deprecatedSubminor = -1, message = "Not applicable on Apple Silicon")
+@JvmInline
+value class MTLDeviceLocation(val rawValue: Long) {
+    companion object {
+        @PlatformAvailability(platform = "ios", unavailable = true)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 15, introducedSubminor = -1, deprecated = true, deprecatedMajor = 27, deprecatedMinor = 0, deprecatedSubminor = -1, message = "Not applicable on Apple Silicon")
+        val MTLDeviceLocationBuiltIn = MTLDeviceLocation(0L)
+        @PlatformAvailability(platform = "ios", unavailable = true)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 15, introducedSubminor = -1, deprecated = true, deprecatedMajor = 27, deprecatedMinor = 0, deprecatedSubminor = -1, message = "Not applicable on Apple Silicon")
+        val MTLDeviceLocationSlot = MTLDeviceLocation(1L)
+        @PlatformAvailability(platform = "ios", unavailable = true)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 15, introducedSubminor = -1, deprecated = true, deprecatedMajor = 27, deprecatedMinor = 0, deprecatedSubminor = -1, message = "Not applicable on Apple Silicon")
+        val MTLDeviceLocationExternal = MTLDeviceLocation(2L)
+        @PlatformAvailability(platform = "ios", unavailable = true)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 15, introducedSubminor = -1, deprecated = true, deprecatedMajor = 27, deprecatedMinor = 0, deprecatedSubminor = -1, message = "Not applicable on Apple Silicon")
+        val MTLDeviceLocationUnspecified = MTLDeviceLocation(-1L)
+    }
+
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum MTLReadWriteTextureTier}
+ */
+@PlatformAvailability(platform = "ios", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 13, introducedSubminor = -1)
+@JvmInline
+value class MTLReadWriteTextureTier(val rawValue: Long) {
+    companion object {
+        @PlatformAvailability(platform = "ios", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 13, introducedSubminor = -1)
+        val MTLReadWriteTextureTierNone = MTLReadWriteTextureTier(0L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 13, introducedSubminor = -1)
+        val MTLReadWriteTextureTier1 = MTLReadWriteTextureTier(1L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 13, introducedSubminor = -1)
+        val MTLReadWriteTextureTier2 = MTLReadWriteTextureTier(2L)
+    }
+
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum MTLArgumentBuffersTier}
+ */
+@PlatformAvailability(platform = "ios", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 13, introducedSubminor = -1)
+@JvmInline
+value class MTLArgumentBuffersTier(val rawValue: Long) {
+    companion object {
+        @PlatformAvailability(platform = "ios", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 13, introducedSubminor = -1)
+        val MTLArgumentBuffersTier1 = MTLArgumentBuffersTier(0L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 13, introducedSubminor = -1)
+        val MTLArgumentBuffersTier2 = MTLArgumentBuffersTier(1L)
+    }
+
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum MTLSparseTextureRegionAlignmentMode}
+ */
+@PlatformAvailability(platform = "ios", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "maccatalyst", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "tvos", introducedMajor = 16, introducedMinor = 0, introducedSubminor = -1)
+@JvmInline
+value class MTLSparseTextureRegionAlignmentMode(val rawValue: Long) {
+    companion object {
+        @PlatformAvailability(platform = "ios", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "maccatalyst", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "tvos", introducedMajor = 16, introducedMinor = 0, introducedSubminor = -1)
+        val MTLSparseTextureRegionAlignmentModeOutward = MTLSparseTextureRegionAlignmentMode(0L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "maccatalyst", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "tvos", introducedMajor = 16, introducedMinor = 0, introducedSubminor = -1)
+        val MTLSparseTextureRegionAlignmentModeInward = MTLSparseTextureRegionAlignmentMode(1L)
+    }
+
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum MTLCounterSamplingPoint}
+ */
+@PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+@JvmInline
+value class MTLCounterSamplingPoint(val rawValue: Long) {
+    companion object {
+        @PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+        val MTLCounterSamplingPointAtStageBoundary = MTLCounterSamplingPoint(0L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+        val MTLCounterSamplingPointAtDrawBoundary = MTLCounterSamplingPoint(1L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+        val MTLCounterSamplingPointAtDispatchBoundary = MTLCounterSamplingPoint(2L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+        val MTLCounterSamplingPointAtTileDispatchBoundary = MTLCounterSamplingPoint(3L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+        val MTLCounterSamplingPointAtBlitBoundary = MTLCounterSamplingPoint(4L)
+    }
+
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum MTLDeviceError}
+ */
+@PlatformAvailability(platform = "ios", introducedMajor = 26, introducedMinor = 4, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 26, introducedMinor = 4, introducedSubminor = -1)
+enum class MTLDeviceError(val value: Long) {
+    @PlatformAvailability(platform = "ios", introducedMajor = 26, introducedMinor = 4, introducedSubminor = -1)
+    @PlatformAvailability(platform = "macos", introducedMajor = 26, introducedMinor = 4, introducedSubminor = -1)
+    MTLDeviceErrorNone(0L),
+    @PlatformAvailability(platform = "ios", introducedMajor = 26, introducedMinor = 4, introducedSubminor = -1)
+    @PlatformAvailability(platform = "macos", introducedMajor = 26, introducedMinor = 4, introducedSubminor = -1)
+    MTLDeviceErrorNotSupported(1L);
+
+    companion object {
+        fun fromValue(v: Long): MTLDeviceError = entries.firstOrNull { it.value == v }
+            ?: error("Unknown MTLDeviceError value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum MTLSparseTextureMappingMode}
+ */
+@PlatformAvailability(platform = "ios", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "maccatalyst", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "tvos", introducedMajor = 16, introducedMinor = 0, introducedSubminor = -1)
+@JvmInline
+value class MTLSparseTextureMappingMode(val rawValue: Long) {
+    companion object {
+        @PlatformAvailability(platform = "ios", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "maccatalyst", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "tvos", introducedMajor = 16, introducedMinor = 0, introducedSubminor = -1)
+        val MTLSparseTextureMappingModeMap = MTLSparseTextureMappingMode(0L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "maccatalyst", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "tvos", introducedMajor = 16, introducedMinor = 0, introducedSubminor = -1)
+        val MTLSparseTextureMappingModeUnmap = MTLSparseTextureMappingMode(1L)
+    }
+
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum MTLLoadAction}
+ */
+@PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+@JvmInline
+value class MTLLoadAction(val rawValue: Long) {
+    companion object {
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLLoadActionDontCare = MTLLoadAction(0L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLLoadActionLoad = MTLLoadAction(1L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLLoadActionClear = MTLLoadAction(2L)
+    }
+
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum MTLStoreAction}
+ */
+@PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+@JvmInline
+value class MTLStoreAction(val rawValue: Long) {
+    companion object {
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLStoreActionDontCare = MTLStoreAction(0L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLStoreActionStore = MTLStoreAction(1L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLStoreActionMultisampleResolve = MTLStoreAction(2L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 12, introducedSubminor = -1)
+        val MTLStoreActionStoreAndMultisampleResolve = MTLStoreAction(3L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 12, introducedSubminor = -1)
+        val MTLStoreActionUnknown = MTLStoreAction(4L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 13, introducedSubminor = -1)
+        val MTLStoreActionCustomSampleDepthStore = MTLStoreAction(5L)
+    }
+
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum MTLVisibilityResultType}
+ */
+@PlatformAvailability(platform = "ios", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
+@JvmInline
+value class MTLVisibilityResultType(val rawValue: Long) {
+    companion object {
+        @PlatformAvailability(platform = "ios", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
+        val MTLVisibilityResultTypeReset = MTLVisibilityResultType(0L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
+        val MTLVisibilityResultTypeAccumulate = MTLVisibilityResultType(1L)
+    }
+
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum MTLMultisampleDepthResolveFilter}
+ */
+@PlatformAvailability(platform = "ios", introducedMajor = 9, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 14, introducedSubminor = -1)
+@JvmInline
+value class MTLMultisampleDepthResolveFilter(val rawValue: Long) {
+    companion object {
+        @PlatformAvailability(platform = "ios", introducedMajor = 9, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 14, introducedSubminor = -1)
+        val MTLMultisampleDepthResolveFilterSample0 = MTLMultisampleDepthResolveFilter(0L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 9, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 14, introducedSubminor = -1)
+        val MTLMultisampleDepthResolveFilterMin = MTLMultisampleDepthResolveFilter(1L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 9, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 14, introducedSubminor = -1)
+        val MTLMultisampleDepthResolveFilterMax = MTLMultisampleDepthResolveFilter(2L)
+    }
+
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum MTLMultisampleStencilResolveFilter}
+ */
+@PlatformAvailability(platform = "ios", introducedMajor = 12, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 14, introducedSubminor = -1)
+@PlatformAvailability(platform = "tvos", introducedMajor = 14, introducedMinor = 5, introducedSubminor = -1)
+@JvmInline
+value class MTLMultisampleStencilResolveFilter(val rawValue: Long) {
+    companion object {
+        @PlatformAvailability(platform = "ios", introducedMajor = 12, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 14, introducedSubminor = -1)
+        @PlatformAvailability(platform = "tvos", introducedMajor = 14, introducedMinor = 5, introducedSubminor = -1)
+        val MTLMultisampleStencilResolveFilterSample0 = MTLMultisampleStencilResolveFilter(0L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 12, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 14, introducedSubminor = -1)
+        @PlatformAvailability(platform = "tvos", introducedMajor = 14, introducedMinor = 5, introducedSubminor = -1)
+        val MTLMultisampleStencilResolveFilterDepthResolvedSample = MTLMultisampleStencilResolveFilter(1L)
+    }
+
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum MTLCommandBufferStatus}
+ */
+@PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+@JvmInline
+value class MTLCommandBufferStatus(val rawValue: Long) {
+    companion object {
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLCommandBufferStatusNotEnqueued = MTLCommandBufferStatus(0L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLCommandBufferStatusEnqueued = MTLCommandBufferStatus(1L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLCommandBufferStatusCommitted = MTLCommandBufferStatus(2L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLCommandBufferStatusScheduled = MTLCommandBufferStatus(3L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLCommandBufferStatusCompleted = MTLCommandBufferStatus(4L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLCommandBufferStatusError = MTLCommandBufferStatus(5L)
+    }
+
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum MTLCommandBufferError}
+ */
+@PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+enum class MTLCommandBufferError(val value: Long) {
+    @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+    @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+    MTLCommandBufferErrorNone(0L),
+    @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+    @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+    MTLCommandBufferErrorInternal(1L),
+    @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+    @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+    MTLCommandBufferErrorTimeout(2L),
+    @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+    @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+    MTLCommandBufferErrorPageFault(3L),
+    @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1, deprecated = true, deprecatedMajor = 16, deprecatedMinor = 0, deprecatedSubminor = -1)
+    @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1, deprecated = true, deprecatedMajor = 13, deprecatedMinor = 0, deprecatedSubminor = -1)
+    MTLCommandBufferErrorBlacklisted(4L),
+    @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+    @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+    MTLCommandBufferErrorAccessRevoked(4L),
+    @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+    @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+    MTLCommandBufferErrorNotPermitted(7L),
+    @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+    @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+    MTLCommandBufferErrorOutOfMemory(8L),
+    @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+    @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+    MTLCommandBufferErrorInvalidResource(9L),
+    @PlatformAvailability(platform = "ios", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
+    @PlatformAvailability(platform = "maccatalyst", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+    @PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+    MTLCommandBufferErrorMemoryless(10L),
+    @PlatformAvailability(platform = "ios", unavailable = true)
+    @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 13, introducedSubminor = -1, deprecated = true, deprecatedMajor = 27, deprecatedMinor = 0, deprecatedSubminor = -1, message = "MTLCommandBufferErrorDeviceRemoved cannot occur on Apple Silicon")
+    MTLCommandBufferErrorDeviceRemoved(11L),
+    @PlatformAvailability(platform = "ios", introducedMajor = 15, introducedMinor = 0, introducedSubminor = -1)
+    @PlatformAvailability(platform = "macos", introducedMajor = 12, introducedMinor = 0, introducedSubminor = -1)
+    MTLCommandBufferErrorStackOverflow(12L);
+
+    companion object {
+        fun fromValue(v: Long): MTLCommandBufferError = entries.firstOrNull { it.value == v }
+            ?: error("Unknown MTLCommandBufferError value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum MTLCommandEncoderErrorState}
+ */
+@PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+@JvmInline
+value class MTLCommandEncoderErrorState(val rawValue: Long) {
+    companion object {
+        @PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+        val MTLCommandEncoderErrorStateUnknown = MTLCommandEncoderErrorState(0L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+        val MTLCommandEncoderErrorStateCompleted = MTLCommandEncoderErrorState(1L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+        val MTLCommandEncoderErrorStateAffected = MTLCommandEncoderErrorState(2L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+        val MTLCommandEncoderErrorStatePending = MTLCommandEncoderErrorState(3L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+        val MTLCommandEncoderErrorStateFaulted = MTLCommandEncoderErrorState(4L)
+    }
+
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum MTLDispatchType}
+ */
+@PlatformAvailability(platform = "ios", introducedMajor = 12, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 14, introducedSubminor = -1)
+@JvmInline
+value class MTLDispatchType(val rawValue: Long) {
+    companion object {
+        @PlatformAvailability(platform = "ios", introducedMajor = 12, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 14, introducedSubminor = -1)
+        val MTLDispatchTypeSerial = MTLDispatchType(0L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 12, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 14, introducedSubminor = -1)
+        val MTLDispatchTypeConcurrent = MTLDispatchType(1L)
+    }
+
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum MTLCompareFunction}
+ */
+@PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+@JvmInline
+value class MTLCompareFunction(val rawValue: Long) {
+    companion object {
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLCompareFunctionNever = MTLCompareFunction(0L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLCompareFunctionLess = MTLCompareFunction(1L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLCompareFunctionEqual = MTLCompareFunction(2L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLCompareFunctionLessEqual = MTLCompareFunction(3L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLCompareFunctionGreater = MTLCompareFunction(4L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLCompareFunctionNotEqual = MTLCompareFunction(5L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLCompareFunctionGreaterEqual = MTLCompareFunction(6L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLCompareFunctionAlways = MTLCompareFunction(7L)
+    }
+
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum MTLStencilOperation}
+ */
+@PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+@JvmInline
+value class MTLStencilOperation(val rawValue: Long) {
+    companion object {
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLStencilOperationKeep = MTLStencilOperation(0L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLStencilOperationZero = MTLStencilOperation(1L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLStencilOperationReplace = MTLStencilOperation(2L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLStencilOperationIncrementClamp = MTLStencilOperation(3L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLStencilOperationDecrementClamp = MTLStencilOperation(4L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLStencilOperationInvert = MTLStencilOperation(5L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLStencilOperationIncrementWrap = MTLStencilOperation(6L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLStencilOperationDecrementWrap = MTLStencilOperation(7L)
+    }
+
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum MTLVertexFormat}
+ */
+@PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+@JvmInline
+value class MTLVertexFormat(val rawValue: Long) {
+    companion object {
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLVertexFormatInvalid = MTLVertexFormat(0L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLVertexFormatUChar2 = MTLVertexFormat(1L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLVertexFormatUChar3 = MTLVertexFormat(2L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLVertexFormatUChar4 = MTLVertexFormat(3L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLVertexFormatChar2 = MTLVertexFormat(4L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLVertexFormatChar3 = MTLVertexFormat(5L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLVertexFormatChar4 = MTLVertexFormat(6L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLVertexFormatUChar2Normalized = MTLVertexFormat(7L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLVertexFormatUChar3Normalized = MTLVertexFormat(8L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLVertexFormatUChar4Normalized = MTLVertexFormat(9L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLVertexFormatChar2Normalized = MTLVertexFormat(10L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLVertexFormatChar3Normalized = MTLVertexFormat(11L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLVertexFormatChar4Normalized = MTLVertexFormat(12L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLVertexFormatUShort2 = MTLVertexFormat(13L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLVertexFormatUShort3 = MTLVertexFormat(14L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLVertexFormatUShort4 = MTLVertexFormat(15L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLVertexFormatShort2 = MTLVertexFormat(16L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLVertexFormatShort3 = MTLVertexFormat(17L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLVertexFormatShort4 = MTLVertexFormat(18L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLVertexFormatUShort2Normalized = MTLVertexFormat(19L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLVertexFormatUShort3Normalized = MTLVertexFormat(20L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLVertexFormatUShort4Normalized = MTLVertexFormat(21L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLVertexFormatShort2Normalized = MTLVertexFormat(22L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLVertexFormatShort3Normalized = MTLVertexFormat(23L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLVertexFormatShort4Normalized = MTLVertexFormat(24L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLVertexFormatHalf2 = MTLVertexFormat(25L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLVertexFormatHalf3 = MTLVertexFormat(26L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLVertexFormatHalf4 = MTLVertexFormat(27L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLVertexFormatFloat = MTLVertexFormat(28L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLVertexFormatFloat2 = MTLVertexFormat(29L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLVertexFormatFloat3 = MTLVertexFormat(30L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLVertexFormatFloat4 = MTLVertexFormat(31L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLVertexFormatInt = MTLVertexFormat(32L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLVertexFormatInt2 = MTLVertexFormat(33L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLVertexFormatInt3 = MTLVertexFormat(34L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLVertexFormatInt4 = MTLVertexFormat(35L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLVertexFormatUInt = MTLVertexFormat(36L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLVertexFormatUInt2 = MTLVertexFormat(37L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLVertexFormatUInt3 = MTLVertexFormat(38L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLVertexFormatUInt4 = MTLVertexFormat(39L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLVertexFormatInt1010102Normalized = MTLVertexFormat(40L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLVertexFormatUInt1010102Normalized = MTLVertexFormat(41L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 13, introducedSubminor = -1)
+        val MTLVertexFormatUChar4Normalized_BGRA = MTLVertexFormat(42L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 13, introducedSubminor = -1)
+        val MTLVertexFormatUChar = MTLVertexFormat(45L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 13, introducedSubminor = -1)
+        val MTLVertexFormatChar = MTLVertexFormat(46L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 13, introducedSubminor = -1)
+        val MTLVertexFormatUCharNormalized = MTLVertexFormat(47L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 13, introducedSubminor = -1)
+        val MTLVertexFormatCharNormalized = MTLVertexFormat(48L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 13, introducedSubminor = -1)
+        val MTLVertexFormatUShort = MTLVertexFormat(49L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 13, introducedSubminor = -1)
+        val MTLVertexFormatShort = MTLVertexFormat(50L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 13, introducedSubminor = -1)
+        val MTLVertexFormatUShortNormalized = MTLVertexFormat(51L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 13, introducedSubminor = -1)
+        val MTLVertexFormatShortNormalized = MTLVertexFormat(52L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 13, introducedSubminor = -1)
+        val MTLVertexFormatHalf = MTLVertexFormat(53L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 17, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+        val MTLVertexFormatFloatRG11B10 = MTLVertexFormat(54L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 17, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+        val MTLVertexFormatFloatRGB9E5 = MTLVertexFormat(55L)
+    }
+
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum MTLVertexStepFunction}
+ */
+@PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+@JvmInline
+value class MTLVertexStepFunction(val rawValue: Long) {
+    companion object {
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLVertexStepFunctionConstant = MTLVertexStepFunction(0L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLVertexStepFunctionPerVertex = MTLVertexStepFunction(1L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLVertexStepFunctionPerInstance = MTLVertexStepFunction(2L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 12, introducedSubminor = -1)
+        val MTLVertexStepFunctionPerPatch = MTLVertexStepFunction(3L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 12, introducedSubminor = -1)
+        val MTLVertexStepFunctionPerPatchControlPoint = MTLVertexStepFunction(4L)
+    }
+
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum MTLAttributeFormat}
+ */
+@PlatformAvailability(platform = "ios", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 12, introducedSubminor = -1)
+@JvmInline
+value class MTLAttributeFormat(val rawValue: Long) {
+    companion object {
+        @PlatformAvailability(platform = "ios", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 12, introducedSubminor = -1)
+        val MTLAttributeFormatInvalid = MTLAttributeFormat(0L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 12, introducedSubminor = -1)
+        val MTLAttributeFormatUChar2 = MTLAttributeFormat(1L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 12, introducedSubminor = -1)
+        val MTLAttributeFormatUChar3 = MTLAttributeFormat(2L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 12, introducedSubminor = -1)
+        val MTLAttributeFormatUChar4 = MTLAttributeFormat(3L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 12, introducedSubminor = -1)
+        val MTLAttributeFormatChar2 = MTLAttributeFormat(4L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 12, introducedSubminor = -1)
+        val MTLAttributeFormatChar3 = MTLAttributeFormat(5L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 12, introducedSubminor = -1)
+        val MTLAttributeFormatChar4 = MTLAttributeFormat(6L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 12, introducedSubminor = -1)
+        val MTLAttributeFormatUChar2Normalized = MTLAttributeFormat(7L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 12, introducedSubminor = -1)
+        val MTLAttributeFormatUChar3Normalized = MTLAttributeFormat(8L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 12, introducedSubminor = -1)
+        val MTLAttributeFormatUChar4Normalized = MTLAttributeFormat(9L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 12, introducedSubminor = -1)
+        val MTLAttributeFormatChar2Normalized = MTLAttributeFormat(10L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 12, introducedSubminor = -1)
+        val MTLAttributeFormatChar3Normalized = MTLAttributeFormat(11L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 12, introducedSubminor = -1)
+        val MTLAttributeFormatChar4Normalized = MTLAttributeFormat(12L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 12, introducedSubminor = -1)
+        val MTLAttributeFormatUShort2 = MTLAttributeFormat(13L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 12, introducedSubminor = -1)
+        val MTLAttributeFormatUShort3 = MTLAttributeFormat(14L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 12, introducedSubminor = -1)
+        val MTLAttributeFormatUShort4 = MTLAttributeFormat(15L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 12, introducedSubminor = -1)
+        val MTLAttributeFormatShort2 = MTLAttributeFormat(16L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 12, introducedSubminor = -1)
+        val MTLAttributeFormatShort3 = MTLAttributeFormat(17L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 12, introducedSubminor = -1)
+        val MTLAttributeFormatShort4 = MTLAttributeFormat(18L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 12, introducedSubminor = -1)
+        val MTLAttributeFormatUShort2Normalized = MTLAttributeFormat(19L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 12, introducedSubminor = -1)
+        val MTLAttributeFormatUShort3Normalized = MTLAttributeFormat(20L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 12, introducedSubminor = -1)
+        val MTLAttributeFormatUShort4Normalized = MTLAttributeFormat(21L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 12, introducedSubminor = -1)
+        val MTLAttributeFormatShort2Normalized = MTLAttributeFormat(22L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 12, introducedSubminor = -1)
+        val MTLAttributeFormatShort3Normalized = MTLAttributeFormat(23L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 12, introducedSubminor = -1)
+        val MTLAttributeFormatShort4Normalized = MTLAttributeFormat(24L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 12, introducedSubminor = -1)
+        val MTLAttributeFormatHalf2 = MTLAttributeFormat(25L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 12, introducedSubminor = -1)
+        val MTLAttributeFormatHalf3 = MTLAttributeFormat(26L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 12, introducedSubminor = -1)
+        val MTLAttributeFormatHalf4 = MTLAttributeFormat(27L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 12, introducedSubminor = -1)
+        val MTLAttributeFormatFloat = MTLAttributeFormat(28L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 12, introducedSubminor = -1)
+        val MTLAttributeFormatFloat2 = MTLAttributeFormat(29L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 12, introducedSubminor = -1)
+        val MTLAttributeFormatFloat3 = MTLAttributeFormat(30L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 12, introducedSubminor = -1)
+        val MTLAttributeFormatFloat4 = MTLAttributeFormat(31L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 12, introducedSubminor = -1)
+        val MTLAttributeFormatInt = MTLAttributeFormat(32L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 12, introducedSubminor = -1)
+        val MTLAttributeFormatInt2 = MTLAttributeFormat(33L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 12, introducedSubminor = -1)
+        val MTLAttributeFormatInt3 = MTLAttributeFormat(34L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 12, introducedSubminor = -1)
+        val MTLAttributeFormatInt4 = MTLAttributeFormat(35L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 12, introducedSubminor = -1)
+        val MTLAttributeFormatUInt = MTLAttributeFormat(36L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 12, introducedSubminor = -1)
+        val MTLAttributeFormatUInt2 = MTLAttributeFormat(37L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 12, introducedSubminor = -1)
+        val MTLAttributeFormatUInt3 = MTLAttributeFormat(38L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 12, introducedSubminor = -1)
+        val MTLAttributeFormatUInt4 = MTLAttributeFormat(39L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 12, introducedSubminor = -1)
+        val MTLAttributeFormatInt1010102Normalized = MTLAttributeFormat(40L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 12, introducedSubminor = -1)
+        val MTLAttributeFormatUInt1010102Normalized = MTLAttributeFormat(41L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 13, introducedSubminor = -1)
+        val MTLAttributeFormatUChar4Normalized_BGRA = MTLAttributeFormat(42L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 13, introducedSubminor = -1)
+        val MTLAttributeFormatUChar = MTLAttributeFormat(45L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 13, introducedSubminor = -1)
+        val MTLAttributeFormatChar = MTLAttributeFormat(46L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 13, introducedSubminor = -1)
+        val MTLAttributeFormatUCharNormalized = MTLAttributeFormat(47L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 13, introducedSubminor = -1)
+        val MTLAttributeFormatCharNormalized = MTLAttributeFormat(48L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 13, introducedSubminor = -1)
+        val MTLAttributeFormatUShort = MTLAttributeFormat(49L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 13, introducedSubminor = -1)
+        val MTLAttributeFormatShort = MTLAttributeFormat(50L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 13, introducedSubminor = -1)
+        val MTLAttributeFormatUShortNormalized = MTLAttributeFormat(51L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 13, introducedSubminor = -1)
+        val MTLAttributeFormatShortNormalized = MTLAttributeFormat(52L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 13, introducedSubminor = -1)
+        val MTLAttributeFormatHalf = MTLAttributeFormat(53L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 17, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+        val MTLAttributeFormatFloatRG11B10 = MTLAttributeFormat(54L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 17, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+        val MTLAttributeFormatFloatRGB9E5 = MTLAttributeFormat(55L)
+    }
+
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum MTLStepFunction}
+ */
+@PlatformAvailability(platform = "ios", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 12, introducedSubminor = -1)
+@JvmInline
+value class MTLStepFunction(val rawValue: Long) {
+    companion object {
+        @PlatformAvailability(platform = "ios", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 12, introducedSubminor = -1)
+        val MTLStepFunctionConstant = MTLStepFunction(0L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 12, introducedSubminor = -1)
+        val MTLStepFunctionPerVertex = MTLStepFunction(1L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 12, introducedSubminor = -1)
+        val MTLStepFunctionPerInstance = MTLStepFunction(2L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 12, introducedSubminor = -1)
+        val MTLStepFunctionPerPatch = MTLStepFunction(3L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 12, introducedSubminor = -1)
+        val MTLStepFunctionPerPatchControlPoint = MTLStepFunction(4L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 12, introducedSubminor = -1)
+        val MTLStepFunctionThreadPositionInGridX = MTLStepFunction(5L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 12, introducedSubminor = -1)
+        val MTLStepFunctionThreadPositionInGridY = MTLStepFunction(6L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 12, introducedSubminor = -1)
+        val MTLStepFunctionThreadPositionInGridXIndexed = MTLStepFunction(7L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 12, introducedSubminor = -1)
+        val MTLStepFunctionThreadPositionInGridYIndexed = MTLStepFunction(8L)
+    }
+
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum MTLMutability}
+ */
+@PlatformAvailability(platform = "ios", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 13, introducedSubminor = -1)
+@JvmInline
+value class MTLMutability(val rawValue: Long) {
+    companion object {
+        @PlatformAvailability(platform = "ios", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 13, introducedSubminor = -1)
+        val MTLMutabilityDefault = MTLMutability(0L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 13, introducedSubminor = -1)
+        val MTLMutabilityMutable = MTLMutability(1L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 13, introducedSubminor = -1)
+        val MTLMutabilityImmutable = MTLMutability(2L)
+    }
+
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum MTLShaderValidation}
+ */
+@PlatformAvailability(platform = "ios", introducedMajor = 18, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 15, introducedMinor = 0, introducedSubminor = -1)
+@JvmInline
+value class MTLShaderValidation(val rawValue: Long) {
+    companion object {
+        @PlatformAvailability(platform = "ios", introducedMajor = 18, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 15, introducedMinor = 0, introducedSubminor = -1)
+        val MTLShaderValidationDefault = MTLShaderValidation(0L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 18, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 15, introducedMinor = 0, introducedSubminor = -1)
+        val MTLShaderValidationEnabled = MTLShaderValidation(1L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 18, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 15, introducedMinor = 0, introducedSubminor = -1)
+        val MTLShaderValidationDisabled = MTLShaderValidation(2L)
+    }
+
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum MTLForwardProgressUsage}
+ */
+@PlatformAvailability(platform = "ios", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+@JvmInline
+value class MTLForwardProgressUsage(val rawValue: Long) {
+    companion object {
+        @PlatformAvailability(platform = "ios", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+        val MTLForwardProgressUsageAutomatic = MTLForwardProgressUsage(0L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+        val MTLForwardProgressUsageWeak = MTLForwardProgressUsage(1L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
+        val MTLForwardProgressUsageSIMDGroupParallel = MTLForwardProgressUsage(2L)
+    }
+
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum MTLPrimitiveType}
+ */
+@PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+@JvmInline
+value class MTLPrimitiveType(val rawValue: Long) {
+    companion object {
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLPrimitiveTypePoint = MTLPrimitiveType(0L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLPrimitiveTypeLine = MTLPrimitiveType(1L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLPrimitiveTypeLineStrip = MTLPrimitiveType(2L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLPrimitiveTypeTriangle = MTLPrimitiveType(3L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLPrimitiveTypeTriangleStrip = MTLPrimitiveType(4L)
+    }
+
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum MTLVisibilityResultMode}
+ */
+@PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+@JvmInline
+value class MTLVisibilityResultMode(val rawValue: Long) {
+    companion object {
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLVisibilityResultModeDisabled = MTLVisibilityResultMode(0L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLVisibilityResultModeBoolean = MTLVisibilityResultMode(1L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 9, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLVisibilityResultModeCounting = MTLVisibilityResultMode(2L)
+    }
+
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum MTLCullMode}
+ */
+@PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+@JvmInline
+value class MTLCullMode(val rawValue: Long) {
+    companion object {
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLCullModeNone = MTLCullMode(0L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLCullModeFront = MTLCullMode(1L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLCullModeBack = MTLCullMode(2L)
+    }
+
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum MTLWinding}
+ */
+@PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+@JvmInline
+value class MTLWinding(val rawValue: Long) {
+    companion object {
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLWindingClockwise = MTLWinding(0L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLWindingCounterClockwise = MTLWinding(1L)
+    }
+
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum MTLDepthClipMode}
+ */
+@PlatformAvailability(platform = "ios", introducedMajor = 9, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+@JvmInline
+value class MTLDepthClipMode(val rawValue: Long) {
+    companion object {
+        @PlatformAvailability(platform = "ios", introducedMajor = 9, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLDepthClipModeClip = MTLDepthClipMode(0L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 9, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLDepthClipModeClamp = MTLDepthClipMode(1L)
+    }
+
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum MTLTriangleFillMode}
+ */
+@PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+@JvmInline
+value class MTLTriangleFillMode(val rawValue: Long) {
+    companion object {
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLTriangleFillModeFill = MTLTriangleFillMode(0L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLTriangleFillModeLines = MTLTriangleFillMode(1L)
+    }
+
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum MTLBlendFactor}
+ */
+@PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+@JvmInline
+value class MTLBlendFactor(val rawValue: Long) {
+    companion object {
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLBlendFactorZero = MTLBlendFactor(0L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLBlendFactorOne = MTLBlendFactor(1L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLBlendFactorSourceColor = MTLBlendFactor(2L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLBlendFactorOneMinusSourceColor = MTLBlendFactor(3L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLBlendFactorSourceAlpha = MTLBlendFactor(4L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLBlendFactorOneMinusSourceAlpha = MTLBlendFactor(5L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLBlendFactorDestinationColor = MTLBlendFactor(6L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLBlendFactorOneMinusDestinationColor = MTLBlendFactor(7L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLBlendFactorDestinationAlpha = MTLBlendFactor(8L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLBlendFactorOneMinusDestinationAlpha = MTLBlendFactor(9L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLBlendFactorSourceAlphaSaturated = MTLBlendFactor(10L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLBlendFactorBlendColor = MTLBlendFactor(11L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLBlendFactorOneMinusBlendColor = MTLBlendFactor(12L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLBlendFactorBlendAlpha = MTLBlendFactor(13L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLBlendFactorOneMinusBlendAlpha = MTLBlendFactor(14L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 12, introducedSubminor = -1)
+        val MTLBlendFactorSource1Color = MTLBlendFactor(15L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 12, introducedSubminor = -1)
+        val MTLBlendFactorOneMinusSource1Color = MTLBlendFactor(16L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 12, introducedSubminor = -1)
+        val MTLBlendFactorSource1Alpha = MTLBlendFactor(17L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 12, introducedSubminor = -1)
+        val MTLBlendFactorOneMinusSource1Alpha = MTLBlendFactor(18L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
+        val MTLBlendFactorUnspecialized = MTLBlendFactor(19L)
+    }
+
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum MTLBlendOperation}
+ */
+@PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+@JvmInline
+value class MTLBlendOperation(val rawValue: Long) {
+    companion object {
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLBlendOperationAdd = MTLBlendOperation(0L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLBlendOperationSubtract = MTLBlendOperation(1L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLBlendOperationReverseSubtract = MTLBlendOperation(2L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLBlendOperationMin = MTLBlendOperation(3L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLBlendOperationMax = MTLBlendOperation(4L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
+        val MTLBlendOperationUnspecialized = MTLBlendOperation(5L)
+    }
+
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum MTLPrimitiveTopologyClass}
+ */
+@PlatformAvailability(platform = "ios", introducedMajor = 12, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+@JvmInline
+value class MTLPrimitiveTopologyClass(val rawValue: Long) {
+    companion object {
+        @PlatformAvailability(platform = "ios", introducedMajor = 12, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLPrimitiveTopologyClassUnspecified = MTLPrimitiveTopologyClass(0L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 12, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLPrimitiveTopologyClassPoint = MTLPrimitiveTopologyClass(1L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 12, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLPrimitiveTopologyClassLine = MTLPrimitiveTopologyClass(2L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 12, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLPrimitiveTopologyClassTriangle = MTLPrimitiveTopologyClass(3L)
+    }
+
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum MTLTessellationPartitionMode}
+ */
+@PlatformAvailability(platform = "ios", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 12, introducedSubminor = -1)
+@JvmInline
+value class MTLTessellationPartitionMode(val rawValue: Long) {
+    companion object {
+        @PlatformAvailability(platform = "ios", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 12, introducedSubminor = -1)
+        val MTLTessellationPartitionModePow2 = MTLTessellationPartitionMode(0L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 12, introducedSubminor = -1)
+        val MTLTessellationPartitionModeInteger = MTLTessellationPartitionMode(1L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 12, introducedSubminor = -1)
+        val MTLTessellationPartitionModeFractionalOdd = MTLTessellationPartitionMode(2L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 12, introducedSubminor = -1)
+        val MTLTessellationPartitionModeFractionalEven = MTLTessellationPartitionMode(3L)
+    }
+
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum MTLTessellationFactorStepFunction}
+ */
+@PlatformAvailability(platform = "ios", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 12, introducedSubminor = -1)
+@JvmInline
+value class MTLTessellationFactorStepFunction(val rawValue: Long) {
+    companion object {
+        @PlatformAvailability(platform = "ios", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 12, introducedSubminor = -1)
+        val MTLTessellationFactorStepFunctionConstant = MTLTessellationFactorStepFunction(0L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 12, introducedSubminor = -1)
+        val MTLTessellationFactorStepFunctionPerPatch = MTLTessellationFactorStepFunction(1L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 12, introducedSubminor = -1)
+        val MTLTessellationFactorStepFunctionPerInstance = MTLTessellationFactorStepFunction(2L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 12, introducedSubminor = -1)
+        val MTLTessellationFactorStepFunctionPerPatchAndPerInstance = MTLTessellationFactorStepFunction(3L)
+    }
+
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum MTLTessellationFactorFormat}
+ */
+@PlatformAvailability(platform = "ios", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 12, introducedSubminor = -1)
+@JvmInline
+value class MTLTessellationFactorFormat(val rawValue: Long) {
+    companion object {
+        @PlatformAvailability(platform = "ios", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 12, introducedSubminor = -1)
+        val MTLTessellationFactorFormatHalf = MTLTessellationFactorFormat(0L)
+    }
+
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum MTLTessellationControlPointIndexType}
+ */
+@PlatformAvailability(platform = "ios", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 12, introducedSubminor = -1)
+@JvmInline
+value class MTLTessellationControlPointIndexType(val rawValue: Long) {
+    companion object {
+        @PlatformAvailability(platform = "ios", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 12, introducedSubminor = -1)
+        val MTLTessellationControlPointIndexTypeNone = MTLTessellationControlPointIndexType(0L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 12, introducedSubminor = -1)
+        val MTLTessellationControlPointIndexTypeUInt16 = MTLTessellationControlPointIndexType(1L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 12, introducedSubminor = -1)
+        val MTLTessellationControlPointIndexTypeUInt32 = MTLTessellationControlPointIndexType(2L)
+    }
+
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum MTLSamplerMinMagFilter}
+ */
+@PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+@JvmInline
+value class MTLSamplerMinMagFilter(val rawValue: Long) {
+    companion object {
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLSamplerMinMagFilterNearest = MTLSamplerMinMagFilter(0L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLSamplerMinMagFilterLinear = MTLSamplerMinMagFilter(1L)
+    }
+
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum MTLSamplerMipFilter}
+ */
+@PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+@JvmInline
+value class MTLSamplerMipFilter(val rawValue: Long) {
+    companion object {
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLSamplerMipFilterNotMipmapped = MTLSamplerMipFilter(0L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLSamplerMipFilterNearest = MTLSamplerMipFilter(1L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLSamplerMipFilterLinear = MTLSamplerMipFilter(2L)
+    }
+
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum MTLSamplerAddressMode}
+ */
+@PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+@JvmInline
+value class MTLSamplerAddressMode(val rawValue: Long) {
+    companion object {
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLSamplerAddressModeClampToEdge = MTLSamplerAddressMode(0L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        @PlatformAvailability(platform = "tvos", introducedMajor = 16, introducedMinor = 0, introducedSubminor = -1)
+        val MTLSamplerAddressModeMirrorClampToEdge = MTLSamplerAddressMode(1L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLSamplerAddressModeRepeat = MTLSamplerAddressMode(2L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLSamplerAddressModeMirrorRepeat = MTLSamplerAddressMode(3L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+        val MTLSamplerAddressModeClampToZero = MTLSamplerAddressMode(4L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 12, introducedSubminor = -1)
+        @PlatformAvailability(platform = "tvos", introducedMajor = 16, introducedMinor = 0, introducedSubminor = -1)
+        val MTLSamplerAddressModeClampToBorderColor = MTLSamplerAddressMode(5L)
+    }
+
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum MTLSamplerBorderColor}
+ */
+@PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 12, introducedSubminor = -1)
+@PlatformAvailability(platform = "tvos", introducedMajor = 16, introducedMinor = 0, introducedSubminor = -1)
+@JvmInline
+value class MTLSamplerBorderColor(val rawValue: Long) {
+    companion object {
+        @PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 12, introducedSubminor = -1)
+        @PlatformAvailability(platform = "tvos", introducedMajor = 16, introducedMinor = 0, introducedSubminor = -1)
+        val MTLSamplerBorderColorTransparentBlack = MTLSamplerBorderColor(0L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 12, introducedSubminor = -1)
+        @PlatformAvailability(platform = "tvos", introducedMajor = 16, introducedMinor = 0, introducedSubminor = -1)
+        val MTLSamplerBorderColorOpaqueBlack = MTLSamplerBorderColor(1L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 12, introducedSubminor = -1)
+        @PlatformAvailability(platform = "tvos", introducedMajor = 16, introducedMinor = 0, introducedSubminor = -1)
+        val MTLSamplerBorderColorOpaqueWhite = MTLSamplerBorderColor(2L)
+    }
+
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum MTLSamplerReductionMode}
+ */
+@PlatformAvailability(platform = "ios", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
+@JvmInline
+value class MTLSamplerReductionMode(val rawValue: Long) {
+    companion object {
+        @PlatformAvailability(platform = "ios", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
+        val MTLSamplerReductionModeWeightedAverage = MTLSamplerReductionMode(0L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
+        val MTLSamplerReductionModeMinimum = MTLSamplerReductionMode(1L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
+        val MTLSamplerReductionModeMaximum = MTLSamplerReductionMode(2L)
+    }
+
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum MTLMatrixLayout}
+ */
+@PlatformAvailability(platform = "ios", introducedMajor = 18, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 15, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "tvos", introducedMajor = 18, introducedMinor = 1, introducedSubminor = -1)
+@PlatformAvailability(platform = "xros", introducedMajor = 2, introducedMinor = 1, introducedSubminor = -1)
+@JvmInline
+value class MTLMatrixLayout(val rawValue: Long) {
+    companion object {
+        @PlatformAvailability(platform = "ios", introducedMajor = 18, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 15, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "tvos", introducedMajor = 18, introducedMinor = 1, introducedSubminor = -1)
+        @PlatformAvailability(platform = "xros", introducedMajor = 2, introducedMinor = 1, introducedSubminor = -1)
+        val MTLMatrixLayoutColumnMajor = MTLMatrixLayout(0L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 18, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 15, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "tvos", introducedMajor = 18, introducedMinor = 1, introducedSubminor = -1)
+        @PlatformAvailability(platform = "xros", introducedMajor = 2, introducedMinor = 1, introducedSubminor = -1)
+        val MTLMatrixLayoutRowMajor = MTLMatrixLayout(1L)
+    }
+
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum MTLMotionBorderMode}
+ */
+@PlatformAvailability(platform = "ios", introducedMajor = 15, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 12, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "tvos", introducedMajor = 16, introducedMinor = 0, introducedSubminor = -1)
+@JvmInline
+value class MTLMotionBorderMode(val rawValue: Long) {
+    companion object {
+        @PlatformAvailability(platform = "ios", introducedMajor = 15, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 12, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "tvos", introducedMajor = 16, introducedMinor = 0, introducedSubminor = -1)
+        val MTLMotionBorderModeClamp = MTLMotionBorderMode(0L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 15, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 12, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "tvos", introducedMajor = 16, introducedMinor = 0, introducedSubminor = -1)
+        val MTLMotionBorderModeVanish = MTLMotionBorderMode(1L)
+    }
+
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum MTLCurveType}
+ */
+@PlatformAvailability(platform = "ios", introducedMajor = 17, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+@JvmInline
+value class MTLCurveType(val rawValue: Long) {
+    companion object {
+        @PlatformAvailability(platform = "ios", introducedMajor = 17, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+        val MTLCurveTypeRound = MTLCurveType(0L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 17, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+        val MTLCurveTypeFlat = MTLCurveType(1L)
+    }
+
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum MTLCurveBasis}
+ */
+@PlatformAvailability(platform = "ios", introducedMajor = 17, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+@JvmInline
+value class MTLCurveBasis(val rawValue: Long) {
+    companion object {
+        @PlatformAvailability(platform = "ios", introducedMajor = 17, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+        val MTLCurveBasisBSpline = MTLCurveBasis(0L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 17, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+        val MTLCurveBasisCatmullRom = MTLCurveBasis(1L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 17, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+        val MTLCurveBasisLinear = MTLCurveBasis(2L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 17, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+        val MTLCurveBasisBezier = MTLCurveBasis(3L)
+    }
+
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum MTLCurveEndCaps}
+ */
+@PlatformAvailability(platform = "ios", introducedMajor = 17, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+@JvmInline
+value class MTLCurveEndCaps(val rawValue: Long) {
+    companion object {
+        @PlatformAvailability(platform = "ios", introducedMajor = 17, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+        val MTLCurveEndCapsNone = MTLCurveEndCaps(0L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 17, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+        val MTLCurveEndCapsDisk = MTLCurveEndCaps(1L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 17, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+        val MTLCurveEndCapsSphere = MTLCurveEndCaps(2L)
+    }
+
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum MTLAccelerationStructureInstanceDescriptorType}
+ */
+@PlatformAvailability(platform = "ios", introducedMajor = 15, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 12, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "tvos", introducedMajor = 16, introducedMinor = 0, introducedSubminor = -1)
+@JvmInline
+value class MTLAccelerationStructureInstanceDescriptorType(val rawValue: Long) {
+    companion object {
+        @PlatformAvailability(platform = "ios", introducedMajor = 15, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 12, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "tvos", introducedMajor = 16, introducedMinor = 0, introducedSubminor = -1)
+        val MTLAccelerationStructureInstanceDescriptorTypeDefault = MTLAccelerationStructureInstanceDescriptorType(0L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 15, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 12, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "tvos", introducedMajor = 16, introducedMinor = 0, introducedSubminor = -1)
+        val MTLAccelerationStructureInstanceDescriptorTypeUserID = MTLAccelerationStructureInstanceDescriptorType(1L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 15, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 12, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "tvos", introducedMajor = 16, introducedMinor = 0, introducedSubminor = -1)
+        val MTLAccelerationStructureInstanceDescriptorTypeMotion = MTLAccelerationStructureInstanceDescriptorType(2L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 17, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+        val MTLAccelerationStructureInstanceDescriptorTypeIndirect = MTLAccelerationStructureInstanceDescriptorType(3L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 17, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+        val MTLAccelerationStructureInstanceDescriptorTypeIndirectMotion = MTLAccelerationStructureInstanceDescriptorType(4L)
+    }
+
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum MTLTransformType}
+ */
+@PlatformAvailability(platform = "ios", introducedMajor = 18, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 15, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "tvos", introducedMajor = 18, introducedMinor = 1, introducedSubminor = -1)
+@PlatformAvailability(platform = "xros", introducedMajor = 2, introducedMinor = 1, introducedSubminor = -1)
+@JvmInline
+value class MTLTransformType(val rawValue: Long) {
+    companion object {
+        @PlatformAvailability(platform = "ios", introducedMajor = 18, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 15, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "tvos", introducedMajor = 18, introducedMinor = 1, introducedSubminor = -1)
+        @PlatformAvailability(platform = "xros", introducedMajor = 2, introducedMinor = 1, introducedSubminor = -1)
+        val MTLTransformTypePackedFloat4x3 = MTLTransformType(0L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 18, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 15, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "tvos", introducedMajor = 18, introducedMinor = 1, introducedSubminor = -1)
+        @PlatformAvailability(platform = "xros", introducedMajor = 2, introducedMinor = 1, introducedSubminor = -1)
+        val MTLTransformTypeComponent = MTLTransformType(1L)
+    }
+
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum MTLHeapType}
+ */
+@PlatformAvailability(platform = "ios", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 15, introducedSubminor = -1)
+@JvmInline
+value class MTLHeapType(val rawValue: Long) {
+    companion object {
+        @PlatformAvailability(platform = "ios", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 15, introducedSubminor = -1)
+        val MTLHeapTypeAutomatic = MTLHeapType(0L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 15, introducedSubminor = -1)
+        val MTLHeapTypePlacement = MTLHeapType(1L)
+        @PlatformAvailability(platform = "maccatalyst", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "tvos", introducedMajor = 16, introducedMinor = 0, introducedSubminor = -1)
+        val MTLHeapTypeSparse = MTLHeapType(2L)
+    }
+
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum MTL4CommandQueueError}
+ */
+@PlatformAvailability(platform = "ios", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
+enum class MTL4CommandQueueError(val value: Long) {
+    @PlatformAvailability(platform = "ios", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
+    @PlatformAvailability(platform = "macos", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
+    MTL4CommandQueueErrorNone(0L),
+    @PlatformAvailability(platform = "ios", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
+    @PlatformAvailability(platform = "macos", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
+    MTL4CommandQueueErrorTimeout(1L),
+    @PlatformAvailability(platform = "ios", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
+    @PlatformAvailability(platform = "macos", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
+    MTL4CommandQueueErrorNotPermitted(2L),
+    @PlatformAvailability(platform = "ios", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
+    @PlatformAvailability(platform = "macos", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
+    MTL4CommandQueueErrorOutOfMemory(3L),
+    @PlatformAvailability(platform = "ios", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1, deprecated = true, deprecatedMajor = 27, deprecatedMinor = 0, deprecatedSubminor = -1, message = "MTL4CommandQueueErrorDeviceRemoved cannot occur on Apple Silicon")
+    @PlatformAvailability(platform = "macos", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1, deprecated = true, deprecatedMajor = 27, deprecatedMinor = 0, deprecatedSubminor = -1, message = "MTL4CommandQueueErrorDeviceRemoved cannot occur on Apple Silicon")
+    MTL4CommandQueueErrorDeviceRemoved(4L),
+    @PlatformAvailability(platform = "ios", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
+    @PlatformAvailability(platform = "macos", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
+    MTL4CommandQueueErrorAccessRevoked(5L),
+    @PlatformAvailability(platform = "ios", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
+    @PlatformAvailability(platform = "macos", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
+    MTL4CommandQueueErrorInternal(6L);
+
+    companion object {
+        fun fromValue(v: Long): MTL4CommandQueueError = entries.firstOrNull { it.value == v }
+            ?: error("Unknown MTL4CommandQueueError value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum MTLCaptureError}
+ */
+@PlatformAvailability(platform = "ios", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 15, introducedSubminor = -1)
+enum class MTLCaptureError(val value: Long) {
+    @PlatformAvailability(platform = "ios", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1)
+    @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 15, introducedSubminor = -1)
+    MTLCaptureErrorNotSupported(1L),
+    @PlatformAvailability(platform = "ios", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1)
+    @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 15, introducedSubminor = -1)
+    MTLCaptureErrorAlreadyCapturing(2L),
+    @PlatformAvailability(platform = "ios", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1)
+    @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 15, introducedSubminor = -1)
+    MTLCaptureErrorInvalidDescriptor(3L);
+
+    companion object {
+        fun fromValue(v: Long): MTLCaptureError = entries.firstOrNull { it.value == v }
+            ?: error("Unknown MTLCaptureError value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum MTLCaptureDestination}
+ */
+@PlatformAvailability(platform = "ios", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 15, introducedSubminor = -1)
+@JvmInline
+value class MTLCaptureDestination(val rawValue: Long) {
+    companion object {
+        @PlatformAvailability(platform = "ios", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 15, introducedSubminor = -1)
+        val MTLCaptureDestinationDeveloperTools = MTLCaptureDestination(1L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 15, introducedSubminor = -1)
+        val MTLCaptureDestinationGPUTraceDocument = MTLCaptureDestination(2L)
+    }
+
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum MTLFunctionLogType}
+ */
+@JvmInline
+value class MTLFunctionLogType(val rawValue: Long) {
+    companion object {
+        val MTLFunctionLogTypeValidation = MTLFunctionLogType(0L)
+    }
+
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum MTLDynamicLibraryError}
+ */
+@PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+enum class MTLDynamicLibraryError(val value: Long) {
+    @PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+    @PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+    MTLDynamicLibraryErrorNone(0L),
+    @PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+    @PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+    MTLDynamicLibraryErrorInvalidFile(1L),
+    @PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+    @PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+    MTLDynamicLibraryErrorCompilationFailure(2L),
+    @PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+    @PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+    MTLDynamicLibraryErrorUnresolvedInstallName(3L),
+    @PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+    @PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+    MTLDynamicLibraryErrorDependencyLoadFailure(4L),
+    @PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+    @PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+    MTLDynamicLibraryErrorUnsupported(5L);
+
+    companion object {
+        fun fromValue(v: Long): MTLDynamicLibraryError = entries.firstOrNull { it.value == v }
+            ?: error("Unknown MTLDynamicLibraryError value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum MTLLogLevel}
+ */
+@PlatformAvailability(platform = "ios", introducedMajor = 18, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 15, introducedMinor = 0, introducedSubminor = -1)
+@JvmInline
+value class MTLLogLevel(val rawValue: Long) {
+    companion object {
+        @PlatformAvailability(platform = "ios", introducedMajor = 18, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 15, introducedMinor = 0, introducedSubminor = -1)
+        val MTLLogLevelUndefined = MTLLogLevel(0L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 18, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 15, introducedMinor = 0, introducedSubminor = -1)
+        val MTLLogLevelDebug = MTLLogLevel(1L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 18, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 15, introducedMinor = 0, introducedSubminor = -1)
+        val MTLLogLevelInfo = MTLLogLevel(2L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 18, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 15, introducedMinor = 0, introducedSubminor = -1)
+        val MTLLogLevelNotice = MTLLogLevel(3L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 18, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 15, introducedMinor = 0, introducedSubminor = -1)
+        val MTLLogLevelError = MTLLogLevel(4L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 18, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 15, introducedMinor = 0, introducedSubminor = -1)
+        val MTLLogLevelFault = MTLLogLevel(5L)
+    }
+
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum MTLLogStateError}
+ */
+@PlatformAvailability(platform = "ios", introducedMajor = 18, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 15, introducedMinor = 0, introducedSubminor = -1)
+enum class MTLLogStateError(val value: Long) {
+    @PlatformAvailability(platform = "ios", introducedMajor = 18, introducedMinor = 0, introducedSubminor = -1)
+    @PlatformAvailability(platform = "macos", introducedMajor = 15, introducedMinor = 0, introducedSubminor = -1)
+    MTLLogStateErrorInvalidSize(1L),
+    @PlatformAvailability(platform = "ios", introducedMajor = 18, introducedMinor = 0, introducedSubminor = -1)
+    @PlatformAvailability(platform = "macos", introducedMajor = 15, introducedMinor = 0, introducedSubminor = -1)
+    MTLLogStateErrorInvalid(2L);
+
+    companion object {
+        fun fromValue(v: Long): MTLLogStateError = entries.firstOrNull { it.value == v }
+            ?: error("Unknown MTLLogStateError value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum MTLBinaryArchiveError}
+ */
+@PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+enum class MTLBinaryArchiveError(val value: Long) {
+    @PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+    @PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+    MTLBinaryArchiveErrorNone(0L),
+    @PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+    @PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+    MTLBinaryArchiveErrorInvalidFile(1L),
+    @PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+    @PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+    MTLBinaryArchiveErrorUnexpectedElement(2L),
+    @PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+    @PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+    MTLBinaryArchiveErrorCompilationFailure(3L),
+    @PlatformAvailability(platform = "ios", introducedMajor = 16, introducedMinor = 0, introducedSubminor = -1)
+    @PlatformAvailability(platform = "macos", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1)
+    MTLBinaryArchiveErrorInternalError(4L);
+
+    companion object {
+        fun fromValue(v: Long): MTLBinaryArchiveError = entries.firstOrNull { it.value == v }
+            ?: error("Unknown MTLBinaryArchiveError value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum MTLIOPriority}
+ */
+@PlatformAvailability(platform = "ios", introducedMajor = 16, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1)
+@JvmInline
+value class MTLIOPriority(val rawValue: Long) {
+    companion object {
+        @PlatformAvailability(platform = "ios", introducedMajor = 16, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1)
+        val MTLIOPriorityHigh = MTLIOPriority(0L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 16, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1)
+        val MTLIOPriorityNormal = MTLIOPriority(1L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 16, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1)
+        val MTLIOPriorityLow = MTLIOPriority(2L)
+    }
+
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum MTLIOCommandQueueType}
+ */
+@PlatformAvailability(platform = "ios", introducedMajor = 16, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1)
+@JvmInline
+value class MTLIOCommandQueueType(val rawValue: Long) {
+    companion object {
+        @PlatformAvailability(platform = "ios", introducedMajor = 16, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1)
+        val MTLIOCommandQueueTypeConcurrent = MTLIOCommandQueueType(0L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 16, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1)
+        val MTLIOCommandQueueTypeSerial = MTLIOCommandQueueType(1L)
+    }
+
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum MTLIOError}
+ */
+@PlatformAvailability(platform = "ios", introducedMajor = 16, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1)
+enum class MTLIOError(val value: Long) {
+    @PlatformAvailability(platform = "ios", introducedMajor = 16, introducedMinor = 0, introducedSubminor = -1)
+    @PlatformAvailability(platform = "macos", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1)
+    MTLIOErrorURLInvalid(1L),
+    @PlatformAvailability(platform = "ios", introducedMajor = 16, introducedMinor = 0, introducedSubminor = -1)
+    @PlatformAvailability(platform = "macos", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1)
+    MTLIOErrorInternal(2L);
+
+    companion object {
+        fun fromValue(v: Long): MTLIOError = entries.firstOrNull { it.value == v }
+            ?: error("Unknown MTLIOError value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum MTLIOStatus}
+ */
+@PlatformAvailability(platform = "ios", introducedMajor = 16, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1)
+@JvmInline
+value class MTLIOStatus(val rawValue: Long) {
+    companion object {
+        @PlatformAvailability(platform = "ios", introducedMajor = 16, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1)
+        val MTLIOStatusPending = MTLIOStatus(0L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 16, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1)
+        val MTLIOStatusCancelled = MTLIOStatus(1L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 16, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1)
+        val MTLIOStatusError = MTLIOStatus(2L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 16, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1)
+        val MTLIOStatusComplete = MTLIOStatus(3L)
+    }
+
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum MTLIOCompressionStatus}
+ */
+@PlatformAvailability(platform = "ios", introducedMajor = 16, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1)
+enum class MTLIOCompressionStatus(val value: Long) {
+    @PlatformAvailability(platform = "ios", introducedMajor = 16, introducedMinor = 0, introducedSubminor = -1)
+    @PlatformAvailability(platform = "macos", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1)
+    MTLIOCompressionStatusComplete(0L),
+    @PlatformAvailability(platform = "ios", introducedMajor = 16, introducedMinor = 0, introducedSubminor = -1)
+    @PlatformAvailability(platform = "macos", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1)
+    MTLIOCompressionStatusError(1L);
+
+    companion object {
+        fun fromValue(v: Long): MTLIOCompressionStatus = entries.firstOrNull { it.value == v }
+            ?: error("Unknown MTLIOCompressionStatus value: $v")
+    }
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum MTL4AlphaToOneState}
+ */
+@PlatformAvailability(platform = "ios", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
+@JvmInline
+value class MTL4AlphaToOneState(val rawValue: Long) {
+    companion object {
+        @PlatformAvailability(platform = "ios", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
+        val MTL4AlphaToOneStateDisabled = MTL4AlphaToOneState(0L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
+        val MTL4AlphaToOneStateEnabled = MTL4AlphaToOneState(1L)
+    }
+
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum MTL4AlphaToCoverageState}
+ */
+@PlatformAvailability(platform = "ios", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
+@JvmInline
+value class MTL4AlphaToCoverageState(val rawValue: Long) {
+    companion object {
+        @PlatformAvailability(platform = "ios", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
+        val MTL4AlphaToCoverageStateDisabled = MTL4AlphaToCoverageState(0L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
+        val MTL4AlphaToCoverageStateEnabled = MTL4AlphaToCoverageState(1L)
+    }
+
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum MTL4BlendState}
+ */
+@PlatformAvailability(platform = "ios", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
+@JvmInline
+value class MTL4BlendState(val rawValue: Long) {
+    companion object {
+        @PlatformAvailability(platform = "ios", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
+        val MTL4BlendStateDisabled = MTL4BlendState(0L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
+        val MTL4BlendStateEnabled = MTL4BlendState(1L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
+        val MTL4BlendStateUnspecialized = MTL4BlendState(2L)
+    }
+
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum MTL4IndirectCommandBufferSupportState}
+ */
+@PlatformAvailability(platform = "ios", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
+@JvmInline
+value class MTL4IndirectCommandBufferSupportState(val rawValue: Long) {
+    companion object {
+        @PlatformAvailability(platform = "ios", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
+        val MTL4IndirectCommandBufferSupportStateDisabled = MTL4IndirectCommandBufferSupportState(0L)
+        @PlatformAvailability(platform = "ios", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
+        @PlatformAvailability(platform = "macos", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
+        val MTL4IndirectCommandBufferSupportStateEnabled = MTL4IndirectCommandBufferSupportState(1L)
+    }
+
+}
+
+/**
+ * NS_ENUM: {@snippet lang=c : enum MTL4LogicalToPhysicalColorAttachmentMappingState}
+ */
+@JvmInline
+value class MTL4LogicalToPhysicalColorAttachmentMappingState(val rawValue: Long) {
+    companion object {
+        val MTL4LogicalToPhysicalColorAttachmentMappingStateIdentity = MTL4LogicalToPhysicalColorAttachmentMappingState(0L)
+        val MTL4LogicalToPhysicalColorAttachmentMappingStateInherited = MTL4LogicalToPhysicalColorAttachmentMappingState(1L)
+    }
+
+}
+
+/**
  * NS_ENUM: {@snippet lang=c : enum SCShareableContentStyle}
  */
 @PlatformAvailability(platform = "ios", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
@@ -40934,6 +44303,31 @@ fun E_FAIL(): Int = (-2147483640).toInt()
  * {@snippet lang=c : #define E_ACCESSDENIED -2147483639
  */
 fun E_ACCESSDENIED(): Int = (-2147483639).toInt()
+
+/**
+ * {@snippet lang=c : #define MTLResourceCPUCacheModeMask 15
+ */
+fun MTLResourceCPUCacheModeMask(): Long = 15
+
+/**
+ * {@snippet lang=c : #define MTLResourceStorageModeMask 240
+ */
+fun MTLResourceStorageModeMask(): Long = 240
+
+/**
+ * {@snippet lang=c : #define MTLResourceHazardTrackingModeMask 768
+ */
+fun MTLResourceHazardTrackingModeMask(): Long = 768
+
+/**
+ * {@snippet lang=c : #define MTLCounterErrorValue -1
+ */
+fun MTLCounterErrorValue(): Long = -1
+
+/**
+ * {@snippet lang=c : #define MTLCounterDontSample -1
+ */
+fun MTLCounterDontSample(): Long = -1
 
 /**
  * {@snippet lang=c : #define AVF_DEPLOYING_TO_2022_RELEASES_AND_LATER 1

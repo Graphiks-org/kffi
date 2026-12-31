@@ -11,6 +11,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- `kffi-objc` generates the Metal framework umbrella surface (devices, command
+  queues, encoders, shaders, pipeline states and the Metal 4 `MTL4*` protocols)
+  with typed pointer receivers for the parentless core protocols
+  (`MTLDevice`, `MTLCommandQueue`, `MTLCommandBuffer`, `MTLLibrary`) and
+  `Metal.framework` in the generated symbol lookup.
 - `kffi-win32` adds generated D3D12/DXGI device, command-queue and HWND
   swapchain bindings plus `Win32D3D12Swapchain`, with detached description
   readback, certified resize, checked presentation, real clear/pixel readback

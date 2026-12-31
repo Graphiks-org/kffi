@@ -3748,6 +3748,11 @@ typealias dispatch_source_timer_flags_t = Long
 typealias dispatch_once_t = Long
 
 /**
+ * {@snippet lang=c : typedef (Void)* dispatch_data_t;}
+ */
+typealias dispatch_data_t = MemorySegment
+
+/**
  * {@snippet lang=c : typedef Int dispatch_fd_t;}
  */
 @PlatformAvailability(platform = "swift", unavailable = true, message = "Unavailable in Swift")
@@ -14815,9 +14820,2769 @@ class IUnknownVTbl {
 } // End class
 
 /**
+ * {@snippet lang=c : STRUCT MTLOrigin
+ */
+class MTLOrigin internal constructor(internal val segment: MemorySegment) {
+    companion object {
+        val layout: GroupLayout = MemoryLayout.structLayout(
+            ValueLayout.JAVA_LONG.withByteAlignment(8L).withName("x"),
+            ValueLayout.JAVA_LONG.withByteAlignment(8L).withName("y"),
+            ValueLayout.JAVA_LONG.withByteAlignment(8L).withName("z")
+        ).withByteAlignment(8L).withName("MTLOrigin")
+
+        val byteSize: Long
+            get() = layout.byteSize()
+
+        fun allocate(allocator: SegmentAllocator): MTLOrigin =
+            MTLOrigin(allocator.allocate(layout))
+
+        fun allocateArray(elementCount: Long, allocator: SegmentAllocator): MTLOriginPointer =
+            MTLOriginPointer(allocator.allocate(MemoryLayout.sequenceLayout(elementCount, layout)))
+
+        internal fun asSlice(array: MemorySegment, index: Long): MTLOrigin =
+            MTLOrigin(array.asSlice(byteSize * index, byteSize))
+
+        internal fun reinterpret(addr: MemorySegment): MTLOrigin =
+            MTLOrigin(addr.reinterpret(byteSize))
+
+        internal fun reinterpret(addr: MemorySegment, elementCount: Long): MTLOriginPointer =
+            MTLOriginPointer(addr.reinterpret(byteSize * elementCount))
+
+    } // End companion object
+
+    constructor(x: Long, y: Long, z: Long) : this(Arena.ofAuto().allocate(layout)) {
+        x(x)
+        y(y)
+        z(z)
+    }
+
+    private val x_VH: VarHandle = layout.varHandle(groupElement("x"))
+
+    fun x(): Long = x_VH.get(segment, 0L) as Long
+
+    fun x(value: Long) =
+        x_VH.set(segment, 0L, value)
+
+    var x: Long
+        get() = x()
+        set(value) = x(value)
+
+    private val y_VH: VarHandle = layout.varHandle(groupElement("y"))
+
+    fun y(): Long = y_VH.get(segment, 0L) as Long
+
+    fun y(value: Long) =
+        y_VH.set(segment, 0L, value)
+
+    var y: Long
+        get() = y()
+        set(value) = y(value)
+
+    private val z_VH: VarHandle = layout.varHandle(groupElement("z"))
+
+    fun z(): Long = z_VH.get(segment, 0L) as Long
+
+    fun z(value: Long) =
+        z_VH.set(segment, 0L, value)
+
+    var z: Long
+        get() = z()
+        set(value) = z(value)
+} // End class
+
+class MTLOriginPointer internal constructor(internal val segment: MemorySegment) {
+    fun pointed(index: Long = 0L): MTLOrigin {
+        val offset = MTLOrigin.byteSize * index
+        val bytes = MTLOrigin.byteSize * (index + 1L)
+        return MTLOrigin(segment.reinterpret(bytes).asSlice(offset, MTLOrigin.byteSize))
+    }
+}
+
+/**
+ * {@snippet lang=c : STRUCT MTLSize
+ */
+class MTLSize internal constructor(internal val segment: MemorySegment) {
+    companion object {
+        val layout: GroupLayout = MemoryLayout.structLayout(
+            ValueLayout.JAVA_LONG.withByteAlignment(8L).withName("width"),
+            ValueLayout.JAVA_LONG.withByteAlignment(8L).withName("height"),
+            ValueLayout.JAVA_LONG.withByteAlignment(8L).withName("depth")
+        ).withByteAlignment(8L).withName("MTLSize")
+
+        val byteSize: Long
+            get() = layout.byteSize()
+
+        fun allocate(allocator: SegmentAllocator): MTLSize =
+            MTLSize(allocator.allocate(layout))
+
+        fun allocateArray(elementCount: Long, allocator: SegmentAllocator): MTLSizePointer =
+            MTLSizePointer(allocator.allocate(MemoryLayout.sequenceLayout(elementCount, layout)))
+
+        internal fun asSlice(array: MemorySegment, index: Long): MTLSize =
+            MTLSize(array.asSlice(byteSize * index, byteSize))
+
+        internal fun reinterpret(addr: MemorySegment): MTLSize =
+            MTLSize(addr.reinterpret(byteSize))
+
+        internal fun reinterpret(addr: MemorySegment, elementCount: Long): MTLSizePointer =
+            MTLSizePointer(addr.reinterpret(byteSize * elementCount))
+
+    } // End companion object
+
+    constructor(width: Long, height: Long, depth: Long) : this(Arena.ofAuto().allocate(layout)) {
+        width(width)
+        height(height)
+        depth(depth)
+    }
+
+    private val width_VH: VarHandle = layout.varHandle(groupElement("width"))
+
+    fun width(): Long = width_VH.get(segment, 0L) as Long
+
+    fun width(value: Long) =
+        width_VH.set(segment, 0L, value)
+
+    var width: Long
+        get() = width()
+        set(value) = width(value)
+
+    private val height_VH: VarHandle = layout.varHandle(groupElement("height"))
+
+    fun height(): Long = height_VH.get(segment, 0L) as Long
+
+    fun height(value: Long) =
+        height_VH.set(segment, 0L, value)
+
+    var height: Long
+        get() = height()
+        set(value) = height(value)
+
+    private val depth_VH: VarHandle = layout.varHandle(groupElement("depth"))
+
+    fun depth(): Long = depth_VH.get(segment, 0L) as Long
+
+    fun depth(value: Long) =
+        depth_VH.set(segment, 0L, value)
+
+    var depth: Long
+        get() = depth()
+        set(value) = depth(value)
+} // End class
+
+class MTLSizePointer internal constructor(internal val segment: MemorySegment) {
+    fun pointed(index: Long = 0L): MTLSize {
+        val offset = MTLSize.byteSize * index
+        val bytes = MTLSize.byteSize * (index + 1L)
+        return MTLSize(segment.reinterpret(bytes).asSlice(offset, MTLSize.byteSize))
+    }
+}
+
+/**
+ * {@snippet lang=c : STRUCT MTLRegion
+ */
+class MTLRegion internal constructor(internal val segment: MemorySegment) {
+    companion object {
+        val layout: GroupLayout = MemoryLayout.structLayout(
+            MTLOrigin.layout.withByteAlignment(8L).withName("origin"),
+            MTLSize.layout.withByteAlignment(8L).withName("size")
+        ).withByteAlignment(8L).withName("MTLRegion")
+
+        val byteSize: Long
+            get() = layout.byteSize()
+
+        fun allocate(allocator: SegmentAllocator): MTLRegion =
+            MTLRegion(allocator.allocate(layout))
+
+        fun allocateArray(elementCount: Long, allocator: SegmentAllocator): MTLRegionPointer =
+            MTLRegionPointer(allocator.allocate(MemoryLayout.sequenceLayout(elementCount, layout)))
+
+        internal fun asSlice(array: MemorySegment, index: Long): MTLRegion =
+            MTLRegion(array.asSlice(byteSize * index, byteSize))
+
+        internal fun reinterpret(addr: MemorySegment): MTLRegion =
+            MTLRegion(addr.reinterpret(byteSize))
+
+        internal fun reinterpret(addr: MemorySegment, elementCount: Long): MTLRegionPointer =
+            MTLRegionPointer(addr.reinterpret(byteSize * elementCount))
+
+    } // End companion object
+
+    constructor(origin: MTLOrigin, size: MTLSize) : this(Arena.ofAuto().allocate(layout)) {
+        origin(origin)
+        size(size)
+    }
+
+    fun origin(): MTLOrigin =
+        MTLOrigin(segment.asSlice(layout.byteOffset(groupElement("origin")), MTLOrigin.byteSize))
+
+    fun origin(value: MTLOrigin) =
+        MemorySegment.copy(value.segment, 0L, segment, layout.byteOffset(groupElement("origin")), MTLOrigin.byteSize)
+
+    var origin: MTLOrigin
+        get() = origin()
+        set(value) = origin(value)
+
+    fun size(): MTLSize =
+        MTLSize(segment.asSlice(layout.byteOffset(groupElement("size")), MTLSize.byteSize))
+
+    fun size(value: MTLSize) =
+        MemorySegment.copy(value.segment, 0L, segment, layout.byteOffset(groupElement("size")), MTLSize.byteSize)
+
+    var size: MTLSize
+        get() = size()
+        set(value) = size(value)
+} // End class
+
+class MTLRegionPointer internal constructor(internal val segment: MemorySegment) {
+    fun pointed(index: Long = 0L): MTLRegion {
+        val offset = MTLRegion.byteSize * index
+        val bytes = MTLRegion.byteSize * (index + 1L)
+        return MTLRegion(segment.reinterpret(bytes).asSlice(offset, MTLRegion.byteSize))
+    }
+}
+
+/**
+ * {@snippet lang=c : STRUCT MTLSamplePosition
+ */
+class MTLSamplePosition internal constructor(internal val segment: MemorySegment) {
+    companion object {
+        val layout: GroupLayout = MemoryLayout.structLayout(
+            ValueLayout.JAVA_FLOAT.withByteAlignment(4L).withName("x"),
+            ValueLayout.JAVA_FLOAT.withByteAlignment(4L).withName("y")
+        ).withByteAlignment(4L).withName("MTLSamplePosition")
+
+        val byteSize: Long
+            get() = layout.byteSize()
+
+        fun allocate(allocator: SegmentAllocator): MTLSamplePosition =
+            MTLSamplePosition(allocator.allocate(layout))
+
+        fun allocateArray(elementCount: Long, allocator: SegmentAllocator): MTLSamplePositionPointer =
+            MTLSamplePositionPointer(allocator.allocate(MemoryLayout.sequenceLayout(elementCount, layout)))
+
+        internal fun asSlice(array: MemorySegment, index: Long): MTLSamplePosition =
+            MTLSamplePosition(array.asSlice(byteSize * index, byteSize))
+
+        internal fun reinterpret(addr: MemorySegment): MTLSamplePosition =
+            MTLSamplePosition(addr.reinterpret(byteSize))
+
+        internal fun reinterpret(addr: MemorySegment, elementCount: Long): MTLSamplePositionPointer =
+            MTLSamplePositionPointer(addr.reinterpret(byteSize * elementCount))
+
+    } // End companion object
+
+    constructor(x: Float, y: Float) : this(Arena.ofAuto().allocate(layout)) {
+        x(x)
+        y(y)
+    }
+
+    private val x_VH: VarHandle = layout.varHandle(groupElement("x"))
+
+    fun x(): Float = x_VH.get(segment, 0L) as Float
+
+    fun x(value: Float) =
+        x_VH.set(segment, 0L, value)
+
+    var x: Float
+        get() = x()
+        set(value) = x(value)
+
+    private val y_VH: VarHandle = layout.varHandle(groupElement("y"))
+
+    fun y(): Float = y_VH.get(segment, 0L) as Float
+
+    fun y(value: Float) =
+        y_VH.set(segment, 0L, value)
+
+    var y: Float
+        get() = y()
+        set(value) = y(value)
+} // End class
+
+class MTLSamplePositionPointer internal constructor(internal val segment: MemorySegment) {
+    fun pointed(index: Long = 0L): MTLSamplePosition {
+        val offset = MTLSamplePosition.byteSize * index
+        val bytes = MTLSamplePosition.byteSize * (index + 1L)
+        return MTLSamplePosition(segment.reinterpret(bytes).asSlice(offset, MTLSamplePosition.byteSize))
+    }
+}
+
+/**
+ * {@snippet lang=c : typedef Declared(MTLSamplePosition) MTLCoordinate2D;}
+ */
+typealias MTLCoordinate2D = MTLSamplePosition
+
+typealias MTLCoordinate2DPointer = MTLSamplePositionPointer
+
+/**
+ * {@snippet lang=c : STRUCT MTLResourceID
+ */
+class MTLResourceID internal constructor(internal val segment: MemorySegment) {
+    companion object {
+        val layout: GroupLayout = MemoryLayout.structLayout(
+            ValueLayout.JAVA_LONG.withByteAlignment(8L).withName("_impl")
+        ).withByteAlignment(8L).withName("MTLResourceID")
+
+        val byteSize: Long
+            get() = layout.byteSize()
+
+        fun allocate(allocator: SegmentAllocator): MTLResourceID =
+            MTLResourceID(allocator.allocate(layout))
+
+        fun allocateArray(elementCount: Long, allocator: SegmentAllocator): MTLResourceIDPointer =
+            MTLResourceIDPointer(allocator.allocate(MemoryLayout.sequenceLayout(elementCount, layout)))
+
+        internal fun asSlice(array: MemorySegment, index: Long): MTLResourceID =
+            MTLResourceID(array.asSlice(byteSize * index, byteSize))
+
+        internal fun reinterpret(addr: MemorySegment): MTLResourceID =
+            MTLResourceID(addr.reinterpret(byteSize))
+
+        internal fun reinterpret(addr: MemorySegment, elementCount: Long): MTLResourceIDPointer =
+            MTLResourceIDPointer(addr.reinterpret(byteSize * elementCount))
+
+    } // End companion object
+
+    constructor(_impl: Long) : this(Arena.ofAuto().allocate(layout)) {
+        _impl(_impl)
+    }
+
+    private val _impl_VH: VarHandle = layout.varHandle(groupElement("_impl"))
+
+    fun _impl(): Long = _impl_VH.get(segment, 0L) as Long
+
+    fun _impl(value: Long) =
+        _impl_VH.set(segment, 0L, value)
+
+    var _impl: Long
+        get() = _impl()
+        set(value) = _impl(value)
+} // End class
+
+class MTLResourceIDPointer internal constructor(internal val segment: MemorySegment) {
+    fun pointed(index: Long = 0L): MTLResourceID {
+        val offset = MTLResourceID.byteSize * index
+        val bytes = MTLResourceID.byteSize * (index + 1L)
+        return MTLResourceID(segment.reinterpret(bytes).asSlice(offset, MTLResourceID.byteSize))
+    }
+}
+
+/**
+ * {@snippet lang=c : typedef UNSIGNED = LongLong MTLGPUAddress;}
+ */
+typealias MTLGPUAddress = Long
+
+/**
+ * {@snippet lang=c : STRUCT MTLTextureSwizzleChannels
+ */
+class MTLTextureSwizzleChannels internal constructor(internal val segment: MemorySegment) {
+    companion object {
+        val layout: GroupLayout = MemoryLayout.structLayout(
+            ValueLayout.JAVA_BYTE.withByteAlignment(1L).withName("red"),
+            ValueLayout.JAVA_BYTE.withByteAlignment(1L).withName("green"),
+            ValueLayout.JAVA_BYTE.withByteAlignment(1L).withName("blue"),
+            ValueLayout.JAVA_BYTE.withByteAlignment(1L).withName("alpha")
+        ).withByteAlignment(1L).withName("MTLTextureSwizzleChannels")
+
+        val byteSize: Long
+            get() = layout.byteSize()
+
+        fun allocate(allocator: SegmentAllocator): MTLTextureSwizzleChannels =
+            MTLTextureSwizzleChannels(allocator.allocate(layout))
+
+        fun allocateArray(elementCount: Long, allocator: SegmentAllocator): MTLTextureSwizzleChannelsPointer =
+            MTLTextureSwizzleChannelsPointer(allocator.allocate(MemoryLayout.sequenceLayout(elementCount, layout)))
+
+        internal fun asSlice(array: MemorySegment, index: Long): MTLTextureSwizzleChannels =
+            MTLTextureSwizzleChannels(array.asSlice(byteSize * index, byteSize))
+
+        internal fun reinterpret(addr: MemorySegment): MTLTextureSwizzleChannels =
+            MTLTextureSwizzleChannels(addr.reinterpret(byteSize))
+
+        internal fun reinterpret(addr: MemorySegment, elementCount: Long): MTLTextureSwizzleChannelsPointer =
+            MTLTextureSwizzleChannelsPointer(addr.reinterpret(byteSize * elementCount))
+
+    } // End companion object
+
+    constructor(red: MTLTextureSwizzle, green: MTLTextureSwizzle, blue: MTLTextureSwizzle, alpha: MTLTextureSwizzle) : this(Arena.ofAuto().allocate(layout)) {
+        red(red)
+        green(green)
+        blue(blue)
+        alpha(alpha)
+    }
+
+    private val red_VH: VarHandle = layout.varHandle(groupElement("red"))
+
+    fun red(): MTLTextureSwizzle = MTLTextureSwizzle(java.lang.Byte.toUnsignedInt(red_VH.get(segment, 0L) as Byte).toLong())
+
+    fun red(value: MTLTextureSwizzle) =
+        red_VH.set(segment, 0L, value.rawValue.toByte())
+
+    var red: MTLTextureSwizzle
+        get() = red()
+        set(value) = red(value)
+
+    private val green_VH: VarHandle = layout.varHandle(groupElement("green"))
+
+    fun green(): MTLTextureSwizzle = MTLTextureSwizzle(java.lang.Byte.toUnsignedInt(green_VH.get(segment, 0L) as Byte).toLong())
+
+    fun green(value: MTLTextureSwizzle) =
+        green_VH.set(segment, 0L, value.rawValue.toByte())
+
+    var green: MTLTextureSwizzle
+        get() = green()
+        set(value) = green(value)
+
+    private val blue_VH: VarHandle = layout.varHandle(groupElement("blue"))
+
+    fun blue(): MTLTextureSwizzle = MTLTextureSwizzle(java.lang.Byte.toUnsignedInt(blue_VH.get(segment, 0L) as Byte).toLong())
+
+    fun blue(value: MTLTextureSwizzle) =
+        blue_VH.set(segment, 0L, value.rawValue.toByte())
+
+    var blue: MTLTextureSwizzle
+        get() = blue()
+        set(value) = blue(value)
+
+    private val alpha_VH: VarHandle = layout.varHandle(groupElement("alpha"))
+
+    fun alpha(): MTLTextureSwizzle = MTLTextureSwizzle(java.lang.Byte.toUnsignedInt(alpha_VH.get(segment, 0L) as Byte).toLong())
+
+    fun alpha(value: MTLTextureSwizzle) =
+        alpha_VH.set(segment, 0L, value.rawValue.toByte())
+
+    var alpha: MTLTextureSwizzle
+        get() = alpha()
+        set(value) = alpha(value)
+} // End class
+
+class MTLTextureSwizzleChannelsPointer internal constructor(internal val segment: MemorySegment) {
+    fun pointed(index: Long = 0L): MTLTextureSwizzleChannels {
+        val offset = MTLTextureSwizzleChannels.byteSize * index
+        val bytes = MTLTextureSwizzleChannels.byteSize * (index + 1L)
+        return MTLTextureSwizzleChannels(segment.reinterpret(bytes).asSlice(offset, MTLTextureSwizzleChannels.byteSize))
+    }
+}
+
+/**
+ * {@snippet lang=c : typedef Declared(MTLBindingAccess) MTLArgumentAccess;}
+ */
+@PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1, deprecated = true, deprecatedMajor = 17, deprecatedMinor = 0, deprecatedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1, deprecated = true, deprecatedMajor = 14, deprecatedMinor = 0, deprecatedSubminor = -1)
+typealias MTLArgumentAccess = MTLBindingAccess
+
+/**
+ * {@snippet lang=c : typedef (Void)* MTLAutoreleasedRenderPipelineReflection;}
+ */
+typealias MTLAutoreleasedRenderPipelineReflection = MemorySegment
+
+/**
+ * {@snippet lang=c : typedef (Void)* MTLAutoreleasedComputePipelineReflection;}
+ */
+typealias MTLAutoreleasedComputePipelineReflection = MemorySegment
+
+/**
+ * {@snippet lang=c : typedef (Void)* MTLNewLibraryCompletionHandler;}
+ */
+typealias MTLNewLibraryCompletionHandler = MemorySegment
+
+/**
+ * {@snippet lang=c : typedef (Void)* MTLNewRenderPipelineStateCompletionHandler;}
+ */
+typealias MTLNewRenderPipelineStateCompletionHandler = MemorySegment
+
+/**
+ * {@snippet lang=c : typedef (Void)* MTLNewRenderPipelineStateWithReflectionCompletionHandler;}
+ */
+typealias MTLNewRenderPipelineStateWithReflectionCompletionHandler = MemorySegment
+
+/**
+ * {@snippet lang=c : typedef (Void)* MTLNewComputePipelineStateCompletionHandler;}
+ */
+typealias MTLNewComputePipelineStateCompletionHandler = MemorySegment
+
+/**
+ * {@snippet lang=c : typedef (Void)* MTLNewComputePipelineStateWithReflectionCompletionHandler;}
+ */
+typealias MTLNewComputePipelineStateWithReflectionCompletionHandler = MemorySegment
+
+/**
+ * {@snippet lang=c : typedef (Void)* MTLNewDynamicLibraryCompletionHandler;}
+ */
+typealias MTLNewDynamicLibraryCompletionHandler = MemorySegment
+
+/**
+ * {@snippet lang=c : typedef (Void)* MTLAutoreleasedArgument;}
+ */
+@PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1, deprecated = true, deprecatedMajor = 16, deprecatedMinor = 0, deprecatedSubminor = -1, message = "Use MTLBinding and cast to specific Binding (MTLTextureBinding, MTLBufferBinding, .etc) instead")
+@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1, deprecated = true, deprecatedMajor = 13, deprecatedMinor = 0, deprecatedSubminor = -1, message = "Use MTLBinding and cast to specific Binding (MTLTextureBinding, MTLBufferBinding, .etc) instead")
+typealias MTLAutoreleasedArgument = MemorySegment
+
+/**
+ * {@snippet lang=c : typedef (Void)* MTLCommonCounter;}
+ */
+@PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 15, introducedSubminor = -1)
+typealias MTLCommonCounter = MemorySegment
+
+/**
+ * {@snippet lang=c : typedef (Void)* MTLCommonCounterSet;}
+ */
+@PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 15, introducedSubminor = -1)
+typealias MTLCommonCounterSet = MemorySegment
+
+/**
+ * {@snippet lang=c : STRUCT MTLCounterResultTimestamp
+ */
+class MTLCounterResultTimestamp {
+    companion object {
+        val layout: GroupLayout = MemoryLayout.structLayout(
+            ValueLayout.JAVA_LONG.withByteAlignment(8).withName("timestamp")
+        ).withByteAlignment(8L).withName("MTLCounterResultTimestamp")
+
+        val byteSize: Long
+            get() = layout.byteSize()
+
+        fun allocate(allocator: SegmentAllocator): MemorySegment =
+            allocator.allocate(layout)
+
+        fun allocateArray(elementCount: Long, allocator: SegmentAllocator): MemorySegment =
+            allocator.allocate(MemoryLayout.sequenceLayout(elementCount, layout))
+
+        fun asSlice(array: MemorySegment, index: Long): MemorySegment =
+            array.asSlice(byteSize * index)
+
+        fun reinterpret(addr: MemorySegment): MemorySegment =
+            addr.reinterpret(byteSize)
+
+        fun reinterpret(addr: MemorySegment, elementCount: Long): MemorySegment =
+            addr.reinterpret(byteSize * elementCount)
+
+    } // End companion object
+
+    val timestamp_VH: VarHandle = layout.varHandle(groupElement("timestamp"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun timestamp(segment: MemorySegment): Long =
+        timestamp_VH.get(segment, 0L) as Long
+
+    fun timestamp(segment: MemorySegment, value: Long) =
+        timestamp_VH.set(segment, 0L, value)
+} // End class
+
+/**
+ * {@snippet lang=c : STRUCT MTLCounterResultStageUtilization
+ */
+class MTLCounterResultStageUtilization {
+    companion object {
+        val layout: GroupLayout = MemoryLayout.structLayout(
+            ValueLayout.JAVA_LONG.withByteAlignment(8).withName("totalCycles"),
+            ValueLayout.JAVA_LONG.withByteAlignment(8).withName("vertexCycles"),
+            ValueLayout.JAVA_LONG.withByteAlignment(8).withName("tessellationCycles"),
+            ValueLayout.JAVA_LONG.withByteAlignment(8).withName("postTessellationVertexCycles"),
+            ValueLayout.JAVA_LONG.withByteAlignment(8).withName("fragmentCycles"),
+            ValueLayout.JAVA_LONG.withByteAlignment(8).withName("renderTargetCycles")
+        ).withByteAlignment(8L).withName("MTLCounterResultStageUtilization")
+
+        val byteSize: Long
+            get() = layout.byteSize()
+
+        fun allocate(allocator: SegmentAllocator): MemorySegment =
+            allocator.allocate(layout)
+
+        fun allocateArray(elementCount: Long, allocator: SegmentAllocator): MemorySegment =
+            allocator.allocate(MemoryLayout.sequenceLayout(elementCount, layout))
+
+        fun asSlice(array: MemorySegment, index: Long): MemorySegment =
+            array.asSlice(byteSize * index)
+
+        fun reinterpret(addr: MemorySegment): MemorySegment =
+            addr.reinterpret(byteSize)
+
+        fun reinterpret(addr: MemorySegment, elementCount: Long): MemorySegment =
+            addr.reinterpret(byteSize * elementCount)
+
+    } // End companion object
+
+    val totalCycles_VH: VarHandle = layout.varHandle(groupElement("totalCycles"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun totalCycles(segment: MemorySegment): Long =
+        totalCycles_VH.get(segment, 0L) as Long
+
+    fun totalCycles(segment: MemorySegment, value: Long) =
+        totalCycles_VH.set(segment, 0L, value)
+
+    val vertexCycles_VH: VarHandle = layout.varHandle(groupElement("vertexCycles"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun vertexCycles(segment: MemorySegment): Long =
+        vertexCycles_VH.get(segment, 0L) as Long
+
+    fun vertexCycles(segment: MemorySegment, value: Long) =
+        vertexCycles_VH.set(segment, 0L, value)
+
+    val tessellationCycles_VH: VarHandle = layout.varHandle(groupElement("tessellationCycles"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun tessellationCycles(segment: MemorySegment): Long =
+        tessellationCycles_VH.get(segment, 0L) as Long
+
+    fun tessellationCycles(segment: MemorySegment, value: Long) =
+        tessellationCycles_VH.set(segment, 0L, value)
+
+    val postTessellationVertexCycles_VH: VarHandle = layout.varHandle(groupElement("postTessellationVertexCycles"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun postTessellationVertexCycles(segment: MemorySegment): Long =
+        postTessellationVertexCycles_VH.get(segment, 0L) as Long
+
+    fun postTessellationVertexCycles(segment: MemorySegment, value: Long) =
+        postTessellationVertexCycles_VH.set(segment, 0L, value)
+
+    val fragmentCycles_VH: VarHandle = layout.varHandle(groupElement("fragmentCycles"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun fragmentCycles(segment: MemorySegment): Long =
+        fragmentCycles_VH.get(segment, 0L) as Long
+
+    fun fragmentCycles(segment: MemorySegment, value: Long) =
+        fragmentCycles_VH.set(segment, 0L, value)
+
+    val renderTargetCycles_VH: VarHandle = layout.varHandle(groupElement("renderTargetCycles"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun renderTargetCycles(segment: MemorySegment): Long =
+        renderTargetCycles_VH.get(segment, 0L) as Long
+
+    fun renderTargetCycles(segment: MemorySegment, value: Long) =
+        renderTargetCycles_VH.set(segment, 0L, value)
+} // End class
+
+/**
+ * {@snippet lang=c : STRUCT MTLCounterResultStatistic
+ */
+class MTLCounterResultStatistic {
+    companion object {
+        val layout: GroupLayout = MemoryLayout.structLayout(
+            ValueLayout.JAVA_LONG.withByteAlignment(8).withName("tessellationInputPatches"),
+            ValueLayout.JAVA_LONG.withByteAlignment(8).withName("vertexInvocations"),
+            ValueLayout.JAVA_LONG.withByteAlignment(8).withName("postTessellationVertexInvocations"),
+            ValueLayout.JAVA_LONG.withByteAlignment(8).withName("clipperInvocations"),
+            ValueLayout.JAVA_LONG.withByteAlignment(8).withName("clipperPrimitivesOut"),
+            ValueLayout.JAVA_LONG.withByteAlignment(8).withName("fragmentInvocations"),
+            ValueLayout.JAVA_LONG.withByteAlignment(8).withName("fragmentsPassed"),
+            ValueLayout.JAVA_LONG.withByteAlignment(8).withName("computeKernelInvocations")
+        ).withByteAlignment(8L).withName("MTLCounterResultStatistic")
+
+        val byteSize: Long
+            get() = layout.byteSize()
+
+        fun allocate(allocator: SegmentAllocator): MemorySegment =
+            allocator.allocate(layout)
+
+        fun allocateArray(elementCount: Long, allocator: SegmentAllocator): MemorySegment =
+            allocator.allocate(MemoryLayout.sequenceLayout(elementCount, layout))
+
+        fun asSlice(array: MemorySegment, index: Long): MemorySegment =
+            array.asSlice(byteSize * index)
+
+        fun reinterpret(addr: MemorySegment): MemorySegment =
+            addr.reinterpret(byteSize)
+
+        fun reinterpret(addr: MemorySegment, elementCount: Long): MemorySegment =
+            addr.reinterpret(byteSize * elementCount)
+
+    } // End companion object
+
+    val tessellationInputPatches_VH: VarHandle = layout.varHandle(groupElement("tessellationInputPatches"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun tessellationInputPatches(segment: MemorySegment): Long =
+        tessellationInputPatches_VH.get(segment, 0L) as Long
+
+    fun tessellationInputPatches(segment: MemorySegment, value: Long) =
+        tessellationInputPatches_VH.set(segment, 0L, value)
+
+    val vertexInvocations_VH: VarHandle = layout.varHandle(groupElement("vertexInvocations"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun vertexInvocations(segment: MemorySegment): Long =
+        vertexInvocations_VH.get(segment, 0L) as Long
+
+    fun vertexInvocations(segment: MemorySegment, value: Long) =
+        vertexInvocations_VH.set(segment, 0L, value)
+
+    val postTessellationVertexInvocations_VH: VarHandle = layout.varHandle(groupElement("postTessellationVertexInvocations"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun postTessellationVertexInvocations(segment: MemorySegment): Long =
+        postTessellationVertexInvocations_VH.get(segment, 0L) as Long
+
+    fun postTessellationVertexInvocations(segment: MemorySegment, value: Long) =
+        postTessellationVertexInvocations_VH.set(segment, 0L, value)
+
+    val clipperInvocations_VH: VarHandle = layout.varHandle(groupElement("clipperInvocations"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun clipperInvocations(segment: MemorySegment): Long =
+        clipperInvocations_VH.get(segment, 0L) as Long
+
+    fun clipperInvocations(segment: MemorySegment, value: Long) =
+        clipperInvocations_VH.set(segment, 0L, value)
+
+    val clipperPrimitivesOut_VH: VarHandle = layout.varHandle(groupElement("clipperPrimitivesOut"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun clipperPrimitivesOut(segment: MemorySegment): Long =
+        clipperPrimitivesOut_VH.get(segment, 0L) as Long
+
+    fun clipperPrimitivesOut(segment: MemorySegment, value: Long) =
+        clipperPrimitivesOut_VH.set(segment, 0L, value)
+
+    val fragmentInvocations_VH: VarHandle = layout.varHandle(groupElement("fragmentInvocations"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun fragmentInvocations(segment: MemorySegment): Long =
+        fragmentInvocations_VH.get(segment, 0L) as Long
+
+    fun fragmentInvocations(segment: MemorySegment, value: Long) =
+        fragmentInvocations_VH.set(segment, 0L, value)
+
+    val fragmentsPassed_VH: VarHandle = layout.varHandle(groupElement("fragmentsPassed"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun fragmentsPassed(segment: MemorySegment): Long =
+        fragmentsPassed_VH.get(segment, 0L) as Long
+
+    fun fragmentsPassed(segment: MemorySegment, value: Long) =
+        fragmentsPassed_VH.set(segment, 0L, value)
+
+    val computeKernelInvocations_VH: VarHandle = layout.varHandle(groupElement("computeKernelInvocations"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun computeKernelInvocations(segment: MemorySegment): Long =
+        computeKernelInvocations_VH.get(segment, 0L) as Long
+
+    fun computeKernelInvocations(segment: MemorySegment, value: Long) =
+        computeKernelInvocations_VH.set(segment, 0L, value)
+} // End class
+
+/**
+ * {@snippet lang=c : typedef (Void)* MTL4NewBinaryFunctionCompletionHandler;}
+ */
+@PlatformAvailability(platform = "ios", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
+typealias MTL4NewBinaryFunctionCompletionHandler = MemorySegment
+
+/**
+ * {@snippet lang=c : typedef (Void)* MTL4NewMachineLearningPipelineStateCompletionHandler;}
+ */
+@PlatformAvailability(platform = "ios", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
+typealias MTL4NewMachineLearningPipelineStateCompletionHandler = MemorySegment
+
+/**
+ * {@snippet lang=c : STRUCT MTL4TimestampHeapEntry
+ */
+class MTL4TimestampHeapEntry {
+    companion object {
+        val layout: GroupLayout = MemoryLayout.structLayout(
+            ValueLayout.JAVA_LONG.withByteAlignment(8).withName("timestamp")
+        ).withByteAlignment(8L).withName("MTL4TimestampHeapEntry")
+
+        val byteSize: Long
+            get() = layout.byteSize()
+
+        fun allocate(allocator: SegmentAllocator): MemorySegment =
+            allocator.allocate(layout)
+
+        fun allocateArray(elementCount: Long, allocator: SegmentAllocator): MemorySegment =
+            allocator.allocate(MemoryLayout.sequenceLayout(elementCount, layout))
+
+        fun asSlice(array: MemorySegment, index: Long): MemorySegment =
+            array.asSlice(byteSize * index)
+
+        fun reinterpret(addr: MemorySegment): MemorySegment =
+            addr.reinterpret(byteSize)
+
+        fun reinterpret(addr: MemorySegment, elementCount: Long): MemorySegment =
+            addr.reinterpret(byteSize * elementCount)
+
+    } // End companion object
+
+    val timestamp_VH: VarHandle = layout.varHandle(groupElement("timestamp"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun timestamp(segment: MemorySegment): Long =
+        timestamp_VH.get(segment, 0L) as Long
+
+    fun timestamp(segment: MemorySegment, value: Long) =
+        timestamp_VH.set(segment, 0L, value)
+} // End class
+
+/**
+ * {@snippet lang=c : typedef typedef NSString = (Void)* MTLDeviceNotificationName;}
+ */
+@PlatformAvailability(platform = "ios", unavailable = true)
+@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 13, introducedSubminor = -1, deprecated = true, deprecatedMajor = 27, deprecatedMinor = 0, deprecatedSubminor = -1, message = "Device notifications are not applicable on Apple Silicon")
+typealias MTLDeviceNotificationName = MemorySegment
+
+/**
+ * {@snippet lang=c : typedef (Void)* MTLDeviceNotificationHandler;}
+ */
+@PlatformAvailability(platform = "ios", unavailable = true)
+@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 13, introducedSubminor = -1, deprecated = true, deprecatedMajor = 27, deprecatedMinor = 0, deprecatedSubminor = -1, message = "Device notifications are not applicable on Apple Silicon")
+typealias MTLDeviceNotificationHandler = MemorySegment
+
+/**
+ * {@snippet lang=c : STRUCT MTLAccelerationStructureSizes
+ */
+class MTLAccelerationStructureSizes internal constructor(internal val segment: MemorySegment) {
+    companion object {
+        val layout: GroupLayout = MemoryLayout.structLayout(
+            ValueLayout.JAVA_LONG.withByteAlignment(8L).withName("accelerationStructureSize"),
+            ValueLayout.JAVA_LONG.withByteAlignment(8L).withName("buildScratchBufferSize"),
+            ValueLayout.JAVA_LONG.withByteAlignment(8L).withName("refitScratchBufferSize")
+        ).withByteAlignment(8L).withName("MTLAccelerationStructureSizes")
+
+        val byteSize: Long
+            get() = layout.byteSize()
+
+        fun allocate(allocator: SegmentAllocator): MTLAccelerationStructureSizes =
+            MTLAccelerationStructureSizes(allocator.allocate(layout))
+
+        fun allocateArray(elementCount: Long, allocator: SegmentAllocator): MTLAccelerationStructureSizesPointer =
+            MTLAccelerationStructureSizesPointer(allocator.allocate(MemoryLayout.sequenceLayout(elementCount, layout)))
+
+        internal fun asSlice(array: MemorySegment, index: Long): MTLAccelerationStructureSizes =
+            MTLAccelerationStructureSizes(array.asSlice(byteSize * index, byteSize))
+
+        internal fun reinterpret(addr: MemorySegment): MTLAccelerationStructureSizes =
+            MTLAccelerationStructureSizes(addr.reinterpret(byteSize))
+
+        internal fun reinterpret(addr: MemorySegment, elementCount: Long): MTLAccelerationStructureSizesPointer =
+            MTLAccelerationStructureSizesPointer(addr.reinterpret(byteSize * elementCount))
+
+    } // End companion object
+
+    constructor(accelerationStructureSize: Long, buildScratchBufferSize: Long, refitScratchBufferSize: Long) : this(Arena.ofAuto().allocate(layout)) {
+        accelerationStructureSize(accelerationStructureSize)
+        buildScratchBufferSize(buildScratchBufferSize)
+        refitScratchBufferSize(refitScratchBufferSize)
+    }
+
+    private val accelerationStructureSize_VH: VarHandle = layout.varHandle(groupElement("accelerationStructureSize"))
+
+    fun accelerationStructureSize(): Long = accelerationStructureSize_VH.get(segment, 0L) as Long
+
+    fun accelerationStructureSize(value: Long) =
+        accelerationStructureSize_VH.set(segment, 0L, value)
+
+    var accelerationStructureSize: Long
+        get() = accelerationStructureSize()
+        set(value) = accelerationStructureSize(value)
+
+    private val buildScratchBufferSize_VH: VarHandle = layout.varHandle(groupElement("buildScratchBufferSize"))
+
+    fun buildScratchBufferSize(): Long = buildScratchBufferSize_VH.get(segment, 0L) as Long
+
+    fun buildScratchBufferSize(value: Long) =
+        buildScratchBufferSize_VH.set(segment, 0L, value)
+
+    var buildScratchBufferSize: Long
+        get() = buildScratchBufferSize()
+        set(value) = buildScratchBufferSize(value)
+
+    private val refitScratchBufferSize_VH: VarHandle = layout.varHandle(groupElement("refitScratchBufferSize"))
+
+    fun refitScratchBufferSize(): Long = refitScratchBufferSize_VH.get(segment, 0L) as Long
+
+    fun refitScratchBufferSize(value: Long) =
+        refitScratchBufferSize_VH.set(segment, 0L, value)
+
+    var refitScratchBufferSize: Long
+        get() = refitScratchBufferSize()
+        set(value) = refitScratchBufferSize(value)
+} // End class
+
+class MTLAccelerationStructureSizesPointer internal constructor(internal val segment: MemorySegment) {
+    fun pointed(index: Long = 0L): MTLAccelerationStructureSizes {
+        val offset = MTLAccelerationStructureSizes.byteSize * index
+        val bytes = MTLAccelerationStructureSizes.byteSize * (index + 1L)
+        return MTLAccelerationStructureSizes(segment.reinterpret(bytes).asSlice(offset, MTLAccelerationStructureSizes.byteSize))
+    }
+}
+
+/**
+ * {@snippet lang=c : STRUCT MTLSizeAndAlign
+ */
+class MTLSizeAndAlign internal constructor(internal val segment: MemorySegment) {
+    companion object {
+        val layout: GroupLayout = MemoryLayout.structLayout(
+            ValueLayout.JAVA_LONG.withByteAlignment(8L).withName("size"),
+            ValueLayout.JAVA_LONG.withByteAlignment(8L).withName("align")
+        ).withByteAlignment(8L).withName("MTLSizeAndAlign")
+
+        val byteSize: Long
+            get() = layout.byteSize()
+
+        fun allocate(allocator: SegmentAllocator): MTLSizeAndAlign =
+            MTLSizeAndAlign(allocator.allocate(layout))
+
+        fun allocateArray(elementCount: Long, allocator: SegmentAllocator): MTLSizeAndAlignPointer =
+            MTLSizeAndAlignPointer(allocator.allocate(MemoryLayout.sequenceLayout(elementCount, layout)))
+
+        internal fun asSlice(array: MemorySegment, index: Long): MTLSizeAndAlign =
+            MTLSizeAndAlign(array.asSlice(byteSize * index, byteSize))
+
+        internal fun reinterpret(addr: MemorySegment): MTLSizeAndAlign =
+            MTLSizeAndAlign(addr.reinterpret(byteSize))
+
+        internal fun reinterpret(addr: MemorySegment, elementCount: Long): MTLSizeAndAlignPointer =
+            MTLSizeAndAlignPointer(addr.reinterpret(byteSize * elementCount))
+
+    } // End companion object
+
+    constructor(size: Long, align: Long) : this(Arena.ofAuto().allocate(layout)) {
+        size(size)
+        align(align)
+    }
+
+    private val size_VH: VarHandle = layout.varHandle(groupElement("size"))
+
+    fun size(): Long = size_VH.get(segment, 0L) as Long
+
+    fun size(value: Long) =
+        size_VH.set(segment, 0L, value)
+
+    var size: Long
+        get() = size()
+        set(value) = size(value)
+
+    private val align_VH: VarHandle = layout.varHandle(groupElement("align"))
+
+    fun align(): Long = align_VH.get(segment, 0L) as Long
+
+    fun align(value: Long) =
+        align_VH.set(segment, 0L, value)
+
+    var align: Long
+        get() = align()
+        set(value) = align(value)
+} // End class
+
+class MTLSizeAndAlignPointer internal constructor(internal val segment: MemorySegment) {
+    fun pointed(index: Long = 0L): MTLSizeAndAlign {
+        val offset = MTLSizeAndAlign.byteSize * index
+        val bytes = MTLSizeAndAlign.byteSize * (index + 1L)
+        return MTLSizeAndAlign(segment.reinterpret(bytes).asSlice(offset, MTLSizeAndAlign.byteSize))
+    }
+}
+
+/**
+ * {@snippet lang=c : typedef UNSIGNED = LongLong MTLTimestamp;}
+ */
+typealias MTLTimestamp = Long
+
+/**
+ * {@snippet lang=c : STRUCT MTLMapIndirectArguments
+ */
+class MTLMapIndirectArguments {
+    companion object {
+        val layout: GroupLayout = MemoryLayout.structLayout(
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("regionOriginX"),
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("regionOriginY"),
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("regionOriginZ"),
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("regionSizeWidth"),
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("regionSizeHeight"),
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("regionSizeDepth"),
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("mipMapLevel"),
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("sliceId")
+        ).withByteAlignment(4L).withName("MTLMapIndirectArguments")
+
+        val byteSize: Long
+            get() = layout.byteSize()
+
+        fun allocate(allocator: SegmentAllocator): MemorySegment =
+            allocator.allocate(layout)
+
+        fun allocateArray(elementCount: Long, allocator: SegmentAllocator): MemorySegment =
+            allocator.allocate(MemoryLayout.sequenceLayout(elementCount, layout))
+
+        fun asSlice(array: MemorySegment, index: Long): MemorySegment =
+            array.asSlice(byteSize * index)
+
+        fun reinterpret(addr: MemorySegment): MemorySegment =
+            addr.reinterpret(byteSize)
+
+        fun reinterpret(addr: MemorySegment, elementCount: Long): MemorySegment =
+            addr.reinterpret(byteSize * elementCount)
+
+    } // End companion object
+
+    val regionOriginX_VH: VarHandle = layout.varHandle(groupElement("regionOriginX"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun regionOriginX(segment: MemorySegment): Int =
+        regionOriginX_VH.get(segment, 0L) as Int
+
+    fun regionOriginX(segment: MemorySegment, value: Int) =
+        regionOriginX_VH.set(segment, 0L, value)
+
+    val regionOriginY_VH: VarHandle = layout.varHandle(groupElement("regionOriginY"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun regionOriginY(segment: MemorySegment): Int =
+        regionOriginY_VH.get(segment, 0L) as Int
+
+    fun regionOriginY(segment: MemorySegment, value: Int) =
+        regionOriginY_VH.set(segment, 0L, value)
+
+    val regionOriginZ_VH: VarHandle = layout.varHandle(groupElement("regionOriginZ"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun regionOriginZ(segment: MemorySegment): Int =
+        regionOriginZ_VH.get(segment, 0L) as Int
+
+    fun regionOriginZ(segment: MemorySegment, value: Int) =
+        regionOriginZ_VH.set(segment, 0L, value)
+
+    val regionSizeWidth_VH: VarHandle = layout.varHandle(groupElement("regionSizeWidth"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun regionSizeWidth(segment: MemorySegment): Int =
+        regionSizeWidth_VH.get(segment, 0L) as Int
+
+    fun regionSizeWidth(segment: MemorySegment, value: Int) =
+        regionSizeWidth_VH.set(segment, 0L, value)
+
+    val regionSizeHeight_VH: VarHandle = layout.varHandle(groupElement("regionSizeHeight"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun regionSizeHeight(segment: MemorySegment): Int =
+        regionSizeHeight_VH.get(segment, 0L) as Int
+
+    fun regionSizeHeight(segment: MemorySegment, value: Int) =
+        regionSizeHeight_VH.set(segment, 0L, value)
+
+    val regionSizeDepth_VH: VarHandle = layout.varHandle(groupElement("regionSizeDepth"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun regionSizeDepth(segment: MemorySegment): Int =
+        regionSizeDepth_VH.get(segment, 0L) as Int
+
+    fun regionSizeDepth(segment: MemorySegment, value: Int) =
+        regionSizeDepth_VH.set(segment, 0L, value)
+
+    val mipMapLevel_VH: VarHandle = layout.varHandle(groupElement("mipMapLevel"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun mipMapLevel(segment: MemorySegment): Int =
+        mipMapLevel_VH.get(segment, 0L) as Int
+
+    fun mipMapLevel(segment: MemorySegment, value: Int) =
+        mipMapLevel_VH.set(segment, 0L, value)
+
+    val sliceId_VH: VarHandle = layout.varHandle(groupElement("sliceId"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun sliceId(segment: MemorySegment): Int =
+        sliceId_VH.get(segment, 0L) as Int
+
+    fun sliceId(segment: MemorySegment, value: Int) =
+        sliceId_VH.set(segment, 0L, value)
+} // End class
+
+/**
+ * {@snippet lang=c : STRUCT MTLClearColor
+ */
+class MTLClearColor internal constructor(internal val segment: MemorySegment) {
+    companion object {
+        val layout: GroupLayout = MemoryLayout.structLayout(
+            ValueLayout.JAVA_DOUBLE.withByteAlignment(8L).withName("red"),
+            ValueLayout.JAVA_DOUBLE.withByteAlignment(8L).withName("green"),
+            ValueLayout.JAVA_DOUBLE.withByteAlignment(8L).withName("blue"),
+            ValueLayout.JAVA_DOUBLE.withByteAlignment(8L).withName("alpha")
+        ).withByteAlignment(8L).withName("MTLClearColor")
+
+        val byteSize: Long
+            get() = layout.byteSize()
+
+        fun allocate(allocator: SegmentAllocator): MTLClearColor =
+            MTLClearColor(allocator.allocate(layout))
+
+        fun allocateArray(elementCount: Long, allocator: SegmentAllocator): MTLClearColorPointer =
+            MTLClearColorPointer(allocator.allocate(MemoryLayout.sequenceLayout(elementCount, layout)))
+
+        internal fun asSlice(array: MemorySegment, index: Long): MTLClearColor =
+            MTLClearColor(array.asSlice(byteSize * index, byteSize))
+
+        internal fun reinterpret(addr: MemorySegment): MTLClearColor =
+            MTLClearColor(addr.reinterpret(byteSize))
+
+        internal fun reinterpret(addr: MemorySegment, elementCount: Long): MTLClearColorPointer =
+            MTLClearColorPointer(addr.reinterpret(byteSize * elementCount))
+
+    } // End companion object
+
+    constructor(red: Double, green: Double, blue: Double, alpha: Double) : this(Arena.ofAuto().allocate(layout)) {
+        red(red)
+        green(green)
+        blue(blue)
+        alpha(alpha)
+    }
+
+    private val red_VH: VarHandle = layout.varHandle(groupElement("red"))
+
+    fun red(): Double = red_VH.get(segment, 0L) as Double
+
+    fun red(value: Double) =
+        red_VH.set(segment, 0L, value)
+
+    var red: Double
+        get() = red()
+        set(value) = red(value)
+
+    private val green_VH: VarHandle = layout.varHandle(groupElement("green"))
+
+    fun green(): Double = green_VH.get(segment, 0L) as Double
+
+    fun green(value: Double) =
+        green_VH.set(segment, 0L, value)
+
+    var green: Double
+        get() = green()
+        set(value) = green(value)
+
+    private val blue_VH: VarHandle = layout.varHandle(groupElement("blue"))
+
+    fun blue(): Double = blue_VH.get(segment, 0L) as Double
+
+    fun blue(value: Double) =
+        blue_VH.set(segment, 0L, value)
+
+    var blue: Double
+        get() = blue()
+        set(value) = blue(value)
+
+    private val alpha_VH: VarHandle = layout.varHandle(groupElement("alpha"))
+
+    fun alpha(): Double = alpha_VH.get(segment, 0L) as Double
+
+    fun alpha(value: Double) =
+        alpha_VH.set(segment, 0L, value)
+
+    var alpha: Double
+        get() = alpha()
+        set(value) = alpha(value)
+} // End class
+
+class MTLClearColorPointer internal constructor(internal val segment: MemorySegment) {
+    fun pointed(index: Long = 0L): MTLClearColor {
+        val offset = MTLClearColor.byteSize * index
+        val bytes = MTLClearColor.byteSize * (index + 1L)
+        return MTLClearColor(segment.reinterpret(bytes).asSlice(offset, MTLClearColor.byteSize))
+    }
+}
+
+/**
+ * {@snippet lang=c : typedef (Void)* MTLCommandBufferHandler;}
+ */
+typealias MTLCommandBufferHandler = MemorySegment
+
+/**
+ * {@snippet lang=c : STRUCT MTLDispatchThreadgroupsIndirectArguments
+ */
+class MTLDispatchThreadgroupsIndirectArguments {
+    companion object {
+        val layout: GroupLayout = MemoryLayout.structLayout(
+            MemoryLayout.sequenceLayout(3, ValueLayout.JAVA_INT.withByteAlignment(4)).withByteAlignment(4).withName("threadgroupsPerGrid")
+        ).withByteAlignment(4L).withName("MTLDispatchThreadgroupsIndirectArguments")
+
+        val byteSize: Long
+            get() = layout.byteSize()
+
+        fun allocate(allocator: SegmentAllocator): MemorySegment =
+            allocator.allocate(layout)
+
+        fun allocateArray(elementCount: Long, allocator: SegmentAllocator): MemorySegment =
+            allocator.allocate(MemoryLayout.sequenceLayout(elementCount, layout))
+
+        fun asSlice(array: MemorySegment, index: Long): MemorySegment =
+            array.asSlice(byteSize * index)
+
+        fun reinterpret(addr: MemorySegment): MemorySegment =
+            addr.reinterpret(byteSize)
+
+        fun reinterpret(addr: MemorySegment, elementCount: Long): MemorySegment =
+            addr.reinterpret(byteSize * elementCount)
+
+    } // End companion object
+
+    fun threadgroupsPerGrid(segment: MemorySegment): MemorySegment =
+        segment.asSlice(layout.byteOffset(groupElement("threadgroupsPerGrid")), layout.select(groupElement("threadgroupsPerGrid")).byteSize())
+} // End class
+
+/**
+ * {@snippet lang=c : STRUCT MTLDispatchThreadsIndirectArguments
+ */
+class MTLDispatchThreadsIndirectArguments {
+    companion object {
+        val layout: GroupLayout = MemoryLayout.structLayout(
+            MemoryLayout.sequenceLayout(3, ValueLayout.JAVA_INT.withByteAlignment(4)).withByteAlignment(4).withName("threadsPerGrid"),
+            MemoryLayout.sequenceLayout(3, ValueLayout.JAVA_INT.withByteAlignment(4)).withByteAlignment(4).withName("threadsPerThreadgroup")
+        ).withByteAlignment(4L).withName("MTLDispatchThreadsIndirectArguments")
+
+        val byteSize: Long
+            get() = layout.byteSize()
+
+        fun allocate(allocator: SegmentAllocator): MemorySegment =
+            allocator.allocate(layout)
+
+        fun allocateArray(elementCount: Long, allocator: SegmentAllocator): MemorySegment =
+            allocator.allocate(MemoryLayout.sequenceLayout(elementCount, layout))
+
+        fun asSlice(array: MemorySegment, index: Long): MemorySegment =
+            array.asSlice(byteSize * index)
+
+        fun reinterpret(addr: MemorySegment): MemorySegment =
+            addr.reinterpret(byteSize)
+
+        fun reinterpret(addr: MemorySegment, elementCount: Long): MemorySegment =
+            addr.reinterpret(byteSize * elementCount)
+
+    } // End companion object
+
+    fun threadsPerGrid(segment: MemorySegment): MemorySegment =
+        segment.asSlice(layout.byteOffset(groupElement("threadsPerGrid")), layout.select(groupElement("threadsPerGrid")).byteSize())
+
+    fun threadsPerThreadgroup(segment: MemorySegment): MemorySegment =
+        segment.asSlice(layout.byteOffset(groupElement("threadsPerThreadgroup")), layout.select(groupElement("threadsPerThreadgroup")).byteSize())
+} // End class
+
+/**
+ * {@snippet lang=c : STRUCT MTLStageInRegionIndirectArguments
+ */
+class MTLStageInRegionIndirectArguments {
+    companion object {
+        val layout: GroupLayout = MemoryLayout.structLayout(
+            MemoryLayout.sequenceLayout(3, ValueLayout.JAVA_INT.withByteAlignment(4)).withByteAlignment(4).withName("stageInOrigin"),
+            MemoryLayout.sequenceLayout(3, ValueLayout.JAVA_INT.withByteAlignment(4)).withByteAlignment(4).withName("stageInSize")
+        ).withByteAlignment(4L).withName("MTLStageInRegionIndirectArguments")
+
+        val byteSize: Long
+            get() = layout.byteSize()
+
+        fun allocate(allocator: SegmentAllocator): MemorySegment =
+            allocator.allocate(layout)
+
+        fun allocateArray(elementCount: Long, allocator: SegmentAllocator): MemorySegment =
+            allocator.allocate(MemoryLayout.sequenceLayout(elementCount, layout))
+
+        fun asSlice(array: MemorySegment, index: Long): MemorySegment =
+            array.asSlice(byteSize * index)
+
+        fun reinterpret(addr: MemorySegment): MemorySegment =
+            addr.reinterpret(byteSize)
+
+        fun reinterpret(addr: MemorySegment, elementCount: Long): MemorySegment =
+            addr.reinterpret(byteSize * elementCount)
+
+    } // End companion object
+
+    fun stageInOrigin(segment: MemorySegment): MemorySegment =
+        segment.asSlice(layout.byteOffset(groupElement("stageInOrigin")), layout.select(groupElement("stageInOrigin")).byteSize())
+
+    fun stageInSize(segment: MemorySegment): MemorySegment =
+        segment.asSlice(layout.byteOffset(groupElement("stageInSize")), layout.select(groupElement("stageInSize")).byteSize())
+} // End class
+
+/**
+ * {@snippet lang=c : typedef Long NSDeviceCertification;}
+ */
+@PlatformAvailability(platform = "ios", introducedMajor = 18, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 15, introducedMinor = 0, introducedSubminor = -1)
+typealias NSDeviceCertification = Long
+
+/**
+ * {@snippet lang=c : typedef Long NSProcessPerformanceProfile;}
+ */
+@PlatformAvailability(platform = "ios", introducedMajor = 18, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 15, introducedMinor = 0, introducedSubminor = -1)
+typealias NSProcessPerformanceProfile = Long
+
+/**
  * {@snippet lang=c : typedef (Void)* MTLDrawablePresentedHandler;}
  */
 typealias MTLDrawablePresentedHandler = MemorySegment
+
+/**
+ * {@snippet lang=c : STRUCT MTLScissorRect
+ */
+class MTLScissorRect internal constructor(internal val segment: MemorySegment) {
+    companion object {
+        val layout: GroupLayout = MemoryLayout.structLayout(
+            ValueLayout.JAVA_LONG.withByteAlignment(8L).withName("x"),
+            ValueLayout.JAVA_LONG.withByteAlignment(8L).withName("y"),
+            ValueLayout.JAVA_LONG.withByteAlignment(8L).withName("width"),
+            ValueLayout.JAVA_LONG.withByteAlignment(8L).withName("height")
+        ).withByteAlignment(8L).withName("MTLScissorRect")
+
+        val byteSize: Long
+            get() = layout.byteSize()
+
+        fun allocate(allocator: SegmentAllocator): MTLScissorRect =
+            MTLScissorRect(allocator.allocate(layout))
+
+        fun allocateArray(elementCount: Long, allocator: SegmentAllocator): MTLScissorRectPointer =
+            MTLScissorRectPointer(allocator.allocate(MemoryLayout.sequenceLayout(elementCount, layout)))
+
+        internal fun asSlice(array: MemorySegment, index: Long): MTLScissorRect =
+            MTLScissorRect(array.asSlice(byteSize * index, byteSize))
+
+        internal fun reinterpret(addr: MemorySegment): MTLScissorRect =
+            MTLScissorRect(addr.reinterpret(byteSize))
+
+        internal fun reinterpret(addr: MemorySegment, elementCount: Long): MTLScissorRectPointer =
+            MTLScissorRectPointer(addr.reinterpret(byteSize * elementCount))
+
+    } // End companion object
+
+    constructor(x: Long, y: Long, width: Long, height: Long) : this(Arena.ofAuto().allocate(layout)) {
+        x(x)
+        y(y)
+        width(width)
+        height(height)
+    }
+
+    private val x_VH: VarHandle = layout.varHandle(groupElement("x"))
+
+    fun x(): Long = x_VH.get(segment, 0L) as Long
+
+    fun x(value: Long) =
+        x_VH.set(segment, 0L, value)
+
+    var x: Long
+        get() = x()
+        set(value) = x(value)
+
+    private val y_VH: VarHandle = layout.varHandle(groupElement("y"))
+
+    fun y(): Long = y_VH.get(segment, 0L) as Long
+
+    fun y(value: Long) =
+        y_VH.set(segment, 0L, value)
+
+    var y: Long
+        get() = y()
+        set(value) = y(value)
+
+    private val width_VH: VarHandle = layout.varHandle(groupElement("width"))
+
+    fun width(): Long = width_VH.get(segment, 0L) as Long
+
+    fun width(value: Long) =
+        width_VH.set(segment, 0L, value)
+
+    var width: Long
+        get() = width()
+        set(value) = width(value)
+
+    private val height_VH: VarHandle = layout.varHandle(groupElement("height"))
+
+    fun height(): Long = height_VH.get(segment, 0L) as Long
+
+    fun height(value: Long) =
+        height_VH.set(segment, 0L, value)
+
+    var height: Long
+        get() = height()
+        set(value) = height(value)
+} // End class
+
+class MTLScissorRectPointer internal constructor(internal val segment: MemorySegment) {
+    fun pointed(index: Long = 0L): MTLScissorRect {
+        val offset = MTLScissorRect.byteSize * index
+        val bytes = MTLScissorRect.byteSize * (index + 1L)
+        return MTLScissorRect(segment.reinterpret(bytes).asSlice(offset, MTLScissorRect.byteSize))
+    }
+}
+
+/**
+ * {@snippet lang=c : STRUCT MTLViewport
+ */
+class MTLViewport internal constructor(internal val segment: MemorySegment) {
+    companion object {
+        val layout: GroupLayout = MemoryLayout.structLayout(
+            ValueLayout.JAVA_DOUBLE.withByteAlignment(8L).withName("originX"),
+            ValueLayout.JAVA_DOUBLE.withByteAlignment(8L).withName("originY"),
+            ValueLayout.JAVA_DOUBLE.withByteAlignment(8L).withName("width"),
+            ValueLayout.JAVA_DOUBLE.withByteAlignment(8L).withName("height"),
+            ValueLayout.JAVA_DOUBLE.withByteAlignment(8L).withName("znear"),
+            ValueLayout.JAVA_DOUBLE.withByteAlignment(8L).withName("zfar")
+        ).withByteAlignment(8L).withName("MTLViewport")
+
+        val byteSize: Long
+            get() = layout.byteSize()
+
+        fun allocate(allocator: SegmentAllocator): MTLViewport =
+            MTLViewport(allocator.allocate(layout))
+
+        fun allocateArray(elementCount: Long, allocator: SegmentAllocator): MTLViewportPointer =
+            MTLViewportPointer(allocator.allocate(MemoryLayout.sequenceLayout(elementCount, layout)))
+
+        internal fun asSlice(array: MemorySegment, index: Long): MTLViewport =
+            MTLViewport(array.asSlice(byteSize * index, byteSize))
+
+        internal fun reinterpret(addr: MemorySegment): MTLViewport =
+            MTLViewport(addr.reinterpret(byteSize))
+
+        internal fun reinterpret(addr: MemorySegment, elementCount: Long): MTLViewportPointer =
+            MTLViewportPointer(addr.reinterpret(byteSize * elementCount))
+
+    } // End companion object
+
+    constructor(originX: Double, originY: Double, width: Double, height: Double, znear: Double, zfar: Double) : this(Arena.ofAuto().allocate(layout)) {
+        originX(originX)
+        originY(originY)
+        width(width)
+        height(height)
+        znear(znear)
+        zfar(zfar)
+    }
+
+    private val originX_VH: VarHandle = layout.varHandle(groupElement("originX"))
+
+    fun originX(): Double = originX_VH.get(segment, 0L) as Double
+
+    fun originX(value: Double) =
+        originX_VH.set(segment, 0L, value)
+
+    var originX: Double
+        get() = originX()
+        set(value) = originX(value)
+
+    private val originY_VH: VarHandle = layout.varHandle(groupElement("originY"))
+
+    fun originY(): Double = originY_VH.get(segment, 0L) as Double
+
+    fun originY(value: Double) =
+        originY_VH.set(segment, 0L, value)
+
+    var originY: Double
+        get() = originY()
+        set(value) = originY(value)
+
+    private val width_VH: VarHandle = layout.varHandle(groupElement("width"))
+
+    fun width(): Double = width_VH.get(segment, 0L) as Double
+
+    fun width(value: Double) =
+        width_VH.set(segment, 0L, value)
+
+    var width: Double
+        get() = width()
+        set(value) = width(value)
+
+    private val height_VH: VarHandle = layout.varHandle(groupElement("height"))
+
+    fun height(): Double = height_VH.get(segment, 0L) as Double
+
+    fun height(value: Double) =
+        height_VH.set(segment, 0L, value)
+
+    var height: Double
+        get() = height()
+        set(value) = height(value)
+
+    private val znear_VH: VarHandle = layout.varHandle(groupElement("znear"))
+
+    fun znear(): Double = znear_VH.get(segment, 0L) as Double
+
+    fun znear(value: Double) =
+        znear_VH.set(segment, 0L, value)
+
+    var znear: Double
+        get() = znear()
+        set(value) = znear(value)
+
+    private val zfar_VH: VarHandle = layout.varHandle(groupElement("zfar"))
+
+    fun zfar(): Double = zfar_VH.get(segment, 0L) as Double
+
+    fun zfar(value: Double) =
+        zfar_VH.set(segment, 0L, value)
+
+    var zfar: Double
+        get() = zfar()
+        set(value) = zfar(value)
+} // End class
+
+class MTLViewportPointer internal constructor(internal val segment: MemorySegment) {
+    fun pointed(index: Long = 0L): MTLViewport {
+        val offset = MTLViewport.byteSize * index
+        val bytes = MTLViewport.byteSize * (index + 1L)
+        return MTLViewport(segment.reinterpret(bytes).asSlice(offset, MTLViewport.byteSize))
+    }
+}
+
+/**
+ * {@snippet lang=c : STRUCT MTLDrawPrimitivesIndirectArguments
+ */
+class MTLDrawPrimitivesIndirectArguments {
+    companion object {
+        val layout: GroupLayout = MemoryLayout.structLayout(
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("vertexCount"),
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("instanceCount"),
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("vertexStart"),
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("baseInstance")
+        ).withByteAlignment(4L).withName("MTLDrawPrimitivesIndirectArguments")
+
+        val byteSize: Long
+            get() = layout.byteSize()
+
+        fun allocate(allocator: SegmentAllocator): MemorySegment =
+            allocator.allocate(layout)
+
+        fun allocateArray(elementCount: Long, allocator: SegmentAllocator): MemorySegment =
+            allocator.allocate(MemoryLayout.sequenceLayout(elementCount, layout))
+
+        fun asSlice(array: MemorySegment, index: Long): MemorySegment =
+            array.asSlice(byteSize * index)
+
+        fun reinterpret(addr: MemorySegment): MemorySegment =
+            addr.reinterpret(byteSize)
+
+        fun reinterpret(addr: MemorySegment, elementCount: Long): MemorySegment =
+            addr.reinterpret(byteSize * elementCount)
+
+    } // End companion object
+
+    val vertexCount_VH: VarHandle = layout.varHandle(groupElement("vertexCount"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun vertexCount(segment: MemorySegment): Int =
+        vertexCount_VH.get(segment, 0L) as Int
+
+    fun vertexCount(segment: MemorySegment, value: Int) =
+        vertexCount_VH.set(segment, 0L, value)
+
+    val instanceCount_VH: VarHandle = layout.varHandle(groupElement("instanceCount"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun instanceCount(segment: MemorySegment): Int =
+        instanceCount_VH.get(segment, 0L) as Int
+
+    fun instanceCount(segment: MemorySegment, value: Int) =
+        instanceCount_VH.set(segment, 0L, value)
+
+    val vertexStart_VH: VarHandle = layout.varHandle(groupElement("vertexStart"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun vertexStart(segment: MemorySegment): Int =
+        vertexStart_VH.get(segment, 0L) as Int
+
+    fun vertexStart(segment: MemorySegment, value: Int) =
+        vertexStart_VH.set(segment, 0L, value)
+
+    val baseInstance_VH: VarHandle = layout.varHandle(groupElement("baseInstance"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun baseInstance(segment: MemorySegment): Int =
+        baseInstance_VH.get(segment, 0L) as Int
+
+    fun baseInstance(segment: MemorySegment, value: Int) =
+        baseInstance_VH.set(segment, 0L, value)
+} // End class
+
+/**
+ * {@snippet lang=c : STRUCT MTLDrawIndexedPrimitivesIndirectArguments
+ */
+class MTLDrawIndexedPrimitivesIndirectArguments {
+    companion object {
+        val layout: GroupLayout = MemoryLayout.structLayout(
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("indexCount"),
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("instanceCount"),
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("indexStart"),
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("baseVertex"),
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("baseInstance")
+        ).withByteAlignment(4L).withName("MTLDrawIndexedPrimitivesIndirectArguments")
+
+        val byteSize: Long
+            get() = layout.byteSize()
+
+        fun allocate(allocator: SegmentAllocator): MemorySegment =
+            allocator.allocate(layout)
+
+        fun allocateArray(elementCount: Long, allocator: SegmentAllocator): MemorySegment =
+            allocator.allocate(MemoryLayout.sequenceLayout(elementCount, layout))
+
+        fun asSlice(array: MemorySegment, index: Long): MemorySegment =
+            array.asSlice(byteSize * index)
+
+        fun reinterpret(addr: MemorySegment): MemorySegment =
+            addr.reinterpret(byteSize)
+
+        fun reinterpret(addr: MemorySegment, elementCount: Long): MemorySegment =
+            addr.reinterpret(byteSize * elementCount)
+
+    } // End companion object
+
+    val indexCount_VH: VarHandle = layout.varHandle(groupElement("indexCount"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun indexCount(segment: MemorySegment): Int =
+        indexCount_VH.get(segment, 0L) as Int
+
+    fun indexCount(segment: MemorySegment, value: Int) =
+        indexCount_VH.set(segment, 0L, value)
+
+    val instanceCount_VH: VarHandle = layout.varHandle(groupElement("instanceCount"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun instanceCount(segment: MemorySegment): Int =
+        instanceCount_VH.get(segment, 0L) as Int
+
+    fun instanceCount(segment: MemorySegment, value: Int) =
+        instanceCount_VH.set(segment, 0L, value)
+
+    val indexStart_VH: VarHandle = layout.varHandle(groupElement("indexStart"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun indexStart(segment: MemorySegment): Int =
+        indexStart_VH.get(segment, 0L) as Int
+
+    fun indexStart(segment: MemorySegment, value: Int) =
+        indexStart_VH.set(segment, 0L, value)
+
+    val baseVertex_VH: VarHandle = layout.varHandle(groupElement("baseVertex"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun baseVertex(segment: MemorySegment): Int =
+        baseVertex_VH.get(segment, 0L) as Int
+
+    fun baseVertex(segment: MemorySegment, value: Int) =
+        baseVertex_VH.set(segment, 0L, value)
+
+    val baseInstance_VH: VarHandle = layout.varHandle(groupElement("baseInstance"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun baseInstance(segment: MemorySegment): Int =
+        baseInstance_VH.get(segment, 0L) as Int
+
+    fun baseInstance(segment: MemorySegment, value: Int) =
+        baseInstance_VH.set(segment, 0L, value)
+} // End class
+
+/**
+ * {@snippet lang=c : STRUCT MTLVertexAmplificationViewMapping
+ */
+class MTLVertexAmplificationViewMappingPointer internal constructor(internal val segment: MemorySegment)
+
+/**
+ * {@snippet lang=c : STRUCT MTLDrawPatchIndirectArguments
+ */
+class MTLDrawPatchIndirectArguments {
+    companion object {
+        val layout: GroupLayout = MemoryLayout.structLayout(
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("patchCount"),
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("instanceCount"),
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("patchStart"),
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("baseInstance")
+        ).withByteAlignment(4L).withName("MTLDrawPatchIndirectArguments")
+
+        val byteSize: Long
+            get() = layout.byteSize()
+
+        fun allocate(allocator: SegmentAllocator): MemorySegment =
+            allocator.allocate(layout)
+
+        fun allocateArray(elementCount: Long, allocator: SegmentAllocator): MemorySegment =
+            allocator.allocate(MemoryLayout.sequenceLayout(elementCount, layout))
+
+        fun asSlice(array: MemorySegment, index: Long): MemorySegment =
+            array.asSlice(byteSize * index)
+
+        fun reinterpret(addr: MemorySegment): MemorySegment =
+            addr.reinterpret(byteSize)
+
+        fun reinterpret(addr: MemorySegment, elementCount: Long): MemorySegment =
+            addr.reinterpret(byteSize * elementCount)
+
+    } // End companion object
+
+    val patchCount_VH: VarHandle = layout.varHandle(groupElement("patchCount"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun patchCount(segment: MemorySegment): Int =
+        patchCount_VH.get(segment, 0L) as Int
+
+    fun patchCount(segment: MemorySegment, value: Int) =
+        patchCount_VH.set(segment, 0L, value)
+
+    val instanceCount_VH: VarHandle = layout.varHandle(groupElement("instanceCount"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun instanceCount(segment: MemorySegment): Int =
+        instanceCount_VH.get(segment, 0L) as Int
+
+    fun instanceCount(segment: MemorySegment, value: Int) =
+        instanceCount_VH.set(segment, 0L, value)
+
+    val patchStart_VH: VarHandle = layout.varHandle(groupElement("patchStart"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun patchStart(segment: MemorySegment): Int =
+        patchStart_VH.get(segment, 0L) as Int
+
+    fun patchStart(segment: MemorySegment, value: Int) =
+        patchStart_VH.set(segment, 0L, value)
+
+    val baseInstance_VH: VarHandle = layout.varHandle(groupElement("baseInstance"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun baseInstance(segment: MemorySegment): Int =
+        baseInstance_VH.get(segment, 0L) as Int
+
+    fun baseInstance(segment: MemorySegment, value: Int) =
+        baseInstance_VH.set(segment, 0L, value)
+} // End class
+
+/**
+ * {@snippet lang=c : STRUCT MTLQuadTessellationFactorsHalf
+ */
+class MTLQuadTessellationFactorsHalf {
+    companion object {
+        val layout: GroupLayout = MemoryLayout.structLayout(
+            MemoryLayout.sequenceLayout(4, ValueLayout.JAVA_SHORT.withByteAlignment(2)).withByteAlignment(2).withName("edgeTessellationFactor"),
+            MemoryLayout.sequenceLayout(2, ValueLayout.JAVA_SHORT.withByteAlignment(2)).withByteAlignment(2).withName("insideTessellationFactor")
+        ).withByteAlignment(2L).withName("MTLQuadTessellationFactorsHalf")
+
+        val byteSize: Long
+            get() = layout.byteSize()
+
+        fun allocate(allocator: SegmentAllocator): MemorySegment =
+            allocator.allocate(layout)
+
+        fun allocateArray(elementCount: Long, allocator: SegmentAllocator): MemorySegment =
+            allocator.allocate(MemoryLayout.sequenceLayout(elementCount, layout))
+
+        fun asSlice(array: MemorySegment, index: Long): MemorySegment =
+            array.asSlice(byteSize * index)
+
+        fun reinterpret(addr: MemorySegment): MemorySegment =
+            addr.reinterpret(byteSize)
+
+        fun reinterpret(addr: MemorySegment, elementCount: Long): MemorySegment =
+            addr.reinterpret(byteSize * elementCount)
+
+    } // End companion object
+
+    fun edgeTessellationFactor(segment: MemorySegment): MemorySegment =
+        segment.asSlice(layout.byteOffset(groupElement("edgeTessellationFactor")), layout.select(groupElement("edgeTessellationFactor")).byteSize())
+
+    fun insideTessellationFactor(segment: MemorySegment): MemorySegment =
+        segment.asSlice(layout.byteOffset(groupElement("insideTessellationFactor")), layout.select(groupElement("insideTessellationFactor")).byteSize())
+} // End class
+
+/**
+ * {@snippet lang=c : STRUCT MTLTriangleTessellationFactorsHalf
+ */
+class MTLTriangleTessellationFactorsHalf {
+    companion object {
+        val layout: GroupLayout = MemoryLayout.structLayout(
+            MemoryLayout.sequenceLayout(3, ValueLayout.JAVA_SHORT.withByteAlignment(2)).withByteAlignment(2).withName("edgeTessellationFactor"),
+            ValueLayout.JAVA_SHORT.withByteAlignment(2).withName("insideTessellationFactor")
+        ).withByteAlignment(2L).withName("MTLTriangleTessellationFactorsHalf")
+
+        val byteSize: Long
+            get() = layout.byteSize()
+
+        fun allocate(allocator: SegmentAllocator): MemorySegment =
+            allocator.allocate(layout)
+
+        fun allocateArray(elementCount: Long, allocator: SegmentAllocator): MemorySegment =
+            allocator.allocate(MemoryLayout.sequenceLayout(elementCount, layout))
+
+        fun asSlice(array: MemorySegment, index: Long): MemorySegment =
+            array.asSlice(byteSize * index)
+
+        fun reinterpret(addr: MemorySegment): MemorySegment =
+            addr.reinterpret(byteSize)
+
+        fun reinterpret(addr: MemorySegment, elementCount: Long): MemorySegment =
+            addr.reinterpret(byteSize * elementCount)
+
+    } // End companion object
+
+    fun edgeTessellationFactor(segment: MemorySegment): MemorySegment =
+        segment.asSlice(layout.byteOffset(groupElement("edgeTessellationFactor")), layout.select(groupElement("edgeTessellationFactor")).byteSize())
+
+    val insideTessellationFactor_VH: VarHandle = layout.varHandle(groupElement("insideTessellationFactor"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun insideTessellationFactor(segment: MemorySegment): Short =
+        insideTessellationFactor_VH.get(segment, 0L) as Short
+
+    fun insideTessellationFactor(segment: MemorySegment, value: Short) =
+        insideTessellationFactor_VH.set(segment, 0L, value)
+} // End class
+
+/**
+ * {@snippet lang=c : STRUCT MTL4BufferRange
+ */
+class MTL4BufferRange internal constructor(internal val segment: MemorySegment) {
+    companion object {
+        val layout: GroupLayout = MemoryLayout.structLayout(
+            ValueLayout.JAVA_LONG.withByteAlignment(8L).withName("bufferAddress"),
+            ValueLayout.JAVA_LONG.withByteAlignment(8L).withName("length")
+        ).withByteAlignment(8L).withName("MTL4BufferRange")
+
+        val byteSize: Long
+            get() = layout.byteSize()
+
+        fun allocate(allocator: SegmentAllocator): MTL4BufferRange =
+            MTL4BufferRange(allocator.allocate(layout))
+
+        fun allocateArray(elementCount: Long, allocator: SegmentAllocator): MTL4BufferRangePointer =
+            MTL4BufferRangePointer(allocator.allocate(MemoryLayout.sequenceLayout(elementCount, layout)))
+
+        internal fun asSlice(array: MemorySegment, index: Long): MTL4BufferRange =
+            MTL4BufferRange(array.asSlice(byteSize * index, byteSize))
+
+        internal fun reinterpret(addr: MemorySegment): MTL4BufferRange =
+            MTL4BufferRange(addr.reinterpret(byteSize))
+
+        internal fun reinterpret(addr: MemorySegment, elementCount: Long): MTL4BufferRangePointer =
+            MTL4BufferRangePointer(addr.reinterpret(byteSize * elementCount))
+
+    } // End companion object
+
+    constructor(bufferAddress: Long, length: Long) : this(Arena.ofAuto().allocate(layout)) {
+        bufferAddress(bufferAddress)
+        length(length)
+    }
+
+    private val bufferAddress_VH: VarHandle = layout.varHandle(groupElement("bufferAddress"))
+
+    fun bufferAddress(): Long = bufferAddress_VH.get(segment, 0L) as Long
+
+    fun bufferAddress(value: Long) =
+        bufferAddress_VH.set(segment, 0L, value)
+
+    var bufferAddress: Long
+        get() = bufferAddress()
+        set(value) = bufferAddress(value)
+
+    private val length_VH: VarHandle = layout.varHandle(groupElement("length"))
+
+    fun length(): Long = length_VH.get(segment, 0L) as Long
+
+    fun length(value: Long) =
+        length_VH.set(segment, 0L, value)
+
+    var length: Long
+        get() = length()
+        set(value) = length(value)
+} // End class
+
+class MTL4BufferRangePointer internal constructor(internal val segment: MemorySegment) {
+    fun pointed(index: Long = 0L): MTL4BufferRange {
+        val offset = MTL4BufferRange.byteSize * index
+        val bytes = MTL4BufferRange.byteSize * (index + 1L)
+        return MTL4BufferRange(segment.reinterpret(bytes).asSlice(offset, MTL4BufferRange.byteSize))
+    }
+}
+
+/**
+ * {@snippet lang=c : STRUCT _MTLPackedFloat3
+ */
+class _MTLPackedFloat3 {
+    companion object {
+        val layout: GroupLayout = MemoryLayout.structLayout(
+            MemoryLayout.paddingLayout(12L)
+        ).withByteAlignment(4L).withName("_MTLPackedFloat3")
+
+        val byteSize: Long
+            get() = layout.byteSize()
+
+        fun allocate(allocator: SegmentAllocator): MemorySegment =
+            allocator.allocate(layout)
+
+        fun allocateArray(elementCount: Long, allocator: SegmentAllocator): MemorySegment =
+            allocator.allocate(MemoryLayout.sequenceLayout(elementCount, layout))
+
+        fun asSlice(array: MemorySegment, index: Long): MemorySegment =
+            array.asSlice(byteSize * index)
+
+        fun reinterpret(addr: MemorySegment): MemorySegment =
+            addr.reinterpret(byteSize)
+
+        fun reinterpret(addr: MemorySegment, elementCount: Long): MemorySegment =
+            addr.reinterpret(byteSize * elementCount)
+
+    } // End companion object
+} // End class
+
+/**
+ * {@snippet lang=c : typedef Declared(_MTLPackedFloat3) MTLPackedFloat3;}
+ */
+typealias MTLPackedFloat3 = MemorySegment
+
+/**
+ * {@snippet lang=c : STRUCT MTLPackedFloatQuaternion
+ */
+class MTLPackedFloatQuaternion {
+    companion object {
+        val layout: GroupLayout = MemoryLayout.structLayout(
+            ValueLayout.JAVA_FLOAT.withByteAlignment(4).withName("x"),
+            ValueLayout.JAVA_FLOAT.withByteAlignment(4).withName("y"),
+            ValueLayout.JAVA_FLOAT.withByteAlignment(4).withName("z"),
+            ValueLayout.JAVA_FLOAT.withByteAlignment(4).withName("w")
+        ).withByteAlignment(4L).withName("MTLPackedFloatQuaternion")
+
+        val byteSize: Long
+            get() = layout.byteSize()
+
+        fun allocate(allocator: SegmentAllocator): MemorySegment =
+            allocator.allocate(layout)
+
+        fun allocateArray(elementCount: Long, allocator: SegmentAllocator): MemorySegment =
+            allocator.allocate(MemoryLayout.sequenceLayout(elementCount, layout))
+
+        fun asSlice(array: MemorySegment, index: Long): MemorySegment =
+            array.asSlice(byteSize * index)
+
+        fun reinterpret(addr: MemorySegment): MemorySegment =
+            addr.reinterpret(byteSize)
+
+        fun reinterpret(addr: MemorySegment, elementCount: Long): MemorySegment =
+            addr.reinterpret(byteSize * elementCount)
+
+    } // End companion object
+
+    val x_VH: VarHandle = layout.varHandle(groupElement("x"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun x(segment: MemorySegment): Float =
+        x_VH.get(segment, 0L) as Float
+
+    fun x(segment: MemorySegment, value: Float) =
+        x_VH.set(segment, 0L, value)
+
+    val y_VH: VarHandle = layout.varHandle(groupElement("y"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun y(segment: MemorySegment): Float =
+        y_VH.get(segment, 0L) as Float
+
+    fun y(segment: MemorySegment, value: Float) =
+        y_VH.set(segment, 0L, value)
+
+    val z_VH: VarHandle = layout.varHandle(groupElement("z"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun z(segment: MemorySegment): Float =
+        z_VH.get(segment, 0L) as Float
+
+    fun z(segment: MemorySegment, value: Float) =
+        z_VH.set(segment, 0L, value)
+
+    val w_VH: VarHandle = layout.varHandle(groupElement("w"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun w(segment: MemorySegment): Float =
+        w_VH.get(segment, 0L) as Float
+
+    fun w(segment: MemorySegment, value: Float) =
+        w_VH.set(segment, 0L, value)
+} // End class
+
+/**
+ * {@snippet lang=c : STRUCT _MTLPackedFloat4x3
+ */
+class _MTLPackedFloat4x3 {
+    companion object {
+        val layout: GroupLayout = MemoryLayout.structLayout(
+            MemoryLayout.sequenceLayout(4, _MTLPackedFloat3.layout.withByteAlignment(4)).withByteAlignment(4).withName("columns")
+        ).withByteAlignment(4L).withName("_MTLPackedFloat4x3")
+
+        val byteSize: Long
+            get() = layout.byteSize()
+
+        fun allocate(allocator: SegmentAllocator): MemorySegment =
+            allocator.allocate(layout)
+
+        fun allocateArray(elementCount: Long, allocator: SegmentAllocator): MemorySegment =
+            allocator.allocate(MemoryLayout.sequenceLayout(elementCount, layout))
+
+        fun asSlice(array: MemorySegment, index: Long): MemorySegment =
+            array.asSlice(byteSize * index)
+
+        fun reinterpret(addr: MemorySegment): MemorySegment =
+            addr.reinterpret(byteSize)
+
+        fun reinterpret(addr: MemorySegment, elementCount: Long): MemorySegment =
+            addr.reinterpret(byteSize * elementCount)
+
+    } // End companion object
+
+    fun columns(segment: MemorySegment): MemorySegment =
+        segment.asSlice(layout.byteOffset(groupElement("columns")), layout.select(groupElement("columns")).byteSize())
+} // End class
+
+/**
+ * {@snippet lang=c : typedef Declared(_MTLPackedFloat4x3) MTLPackedFloat4x3;}
+ */
+typealias MTLPackedFloat4x3 = MemorySegment
+
+/**
+ * {@snippet lang=c : STRUCT _MTLAxisAlignedBoundingBox
+ */
+class _MTLAxisAlignedBoundingBox {
+    companion object {
+        val layout: GroupLayout = MemoryLayout.structLayout(
+            _MTLPackedFloat3.layout.withByteAlignment(4).withName("min"),
+            _MTLPackedFloat3.layout.withByteAlignment(4).withName("max")
+        ).withByteAlignment(4L).withName("_MTLAxisAlignedBoundingBox")
+
+        val byteSize: Long
+            get() = layout.byteSize()
+
+        fun allocate(allocator: SegmentAllocator): MemorySegment =
+            allocator.allocate(layout)
+
+        fun allocateArray(elementCount: Long, allocator: SegmentAllocator): MemorySegment =
+            allocator.allocate(MemoryLayout.sequenceLayout(elementCount, layout))
+
+        fun asSlice(array: MemorySegment, index: Long): MemorySegment =
+            array.asSlice(byteSize * index)
+
+        fun reinterpret(addr: MemorySegment): MemorySegment =
+            addr.reinterpret(byteSize)
+
+        fun reinterpret(addr: MemorySegment, elementCount: Long): MemorySegment =
+            addr.reinterpret(byteSize * elementCount)
+
+    } // End companion object
+
+    fun min(segment: MemorySegment): MemorySegment =
+        segment.asSlice(layout.byteOffset(groupElement("min")), layout.select(groupElement("min")).byteSize())
+
+    fun max(segment: MemorySegment): MemorySegment =
+        segment.asSlice(layout.byteOffset(groupElement("max")), layout.select(groupElement("max")).byteSize())
+} // End class
+
+/**
+ * {@snippet lang=c : typedef Declared(_MTLAxisAlignedBoundingBox) MTLAxisAlignedBoundingBox;}
+ */
+typealias MTLAxisAlignedBoundingBox = MemorySegment
+
+/**
+ * {@snippet lang=c : STRUCT MTLComponentTransform
+ */
+class MTLComponentTransform {
+    companion object {
+        val layout: GroupLayout = MemoryLayout.structLayout(
+            _MTLPackedFloat3.layout.withByteAlignment(4).withName("scale"),
+            _MTLPackedFloat3.layout.withByteAlignment(4).withName("shear"),
+            _MTLPackedFloat3.layout.withByteAlignment(4).withName("pivot"),
+            MTLPackedFloatQuaternion.layout.withByteAlignment(4).withName("rotation"),
+            _MTLPackedFloat3.layout.withByteAlignment(4).withName("translation")
+        ).withByteAlignment(4L).withName("MTLComponentTransform")
+
+        val byteSize: Long
+            get() = layout.byteSize()
+
+        fun allocate(allocator: SegmentAllocator): MemorySegment =
+            allocator.allocate(layout)
+
+        fun allocateArray(elementCount: Long, allocator: SegmentAllocator): MemorySegment =
+            allocator.allocate(MemoryLayout.sequenceLayout(elementCount, layout))
+
+        fun asSlice(array: MemorySegment, index: Long): MemorySegment =
+            array.asSlice(byteSize * index)
+
+        fun reinterpret(addr: MemorySegment): MemorySegment =
+            addr.reinterpret(byteSize)
+
+        fun reinterpret(addr: MemorySegment, elementCount: Long): MemorySegment =
+            addr.reinterpret(byteSize * elementCount)
+
+    } // End companion object
+
+    fun scale(segment: MemorySegment): MemorySegment =
+        segment.asSlice(layout.byteOffset(groupElement("scale")), layout.select(groupElement("scale")).byteSize())
+
+    fun shear(segment: MemorySegment): MemorySegment =
+        segment.asSlice(layout.byteOffset(groupElement("shear")), layout.select(groupElement("shear")).byteSize())
+
+    fun pivot(segment: MemorySegment): MemorySegment =
+        segment.asSlice(layout.byteOffset(groupElement("pivot")), layout.select(groupElement("pivot")).byteSize())
+
+    fun rotation(segment: MemorySegment): MemorySegment =
+        segment.asSlice(layout.byteOffset(groupElement("rotation")), layout.select(groupElement("rotation")).byteSize())
+
+    fun translation(segment: MemorySegment): MemorySegment =
+        segment.asSlice(layout.byteOffset(groupElement("translation")), layout.select(groupElement("translation")).byteSize())
+} // End class
+
+/**
+ * {@snippet lang=c : STRUCT MTLAccelerationStructureInstanceDescriptor
+ */
+class MTLAccelerationStructureInstanceDescriptor {
+    companion object {
+        val layout: GroupLayout = MemoryLayout.structLayout(
+            _MTLPackedFloat4x3.layout.withByteAlignment(4).withName("transformationMatrix"),
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("options"),
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("mask"),
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("intersectionFunctionTableOffset"),
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("accelerationStructureIndex")
+        ).withByteAlignment(4L).withName("MTLAccelerationStructureInstanceDescriptor")
+
+        val byteSize: Long
+            get() = layout.byteSize()
+
+        fun allocate(allocator: SegmentAllocator): MemorySegment =
+            allocator.allocate(layout)
+
+        fun allocateArray(elementCount: Long, allocator: SegmentAllocator): MemorySegment =
+            allocator.allocate(MemoryLayout.sequenceLayout(elementCount, layout))
+
+        fun asSlice(array: MemorySegment, index: Long): MemorySegment =
+            array.asSlice(byteSize * index)
+
+        fun reinterpret(addr: MemorySegment): MemorySegment =
+            addr.reinterpret(byteSize)
+
+        fun reinterpret(addr: MemorySegment, elementCount: Long): MemorySegment =
+            addr.reinterpret(byteSize * elementCount)
+
+    } // End companion object
+
+    fun transformationMatrix(segment: MemorySegment): MemorySegment =
+        segment.asSlice(layout.byteOffset(groupElement("transformationMatrix")), layout.select(groupElement("transformationMatrix")).byteSize())
+
+    val options_VH: VarHandle = layout.varHandle(groupElement("options"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun options(segment: MemorySegment): MTLAccelerationStructureInstanceOptions =
+        options_VH.get(segment, 0L) as MTLAccelerationStructureInstanceOptions
+
+    fun options(segment: MemorySegment, value: MTLAccelerationStructureInstanceOptions) =
+        options_VH.set(segment, 0L, value)
+
+    val mask_VH: VarHandle = layout.varHandle(groupElement("mask"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun mask(segment: MemorySegment): Int =
+        mask_VH.get(segment, 0L) as Int
+
+    fun mask(segment: MemorySegment, value: Int) =
+        mask_VH.set(segment, 0L, value)
+
+    val intersectionFunctionTableOffset_VH: VarHandle = layout.varHandle(groupElement("intersectionFunctionTableOffset"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun intersectionFunctionTableOffset(segment: MemorySegment): Int =
+        intersectionFunctionTableOffset_VH.get(segment, 0L) as Int
+
+    fun intersectionFunctionTableOffset(segment: MemorySegment, value: Int) =
+        intersectionFunctionTableOffset_VH.set(segment, 0L, value)
+
+    val accelerationStructureIndex_VH: VarHandle = layout.varHandle(groupElement("accelerationStructureIndex"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun accelerationStructureIndex(segment: MemorySegment): Int =
+        accelerationStructureIndex_VH.get(segment, 0L) as Int
+
+    fun accelerationStructureIndex(segment: MemorySegment, value: Int) =
+        accelerationStructureIndex_VH.set(segment, 0L, value)
+} // End class
+
+/**
+ * {@snippet lang=c : STRUCT MTLAccelerationStructureUserIDInstanceDescriptor
+ */
+class MTLAccelerationStructureUserIDInstanceDescriptor {
+    companion object {
+        val layout: GroupLayout = MemoryLayout.structLayout(
+            _MTLPackedFloat4x3.layout.withByteAlignment(4).withName("transformationMatrix"),
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("options"),
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("mask"),
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("intersectionFunctionTableOffset"),
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("accelerationStructureIndex"),
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("userID")
+        ).withByteAlignment(4L).withName("MTLAccelerationStructureUserIDInstanceDescriptor")
+
+        val byteSize: Long
+            get() = layout.byteSize()
+
+        fun allocate(allocator: SegmentAllocator): MemorySegment =
+            allocator.allocate(layout)
+
+        fun allocateArray(elementCount: Long, allocator: SegmentAllocator): MemorySegment =
+            allocator.allocate(MemoryLayout.sequenceLayout(elementCount, layout))
+
+        fun asSlice(array: MemorySegment, index: Long): MemorySegment =
+            array.asSlice(byteSize * index)
+
+        fun reinterpret(addr: MemorySegment): MemorySegment =
+            addr.reinterpret(byteSize)
+
+        fun reinterpret(addr: MemorySegment, elementCount: Long): MemorySegment =
+            addr.reinterpret(byteSize * elementCount)
+
+    } // End companion object
+
+    fun transformationMatrix(segment: MemorySegment): MemorySegment =
+        segment.asSlice(layout.byteOffset(groupElement("transformationMatrix")), layout.select(groupElement("transformationMatrix")).byteSize())
+
+    val options_VH: VarHandle = layout.varHandle(groupElement("options"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun options(segment: MemorySegment): MTLAccelerationStructureInstanceOptions =
+        options_VH.get(segment, 0L) as MTLAccelerationStructureInstanceOptions
+
+    fun options(segment: MemorySegment, value: MTLAccelerationStructureInstanceOptions) =
+        options_VH.set(segment, 0L, value)
+
+    val mask_VH: VarHandle = layout.varHandle(groupElement("mask"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun mask(segment: MemorySegment): Int =
+        mask_VH.get(segment, 0L) as Int
+
+    fun mask(segment: MemorySegment, value: Int) =
+        mask_VH.set(segment, 0L, value)
+
+    val intersectionFunctionTableOffset_VH: VarHandle = layout.varHandle(groupElement("intersectionFunctionTableOffset"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun intersectionFunctionTableOffset(segment: MemorySegment): Int =
+        intersectionFunctionTableOffset_VH.get(segment, 0L) as Int
+
+    fun intersectionFunctionTableOffset(segment: MemorySegment, value: Int) =
+        intersectionFunctionTableOffset_VH.set(segment, 0L, value)
+
+    val accelerationStructureIndex_VH: VarHandle = layout.varHandle(groupElement("accelerationStructureIndex"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun accelerationStructureIndex(segment: MemorySegment): Int =
+        accelerationStructureIndex_VH.get(segment, 0L) as Int
+
+    fun accelerationStructureIndex(segment: MemorySegment, value: Int) =
+        accelerationStructureIndex_VH.set(segment, 0L, value)
+
+    val userID_VH: VarHandle = layout.varHandle(groupElement("userID"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun userID(segment: MemorySegment): Int =
+        userID_VH.get(segment, 0L) as Int
+
+    fun userID(segment: MemorySegment, value: Int) =
+        userID_VH.set(segment, 0L, value)
+} // End class
+
+/**
+ * {@snippet lang=c : STRUCT MTLAccelerationStructureMotionInstanceDescriptor
+ */
+class MTLAccelerationStructureMotionInstanceDescriptor {
+    companion object {
+        val layout: GroupLayout = MemoryLayout.structLayout(
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("options"),
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("mask"),
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("intersectionFunctionTableOffset"),
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("accelerationStructureIndex"),
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("userID"),
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("motionTransformsStartIndex"),
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("motionTransformsCount"),
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("motionStartBorderMode"),
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("motionEndBorderMode"),
+            ValueLayout.JAVA_FLOAT.withByteAlignment(4).withName("motionStartTime"),
+            ValueLayout.JAVA_FLOAT.withByteAlignment(4).withName("motionEndTime")
+        ).withByteAlignment(4L).withName("MTLAccelerationStructureMotionInstanceDescriptor")
+
+        val byteSize: Long
+            get() = layout.byteSize()
+
+        fun allocate(allocator: SegmentAllocator): MemorySegment =
+            allocator.allocate(layout)
+
+        fun allocateArray(elementCount: Long, allocator: SegmentAllocator): MemorySegment =
+            allocator.allocate(MemoryLayout.sequenceLayout(elementCount, layout))
+
+        fun asSlice(array: MemorySegment, index: Long): MemorySegment =
+            array.asSlice(byteSize * index)
+
+        fun reinterpret(addr: MemorySegment): MemorySegment =
+            addr.reinterpret(byteSize)
+
+        fun reinterpret(addr: MemorySegment, elementCount: Long): MemorySegment =
+            addr.reinterpret(byteSize * elementCount)
+
+    } // End companion object
+
+    val options_VH: VarHandle = layout.varHandle(groupElement("options"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun options(segment: MemorySegment): MTLAccelerationStructureInstanceOptions =
+        options_VH.get(segment, 0L) as MTLAccelerationStructureInstanceOptions
+
+    fun options(segment: MemorySegment, value: MTLAccelerationStructureInstanceOptions) =
+        options_VH.set(segment, 0L, value)
+
+    val mask_VH: VarHandle = layout.varHandle(groupElement("mask"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun mask(segment: MemorySegment): Int =
+        mask_VH.get(segment, 0L) as Int
+
+    fun mask(segment: MemorySegment, value: Int) =
+        mask_VH.set(segment, 0L, value)
+
+    val intersectionFunctionTableOffset_VH: VarHandle = layout.varHandle(groupElement("intersectionFunctionTableOffset"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun intersectionFunctionTableOffset(segment: MemorySegment): Int =
+        intersectionFunctionTableOffset_VH.get(segment, 0L) as Int
+
+    fun intersectionFunctionTableOffset(segment: MemorySegment, value: Int) =
+        intersectionFunctionTableOffset_VH.set(segment, 0L, value)
+
+    val accelerationStructureIndex_VH: VarHandle = layout.varHandle(groupElement("accelerationStructureIndex"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun accelerationStructureIndex(segment: MemorySegment): Int =
+        accelerationStructureIndex_VH.get(segment, 0L) as Int
+
+    fun accelerationStructureIndex(segment: MemorySegment, value: Int) =
+        accelerationStructureIndex_VH.set(segment, 0L, value)
+
+    val userID_VH: VarHandle = layout.varHandle(groupElement("userID"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun userID(segment: MemorySegment): Int =
+        userID_VH.get(segment, 0L) as Int
+
+    fun userID(segment: MemorySegment, value: Int) =
+        userID_VH.set(segment, 0L, value)
+
+    val motionTransformsStartIndex_VH: VarHandle = layout.varHandle(groupElement("motionTransformsStartIndex"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun motionTransformsStartIndex(segment: MemorySegment): Int =
+        motionTransformsStartIndex_VH.get(segment, 0L) as Int
+
+    fun motionTransformsStartIndex(segment: MemorySegment, value: Int) =
+        motionTransformsStartIndex_VH.set(segment, 0L, value)
+
+    val motionTransformsCount_VH: VarHandle = layout.varHandle(groupElement("motionTransformsCount"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun motionTransformsCount(segment: MemorySegment): Int =
+        motionTransformsCount_VH.get(segment, 0L) as Int
+
+    fun motionTransformsCount(segment: MemorySegment, value: Int) =
+        motionTransformsCount_VH.set(segment, 0L, value)
+
+    val motionStartBorderMode_VH: VarHandle = layout.varHandle(groupElement("motionStartBorderMode"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun motionStartBorderMode(segment: MemorySegment): MTLMotionBorderMode =
+        motionStartBorderMode_VH.get(segment, 0L) as MTLMotionBorderMode
+
+    fun motionStartBorderMode(segment: MemorySegment, value: MTLMotionBorderMode) =
+        motionStartBorderMode_VH.set(segment, 0L, value)
+
+    val motionEndBorderMode_VH: VarHandle = layout.varHandle(groupElement("motionEndBorderMode"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun motionEndBorderMode(segment: MemorySegment): MTLMotionBorderMode =
+        motionEndBorderMode_VH.get(segment, 0L) as MTLMotionBorderMode
+
+    fun motionEndBorderMode(segment: MemorySegment, value: MTLMotionBorderMode) =
+        motionEndBorderMode_VH.set(segment, 0L, value)
+
+    val motionStartTime_VH: VarHandle = layout.varHandle(groupElement("motionStartTime"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun motionStartTime(segment: MemorySegment): Float =
+        motionStartTime_VH.get(segment, 0L) as Float
+
+    fun motionStartTime(segment: MemorySegment, value: Float) =
+        motionStartTime_VH.set(segment, 0L, value)
+
+    val motionEndTime_VH: VarHandle = layout.varHandle(groupElement("motionEndTime"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun motionEndTime(segment: MemorySegment): Float =
+        motionEndTime_VH.get(segment, 0L) as Float
+
+    fun motionEndTime(segment: MemorySegment, value: Float) =
+        motionEndTime_VH.set(segment, 0L, value)
+} // End class
+
+/**
+ * {@snippet lang=c : STRUCT MTLIndirectAccelerationStructureInstanceDescriptor
+ */
+class MTLIndirectAccelerationStructureInstanceDescriptor {
+    companion object {
+        val layout: GroupLayout = MemoryLayout.structLayout(
+            _MTLPackedFloat4x3.layout.withByteAlignment(4).withName("transformationMatrix"),
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("options"),
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("mask"),
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("intersectionFunctionTableOffset"),
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("userID"),
+            MTLResourceID.layout.withByteAlignment(8).withName("accelerationStructureID")
+        ).withByteAlignment(8L).withName("MTLIndirectAccelerationStructureInstanceDescriptor")
+
+        val byteSize: Long
+            get() = layout.byteSize()
+
+        fun allocate(allocator: SegmentAllocator): MemorySegment =
+            allocator.allocate(layout)
+
+        fun allocateArray(elementCount: Long, allocator: SegmentAllocator): MemorySegment =
+            allocator.allocate(MemoryLayout.sequenceLayout(elementCount, layout))
+
+        fun asSlice(array: MemorySegment, index: Long): MemorySegment =
+            array.asSlice(byteSize * index)
+
+        fun reinterpret(addr: MemorySegment): MemorySegment =
+            addr.reinterpret(byteSize)
+
+        fun reinterpret(addr: MemorySegment, elementCount: Long): MemorySegment =
+            addr.reinterpret(byteSize * elementCount)
+
+    } // End companion object
+
+    fun transformationMatrix(segment: MemorySegment): MemorySegment =
+        segment.asSlice(layout.byteOffset(groupElement("transformationMatrix")), layout.select(groupElement("transformationMatrix")).byteSize())
+
+    val options_VH: VarHandle = layout.varHandle(groupElement("options"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun options(segment: MemorySegment): MTLAccelerationStructureInstanceOptions =
+        options_VH.get(segment, 0L) as MTLAccelerationStructureInstanceOptions
+
+    fun options(segment: MemorySegment, value: MTLAccelerationStructureInstanceOptions) =
+        options_VH.set(segment, 0L, value)
+
+    val mask_VH: VarHandle = layout.varHandle(groupElement("mask"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun mask(segment: MemorySegment): Int =
+        mask_VH.get(segment, 0L) as Int
+
+    fun mask(segment: MemorySegment, value: Int) =
+        mask_VH.set(segment, 0L, value)
+
+    val intersectionFunctionTableOffset_VH: VarHandle = layout.varHandle(groupElement("intersectionFunctionTableOffset"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun intersectionFunctionTableOffset(segment: MemorySegment): Int =
+        intersectionFunctionTableOffset_VH.get(segment, 0L) as Int
+
+    fun intersectionFunctionTableOffset(segment: MemorySegment, value: Int) =
+        intersectionFunctionTableOffset_VH.set(segment, 0L, value)
+
+    val userID_VH: VarHandle = layout.varHandle(groupElement("userID"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun userID(segment: MemorySegment): Int =
+        userID_VH.get(segment, 0L) as Int
+
+    fun userID(segment: MemorySegment, value: Int) =
+        userID_VH.set(segment, 0L, value)
+
+    fun accelerationStructureID(segment: MemorySegment): MemorySegment =
+        segment.asSlice(layout.byteOffset(groupElement("accelerationStructureID")), layout.select(groupElement("accelerationStructureID")).byteSize())
+} // End class
+
+/**
+ * {@snippet lang=c : STRUCT MTLIndirectAccelerationStructureMotionInstanceDescriptor
+ */
+class MTLIndirectAccelerationStructureMotionInstanceDescriptor {
+    companion object {
+        val layout: GroupLayout = MemoryLayout.structLayout(
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("options"),
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("mask"),
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("intersectionFunctionTableOffset"),
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("userID"),
+            MTLResourceID.layout.withByteAlignment(8).withName("accelerationStructureID"),
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("motionTransformsStartIndex"),
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("motionTransformsCount"),
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("motionStartBorderMode"),
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("motionEndBorderMode"),
+            ValueLayout.JAVA_FLOAT.withByteAlignment(4).withName("motionStartTime"),
+            ValueLayout.JAVA_FLOAT.withByteAlignment(4).withName("motionEndTime")
+        ).withByteAlignment(8L).withName("MTLIndirectAccelerationStructureMotionInstanceDescriptor")
+
+        val byteSize: Long
+            get() = layout.byteSize()
+
+        fun allocate(allocator: SegmentAllocator): MemorySegment =
+            allocator.allocate(layout)
+
+        fun allocateArray(elementCount: Long, allocator: SegmentAllocator): MemorySegment =
+            allocator.allocate(MemoryLayout.sequenceLayout(elementCount, layout))
+
+        fun asSlice(array: MemorySegment, index: Long): MemorySegment =
+            array.asSlice(byteSize * index)
+
+        fun reinterpret(addr: MemorySegment): MemorySegment =
+            addr.reinterpret(byteSize)
+
+        fun reinterpret(addr: MemorySegment, elementCount: Long): MemorySegment =
+            addr.reinterpret(byteSize * elementCount)
+
+    } // End companion object
+
+    val options_VH: VarHandle = layout.varHandle(groupElement("options"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun options(segment: MemorySegment): MTLAccelerationStructureInstanceOptions =
+        options_VH.get(segment, 0L) as MTLAccelerationStructureInstanceOptions
+
+    fun options(segment: MemorySegment, value: MTLAccelerationStructureInstanceOptions) =
+        options_VH.set(segment, 0L, value)
+
+    val mask_VH: VarHandle = layout.varHandle(groupElement("mask"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun mask(segment: MemorySegment): Int =
+        mask_VH.get(segment, 0L) as Int
+
+    fun mask(segment: MemorySegment, value: Int) =
+        mask_VH.set(segment, 0L, value)
+
+    val intersectionFunctionTableOffset_VH: VarHandle = layout.varHandle(groupElement("intersectionFunctionTableOffset"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun intersectionFunctionTableOffset(segment: MemorySegment): Int =
+        intersectionFunctionTableOffset_VH.get(segment, 0L) as Int
+
+    fun intersectionFunctionTableOffset(segment: MemorySegment, value: Int) =
+        intersectionFunctionTableOffset_VH.set(segment, 0L, value)
+
+    val userID_VH: VarHandle = layout.varHandle(groupElement("userID"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun userID(segment: MemorySegment): Int =
+        userID_VH.get(segment, 0L) as Int
+
+    fun userID(segment: MemorySegment, value: Int) =
+        userID_VH.set(segment, 0L, value)
+
+    fun accelerationStructureID(segment: MemorySegment): MemorySegment =
+        segment.asSlice(layout.byteOffset(groupElement("accelerationStructureID")), layout.select(groupElement("accelerationStructureID")).byteSize())
+
+    val motionTransformsStartIndex_VH: VarHandle = layout.varHandle(groupElement("motionTransformsStartIndex"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun motionTransformsStartIndex(segment: MemorySegment): Int =
+        motionTransformsStartIndex_VH.get(segment, 0L) as Int
+
+    fun motionTransformsStartIndex(segment: MemorySegment, value: Int) =
+        motionTransformsStartIndex_VH.set(segment, 0L, value)
+
+    val motionTransformsCount_VH: VarHandle = layout.varHandle(groupElement("motionTransformsCount"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun motionTransformsCount(segment: MemorySegment): Int =
+        motionTransformsCount_VH.get(segment, 0L) as Int
+
+    fun motionTransformsCount(segment: MemorySegment, value: Int) =
+        motionTransformsCount_VH.set(segment, 0L, value)
+
+    val motionStartBorderMode_VH: VarHandle = layout.varHandle(groupElement("motionStartBorderMode"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun motionStartBorderMode(segment: MemorySegment): MTLMotionBorderMode =
+        motionStartBorderMode_VH.get(segment, 0L) as MTLMotionBorderMode
+
+    fun motionStartBorderMode(segment: MemorySegment, value: MTLMotionBorderMode) =
+        motionStartBorderMode_VH.set(segment, 0L, value)
+
+    val motionEndBorderMode_VH: VarHandle = layout.varHandle(groupElement("motionEndBorderMode"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun motionEndBorderMode(segment: MemorySegment): MTLMotionBorderMode =
+        motionEndBorderMode_VH.get(segment, 0L) as MTLMotionBorderMode
+
+    fun motionEndBorderMode(segment: MemorySegment, value: MTLMotionBorderMode) =
+        motionEndBorderMode_VH.set(segment, 0L, value)
+
+    val motionStartTime_VH: VarHandle = layout.varHandle(groupElement("motionStartTime"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun motionStartTime(segment: MemorySegment): Float =
+        motionStartTime_VH.get(segment, 0L) as Float
+
+    fun motionStartTime(segment: MemorySegment, value: Float) =
+        motionStartTime_VH.set(segment, 0L, value)
+
+    val motionEndTime_VH: VarHandle = layout.varHandle(groupElement("motionEndTime"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun motionEndTime(segment: MemorySegment): Float =
+        motionEndTime_VH.get(segment, 0L) as Float
+
+    fun motionEndTime(segment: MemorySegment, value: Float) =
+        motionEndTime_VH.set(segment, 0L, value)
+} // End class
+
+/**
+ * {@snippet lang=c : typedef (Void)* MTLSharedEventNotificationBlock;}
+ */
+typealias MTLSharedEventNotificationBlock = MemorySegment
+
+/**
+ * {@snippet lang=c : typedef (Void)* MTL4CommitFeedbackHandler;}
+ */
+@PlatformAvailability(platform = "ios", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
+typealias MTL4CommitFeedbackHandler = MemorySegment
+
+/**
+ * {@snippet lang=c : STRUCT MTL4UpdateSparseTextureMappingOperation
+ */
+class MTL4UpdateSparseTextureMappingOperationPointer internal constructor(internal val segment: MemorySegment)
+
+/**
+ * {@snippet lang=c : STRUCT MTL4CopySparseTextureMappingOperation
+ */
+class MTL4CopySparseTextureMappingOperationPointer internal constructor(internal val segment: MemorySegment)
+
+/**
+ * {@snippet lang=c : STRUCT MTL4UpdateSparseBufferMappingOperation
+ */
+class MTL4UpdateSparseBufferMappingOperationPointer internal constructor(internal val segment: MemorySegment)
+
+/**
+ * {@snippet lang=c : STRUCT MTL4CopySparseBufferMappingOperation
+ */
+class MTL4CopySparseBufferMappingOperationPointer internal constructor(internal val segment: MemorySegment)
+
+/**
+ * {@snippet lang=c : STRUCT MTLIndirectCommandBufferExecutionRange
+ */
+class MTLIndirectCommandBufferExecutionRange {
+    companion object {
+        val layout: GroupLayout = MemoryLayout.structLayout(
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("location"),
+            ValueLayout.JAVA_INT.withByteAlignment(4).withName("length")
+        ).withByteAlignment(4L).withName("MTLIndirectCommandBufferExecutionRange")
+
+        val byteSize: Long
+            get() = layout.byteSize()
+
+        fun allocate(allocator: SegmentAllocator): MemorySegment =
+            allocator.allocate(layout)
+
+        fun allocateArray(elementCount: Long, allocator: SegmentAllocator): MemorySegment =
+            allocator.allocate(MemoryLayout.sequenceLayout(elementCount, layout))
+
+        fun asSlice(array: MemorySegment, index: Long): MemorySegment =
+            array.asSlice(byteSize * index)
+
+        fun reinterpret(addr: MemorySegment): MemorySegment =
+            addr.reinterpret(byteSize)
+
+        fun reinterpret(addr: MemorySegment, elementCount: Long): MemorySegment =
+            addr.reinterpret(byteSize * elementCount)
+
+    } // End companion object
+
+    val location_VH: VarHandle = layout.varHandle(groupElement("location"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun location(segment: MemorySegment): Int =
+        location_VH.get(segment, 0L) as Int
+
+    fun location(segment: MemorySegment, value: Int) =
+        location_VH.set(segment, 0L, value)
+
+    val length_VH: VarHandle = layout.varHandle(groupElement("length"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun length(segment: MemorySegment): Int =
+        length_VH.get(segment, 0L) as Int
+
+    fun length(segment: MemorySegment, value: Int) =
+        length_VH.set(segment, 0L, value)
+} // End class
+
+/**
+ * {@snippet lang=c : STRUCT MTLIntersectionFunctionBufferArguments
+ */
+class MTLIntersectionFunctionBufferArguments {
+    companion object {
+        val layout: GroupLayout = MemoryLayout.structLayout(
+            ValueLayout.JAVA_LONG.withByteAlignment(8).withName("intersectionFunctionBuffer"),
+            ValueLayout.JAVA_LONG.withByteAlignment(8).withName("intersectionFunctionBufferSize"),
+            ValueLayout.JAVA_LONG.withByteAlignment(8).withName("intersectionFunctionStride")
+        ).withByteAlignment(8L).withName("MTLIntersectionFunctionBufferArguments")
+
+        val byteSize: Long
+            get() = layout.byteSize()
+
+        fun allocate(allocator: SegmentAllocator): MemorySegment =
+            allocator.allocate(layout)
+
+        fun allocateArray(elementCount: Long, allocator: SegmentAllocator): MemorySegment =
+            allocator.allocate(MemoryLayout.sequenceLayout(elementCount, layout))
+
+        fun asSlice(array: MemorySegment, index: Long): MemorySegment =
+            array.asSlice(byteSize * index)
+
+        fun reinterpret(addr: MemorySegment): MemorySegment =
+            addr.reinterpret(byteSize)
+
+        fun reinterpret(addr: MemorySegment, elementCount: Long): MemorySegment =
+            addr.reinterpret(byteSize * elementCount)
+
+    } // End companion object
+
+    val intersectionFunctionBuffer_VH: VarHandle = layout.varHandle(groupElement("intersectionFunctionBuffer"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun intersectionFunctionBuffer(segment: MemorySegment): Long =
+        intersectionFunctionBuffer_VH.get(segment, 0L) as Long
+
+    fun intersectionFunctionBuffer(segment: MemorySegment, value: Long) =
+        intersectionFunctionBuffer_VH.set(segment, 0L, value)
+
+    val intersectionFunctionBufferSize_VH: VarHandle = layout.varHandle(groupElement("intersectionFunctionBufferSize"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun intersectionFunctionBufferSize(segment: MemorySegment): Long =
+        intersectionFunctionBufferSize_VH.get(segment, 0L) as Long
+
+    fun intersectionFunctionBufferSize(segment: MemorySegment, value: Long) =
+        intersectionFunctionBufferSize_VH.set(segment, 0L, value)
+
+    val intersectionFunctionStride_VH: VarHandle = layout.varHandle(groupElement("intersectionFunctionStride"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun intersectionFunctionStride(segment: MemorySegment): Long =
+        intersectionFunctionStride_VH.get(segment, 0L) as Long
+
+    fun intersectionFunctionStride(segment: MemorySegment, value: Long) =
+        intersectionFunctionStride_VH.set(segment, 0L, value)
+} // End class
+
+/**
+ * {@snippet lang=c : typedef (Void)* MTLIOCommandBufferHandler;}
+ */
+typealias MTLIOCommandBufferHandler = MemorySegment
+
+/**
+ * {@snippet lang=c : typedef (Void)* MTLIOCompressionContext;}
+ */
+typealias MTLIOCompressionContext = MemorySegment
 
 /**
  * {@snippet lang=c : typedef Long CMItemCount;}

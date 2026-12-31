@@ -3,6 +3,7 @@
 #import <GameController/GameController.h>
 #import <IOKit/hid/IOHIDManager.h>
 #import <CoreVideo/CoreVideo.h>
+#import <Metal/Metal.h>
 #import <QuartzCore/CALayer.h>
 #import <QuartzCore/CAMetalLayer.h>
 #import <QuartzCore/CATransaction.h>

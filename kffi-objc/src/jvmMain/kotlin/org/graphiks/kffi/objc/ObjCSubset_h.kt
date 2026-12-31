@@ -29,5 +29,6 @@ internal val LOOKUP: SymbolLookup = run {
     lu = SymbolLookup.libraryLookup("/System/Library/Frameworks/GameController.framework/GameController", Arena.global()).or(lu)
     lu = SymbolLookup.libraryLookup("/System/Library/Frameworks/IOKit.framework/IOKit", Arena.global()).or(lu)
     lu = SymbolLookup.libraryLookup("/System/Library/Frameworks/IOSurface.framework/IOSurface", Arena.global()).or(lu)
+    lu = SymbolLookup.libraryLookup("/System/Library/Frameworks/Metal.framework/Metal", Arena.global()).or(lu)
     lu
 }
