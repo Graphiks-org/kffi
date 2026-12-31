@@ -91,7 +91,8 @@ public class WaylandDataOffer internal constructor(
      * so the caller's read end reaches EOF once the compositor is done).
      * Returns the read fd OWNED by the caller, who reads it to EOF then
      * closes it; `-1` when a native handle is missing (one warning per
-     * process) or the pipe cannot be created.
+     * process), the pipe cannot be created, or the request cannot be sent
+     * (a closed client) — in which case both pipe ends are released.
      */
     public fun receive(mime: String): Int {
         val marshal = DataAccess.receiveMarshalHandle()
@@ -111,8 +112,16 @@ public class WaylandDataOffer internal constructor(
             }
             val readFd = fds.get(ValueLayout.JAVA_INT, 0)
             val writeFd = fds.get(ValueLayout.JAVA_INT, 4)
-            val mimePointer = temp.allocateFrom(mime)
-            marshal.invoke(proxy, WL_DATA_OFFER_RECEIVE, MemorySegment.NULL, 1, 0, mimePointer, writeFd)
+            try {
+                val mimePointer = temp.allocateFrom(mime)
+                marshal.invoke(proxy, WL_DATA_OFFER_RECEIVE, MemorySegment.NULL, 1, 0, mimePointer, writeFd)
+            } catch (_: Throwable) {
+                // The request never left (a closed client's dead segment): the
+                // pipe is ours alone, so give both ends back and degrade.
+                close.invoke(readFd)
+                close.invoke(writeFd)
+                return -1
+            }
             close.invoke(writeFd)
             return readFd
         }
