@@ -180,6 +180,32 @@ val wlDisplayFlush: MethodHandle? by lazy {
     )
 }
 
+val wlDisplayGetError: MethodHandle? by lazy {
+    libWaylandClient.downcall(
+        "wl_display_get_error",
+        FunctionDescriptor.of(
+            ValueLayout.JAVA_INT,
+            ValueLayout.ADDRESS,
+        )
+    )
+}
+
+// int wl_display_get_protocol_error(struct wl_display *display,
+//     const struct wl_interface **interface, uint32_t *id): exactly three
+// parameters. The compositor's error text is not among them — it only ever
+// reaches the wl_log handler.
+val wlDisplayGetProtocolError: MethodHandle? by lazy {
+    libWaylandClient.downcall(
+        "wl_display_get_protocol_error",
+        FunctionDescriptor.of(
+            ValueLayout.JAVA_INT,
+            ValueLayout.ADDRESS,
+            ValueLayout.ADDRESS,
+            ValueLayout.ADDRESS,
+        )
+    )
+}
+
 val wlDisplayGetRegistry: MethodHandle? by lazy {
     libWaylandClient.downcall("wl_display_get_registry",
         FunctionDescriptor.of(ValueLayout.ADDRESS, ValueLayout.ADDRESS))

@@ -27,7 +27,9 @@ import org.graphiks.kffi.wayland.wlDisplayConnect
 import org.graphiks.kffi.wayland.wlDisplayDisconnect
 import org.graphiks.kffi.wayland.wlDisplayDispatchPending
 import org.graphiks.kffi.wayland.wlDisplayFlush
+import org.graphiks.kffi.wayland.wlDisplayGetError
 import org.graphiks.kffi.wayland.wlDisplayGetFd
+import org.graphiks.kffi.wayland.wlDisplayGetProtocolError
 import org.graphiks.kffi.wayland.wlDisplayPrepareRead
 import org.graphiks.kffi.wayland.wlDisplayReadEvents
 import org.graphiks.kffi.wayland.wlDisplayRoundtrip
@@ -466,6 +468,46 @@ public class WaylandClient private constructor(
     /** A read/dispatch/roundtrip primitive returned a display error. */
     public fun hasError(): Boolean = errorSeen.get()
 
+    /**
+     * Detail of the error [hasError] reported, for an explicit consumer call:
+     * a [WaylandDisplayError.Protocol] error the compositor posted, or the
+     * [WaylandDisplayError.Local] errno of the connection. Returns `null`
+     * while the display is healthy, after [close], when a libwayland handle
+     * is unavailable or when the detail cannot be read — it never throws.
+     * The borrowed interface name is decoded before the confined arena closes;
+     * no native segment outlives the call.
+     */
+    public fun checkError(): WaylandDisplayError? {
+        if (closed.get() || !errorSeen.get()) {
+            return null
+        }
+        val getError = wlDisplayGetError ?: return null
+        val getProtocolError = wlDisplayGetProtocolError ?: return null
+        return try {
+            val localCode = getError.invoke(display) as Int
+            Arena.ofConfined().use { temp ->
+                val interfacePointer = temp.allocate(ValueLayout.ADDRESS)
+                val idSlot = temp.allocate(ValueLayout.JAVA_INT)
+                val protocolCode = getProtocolError.invoke(display, interfacePointer, idSlot) as Int
+                // libwayland records a protocol error with EPROTO (EINVAL or
+                // ENOTSUP when it is on the display itself) and its code may be
+                // 0, so the errno and the code each catch what the other misses.
+                if (protocolCode != 0 || localCode == EPROTO) {
+                    WaylandDisplayError.Protocol(
+                        code = protocolCode,
+                        interfaceName = interfaceNameOf(interfacePointer),
+                        requestId = idSlot.get(ValueLayout.JAVA_INT, 0).toUInt(),
+                        message = null,
+                    )
+                } else {
+                    WaylandDisplayError.Local(localCode)
+                }
+            }
+        } catch (_: Throwable) {
+            null
+        }
+    }
+
     internal val managedArena: Arena get() = arena
     internal val managedLock: Any get() = lock
     internal fun managedClosed(): Boolean = closed.get()
@@ -761,6 +803,9 @@ public class WaylandClient private constructor(
     }
 
     public companion object {
+        /** Linux `EPROTO`: the errno libwayland keeps for a protocol error. */
+        private const val EPROTO: Int = 71
+
         /**
          * Connects by socket name (`null` = libwayland default; an absolute
          * path is accepted). Returns `null` when the library is unavailable
@@ -810,6 +855,47 @@ public class WaylandClient private constructor(
 
     private fun requireHandle(handle: MethodHandle?): MethodHandle =
         requireNotNull(handle) { "required libwayland symbol is unavailable" }
+
+    /**
+     * Decodes a `const struct wl_interface **` out-parameter that
+     * [checkError] allocated: the interface's `name`, or `null` when
+     * libwayland stored no interface. Read inside the caller's confined arena.
+     */
+    private fun interfaceNameOf(interfacePointer: MemorySegment): String? {
+        val descriptor = interfacePointer.get(ValueLayout.ADDRESS, 0)
+        if (descriptor == MemorySegment.NULL) {
+            return null
+        }
+        // struct wl_interface { const char *name; ... }
+        val name = descriptor.reinterpret(ValueLayout.ADDRESS.byteSize()).get(ValueLayout.ADDRESS, 0)
+        return if (name == MemorySegment.NULL) null else name.reinterpret(256).getString(0)
+    }
+}
+
+/**
+ * Detail of the last display error, reported by [WaylandClient.checkError]
+ * once [WaylandClient.hasError] turned `true`. Every string is a copy: no
+ * native segment outlives the call.
+ */
+public sealed class WaylandDisplayError {
+    /**
+     * A local failure of the connection, as an errno (`EPIPE` when the
+     * compositor hung up, `EBADF`, `ENOMEM`...).
+     */
+    public data class Local(public val code: Int) : WaylandDisplayError()
+
+    /**
+     * A `wl_display.error` the compositor posted: the protocol [code] (it
+     * compares to the error enum of [interfaceName]) on the proxy with the
+     * object id [requestId]. libwayland-client hands the compositor's text to
+     * its log handler only, so [message] is `null`.
+     */
+    public data class Protocol(
+        public val code: Int,
+        public val interfaceName: String?,
+        public val requestId: UInt?,
+        public val message: String?,
+    ) : WaylandDisplayError()
 }
 
 /**

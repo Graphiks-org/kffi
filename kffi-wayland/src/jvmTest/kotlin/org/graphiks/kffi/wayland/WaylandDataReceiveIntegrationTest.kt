@@ -62,6 +62,15 @@ private fun receivePatternFor(offerId: Long): Regex =
     Regex("wl_data_offer@$offerId\\.receive\\(\"text/plain\", fd -?\\d+\\)")
 private fun sendPatternFor(sourceId: Long): Regex = Regex("wl_data_source@$sourceId\\.send\\(\"text/plain\", fd -?\\d+\\)")
 
+// display diagnostics wire patterns
+private const val DISPLAY_SYNC_PATTERN = "wl_display@\\d+\\.sync\\(new id wl_callback@\\d+\\)"
+private const val REGISTRY_PROTOCOL_ERROR_PATTERN = "wl_display@\\d+\\.error\\(wl_registry@(\\d+), (\\d+), \"[^\"]*\"\\)"
+// libwayland prints a bind's new id last, and as [unknown] when the interface
+// comes from the caller rather than the message signature.
+private const val BAD_BIND_PATTERN = "wl_registry@\\d+\\.bind\\(1073741824, \"wl_seat\", 1, new id \\[unknown\\]@\\d+\\)"
+private const val PROBE_REPORT_PATTERN = "probe: display-error kind=protocol code=(\\d+) interface=(\\S+) request-id=(\\d+) message=null"
+private const val PROBE_LOCAL_ERROR_LINE = "probe: display-error kind=local code=9"
+
 /**
  * Integration proof that `WaylandDataOffer.receive` reads a selection payload
  * through the real Wayland path: `pipe2`, `wl_data_offer.receive(mime, fd)`
@@ -72,6 +81,10 @@ private fun sendPatternFor(sourceId: Long): Regex = Regex("wl_data_source@$sourc
  * `waylandIntegrationTest` task). Wire evidence is produced by the child probe
  * [WaylandDataReceiveWireProbe]; this class only spawns it and asserts the
  * ordered log.
+ *
+ * The `display-*` sequences prove `WaylandClient.checkError` the same way:
+ * `null` on a healthy display, the protocol code/interface/object id of a
+ * compositor-posted error, and the errno of a local socket failure.
  */
 class WaylandDataReceiveIntegrationTest {
 
@@ -193,6 +206,106 @@ class WaylandDataReceiveIntegrationTest {
         assertTrue(
             lines.any { line -> line.contains("probe: payload first=\"clipboard-payload\"") },
             "the first pipe must deliver the source payload; log=$log\n${lines.joinToString("\n")}",
+        )
+        assertNoWaylandError(lines, log)
+    }
+
+    /**
+     * A healthy display reports nothing: `checkError()` stays `null` before
+     * and after a roundtrip, and the sequence closes cleanly.
+     */
+    @Test
+    fun checkErrorReportsNothingOnAHealthyDisplay() {
+        val log = runProbe("display-diagnostics")
+        val lines = Files.readString(log).lines()
+        assertStrictlyIncreasing(
+            listOf(
+                firstIndex(lines, Regex(DISPLAY_SYNC_PATTERN)),
+                phaseIndex(lines, "diagnostics-ok"),
+                phaseIndex(lines, "client-close"),
+                phaseIndex(lines, "client-closed"),
+            ),
+            "wire order wl_display.sync < PHASE diagnostics-ok < PHASE client-close < PHASE client-closed",
+            log,
+            lines,
+        )
+        assertNoWaylandError(lines, log)
+    }
+
+    /**
+     * The compositor rejects a `wl_registry.bind` on an unadvertised global
+     * name with a `wl_display.error` on the registry. sway 1.9 posts
+     * `wl_registry.error.invalid_object`, a code of 0: once the failed
+     * roundtrip raised `hasError()`, `checkError()` must still report a
+     * protocol error, with the very code and object id the compositor posted.
+     */
+    @Test
+    fun checkErrorReportsACompositorProtocolError() {
+        val log = runProbe("display-protocol-error")
+        val lines = Files.readString(log).lines()
+        val protocolError = singleMatch(lines, Regex(REGISTRY_PROTOCOL_ERROR_PATTERN), "wl_display.error", log)
+        val postedOn = protocolError.groupValues[1]
+        val postedCode = protocolError.groupValues[2]
+        assertEquals(
+            "0",
+            postedCode,
+            "sway is expected to post wl_registry.error.invalid_object for the unadvertised bind; log=$log\n${lines.joinToString("\n")}",
+        )
+        val report = singleMatch(lines, Regex(PROBE_REPORT_PATTERN), "probe report", log)
+        assertEquals(
+            postedCode,
+            report.groupValues[1],
+            "checkError must report the posted protocol code; log=$log\n${lines.joinToString("\n")}",
+        )
+        assertEquals(
+            "wl_registry",
+            report.groupValues[2],
+            "checkError must report the interface the error was posted on; log=$log\n${lines.joinToString("\n")}",
+        )
+        assertEquals(
+            postedOn,
+            report.groupValues[3],
+            "checkError must report the object id the error was posted on; log=$log\n${lines.joinToString("\n")}",
+        )
+        assertStrictlyIncreasing(
+            listOf(
+                firstIndex(lines, Regex(BAD_BIND_PATTERN)),
+                firstIndex(lines, displayErrorPattern),
+                firstIndex(lines, Regex(PROBE_REPORT_PATTERN)),
+                phaseIndex(lines, "protocol-error-reported"),
+                phaseIndex(lines, "client-close"),
+                phaseIndex(lines, "client-closed"),
+            ),
+            "wire order wl_registry.bind(unadvertised name) < wl_display.error < probe report < " +
+                "PHASE protocol-error-reported < PHASE client-close < PHASE client-closed",
+            log,
+            lines,
+        )
+    }
+
+    /**
+     * A closed display socket is a local failure: the next roundtrip fails
+     * without any `wl_display.error`, and `checkError()` must report the
+     * `EBADF` errno as a local error.
+     */
+    @Test
+    fun checkErrorReportsALocalSocketFailure() {
+        val log = runProbe("display-local-error")
+        val lines = Files.readString(log).lines()
+        assertTrue(
+            lines.any { line -> line.contains(PROBE_LOCAL_ERROR_LINE) },
+            "checkError must report the EBADF of the closed socket; log=$log\n${lines.joinToString("\n")}",
+        )
+        assertStrictlyIncreasing(
+            listOf(
+                firstIndex(lines, Regex(PROBE_LOCAL_ERROR_LINE)),
+                phaseIndex(lines, "local-error-reported"),
+                phaseIndex(lines, "client-close"),
+                phaseIndex(lines, "client-closed"),
+            ),
+            "wire order probe report < PHASE local-error-reported < PHASE client-close < PHASE client-closed",
+            log,
+            lines,
         )
         assertNoWaylandError(lines, log)
     }

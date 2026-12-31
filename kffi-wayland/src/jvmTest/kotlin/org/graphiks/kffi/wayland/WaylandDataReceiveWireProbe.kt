@@ -15,6 +15,7 @@ import java.util.concurrent.atomic.AtomicInteger
 import java.util.concurrent.atomic.AtomicReference
 import org.graphiks.kffi.wayland.managed.WaylandClient
 import org.graphiks.kffi.wayland.managed.WaylandDataDeviceEvent
+import org.graphiks.kffi.wayland.managed.WaylandDisplayError
 import org.graphiks.kffi.wayland.managed.WaylandKeyboardEvent
 import org.graphiks.kffi.wayland.managed.WaylandSeatCapabilities
 import org.graphiks.kffi.wayland.managed.WaylandXdgSurface
@@ -31,12 +32,28 @@ import org.graphiks.kffi.wayland.managed.WaylandToplevel
  * a `wl_data_source` whose `send` upcall writes a known payload into the fd the
  * compositor forwards, and the `wl_data_device` that receives the resulting
  * selection and reads it back through `WaylandDataOffer.receive`.
+ *
+ * The `display-*` sequences cover `WaylandClient.checkError` on a healthy
+ * display, on a compositor-posted protocol error and on a local socket
+ * failure.
  */
 public object WaylandDataReceiveWireProbe {
 
     private const val MIME = "text/plain"
     private const val PAYLOAD = "clipboard-payload"
     private const val DEADLINE_NANOS = 10_000_000_000L
+
+    /**
+     * What sway 1.9 posts for a `wl_registry.bind` on a name it never
+     * advertised: `wl_registry.error.invalid_object`, a code of 0.
+     */
+    private const val SWAY_UNADVERTISED_BIND_ERROR = 0
+
+    /** Linux `EBADF`: a send on a closed socket descriptor. */
+    private const val EBADF = 9
+
+    /** A `wl_registry` global name no compositor hands out. */
+    private const val UNADVERTISED_GLOBAL_NAME = 0x4000_0000
 
     private fun phase(name: String) {
         System.out.println("PHASE $name")
@@ -48,6 +65,9 @@ public object WaylandDataReceiveWireProbe {
         require(args.size == 1) { "expected one argument: the wire sequence name" }
         when (args[0]) {
             "data-offer-receive" -> dataOfferReceive()
+            "display-diagnostics" -> displayDiagnostics()
+            "display-protocol-error" -> displayProtocolError()
+            "display-local-error" -> displayLocalError()
             else -> throw IllegalArgumentException("unknown wire sequence name: ${args[0]}")
         }
     }
@@ -191,6 +211,124 @@ public object WaylandDataReceiveWireProbe {
             close.invoke(readFd2)
             System.err.println("probe: payload first=\"$payload\" second=\"$payload2\" send-events=${sends.get()} serial=$serial")
             phase("payload-read")
+            phase("client-close")
+            client.close()
+            phase("client-closed")
+        } finally {
+            try {
+                client.close()
+            } catch (_: Throwable) {
+            }
+        }
+    }
+
+    /**
+     * Healthy-display diagnostics: `checkError()` is `null` right after the
+     * connect and stays `null` across a roundtrip. The proxy introspection
+     * joins this sequence later (Task 3).
+     */
+    private fun displayDiagnostics() {
+        val client = requireNotNull(WaylandClient.connect()) { "cannot connect to the test compositor" }
+        try {
+            check(client.checkError() == null) { "a fresh display reported ${client.checkError()}" }
+            check(client.roundtrip()) { "roundtrip failed on a healthy display" }
+            check(client.checkError() == null) { "a healthy display reported ${client.checkError()} after a roundtrip" }
+            phase("diagnostics-ok")
+            phase("client-close")
+            client.close()
+            phase("client-closed")
+        } finally {
+            try {
+                client.close()
+            } catch (_: Throwable) {
+            }
+        }
+    }
+
+    /**
+     * A compositor-posted protocol error: binding a global name that was
+     * never advertised makes the compositor post a `wl_registry` error and
+     * drop the client. The failed roundtrip raises `hasError()`, and
+     * `checkError()` must then surface the protocol code and the interface
+     * the error was posted on; the test matches its object id against the
+     * `wl_display.error` wire line.
+     */
+    private fun displayProtocolError() {
+        val client = requireNotNull(WaylandClient.connect()) { "cannot connect to the test compositor" }
+        try {
+            // A registry of our own: the managed one refuses an unadvertised
+            // name, and wl_display_get_registry is a static inline helper, not
+            // an exported symbol — marshal it like the module does.
+            val display = MemorySegment.ofAddress(client.displayProxyAddress)
+            val registry = requireHandle(wlProxyMarshalNewId).invoke(
+                display,
+                WL_DISPLAY_GET_REGISTRY,
+                requireNotNull(wlRegistryInterface) { "wl_registry_interface is unavailable" },
+                requireHandle(wlProxyGetVersion).invoke(display),
+                0,
+                MemorySegment.NULL,
+            ) as MemorySegment
+            check(client.roundtrip()) { "roundtrip failed on a healthy display" }
+            check(client.checkError() == null) { "a healthy display reported ${client.checkError()}" }
+
+            Arena.ofConfined().use { temp ->
+                // bind(new id wl_seat, name, "wl_seat", 1): the interface of the
+                // new id is the marshal's third argument, the trailing NULL its slot.
+                requireHandle(wlProxyMarshalBind).invoke(
+                    registry,
+                    WL_REGISTRY_BIND,
+                    requireNotNull(wlSeatInterface) { "wl_seat_interface is unavailable" },
+                    1,
+                    0,
+                    UNADVERTISED_GLOBAL_NAME,
+                    temp.allocateFrom("wl_seat"),
+                    1,
+                    MemorySegment.NULL,
+                )
+            }
+
+            check(!client.roundtrip()) { "the compositor accepted a bind of the name $UNADVERTISED_GLOBAL_NAME" }
+            check(client.hasError()) { "the rejected bind did not raise hasError()" }
+            val error = client.checkError()
+            check(error is WaylandDisplayError.Protocol) { "expected a protocol error but got $error" }
+            System.err.println(
+                "probe: display-error kind=protocol code=${error.code} " +
+                    "interface=${error.interfaceName} request-id=${error.requestId} message=${error.message}",
+            )
+            check(error.code == SWAY_UNADVERTISED_BIND_ERROR) { "expected the compositor's wl_registry error code $SWAY_UNADVERTISED_BIND_ERROR but got $error" }
+            check(error.interfaceName == "wl_registry") { "expected the error on wl_registry but got $error" }
+            check(error.requestId != null) { "expected the object id of the registry but got $error" }
+            phase("protocol-error-reported")
+            phase("client-close")
+            client.close()
+            phase("client-closed")
+        } finally {
+            try {
+                client.close()
+            } catch (_: Throwable) {
+            }
+        }
+    }
+
+    /**
+     * A local (non-protocol) failure: closing the display socket underneath
+     * libwayland turns the next roundtrip into a fatal `EBADF`. No
+     * `wl_display.error` reaches the client, so `checkError()` must report the
+     * errno as a local error, not a protocol one.
+     */
+    private fun displayLocalError() {
+        val client = requireNotNull(WaylandClient.connect()) { "cannot connect to the test compositor" }
+        try {
+            check(client.roundtrip()) { "roundtrip failed on a healthy display" }
+            check(client.checkError() == null) { "a healthy display reported ${client.checkError()}" }
+            requireHandle(nativeClose).invoke(client.fileDescriptor)
+            check(!client.roundtrip()) { "the roundtrip survived the closed display socket" }
+            check(client.hasError()) { "the closed display socket did not raise hasError()" }
+            val error = client.checkError()
+            check(error is WaylandDisplayError.Local) { "expected a local error but got $error" }
+            System.err.println("probe: display-error kind=local code=${error.code}")
+            check(error.code == EBADF) { "expected EBADF ($EBADF) but got $error" }
+            phase("local-error-reported")
             phase("client-close")
             client.close()
             phase("client-closed")
