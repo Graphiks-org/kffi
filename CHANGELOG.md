@@ -161,6 +161,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   on `kTISPropertyInputSourceID`/`kTISTypeKeyboardLayout` and the layout pointer
   is treated as opaque. Real selection (`TISSelectInputSource`) is gated behind
   `KFFI_KEYBOARD_SELECTION_TEST=1` because it changes shared user keyboard state.
+- `kffi-wayland` adds `WaylandClient.checkError()`, the detail behind
+  `hasError()`: a sealed `WaylandDisplayError` that is either `Protocol` —
+  the compositor's error with its code, interface name and object id, with
+  display-object errors classified by their recorded interface so a `Local`
+  errno never masks them — or `Local`, the errno of the connection itself.
+  It returns `null` while the display is healthy and never throws.
+- `kffi-wayland` adds `proxyObjectId(proxy)` and `proxyClassName(proxy)`,
+  the `wl_proxy_get_id` / `wl_proxy_get_class` introspection helpers over a
+  raw proxy pointer: the wire object id and the interface name (for example
+  `wl_seat`) for diagnostics. Both return `null` instead of throwing on a
+  null pointer or an unavailable libwayland handle, and the borrowed name is
+  copied into the returned string.
 
 ### Changed
 
@@ -217,6 +229,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   version. The authored virtual-input metadata now carries its event table, preventing a native
   crash when text-input destruction prepares the proxy zombie. Factory-owned globals remain
   reclaimed when the client disconnects.
+- `kffi-wayland` reads `WaylandDataOffer.receive(mime)` through a `pipe2` pair and the real
+  `wl_data_offer.receive(mime, writeFd)` request instead of the phantom `wl_proxy_receive`
+  downcall, which resolved to no symbol and made every receive return `-1`. The client closes
+  its write end right after the marshal, so the returned read fd reaches EOF once the compositor
+  has sent the payload. The ghost downcall is removed, and the new public
+  `WaylandDataDevice.offerFor(event)` bridge refuses offer-less events (`Leave`, `Motion`,
+  `Drop`, an empty selection) with `IllegalArgumentException` instead of returning a facade
+  that would marshal on a NULL proxy.
 
 ### Removed
 
