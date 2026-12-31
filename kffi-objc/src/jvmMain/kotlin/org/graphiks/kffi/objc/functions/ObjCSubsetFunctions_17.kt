@@ -783,6 +783,654 @@ fun IOHIDManagerRegisterDeviceRemovalCallback(arg0: MemorySegment, arg1: MemoryS
 }
 
 /**
+ * {@snippet lang=c : MTLTensorDomain typedef const NSErrorDomain = (Void)*
+ */
+private val MTLTensorDomain_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
+private val MTLTensorDomain_SEGMENT: MemorySegment by lazy { LOOKUP.find("MTLTensorDomain").orElseThrow().reinterpret(MTLTensorDomain_LAYOUT.byteSize()) }
+private val MTLTensorDomain_VH: VarHandle by lazy { MTLTensorDomain_LAYOUT.varHandle() }
+
+@PlatformAvailability(platform = "ios", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
+var MTLTensorDomain: MemorySegment
+    get() = MTLTensorDomain_VH.get(MTLTensorDomain_SEGMENT, 0L) as MemorySegment
+    set(value) = MTLTensorDomain_VH.set(MTLTensorDomain_SEGMENT, 0L, value)
+
+/**
+ * {@snippet lang=c : MTLLibraryErrorDomain typedef const NSErrorDomain = (Void)*
+ */
+private val MTLLibraryErrorDomain_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
+private val MTLLibraryErrorDomain_SEGMENT: MemorySegment by lazy { LOOKUP.find("MTLLibraryErrorDomain").orElseThrow().reinterpret(MTLLibraryErrorDomain_LAYOUT.byteSize()) }
+private val MTLLibraryErrorDomain_VH: VarHandle by lazy { MTLLibraryErrorDomain_LAYOUT.varHandle() }
+
+@PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+var MTLLibraryErrorDomain: MemorySegment
+    get() = MTLLibraryErrorDomain_VH.get(MTLLibraryErrorDomain_SEGMENT, 0L) as MemorySegment
+    set(value) = MTLLibraryErrorDomain_VH.set(MTLLibraryErrorDomain_SEGMENT, 0L, value)
+
+/**
+ * {@snippet lang=c : MTLCommonCounterTimestamp typedef MTLCommonCounter = (Void)*
+ */
+private val MTLCommonCounterTimestamp_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
+private val MTLCommonCounterTimestamp_SEGMENT: MemorySegment by lazy { LOOKUP.find("MTLCommonCounterTimestamp").orElseThrow().reinterpret(MTLCommonCounterTimestamp_LAYOUT.byteSize()) }
+private val MTLCommonCounterTimestamp_VH: VarHandle by lazy { MTLCommonCounterTimestamp_LAYOUT.varHandle() }
+
+@PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 15, introducedSubminor = -1)
+var MTLCommonCounterTimestamp: MemorySegment
+    get() = MTLCommonCounterTimestamp_VH.get(MTLCommonCounterTimestamp_SEGMENT, 0L) as MemorySegment
+    set(value) = MTLCommonCounterTimestamp_VH.set(MTLCommonCounterTimestamp_SEGMENT, 0L, value)
+
+/**
+ * {@snippet lang=c : MTLCommonCounterTessellationInputPatches typedef MTLCommonCounter = (Void)*
+ */
+private val MTLCommonCounterTessellationInputPatches_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
+private val MTLCommonCounterTessellationInputPatches_SEGMENT: MemorySegment by lazy { LOOKUP.find("MTLCommonCounterTessellationInputPatches").orElseThrow().reinterpret(MTLCommonCounterTessellationInputPatches_LAYOUT.byteSize()) }
+private val MTLCommonCounterTessellationInputPatches_VH: VarHandle by lazy { MTLCommonCounterTessellationInputPatches_LAYOUT.varHandle() }
+
+@PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 15, introducedSubminor = -1)
+var MTLCommonCounterTessellationInputPatches: MemorySegment
+    get() = MTLCommonCounterTessellationInputPatches_VH.get(MTLCommonCounterTessellationInputPatches_SEGMENT, 0L) as MemorySegment
+    set(value) = MTLCommonCounterTessellationInputPatches_VH.set(MTLCommonCounterTessellationInputPatches_SEGMENT, 0L, value)
+
+/**
+ * {@snippet lang=c : MTLCommonCounterVertexInvocations typedef MTLCommonCounter = (Void)*
+ */
+private val MTLCommonCounterVertexInvocations_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
+private val MTLCommonCounterVertexInvocations_SEGMENT: MemorySegment by lazy { LOOKUP.find("MTLCommonCounterVertexInvocations").orElseThrow().reinterpret(MTLCommonCounterVertexInvocations_LAYOUT.byteSize()) }
+private val MTLCommonCounterVertexInvocations_VH: VarHandle by lazy { MTLCommonCounterVertexInvocations_LAYOUT.varHandle() }
+
+@PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 15, introducedSubminor = -1)
+var MTLCommonCounterVertexInvocations: MemorySegment
+    get() = MTLCommonCounterVertexInvocations_VH.get(MTLCommonCounterVertexInvocations_SEGMENT, 0L) as MemorySegment
+    set(value) = MTLCommonCounterVertexInvocations_VH.set(MTLCommonCounterVertexInvocations_SEGMENT, 0L, value)
+
+/**
+ * {@snippet lang=c : MTLCommonCounterPostTessellationVertexInvocations typedef MTLCommonCounter = (Void)*
+ */
+private val MTLCommonCounterPostTessellationVertexInvocations_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
+private val MTLCommonCounterPostTessellationVertexInvocations_SEGMENT: MemorySegment by lazy { LOOKUP.find("MTLCommonCounterPostTessellationVertexInvocations").orElseThrow().reinterpret(MTLCommonCounterPostTessellationVertexInvocations_LAYOUT.byteSize()) }
+private val MTLCommonCounterPostTessellationVertexInvocations_VH: VarHandle by lazy { MTLCommonCounterPostTessellationVertexInvocations_LAYOUT.varHandle() }
+
+@PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 15, introducedSubminor = -1)
+var MTLCommonCounterPostTessellationVertexInvocations: MemorySegment
+    get() = MTLCommonCounterPostTessellationVertexInvocations_VH.get(MTLCommonCounterPostTessellationVertexInvocations_SEGMENT, 0L) as MemorySegment
+    set(value) = MTLCommonCounterPostTessellationVertexInvocations_VH.set(MTLCommonCounterPostTessellationVertexInvocations_SEGMENT, 0L, value)
+
+/**
+ * {@snippet lang=c : MTLCommonCounterClipperInvocations typedef MTLCommonCounter = (Void)*
+ */
+private val MTLCommonCounterClipperInvocations_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
+private val MTLCommonCounterClipperInvocations_SEGMENT: MemorySegment by lazy { LOOKUP.find("MTLCommonCounterClipperInvocations").orElseThrow().reinterpret(MTLCommonCounterClipperInvocations_LAYOUT.byteSize()) }
+private val MTLCommonCounterClipperInvocations_VH: VarHandle by lazy { MTLCommonCounterClipperInvocations_LAYOUT.varHandle() }
+
+@PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 15, introducedSubminor = -1)
+var MTLCommonCounterClipperInvocations: MemorySegment
+    get() = MTLCommonCounterClipperInvocations_VH.get(MTLCommonCounterClipperInvocations_SEGMENT, 0L) as MemorySegment
+    set(value) = MTLCommonCounterClipperInvocations_VH.set(MTLCommonCounterClipperInvocations_SEGMENT, 0L, value)
+
+/**
+ * {@snippet lang=c : MTLCommonCounterClipperPrimitivesOut typedef MTLCommonCounter = (Void)*
+ */
+private val MTLCommonCounterClipperPrimitivesOut_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
+private val MTLCommonCounterClipperPrimitivesOut_SEGMENT: MemorySegment by lazy { LOOKUP.find("MTLCommonCounterClipperPrimitivesOut").orElseThrow().reinterpret(MTLCommonCounterClipperPrimitivesOut_LAYOUT.byteSize()) }
+private val MTLCommonCounterClipperPrimitivesOut_VH: VarHandle by lazy { MTLCommonCounterClipperPrimitivesOut_LAYOUT.varHandle() }
+
+@PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 15, introducedSubminor = -1)
+var MTLCommonCounterClipperPrimitivesOut: MemorySegment
+    get() = MTLCommonCounterClipperPrimitivesOut_VH.get(MTLCommonCounterClipperPrimitivesOut_SEGMENT, 0L) as MemorySegment
+    set(value) = MTLCommonCounterClipperPrimitivesOut_VH.set(MTLCommonCounterClipperPrimitivesOut_SEGMENT, 0L, value)
+
+/**
+ * {@snippet lang=c : MTLCommonCounterFragmentInvocations typedef MTLCommonCounter = (Void)*
+ */
+private val MTLCommonCounterFragmentInvocations_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
+private val MTLCommonCounterFragmentInvocations_SEGMENT: MemorySegment by lazy { LOOKUP.find("MTLCommonCounterFragmentInvocations").orElseThrow().reinterpret(MTLCommonCounterFragmentInvocations_LAYOUT.byteSize()) }
+private val MTLCommonCounterFragmentInvocations_VH: VarHandle by lazy { MTLCommonCounterFragmentInvocations_LAYOUT.varHandle() }
+
+@PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 15, introducedSubminor = -1)
+var MTLCommonCounterFragmentInvocations: MemorySegment
+    get() = MTLCommonCounterFragmentInvocations_VH.get(MTLCommonCounterFragmentInvocations_SEGMENT, 0L) as MemorySegment
+    set(value) = MTLCommonCounterFragmentInvocations_VH.set(MTLCommonCounterFragmentInvocations_SEGMENT, 0L, value)
+
+/**
+ * {@snippet lang=c : MTLCommonCounterFragmentsPassed typedef MTLCommonCounter = (Void)*
+ */
+private val MTLCommonCounterFragmentsPassed_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
+private val MTLCommonCounterFragmentsPassed_SEGMENT: MemorySegment by lazy { LOOKUP.find("MTLCommonCounterFragmentsPassed").orElseThrow().reinterpret(MTLCommonCounterFragmentsPassed_LAYOUT.byteSize()) }
+private val MTLCommonCounterFragmentsPassed_VH: VarHandle by lazy { MTLCommonCounterFragmentsPassed_LAYOUT.varHandle() }
+
+@PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 15, introducedSubminor = -1)
+var MTLCommonCounterFragmentsPassed: MemorySegment
+    get() = MTLCommonCounterFragmentsPassed_VH.get(MTLCommonCounterFragmentsPassed_SEGMENT, 0L) as MemorySegment
+    set(value) = MTLCommonCounterFragmentsPassed_VH.set(MTLCommonCounterFragmentsPassed_SEGMENT, 0L, value)
+
+/**
+ * {@snippet lang=c : MTLCommonCounterComputeKernelInvocations typedef MTLCommonCounter = (Void)*
+ */
+private val MTLCommonCounterComputeKernelInvocations_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
+private val MTLCommonCounterComputeKernelInvocations_SEGMENT: MemorySegment by lazy { LOOKUP.find("MTLCommonCounterComputeKernelInvocations").orElseThrow().reinterpret(MTLCommonCounterComputeKernelInvocations_LAYOUT.byteSize()) }
+private val MTLCommonCounterComputeKernelInvocations_VH: VarHandle by lazy { MTLCommonCounterComputeKernelInvocations_LAYOUT.varHandle() }
+
+@PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 15, introducedSubminor = -1)
+var MTLCommonCounterComputeKernelInvocations: MemorySegment
+    get() = MTLCommonCounterComputeKernelInvocations_VH.get(MTLCommonCounterComputeKernelInvocations_SEGMENT, 0L) as MemorySegment
+    set(value) = MTLCommonCounterComputeKernelInvocations_VH.set(MTLCommonCounterComputeKernelInvocations_SEGMENT, 0L, value)
+
+/**
+ * {@snippet lang=c : MTLCommonCounterTotalCycles typedef MTLCommonCounter = (Void)*
+ */
+private val MTLCommonCounterTotalCycles_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
+private val MTLCommonCounterTotalCycles_SEGMENT: MemorySegment by lazy { LOOKUP.find("MTLCommonCounterTotalCycles").orElseThrow().reinterpret(MTLCommonCounterTotalCycles_LAYOUT.byteSize()) }
+private val MTLCommonCounterTotalCycles_VH: VarHandle by lazy { MTLCommonCounterTotalCycles_LAYOUT.varHandle() }
+
+@PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 15, introducedSubminor = -1)
+var MTLCommonCounterTotalCycles: MemorySegment
+    get() = MTLCommonCounterTotalCycles_VH.get(MTLCommonCounterTotalCycles_SEGMENT, 0L) as MemorySegment
+    set(value) = MTLCommonCounterTotalCycles_VH.set(MTLCommonCounterTotalCycles_SEGMENT, 0L, value)
+
+/**
+ * {@snippet lang=c : MTLCommonCounterVertexCycles typedef MTLCommonCounter = (Void)*
+ */
+private val MTLCommonCounterVertexCycles_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
+private val MTLCommonCounterVertexCycles_SEGMENT: MemorySegment by lazy { LOOKUP.find("MTLCommonCounterVertexCycles").orElseThrow().reinterpret(MTLCommonCounterVertexCycles_LAYOUT.byteSize()) }
+private val MTLCommonCounterVertexCycles_VH: VarHandle by lazy { MTLCommonCounterVertexCycles_LAYOUT.varHandle() }
+
+@PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 15, introducedSubminor = -1)
+var MTLCommonCounterVertexCycles: MemorySegment
+    get() = MTLCommonCounterVertexCycles_VH.get(MTLCommonCounterVertexCycles_SEGMENT, 0L) as MemorySegment
+    set(value) = MTLCommonCounterVertexCycles_VH.set(MTLCommonCounterVertexCycles_SEGMENT, 0L, value)
+
+/**
+ * {@snippet lang=c : MTLCommonCounterTessellationCycles typedef MTLCommonCounter = (Void)*
+ */
+private val MTLCommonCounterTessellationCycles_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
+private val MTLCommonCounterTessellationCycles_SEGMENT: MemorySegment by lazy { LOOKUP.find("MTLCommonCounterTessellationCycles").orElseThrow().reinterpret(MTLCommonCounterTessellationCycles_LAYOUT.byteSize()) }
+private val MTLCommonCounterTessellationCycles_VH: VarHandle by lazy { MTLCommonCounterTessellationCycles_LAYOUT.varHandle() }
+
+@PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 15, introducedSubminor = -1)
+var MTLCommonCounterTessellationCycles: MemorySegment
+    get() = MTLCommonCounterTessellationCycles_VH.get(MTLCommonCounterTessellationCycles_SEGMENT, 0L) as MemorySegment
+    set(value) = MTLCommonCounterTessellationCycles_VH.set(MTLCommonCounterTessellationCycles_SEGMENT, 0L, value)
+
+/**
+ * {@snippet lang=c : MTLCommonCounterPostTessellationVertexCycles typedef MTLCommonCounter = (Void)*
+ */
+private val MTLCommonCounterPostTessellationVertexCycles_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
+private val MTLCommonCounterPostTessellationVertexCycles_SEGMENT: MemorySegment by lazy { LOOKUP.find("MTLCommonCounterPostTessellationVertexCycles").orElseThrow().reinterpret(MTLCommonCounterPostTessellationVertexCycles_LAYOUT.byteSize()) }
+private val MTLCommonCounterPostTessellationVertexCycles_VH: VarHandle by lazy { MTLCommonCounterPostTessellationVertexCycles_LAYOUT.varHandle() }
+
+@PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 15, introducedSubminor = -1)
+var MTLCommonCounterPostTessellationVertexCycles: MemorySegment
+    get() = MTLCommonCounterPostTessellationVertexCycles_VH.get(MTLCommonCounterPostTessellationVertexCycles_SEGMENT, 0L) as MemorySegment
+    set(value) = MTLCommonCounterPostTessellationVertexCycles_VH.set(MTLCommonCounterPostTessellationVertexCycles_SEGMENT, 0L, value)
+
+/**
+ * {@snippet lang=c : MTLCommonCounterFragmentCycles typedef MTLCommonCounter = (Void)*
+ */
+private val MTLCommonCounterFragmentCycles_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
+private val MTLCommonCounterFragmentCycles_SEGMENT: MemorySegment by lazy { LOOKUP.find("MTLCommonCounterFragmentCycles").orElseThrow().reinterpret(MTLCommonCounterFragmentCycles_LAYOUT.byteSize()) }
+private val MTLCommonCounterFragmentCycles_VH: VarHandle by lazy { MTLCommonCounterFragmentCycles_LAYOUT.varHandle() }
+
+@PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 15, introducedSubminor = -1)
+var MTLCommonCounterFragmentCycles: MemorySegment
+    get() = MTLCommonCounterFragmentCycles_VH.get(MTLCommonCounterFragmentCycles_SEGMENT, 0L) as MemorySegment
+    set(value) = MTLCommonCounterFragmentCycles_VH.set(MTLCommonCounterFragmentCycles_SEGMENT, 0L, value)
+
+/**
+ * {@snippet lang=c : MTLCommonCounterRenderTargetWriteCycles typedef MTLCommonCounter = (Void)*
+ */
+private val MTLCommonCounterRenderTargetWriteCycles_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
+private val MTLCommonCounterRenderTargetWriteCycles_SEGMENT: MemorySegment by lazy { LOOKUP.find("MTLCommonCounterRenderTargetWriteCycles").orElseThrow().reinterpret(MTLCommonCounterRenderTargetWriteCycles_LAYOUT.byteSize()) }
+private val MTLCommonCounterRenderTargetWriteCycles_VH: VarHandle by lazy { MTLCommonCounterRenderTargetWriteCycles_LAYOUT.varHandle() }
+
+@PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 15, introducedSubminor = -1)
+var MTLCommonCounterRenderTargetWriteCycles: MemorySegment
+    get() = MTLCommonCounterRenderTargetWriteCycles_VH.get(MTLCommonCounterRenderTargetWriteCycles_SEGMENT, 0L) as MemorySegment
+    set(value) = MTLCommonCounterRenderTargetWriteCycles_VH.set(MTLCommonCounterRenderTargetWriteCycles_SEGMENT, 0L, value)
+
+/**
+ * {@snippet lang=c : MTLCommonCounterSetTimestamp typedef MTLCommonCounterSet = (Void)*
+ */
+private val MTLCommonCounterSetTimestamp_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
+private val MTLCommonCounterSetTimestamp_SEGMENT: MemorySegment by lazy { LOOKUP.find("MTLCommonCounterSetTimestamp").orElseThrow().reinterpret(MTLCommonCounterSetTimestamp_LAYOUT.byteSize()) }
+private val MTLCommonCounterSetTimestamp_VH: VarHandle by lazy { MTLCommonCounterSetTimestamp_LAYOUT.varHandle() }
+
+@PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 15, introducedSubminor = -1)
+var MTLCommonCounterSetTimestamp: MemorySegment
+    get() = MTLCommonCounterSetTimestamp_VH.get(MTLCommonCounterSetTimestamp_SEGMENT, 0L) as MemorySegment
+    set(value) = MTLCommonCounterSetTimestamp_VH.set(MTLCommonCounterSetTimestamp_SEGMENT, 0L, value)
+
+/**
+ * {@snippet lang=c : MTLCommonCounterSetStageUtilization typedef MTLCommonCounterSet = (Void)*
+ */
+private val MTLCommonCounterSetStageUtilization_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
+private val MTLCommonCounterSetStageUtilization_SEGMENT: MemorySegment by lazy { LOOKUP.find("MTLCommonCounterSetStageUtilization").orElseThrow().reinterpret(MTLCommonCounterSetStageUtilization_LAYOUT.byteSize()) }
+private val MTLCommonCounterSetStageUtilization_VH: VarHandle by lazy { MTLCommonCounterSetStageUtilization_LAYOUT.varHandle() }
+
+@PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 15, introducedSubminor = -1)
+var MTLCommonCounterSetStageUtilization: MemorySegment
+    get() = MTLCommonCounterSetStageUtilization_VH.get(MTLCommonCounterSetStageUtilization_SEGMENT, 0L) as MemorySegment
+    set(value) = MTLCommonCounterSetStageUtilization_VH.set(MTLCommonCounterSetStageUtilization_SEGMENT, 0L, value)
+
+/**
+ * {@snippet lang=c : MTLCommonCounterSetStatistic typedef MTLCommonCounterSet = (Void)*
+ */
+private val MTLCommonCounterSetStatistic_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
+private val MTLCommonCounterSetStatistic_SEGMENT: MemorySegment by lazy { LOOKUP.find("MTLCommonCounterSetStatistic").orElseThrow().reinterpret(MTLCommonCounterSetStatistic_LAYOUT.byteSize()) }
+private val MTLCommonCounterSetStatistic_VH: VarHandle by lazy { MTLCommonCounterSetStatistic_LAYOUT.varHandle() }
+
+@PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 15, introducedSubminor = -1)
+var MTLCommonCounterSetStatistic: MemorySegment
+    get() = MTLCommonCounterSetStatistic_VH.get(MTLCommonCounterSetStatistic_SEGMENT, 0L) as MemorySegment
+    set(value) = MTLCommonCounterSetStatistic_VH.set(MTLCommonCounterSetStatistic_SEGMENT, 0L, value)
+
+/**
+ * {@snippet lang=c : MTLCounterErrorDomain typedef const NSErrorDomain = (Void)*
+ */
+private val MTLCounterErrorDomain_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
+private val MTLCounterErrorDomain_SEGMENT: MemorySegment by lazy { LOOKUP.find("MTLCounterErrorDomain").orElseThrow().reinterpret(MTLCounterErrorDomain_LAYOUT.byteSize()) }
+private val MTLCounterErrorDomain_VH: VarHandle by lazy { MTLCounterErrorDomain_LAYOUT.varHandle() }
+
+@PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 15, introducedSubminor = -1)
+var MTLCounterErrorDomain: MemorySegment
+    get() = MTLCounterErrorDomain_VH.get(MTLCounterErrorDomain_SEGMENT, 0L) as MemorySegment
+    set(value) = MTLCounterErrorDomain_VH.set(MTLCounterErrorDomain_SEGMENT, 0L, value)
+
+/**
+ * {@snippet lang=c : MTLCreateSystemDefaultDevice (Void)*()
+ */
+private val MTLCreateSystemDefaultDevice_DESC: FunctionDescriptor = FunctionDescriptor.of(ValueLayout.ADDRESS)
+private val MTLCreateSystemDefaultDevice_ADDR: MemorySegment by lazy { LOOKUP.find("MTLCreateSystemDefaultDevice").orElseThrow() }
+private val MTLCreateSystemDefaultDevice_HANDLE: MethodHandle by lazy { Linker.nativeLinker().downcallHandle(MTLCreateSystemDefaultDevice_ADDR, MTLCreateSystemDefaultDevice_DESC) }
+
+@PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+fun MTLCreateSystemDefaultDevice(): MemorySegment {
+    try {
+        return MTLCreateSystemDefaultDevice_HANDLE.invokeExact() as MemorySegment
+    } catch (ex: Error) {
+        throw ex
+    } catch (ex: RuntimeException) {
+        throw ex
+    } catch (ex: Throwable) {
+        throw AssertionError("should not reach here", ex)
+    }
+}
+
+/**
+ * {@snippet lang=c : MTLCopyAllDevices (Void)*()
+ */
+private val MTLCopyAllDevices_DESC: FunctionDescriptor = FunctionDescriptor.of(ValueLayout.ADDRESS)
+private val MTLCopyAllDevices_ADDR: MemorySegment by lazy { LOOKUP.find("MTLCopyAllDevices").orElseThrow() }
+private val MTLCopyAllDevices_HANDLE: MethodHandle by lazy { Linker.nativeLinker().downcallHandle(MTLCopyAllDevices_ADDR, MTLCopyAllDevices_DESC) }
+
+@PlatformAvailability(platform = "ios", introducedMajor = 18, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "maccatalyst", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+fun MTLCopyAllDevices(): MemorySegment {
+    try {
+        return MTLCopyAllDevices_HANDLE.invokeExact() as MemorySegment
+    } catch (ex: Error) {
+        throw ex
+    } catch (ex: RuntimeException) {
+        throw ex
+    } catch (ex: Throwable) {
+        throw AssertionError("should not reach here", ex)
+    }
+}
+
+/**
+ * {@snippet lang=c : MTLDeviceWasAddedNotification typedef const MTLDeviceNotificationName = (Void)*
+ */
+private val MTLDeviceWasAddedNotification_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
+private val MTLDeviceWasAddedNotification_SEGMENT: MemorySegment by lazy { LOOKUP.find("MTLDeviceWasAddedNotification").orElseThrow().reinterpret(MTLDeviceWasAddedNotification_LAYOUT.byteSize()) }
+private val MTLDeviceWasAddedNotification_VH: VarHandle by lazy { MTLDeviceWasAddedNotification_LAYOUT.varHandle() }
+
+@PlatformAvailability(platform = "ios", unavailable = true)
+@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 13, introducedSubminor = -1, deprecated = true, deprecatedMajor = 27, deprecatedMinor = 0, deprecatedSubminor = -1, message = "Device notifications are not applicable on Apple Silicon")
+var MTLDeviceWasAddedNotification: MemorySegment
+    get() = MTLDeviceWasAddedNotification_VH.get(MTLDeviceWasAddedNotification_SEGMENT, 0L) as MemorySegment
+    set(value) = MTLDeviceWasAddedNotification_VH.set(MTLDeviceWasAddedNotification_SEGMENT, 0L, value)
+
+/**
+ * {@snippet lang=c : MTLDeviceRemovalRequestedNotification typedef const MTLDeviceNotificationName = (Void)*
+ */
+private val MTLDeviceRemovalRequestedNotification_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
+private val MTLDeviceRemovalRequestedNotification_SEGMENT: MemorySegment by lazy { LOOKUP.find("MTLDeviceRemovalRequestedNotification").orElseThrow().reinterpret(MTLDeviceRemovalRequestedNotification_LAYOUT.byteSize()) }
+private val MTLDeviceRemovalRequestedNotification_VH: VarHandle by lazy { MTLDeviceRemovalRequestedNotification_LAYOUT.varHandle() }
+
+@PlatformAvailability(platform = "ios", unavailable = true)
+@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 13, introducedSubminor = -1, deprecated = true, deprecatedMajor = 27, deprecatedMinor = 0, deprecatedSubminor = -1, message = "Device notifications are not applicable on Apple Silicon")
+var MTLDeviceRemovalRequestedNotification: MemorySegment
+    get() = MTLDeviceRemovalRequestedNotification_VH.get(MTLDeviceRemovalRequestedNotification_SEGMENT, 0L) as MemorySegment
+    set(value) = MTLDeviceRemovalRequestedNotification_VH.set(MTLDeviceRemovalRequestedNotification_SEGMENT, 0L, value)
+
+/**
+ * {@snippet lang=c : MTLDeviceWasRemovedNotification typedef const MTLDeviceNotificationName = (Void)*
+ */
+private val MTLDeviceWasRemovedNotification_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
+private val MTLDeviceWasRemovedNotification_SEGMENT: MemorySegment by lazy { LOOKUP.find("MTLDeviceWasRemovedNotification").orElseThrow().reinterpret(MTLDeviceWasRemovedNotification_LAYOUT.byteSize()) }
+private val MTLDeviceWasRemovedNotification_VH: VarHandle by lazy { MTLDeviceWasRemovedNotification_LAYOUT.varHandle() }
+
+@PlatformAvailability(platform = "ios", unavailable = true)
+@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 13, introducedSubminor = -1, deprecated = true, deprecatedMajor = 27, deprecatedMinor = 0, deprecatedSubminor = -1, message = "Device notifications are not applicable on Apple Silicon")
+var MTLDeviceWasRemovedNotification: MemorySegment
+    get() = MTLDeviceWasRemovedNotification_VH.get(MTLDeviceWasRemovedNotification_SEGMENT, 0L) as MemorySegment
+    set(value) = MTLDeviceWasRemovedNotification_VH.set(MTLDeviceWasRemovedNotification_SEGMENT, 0L, value)
+
+/**
+ * {@snippet lang=c : MTLCopyAllDevicesWithObserver (Void)*(((Void)*)*,typedef MTLDeviceNotificationHandler = (Void)*)
+ */
+private val MTLCopyAllDevicesWithObserver_DESC: FunctionDescriptor = FunctionDescriptor.of(ValueLayout.ADDRESS, ValueLayout.ADDRESS, ValueLayout.ADDRESS)
+private val MTLCopyAllDevicesWithObserver_ADDR: MemorySegment by lazy { LOOKUP.find("MTLCopyAllDevicesWithObserver").orElseThrow() }
+private val MTLCopyAllDevicesWithObserver_HANDLE: MethodHandle by lazy { Linker.nativeLinker().downcallHandle(MTLCopyAllDevicesWithObserver_ADDR, MTLCopyAllDevicesWithObserver_DESC) }
+
+@PlatformAvailability(platform = "ios", unavailable = true)
+@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 13, introducedSubminor = -1, deprecated = true, deprecatedMajor = 27, deprecatedMinor = 0, deprecatedSubminor = -1, message = "Device notifications are not applicable on Apple Silicon")
+fun MTLCopyAllDevicesWithObserver(arg0: MemorySegment, arg1: MemorySegment): MemorySegment {
+    try {
+        return MTLCopyAllDevicesWithObserver_HANDLE.invokeExact(arg0, arg1) as MemorySegment
+    } catch (ex: Error) {
+        throw ex
+    } catch (ex: RuntimeException) {
+        throw ex
+    } catch (ex: Throwable) {
+        throw AssertionError("should not reach here", ex)
+    }
+}
+
+/**
+ * {@snippet lang=c : MTLRemoveDeviceObserver Void((Void)*)
+ */
+private val MTLRemoveDeviceObserver_DESC: FunctionDescriptor = FunctionDescriptor.ofVoid(ValueLayout.ADDRESS)
+private val MTLRemoveDeviceObserver_ADDR: MemorySegment by lazy { LOOKUP.find("MTLRemoveDeviceObserver").orElseThrow() }
+private val MTLRemoveDeviceObserver_HANDLE: MethodHandle by lazy { Linker.nativeLinker().downcallHandle(MTLRemoveDeviceObserver_ADDR, MTLRemoveDeviceObserver_DESC) }
+
+@PlatformAvailability(platform = "ios", unavailable = true)
+@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 13, introducedSubminor = -1, deprecated = true, deprecatedMajor = 27, deprecatedMinor = 0, deprecatedSubminor = -1, message = "Device notifications are not applicable on Apple Silicon")
+fun MTLRemoveDeviceObserver(arg0: MemorySegment): Unit {
+    try {
+        MTLRemoveDeviceObserver_HANDLE.invokeExact(arg0)
+    } catch (ex: Error) {
+        throw ex
+    } catch (ex: RuntimeException) {
+        throw ex
+    } catch (ex: Throwable) {
+        throw AssertionError("should not reach here", ex)
+    }
+}
+
+/**
+ * {@snippet lang=c : MTLDeviceErrorDomain typedef const NSErrorDomain = (Void)*
+ */
+private val MTLDeviceErrorDomain_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
+private val MTLDeviceErrorDomain_SEGMENT: MemorySegment by lazy { LOOKUP.find("MTLDeviceErrorDomain").orElseThrow().reinterpret(MTLDeviceErrorDomain_LAYOUT.byteSize()) }
+private val MTLDeviceErrorDomain_VH: VarHandle by lazy { MTLDeviceErrorDomain_LAYOUT.varHandle() }
+
+@PlatformAvailability(platform = "ios", introducedMajor = 26, introducedMinor = 4, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 26, introducedMinor = 4, introducedSubminor = -1)
+var MTLDeviceErrorDomain: MemorySegment
+    get() = MTLDeviceErrorDomain_VH.get(MTLDeviceErrorDomain_SEGMENT, 0L) as MemorySegment
+    set(value) = MTLDeviceErrorDomain_VH.set(MTLDeviceErrorDomain_SEGMENT, 0L, value)
+
+/**
+ * {@snippet lang=c : MTLCommandBufferErrorDomain typedef const NSErrorDomain = (Void)*
+ */
+private val MTLCommandBufferErrorDomain_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
+private val MTLCommandBufferErrorDomain_SEGMENT: MemorySegment by lazy { LOOKUP.find("MTLCommandBufferErrorDomain").orElseThrow().reinterpret(MTLCommandBufferErrorDomain_LAYOUT.byteSize()) }
+private val MTLCommandBufferErrorDomain_VH: VarHandle by lazy { MTLCommandBufferErrorDomain_LAYOUT.varHandle() }
+
+@PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
+var MTLCommandBufferErrorDomain: MemorySegment
+    get() = MTLCommandBufferErrorDomain_VH.get(MTLCommandBufferErrorDomain_SEGMENT, 0L) as MemorySegment
+    set(value) = MTLCommandBufferErrorDomain_VH.set(MTLCommandBufferErrorDomain_SEGMENT, 0L, value)
+
+/**
+ * {@snippet lang=c : MTLCommandBufferEncoderInfoErrorKey typedef const NSErrorUserInfoKey = (Void)*
+ */
+private val MTLCommandBufferEncoderInfoErrorKey_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
+private val MTLCommandBufferEncoderInfoErrorKey_SEGMENT: MemorySegment by lazy { LOOKUP.find("MTLCommandBufferEncoderInfoErrorKey").orElseThrow().reinterpret(MTLCommandBufferEncoderInfoErrorKey_LAYOUT.byteSize()) }
+private val MTLCommandBufferEncoderInfoErrorKey_VH: VarHandle by lazy { MTLCommandBufferEncoderInfoErrorKey_LAYOUT.varHandle() }
+
+@PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+var MTLCommandBufferEncoderInfoErrorKey: MemorySegment
+    get() = MTLCommandBufferEncoderInfoErrorKey_VH.get(MTLCommandBufferEncoderInfoErrorKey_SEGMENT, 0L) as MemorySegment
+    set(value) = MTLCommandBufferEncoderInfoErrorKey_VH.set(MTLCommandBufferEncoderInfoErrorKey_SEGMENT, 0L, value)
+
+/**
+ * {@snippet lang=c : NSDeviceCertificationiPhonePerformanceGaming typedef const NSDeviceCertification = Long
+ */
+private val NSDeviceCertificationiPhonePerformanceGaming_LAYOUT: ValueLayout by lazy { ValueLayout.JAVA_LONG }
+private val NSDeviceCertificationiPhonePerformanceGaming_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSDeviceCertificationiPhonePerformanceGaming").orElseThrow().reinterpret(NSDeviceCertificationiPhonePerformanceGaming_LAYOUT.byteSize()) }
+private val NSDeviceCertificationiPhonePerformanceGaming_VH: VarHandle by lazy { NSDeviceCertificationiPhonePerformanceGaming_LAYOUT.varHandle() }
+
+@PlatformAvailability(platform = "ios", introducedMajor = 18, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 15, introducedMinor = 0, introducedSubminor = -1)
+var NSDeviceCertificationiPhonePerformanceGaming: Long
+    get() = NSDeviceCertificationiPhonePerformanceGaming_VH.get(NSDeviceCertificationiPhonePerformanceGaming_SEGMENT, 0L) as Long
+    set(value) = NSDeviceCertificationiPhonePerformanceGaming_VH.set(NSDeviceCertificationiPhonePerformanceGaming_SEGMENT, 0L, value)
+
+/**
+ * {@snippet lang=c : NSProcessPerformanceProfileDefault typedef const NSProcessPerformanceProfile = Long
+ */
+private val NSProcessPerformanceProfileDefault_LAYOUT: ValueLayout by lazy { ValueLayout.JAVA_LONG }
+private val NSProcessPerformanceProfileDefault_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSProcessPerformanceProfileDefault").orElseThrow().reinterpret(NSProcessPerformanceProfileDefault_LAYOUT.byteSize()) }
+private val NSProcessPerformanceProfileDefault_VH: VarHandle by lazy { NSProcessPerformanceProfileDefault_LAYOUT.varHandle() }
+
+@PlatformAvailability(platform = "ios", introducedMajor = 18, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 15, introducedMinor = 0, introducedSubminor = -1)
+var NSProcessPerformanceProfileDefault: Long
+    get() = NSProcessPerformanceProfileDefault_VH.get(NSProcessPerformanceProfileDefault_SEGMENT, 0L) as Long
+    set(value) = NSProcessPerformanceProfileDefault_VH.set(NSProcessPerformanceProfileDefault_SEGMENT, 0L, value)
+
+/**
+ * {@snippet lang=c : NSProcessPerformanceProfileSustained typedef const NSProcessPerformanceProfile = Long
+ */
+private val NSProcessPerformanceProfileSustained_LAYOUT: ValueLayout by lazy { ValueLayout.JAVA_LONG }
+private val NSProcessPerformanceProfileSustained_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSProcessPerformanceProfileSustained").orElseThrow().reinterpret(NSProcessPerformanceProfileSustained_LAYOUT.byteSize()) }
+private val NSProcessPerformanceProfileSustained_VH: VarHandle by lazy { NSProcessPerformanceProfileSustained_LAYOUT.varHandle() }
+
+@PlatformAvailability(platform = "ios", introducedMajor = 18, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 15, introducedMinor = 0, introducedSubminor = -1)
+var NSProcessPerformanceProfileSustained: Long
+    get() = NSProcessPerformanceProfileSustained_VH.get(NSProcessPerformanceProfileSustained_SEGMENT, 0L) as Long
+    set(value) = NSProcessPerformanceProfileSustained_VH.set(NSProcessPerformanceProfileSustained_SEGMENT, 0L, value)
+
+/**
+ * {@snippet lang=c : NSProcessInfoPerformanceProfileDidChangeNotification typedef const __strong NSNotificationName = (Void)*
+ */
+private val NSProcessInfoPerformanceProfileDidChangeNotification_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
+private val NSProcessInfoPerformanceProfileDidChangeNotification_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSProcessInfoPerformanceProfileDidChangeNotification").orElseThrow().reinterpret(NSProcessInfoPerformanceProfileDidChangeNotification_LAYOUT.byteSize()) }
+private val NSProcessInfoPerformanceProfileDidChangeNotification_VH: VarHandle by lazy { NSProcessInfoPerformanceProfileDidChangeNotification_LAYOUT.varHandle() }
+
+@PlatformAvailability(platform = "ios", introducedMajor = 18, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 15, introducedMinor = 0, introducedSubminor = -1)
+var NSProcessInfoPerformanceProfileDidChangeNotification: MemorySegment
+    get() = NSProcessInfoPerformanceProfileDidChangeNotification_VH.get(NSProcessInfoPerformanceProfileDidChangeNotification_SEGMENT, 0L) as MemorySegment
+    set(value) = NSProcessInfoPerformanceProfileDidChangeNotification_VH.set(NSProcessInfoPerformanceProfileDidChangeNotification_SEGMENT, 0L, value)
+
+/**
+ * {@snippet lang=c : MTL4CommandQueueErrorDomain typedef const NSErrorDomain = (Void)*
+ */
+private val MTL4CommandQueueErrorDomain_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
+private val MTL4CommandQueueErrorDomain_SEGMENT: MemorySegment by lazy { LOOKUP.find("MTL4CommandQueueErrorDomain").orElseThrow().reinterpret(MTL4CommandQueueErrorDomain_LAYOUT.byteSize()) }
+private val MTL4CommandQueueErrorDomain_VH: VarHandle by lazy { MTL4CommandQueueErrorDomain_LAYOUT.varHandle() }
+
+@PlatformAvailability(platform = "ios", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
+var MTL4CommandQueueErrorDomain: MemorySegment
+    get() = MTL4CommandQueueErrorDomain_VH.get(MTL4CommandQueueErrorDomain_SEGMENT, 0L) as MemorySegment
+    set(value) = MTL4CommandQueueErrorDomain_VH.set(MTL4CommandQueueErrorDomain_SEGMENT, 0L, value)
+
+/**
+ * {@snippet lang=c : MTLCaptureErrorDomain typedef const NSErrorDomain = (Void)*
+ */
+private val MTLCaptureErrorDomain_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
+private val MTLCaptureErrorDomain_SEGMENT: MemorySegment by lazy { LOOKUP.find("MTLCaptureErrorDomain").orElseThrow().reinterpret(MTLCaptureErrorDomain_LAYOUT.byteSize()) }
+private val MTLCaptureErrorDomain_VH: VarHandle by lazy { MTLCaptureErrorDomain_LAYOUT.varHandle() }
+
+@PlatformAvailability(platform = "ios", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 15, introducedSubminor = -1)
+var MTLCaptureErrorDomain: MemorySegment
+    get() = MTLCaptureErrorDomain_VH.get(MTLCaptureErrorDomain_SEGMENT, 0L) as MemorySegment
+    set(value) = MTLCaptureErrorDomain_VH.set(MTLCaptureErrorDomain_SEGMENT, 0L, value)
+
+/**
+ * {@snippet lang=c : MTLDynamicLibraryDomain typedef const NSErrorDomain = (Void)*
+ */
+private val MTLDynamicLibraryDomain_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
+private val MTLDynamicLibraryDomain_SEGMENT: MemorySegment by lazy { LOOKUP.find("MTLDynamicLibraryDomain").orElseThrow().reinterpret(MTLDynamicLibraryDomain_LAYOUT.byteSize()) }
+private val MTLDynamicLibraryDomain_VH: VarHandle by lazy { MTLDynamicLibraryDomain_LAYOUT.varHandle() }
+
+@PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+var MTLDynamicLibraryDomain: MemorySegment
+    get() = MTLDynamicLibraryDomain_VH.get(MTLDynamicLibraryDomain_SEGMENT, 0L) as MemorySegment
+    set(value) = MTLDynamicLibraryDomain_VH.set(MTLDynamicLibraryDomain_SEGMENT, 0L, value)
+
+/**
+ * {@snippet lang=c : MTLLogStateErrorDomain typedef const NSErrorDomain = (Void)*
+ */
+private val MTLLogStateErrorDomain_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
+private val MTLLogStateErrorDomain_SEGMENT: MemorySegment by lazy { LOOKUP.find("MTLLogStateErrorDomain").orElseThrow().reinterpret(MTLLogStateErrorDomain_LAYOUT.byteSize()) }
+private val MTLLogStateErrorDomain_VH: VarHandle by lazy { MTLLogStateErrorDomain_LAYOUT.varHandle() }
+
+@PlatformAvailability(platform = "ios", introducedMajor = 18, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 15, introducedMinor = 0, introducedSubminor = -1)
+var MTLLogStateErrorDomain: MemorySegment
+    get() = MTLLogStateErrorDomain_VH.get(MTLLogStateErrorDomain_SEGMENT, 0L) as MemorySegment
+    set(value) = MTLLogStateErrorDomain_VH.set(MTLLogStateErrorDomain_SEGMENT, 0L, value)
+
+/**
+ * {@snippet lang=c : MTLBinaryArchiveDomain typedef const NSErrorDomain = (Void)*
+ */
+private val MTLBinaryArchiveDomain_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
+private val MTLBinaryArchiveDomain_SEGMENT: MemorySegment by lazy { LOOKUP.find("MTLBinaryArchiveDomain").orElseThrow().reinterpret(MTLBinaryArchiveDomain_LAYOUT.byteSize()) }
+private val MTLBinaryArchiveDomain_VH: VarHandle by lazy { MTLBinaryArchiveDomain_LAYOUT.varHandle() }
+
+@PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
+var MTLBinaryArchiveDomain: MemorySegment
+    get() = MTLBinaryArchiveDomain_VH.get(MTLBinaryArchiveDomain_SEGMENT, 0L) as MemorySegment
+    set(value) = MTLBinaryArchiveDomain_VH.set(MTLBinaryArchiveDomain_SEGMENT, 0L, value)
+
+/**
+ * {@snippet lang=c : MTLIOErrorDomain typedef const NSErrorDomain = (Void)*
+ */
+private val MTLIOErrorDomain_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
+private val MTLIOErrorDomain_SEGMENT: MemorySegment by lazy { LOOKUP.find("MTLIOErrorDomain").orElseThrow().reinterpret(MTLIOErrorDomain_LAYOUT.byteSize()) }
+private val MTLIOErrorDomain_VH: VarHandle by lazy { MTLIOErrorDomain_LAYOUT.varHandle() }
+
+@PlatformAvailability(platform = "ios", introducedMajor = 16, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1)
+var MTLIOErrorDomain: MemorySegment
+    get() = MTLIOErrorDomain_VH.get(MTLIOErrorDomain_SEGMENT, 0L) as MemorySegment
+    set(value) = MTLIOErrorDomain_VH.set(MTLIOErrorDomain_SEGMENT, 0L, value)
+
+/**
+ * {@snippet lang=c : MTLIOCompressionContextDefaultChunkSize typedef size_t = UNSIGNED = Long()
+ */
+private val MTLIOCompressionContextDefaultChunkSize_DESC: FunctionDescriptor = FunctionDescriptor.of(ValueLayout.JAVA_LONG)
+private val MTLIOCompressionContextDefaultChunkSize_ADDR: MemorySegment by lazy { LOOKUP.find("MTLIOCompressionContextDefaultChunkSize").orElseThrow() }
+private val MTLIOCompressionContextDefaultChunkSize_HANDLE: MethodHandle by lazy { Linker.nativeLinker().downcallHandle(MTLIOCompressionContextDefaultChunkSize_ADDR, MTLIOCompressionContextDefaultChunkSize_DESC) }
+
+fun MTLIOCompressionContextDefaultChunkSize(): Long {
+    try {
+        return MTLIOCompressionContextDefaultChunkSize_HANDLE.invokeExact() as Long
+    } catch (ex: Error) {
+        throw ex
+    } catch (ex: RuntimeException) {
+        throw ex
+    } catch (ex: Throwable) {
+        throw AssertionError("should not reach here", ex)
+    }
+}
+
+/**
+ * {@snippet lang=c : MTLIOCreateCompressionContext typedef MTLIOCompressionContext = (Void)*((Char)*,typedef MTLIOCompressionMethod = Declared(MTLIOCompressionMethod),typedef size_t = UNSIGNED = Long)
+ */
+private val MTLIOCreateCompressionContext_DESC: FunctionDescriptor = FunctionDescriptor.of(ValueLayout.ADDRESS, ValueLayout.ADDRESS, ValueLayout.JAVA_LONG, ValueLayout.JAVA_LONG)
+private val MTLIOCreateCompressionContext_ADDR: MemorySegment by lazy { LOOKUP.find("MTLIOCreateCompressionContext").orElseThrow() }
+private val MTLIOCreateCompressionContext_HANDLE: MethodHandle by lazy { Linker.nativeLinker().downcallHandle(MTLIOCreateCompressionContext_ADDR, MTLIOCreateCompressionContext_DESC) }
+
+@PlatformAvailability(platform = "ios", introducedMajor = 16, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1)
+fun MTLIOCreateCompressionContext(arg0: MemorySegment, arg1: MTLIOCompressionMethod, arg2: Long): MemorySegment {
+    try {
+        return MTLIOCreateCompressionContext_HANDLE.invokeExact(arg0, arg1.rawValue, arg2) as MemorySegment
+    } catch (ex: Error) {
+        throw ex
+    } catch (ex: RuntimeException) {
+        throw ex
+    } catch (ex: Throwable) {
+        throw AssertionError("should not reach here", ex)
+    }
+}
+
+/**
+ * {@snippet lang=c : MTLIOCompressionContextAppendData Void(typedef MTLIOCompressionContext = (Void)*,(Void)*,typedef size_t = UNSIGNED = Long)
+ */
+private val MTLIOCompressionContextAppendData_DESC: FunctionDescriptor = FunctionDescriptor.ofVoid(ValueLayout.ADDRESS, ValueLayout.ADDRESS, ValueLayout.JAVA_LONG)
+private val MTLIOCompressionContextAppendData_ADDR: MemorySegment by lazy { LOOKUP.find("MTLIOCompressionContextAppendData").orElseThrow() }
+private val MTLIOCompressionContextAppendData_HANDLE: MethodHandle by lazy { Linker.nativeLinker().downcallHandle(MTLIOCompressionContextAppendData_ADDR, MTLIOCompressionContextAppendData_DESC) }
+
+@PlatformAvailability(platform = "ios", introducedMajor = 16, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1)
+fun MTLIOCompressionContextAppendData(arg0: MemorySegment, arg1: MemorySegment, arg2: Long): Unit {
+    try {
+        MTLIOCompressionContextAppendData_HANDLE.invokeExact(arg0, arg1, arg2)
+    } catch (ex: Error) {
+        throw ex
+    } catch (ex: RuntimeException) {
+        throw ex
+    } catch (ex: Throwable) {
+        throw AssertionError("should not reach here", ex)
+    }
+}
+
+/**
+ * {@snippet lang=c : MTLIOFlushAndDestroyCompressionContext typedef MTLIOCompressionStatus = Declared(MTLIOCompressionStatus)(typedef MTLIOCompressionContext = (Void)*)
+ */
+private val MTLIOFlushAndDestroyCompressionContext_DESC: FunctionDescriptor = FunctionDescriptor.of(ValueLayout.JAVA_LONG, ValueLayout.ADDRESS)
+private val MTLIOFlushAndDestroyCompressionContext_ADDR: MemorySegment by lazy { LOOKUP.find("MTLIOFlushAndDestroyCompressionContext").orElseThrow() }
+private val MTLIOFlushAndDestroyCompressionContext_HANDLE: MethodHandle by lazy { Linker.nativeLinker().downcallHandle(MTLIOFlushAndDestroyCompressionContext_ADDR, MTLIOFlushAndDestroyCompressionContext_DESC) }
+
+@PlatformAvailability(platform = "ios", introducedMajor = 16, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1)
+fun MTLIOFlushAndDestroyCompressionContext(arg0: MemorySegment): MTLIOCompressionStatus {
+    try {
+        return MTLIOCompressionStatus.fromValue(MTLIOFlushAndDestroyCompressionContext_HANDLE.invokeExact(arg0) as Long)
+    } catch (ex: Error) {
+        throw ex
+    } catch (ex: RuntimeException) {
+        throw ex
+    } catch (ex: Throwable) {
+        throw AssertionError("should not reach here", ex)
+    }
+}
+
+/**
  * {@snippet lang=c : kCATransactionAnimationDuration (Void)*
  */
 private val kCATransactionAnimationDuration_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }

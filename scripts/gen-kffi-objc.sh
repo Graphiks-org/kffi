@@ -88,6 +88,7 @@ NATIVE_LIBRARIES=(
     "/System/Library/Frameworks/GameController.framework/GameController"
     "/System/Library/Frameworks/IOKit.framework/IOKit"
     "/System/Library/Frameworks/IOSurface.framework/IOSurface"
+    "/System/Library/Frameworks/Metal.framework/Metal"
 )
 INCLUDE_FRAMEWORK_ARGS=()
 for framework in "${FRAMEWORKS[@]}"; do
@@ -144,6 +145,10 @@ mkdir -p "$STAGING"
     --objc-protocol-receiver CHHapticPatternPlayer \
     --objc-protocol-receiver NSDraggingInfo \
     --objc-protocol-receiver NSDraggingDestination \
+    --objc-protocol-receiver MTLDevice \
+    --objc-protocol-receiver MTLCommandQueue \
+    --objc-protocol-receiver MTLCommandBuffer \
+    --objc-protocol-receiver MTLLibrary \
     "${LIBRARY_ARGS[@]}" \
     "${INCLUDE_FRAMEWORK_ARGS[@]}" \
     "${INCLUDE_FUNCTION_ARGS[@]}" \
@@ -164,12 +169,16 @@ fi
 # kextract currently indents empty lines and emits an extra blank line at EOF;
 # keep generated sources clean for repository whitespace checks without
 # changing their semantic contents.
+# It also names const-qualified struct parameters 'const_<Name>' in ObjC
+# protocol method signatures while the emitted Kotlin struct type is '<Name>'
+# (the C-function path unwraps qualifiers, the ObjC path does not). Normalize
+# that single known case until kextract fixes its ObjC emitter.
 if ! command -v perl >/dev/null 2>&1; then
     echo "error: Perl is required to normalize kextract output" >&2
     exit 1
 fi
 while IFS= read -r -d '' generated_file; do
-    perl -0pi -e 's/[ \t]+$//mg; s/\n+\z/\n/' "$generated_file"
+    perl -0pi -e 's/[ \t]+$//mg; s/\n+\z/\n/; s/\bconst_MTLRegion\b/MTLRegion/g' "$generated_file"
 done < <(rg --files -0 "$GENERATED_PACKAGE")
 
 # The public Objective-C package also contains handwritten runtime helpers.

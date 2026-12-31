@@ -355,3 +355,19 @@ fun NSProcessInfo.isiOSAppOnVision(): Boolean {
     val sel = ObjCRuntime.sel("isiOSAppOnVision")
     return ObjCRuntime.msgSend(ValueLayout.JAVA_BOOLEAN, this.ptr, sel) as Boolean
 }
+
+// ── Category: NSDeviceCertification on NSProcessInfo ─────────────────────────────────────────
+
+@PlatformAvailability(platform = "ios", introducedMajor = 18, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 15, introducedMinor = 0, introducedSubminor = -1)
+fun NSProcessInfo.isDeviceCertifiedFor(performanceTier: Long): Boolean {
+    val sel = ObjCRuntime.sel("isDeviceCertifiedFor:")
+    return ObjCRuntime.msgSend(ValueLayout.JAVA_BOOLEAN, this.ptr, sel, performanceTier) as Boolean
+}
+
+@PlatformAvailability(platform = "ios", introducedMajor = 18, introducedMinor = 0, introducedSubminor = -1)
+@PlatformAvailability(platform = "macos", introducedMajor = 15, introducedMinor = 0, introducedSubminor = -1)
+fun NSProcessInfo.hasPerformanceProfile(performanceProfile: Long): Boolean {
+    val sel = ObjCRuntime.sel("hasPerformanceProfile:")
+    return ObjCRuntime.msgSend(ValueLayout.JAVA_BOOLEAN, this.ptr, sel, performanceProfile) as Boolean
+}
