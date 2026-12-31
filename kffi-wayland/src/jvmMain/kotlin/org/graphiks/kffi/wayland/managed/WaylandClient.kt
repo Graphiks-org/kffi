@@ -489,19 +489,12 @@ public class WaylandClient private constructor(
                 val interfacePointer = temp.allocate(ValueLayout.ADDRESS)
                 val idSlot = temp.allocate(ValueLayout.JAVA_INT)
                 val protocolCode = getProtocolError.invoke(display, interfacePointer, idSlot) as Int
-                // libwayland records a protocol error with EPROTO (EINVAL or
-                // ENOTSUP when it is on the display itself) and its code may be
-                // 0, so the errno and the code each catch what the other misses.
-                if (protocolCode != 0 || localCode == EPROTO) {
-                    WaylandDisplayError.Protocol(
-                        code = protocolCode,
-                        interfaceName = interfaceNameOf(interfacePointer),
-                        requestId = idSlot.get(ValueLayout.JAVA_INT, 0).toUInt(),
-                        message = null,
-                    )
-                } else {
-                    WaylandDisplayError.Local(localCode)
-                }
+                classifyError(
+                    localCode = localCode,
+                    protocolCode = protocolCode,
+                    interfaceName = interfaceNameOf(interfacePointer),
+                    requestId = idSlot.get(ValueLayout.JAVA_INT, 0).toUInt(),
+                )
             }
         } catch (_: Throwable) {
             null
@@ -803,9 +796,6 @@ public class WaylandClient private constructor(
     }
 
     public companion object {
-        /** Linux `EPROTO`: the errno libwayland keeps for a protocol error. */
-        private const val EPROTO: Int = 71
-
         /**
          * Connects by socket name (`null` = libwayland default; an absolute
          * path is accepted). Returns `null` when the library is unavailable
@@ -880,15 +870,21 @@ public class WaylandClient private constructor(
 public sealed class WaylandDisplayError {
     /**
      * A local failure of the connection, as an errno (`EPIPE` when the
-     * compositor hung up, `EBADF`, `ENOMEM`...).
+     * compositor hung up, `EBADF`, `ENOMEM`...). libwayland reports a
+     * display-object protocol error as `EINVAL` or `EFAULT` as well;
+     * [WaylandClient.checkError] tells those apart through the recorded
+     * interface, so a `Local` with either code is a connection failure.
      */
     public data class Local(public val code: Int) : WaylandDisplayError()
 
     /**
      * A `wl_display.error` the compositor posted: the protocol [code] (it
      * compares to the error enum of [interfaceName]) on the proxy with the
-     * object id [requestId]. libwayland-client hands the compositor's text to
-     * its log handler only, so [message] is `null`.
+     * object id [requestId]. For an error posted on the display itself,
+     * [interfaceName] is `wl_display` and [code] a `WL_DISPLAY_ERROR_*` value
+     * (`invalid_object` for a request on an object the compositor no longer
+     * knows is 0). libwayland-client hands the compositor's text to its log
+     * handler only, so [message] is `null`.
      */
     public data class Protocol(
         public val code: Int,
@@ -897,6 +893,42 @@ public sealed class WaylandDisplayError {
         public val message: String?,
     ) : WaylandDisplayError()
 }
+
+/** Linux `EPROTO`: the errno libwayland keeps for a protocol error. */
+private const val EPROTO: Int = 71
+
+/**
+ * Classifies what libwayland recorded for a failed display into the detail
+ * [WaylandClient.checkError] reports.
+ *
+ * `wl_display_get_protocol_error` returns the recorded code, interface and
+ * object id unconditionally: all zero until the compositor's error has been
+ * read, never reset afterwards. For an error on any object but the display,
+ * libwayland keeps `EPROTO`; for one posted on the display itself it maps the
+ * code to an errno (`invalid_object`/`invalid_method` → `EINVAL`,
+ * `no_memory` → `ENOMEM`, `implementation` → `EPROTO`, anything else →
+ * `EFAULT`), and `invalid_object` — the compositor's answer to a request on
+ * an object it no longer knows — is code 0. So neither the errno nor the code
+ * alone tells a compositor error from a local failure: a recorded interface or
+ * code does; failing both, `EPROTO` with nothing recorded can only be an error
+ * on an object the client no longer knows.
+ */
+internal fun classifyError(
+    localCode: Int,
+    protocolCode: Int,
+    interfaceName: String?,
+    requestId: UInt?,
+): WaylandDisplayError =
+    if (interfaceName != null || protocolCode != 0 || localCode == EPROTO) {
+        WaylandDisplayError.Protocol(
+            code = protocolCode,
+            interfaceName = interfaceName,
+            requestId = requestId,
+            message = null,
+        )
+    } else {
+        WaylandDisplayError.Local(localCode)
+    }
 
 /**
  * Managed `wl_registry` listener: a revocable owner. Once [revoke] returns
