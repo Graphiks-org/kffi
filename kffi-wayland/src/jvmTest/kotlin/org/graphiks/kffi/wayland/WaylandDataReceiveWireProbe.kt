@@ -313,11 +313,11 @@ public object WaylandDataReceiveWireProbe {
             check(error is WaylandDisplayError.Protocol) { "expected a protocol error but got $error" }
             System.err.println(
                 "probe: display-error kind=protocol code=${error.code} " +
-                    "interface=${error.interfaceName} request-id=${error.requestId} message=${error.message}",
+                    "interface=${error.interfaceName} object-id=${error.objectId} message=${error.message}",
             )
             check(error.code == SWAY_UNADVERTISED_BIND_ERROR) { "expected the compositor's wl_registry error code $SWAY_UNADVERTISED_BIND_ERROR but got $error" }
             check(error.interfaceName == "wl_registry") { "expected the error on wl_registry but got $error" }
-            check(error.requestId != null) { "expected the object id of the registry but got $error" }
+            check(error.objectId != 0u) { "expected the object id of the registry but got $error" }
             phase("protocol-error-reported")
             phase("client-close")
             client.close()

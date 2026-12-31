@@ -68,7 +68,7 @@ private const val REGISTRY_PROTOCOL_ERROR_PATTERN = "wl_display@\\d+\\.error\\(w
 // libwayland prints a bind's new id last, and as [unknown] when the interface
 // comes from the caller rather than the message signature.
 private const val BAD_BIND_PATTERN = "wl_registry@\\d+\\.bind\\(1073741824, \"wl_seat\", 1, new id \\[unknown\\]@\\d+\\)"
-private const val PROBE_REPORT_PATTERN = "probe: display-error kind=protocol code=(\\d+) interface=(\\S+) request-id=(\\d+) message=null"
+private const val PROBE_REPORT_PATTERN = "probe: display-error kind=protocol code=(\\d+) interface=(\\S+) object-id=(\\d+) message=null"
 private const val PROBE_LOCAL_ERROR_LINE = "probe: display-error kind=local code=9"
 // proxy introspection: the seat's wire object id, and the probe's report of it
 private const val SEAT_BIND_PATTERN = "wl_registry@\\d+\\.bind\\(\\d+, \"wl_seat\", \\d+, new id (?:wl_seat|\\[unknown\\])@(\\d+)\\)"

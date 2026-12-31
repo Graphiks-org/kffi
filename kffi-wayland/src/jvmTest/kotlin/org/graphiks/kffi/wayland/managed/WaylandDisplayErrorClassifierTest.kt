@@ -22,8 +22,8 @@ class WaylandDisplayErrorClassifierTest {
     fun protocolErrorWithCodeZeroOnAnotherObjectIsAProtocolError() {
         // sway 1.9: wl_registry.error.invalid_object for a bind on an unknown name
         assertEquals(
-            WaylandDisplayError.Protocol(code = 0, interfaceName = "wl_registry", requestId = 3u, message = null),
-            classifyError(localCode = EPROTO, protocolCode = 0, interfaceName = "wl_registry", requestId = 3u),
+            WaylandDisplayError.Protocol(code = 0, interfaceName = "wl_registry", objectId = 3u, message = null),
+            classifyError(localCode = EPROTO, protocolCode = 0, interfaceName = "wl_registry", objectId = 3u),
         )
     }
 
@@ -31,16 +31,16 @@ class WaylandDisplayErrorClassifierTest {
     fun displayObjectInvalidObjectIsAProtocolErrorNotALocalEinval() {
         // wl_display.error(wl_display@1, invalid_object, "invalid object %u"): code 0, errno EINVAL
         assertEquals(
-            WaylandDisplayError.Protocol(code = 0, interfaceName = "wl_display", requestId = 1u, message = null),
-            classifyError(localCode = EINVAL, protocolCode = 0, interfaceName = "wl_display", requestId = 1u),
+            WaylandDisplayError.Protocol(code = 0, interfaceName = "wl_display", objectId = 1u, message = null),
+            classifyError(localCode = EINVAL, protocolCode = 0, interfaceName = "wl_display", objectId = 1u),
         )
     }
 
     @Test
     fun displayObjectInvalidMethodIsAProtocolErrorNotALocalEinval() {
         assertEquals(
-            WaylandDisplayError.Protocol(code = 1, interfaceName = "wl_display", requestId = 1u, message = null),
-            classifyError(localCode = EINVAL, protocolCode = 1, interfaceName = "wl_display", requestId = 1u),
+            WaylandDisplayError.Protocol(code = 1, interfaceName = "wl_display", objectId = 1u, message = null),
+            classifyError(localCode = EINVAL, protocolCode = 1, interfaceName = "wl_display", objectId = 1u),
         )
     }
 
@@ -48,8 +48,8 @@ class WaylandDisplayErrorClassifierTest {
     fun protocolErrorOnAnObjectTheClientNoLongerKnowsIsAProtocolError() {
         // no known proxy received the error: no interface is recorded, but the errno is EPROTO
         assertEquals(
-            WaylandDisplayError.Protocol(code = 0, interfaceName = null, requestId = 0u, message = null),
-            classifyError(localCode = EPROTO, protocolCode = 0, interfaceName = null, requestId = 0u),
+            WaylandDisplayError.Protocol(code = 0, interfaceName = null, objectId = 0u, message = null),
+            classifyError(localCode = EPROTO, protocolCode = 0, interfaceName = null, objectId = 0u),
         )
     }
 
@@ -58,7 +58,7 @@ class WaylandDisplayErrorClassifierTest {
         // a closed display socket: EBADF, and nothing was recorded
         assertEquals(
             WaylandDisplayError.Local(code = EBADF),
-            classifyError(localCode = EBADF, protocolCode = 0, interfaceName = null, requestId = 0u),
+            classifyError(localCode = EBADF, protocolCode = 0, interfaceName = null, objectId = 0u),
         )
     }
 }

@@ -493,7 +493,7 @@ public class WaylandClient private constructor(
                     localCode = localCode,
                     protocolCode = protocolCode,
                     interfaceName = interfaceNameOf(interfacePointer),
-                    requestId = idSlot.get(ValueLayout.JAVA_INT, 0).toUInt(),
+                    objectId = idSlot.get(ValueLayout.JAVA_INT, 0).toUInt(),
                 )
             }
         } catch (_: Throwable) {
@@ -879,17 +879,19 @@ public sealed class WaylandDisplayError {
 
     /**
      * A `wl_display.error` the compositor posted: the protocol [code] (it
-     * compares to the error enum of [interfaceName]) on the proxy with the
-     * object id [requestId]. For an error posted on the display itself,
-     * [interfaceName] is `wl_display` and [code] a `WL_DISPLAY_ERROR_*` value
-     * (`invalid_object` for a request on an object the compositor no longer
-     * knows is 0). libwayland-client hands the compositor's text to its log
-     * handler only, so [message] is `null`.
+     * compares to the error enum of [interfaceName]) on the object with the
+     * wire id [objectId] — the `object_id` of the `wl_display.error` event
+     * (libwayland's `protocol_error.id`), the object the error was posted
+     * on; `0` for an object unknown to the client. For an error posted on
+     * the display itself, [interfaceName] is `wl_display` and [code] a
+     * `WL_DISPLAY_ERROR_*` value (`invalid_object` for a request on an
+     * object the compositor no longer knows is 0). libwayland-client hands
+     * the compositor's text to its log handler only, so [message] is `null`.
      */
     public data class Protocol(
         public val code: Int,
         public val interfaceName: String?,
-        public val requestId: UInt?,
+        public val objectId: UInt,
         public val message: String?,
     ) : WaylandDisplayError()
 }
@@ -917,13 +919,13 @@ internal fun classifyError(
     localCode: Int,
     protocolCode: Int,
     interfaceName: String?,
-    requestId: UInt?,
+    objectId: UInt,
 ): WaylandDisplayError =
     if (interfaceName != null || protocolCode != 0 || localCode == EPROTO) {
         WaylandDisplayError.Protocol(
             code = protocolCode,
             interfaceName = interfaceName,
-            requestId = requestId,
+            objectId = objectId,
             message = null,
         )
     } else {
