@@ -206,11 +206,17 @@ public class WaylandDataDevice internal constructor(
      * to `receive`/`accept`/`finish` for a `DataOffer`, `Enter` or
      * `Selection` event. Every call for the same offer returns a new facade
      * over the same client-owned proxy; the proxy lives until the offer is
-     * closed or the client disconnects. The event must carry an offer
-     * ([WaylandDataDeviceEvent.offerProxyAddress] is 0 for the other kinds).
+     * closed or the client disconnects.
+     *
+     * @throws IllegalArgumentException if the event carries no offer — `Leave`,
+     * `Motion`, `Drop` and the `Selection(nil)` of an empty clipboard, where
+     * [WaylandDataDeviceEvent.offerProxyAddress] is 0: the first request on a
+     * facade over a null proxy would crash the process instead of failing.
      */
-    public fun offerFor(event: WaylandDataDeviceEvent): WaylandDataOffer =
-        WaylandDataOffer(event.offerProxy, arena, lock)
+    public fun offerFor(event: WaylandDataDeviceEvent): WaylandDataOffer {
+        require(event.offerProxyAddress != 0L) { "event carries no wl_data_offer" }
+        return WaylandDataOffer(event.offerProxy, arena, lock)
+    }
 
     private fun deliver(event: WaylandDataDeviceEvent) {
         synchronized(lock) { ArrayList(consumers) }.forEach { it(event) }
