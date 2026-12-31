@@ -473,7 +473,9 @@ public class WaylandClient private constructor(
      * a [WaylandDisplayError.Protocol] error the compositor posted, or the
      * [WaylandDisplayError.Local] errno of the connection. Returns `null`
      * while the display is healthy, after [close], when a libwayland handle
-     * is unavailable or when the detail cannot be read — it never throws.
+     * is unavailable, when the detail cannot be read, or when [hasError]
+     * was raised without libwayland recording an error (a primitive that
+     * failed before reaching the library) — it never throws.
      * The borrowed interface name is decoded before the confined arena closes;
      * no native segment outlives the call.
      */
@@ -914,14 +916,24 @@ private const val EPROTO: Int = 71
  * alone tells a compositor error from a local failure: a recorded interface or
  * code does; failing both, `EPROTO` with nothing recorded can only be an error
  * on an object the client no longer knows.
+ *
+ * When `wl_display_get_error` is 0 as well, libwayland recorded no error at
+ * all: [WaylandClient.hasError] was raised by a primitive that failed before
+ * reaching the library (an unavailable handle, a downcall that threw), and
+ * there is no detail to report — `null`.
  */
 internal fun classifyError(
     localCode: Int,
     protocolCode: Int,
     interfaceName: String?,
     objectId: UInt,
-): WaylandDisplayError =
-    if (interfaceName != null || protocolCode != 0 || localCode == EPROTO) {
+): WaylandDisplayError? {
+    // Nothing recorded: hasError() was raised by a primitive that never
+    // reached libwayland (an unavailable handle, a downcall that threw).
+    if (localCode == 0 && protocolCode == 0 && interfaceName == null) {
+        return null
+    }
+    return if (interfaceName != null || protocolCode != 0 || localCode == EPROTO) {
         WaylandDisplayError.Protocol(
             code = protocolCode,
             interfaceName = interfaceName,
@@ -931,6 +943,7 @@ internal fun classifyError(
     } else {
         WaylandDisplayError.Local(localCode)
     }
+}
 
 /**
  * Managed `wl_registry` listener: a revocable owner. Once [revoke] returns

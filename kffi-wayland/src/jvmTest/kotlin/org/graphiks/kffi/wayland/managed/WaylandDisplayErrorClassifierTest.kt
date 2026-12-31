@@ -61,4 +61,14 @@ class WaylandDisplayErrorClassifierTest {
             classifyError(localCode = EBADF, protocolCode = 0, interfaceName = null, objectId = 0u),
         )
     }
+
+    @Test
+    fun nothingRecordedIsNotAnError() {
+        // hasError() raised by a primitive that never reached libwayland (an
+        // unavailable handle): the errno is 0 and nothing was recorded
+        assertEquals(
+            null,
+            classifyError(localCode = 0, protocolCode = 0, interfaceName = null, objectId = 0u),
+        )
+    }
 }
