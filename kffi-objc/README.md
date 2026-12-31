@@ -22,10 +22,12 @@ device, command queues and buffers, encoders, shaders and pipeline states,
 including the Metal 4 (`MTL4*`) surface exposed by the SDK. Typed pointer
 receivers are emitted for the parentless core protocols (`MTLDevice`,
 `MTLCommandQueue`, `MTLCommandBuffer`, `MTLLibrary`); protocol types that
-inherit another protocol (for example `MTLBuffer` through `MTLAllocation`)
-stay `MemorySegment`-typed like `MTLDrawable`. `Metal.framework` is part of the
-generated symbol lookup, and `MTLCreateSystemDefaultDevice()` legitimately
-returns a null pointer on virtualized hosts without a Metal device.
+inherit another protocol (`MTLBuffer` inherits `MTLResource`, itself extending
+`MTLAllocation`) have no adapter and stay `MemorySegment`-typed, as do
+parentless protocols for which no receiver was requested (for example
+`MTLDrawable` or `MTLFunction`). `Metal.framework` is part of the generated
+symbol lookup, and `MTLCreateSystemDefaultDevice()` legitimately returns a
+null pointer on hosts without a Metal device.
 
 ## Managed HID inventory
 

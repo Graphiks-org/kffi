@@ -1,5 +1,6 @@
 package org.graphiks.kffi.objc
 
+import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Assumptions.assumeTrue
 import org.junit.jupiter.api.Test
 import java.lang.foreign.MemorySegment
@@ -9,8 +10,9 @@ import java.lang.foreign.MemorySegment
  *
  * The default-device query must stay safe on virtualized CI hosts, where
  * Metal legitimately reports no device; in that case the test skips rather
- * than fails. On hosts with a device, a minimal allocation proves the
- * generated downcalls resolve through the Metal.framework lookup entry.
+ * than fails. On hosts with a device, a minimal allocation proves the C
+ * entry point resolves through the Metal.framework lookup entry and that
+ * the typed `MTLDevice` receiver marshals a downcall correctly.
  */
 class MetalSmokeTest {
     @Test
@@ -21,6 +23,8 @@ class MetalSmokeTest {
         assumeTrue(device.address() != 0L, "no Metal device on this host")
         val mtl = device.asMTLDevice()
         val buffer = mtl.newBufferWithLength_options(length = 256L, options = MTLResourceOptions(rawValue = 0L))
-        assumeTrue(buffer.address() != 0L, "buffer allocation returned null")
+        // Past the device assumption a nil buffer is never legitimate: it would
+        // mean a broken receiver, selector or argument marshalling.
+        assertTrue(buffer.address() != 0L, "buffer allocation returned null")
     }
 }
