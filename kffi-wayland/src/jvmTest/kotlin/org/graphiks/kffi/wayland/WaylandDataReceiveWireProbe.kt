@@ -341,6 +341,9 @@ public object WaylandDataReceiveWireProbe {
         try {
             check(client.roundtrip()) { "roundtrip failed on a healthy display" }
             check(client.checkError() == null) { "a healthy display reported ${client.checkError()}" }
+            // Behind libwayland's back: client.close() below closes this fd a second
+            // time. Harmless today (a second close is only EBADF, nothing runs in
+            // between); a reused fd would be at risk if I/O were added after this line.
             requireHandle(nativeClose).invoke(client.fileDescriptor)
             check(!client.roundtrip()) { "the roundtrip survived the closed display socket" }
             check(client.hasError()) { "the closed display socket did not raise hasError()" }

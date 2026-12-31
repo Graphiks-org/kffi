@@ -222,7 +222,7 @@ class WaylandDataReceiveIntegrationTest {
      * `wl_registry.bind` wire line and to the interface it was bound with.
      */
     @Test
-    fun checkErrorReportsNothingOnAHealthyDisplay() {
+    fun healthyDisplayDiagnosticsAndProxyIntrospection() {
         val log = runProbe("display-diagnostics")
         val lines = Files.readString(log).lines()
         val seatId = singleMatch(lines, Regex(SEAT_BIND_PATTERN), "wl_registry.bind of wl_seat", log).groupValues[1]
