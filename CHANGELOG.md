@@ -166,13 +166,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   the compositor's error with its code, interface name and object id, with
   display-object errors classified by their recorded interface so a `Local`
   errno never masks them — or `Local`, the errno of the connection itself.
-  It returns `null` while the display is healthy and never throws.
+  It returns `null` while the display is healthy — also when `hasError()`
+  was raised without libwayland recording an error — and never throws.
 - `kffi-wayland` adds `proxyObjectId(proxy)` and `proxyClassName(proxy)`,
   the `wl_proxy_get_id` / `wl_proxy_get_class` introspection helpers over a
   raw proxy pointer: the wire object id and the interface name (for example
   `wl_seat`) for diagnostics. Both return `null` instead of throwing on a
   null pointer or an unavailable libwayland handle, and the borrowed name is
   copied into the returned string.
+- `kffi-wayland` adds `WaylandDataDevice.offerFor(event)`, the public bridge
+  from a `DataOffer`, `Enter` or `Selection` event to the managed
+  `WaylandDataOffer` that `receive`, `accept` and `finish` are called on. It
+  refuses an offer-less event (`Leave`, `Motion`, `Drop`, an empty selection)
+  with `IllegalArgumentException` instead of returning a facade that would
+  marshal on a NULL proxy.
 
 ### Changed
 
@@ -233,14 +240,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `wl_data_offer.receive(mime, writeFd)` request instead of the phantom `wl_proxy_receive`
   downcall, which resolved to no symbol and made every receive return `-1`. The client closes
   its write end right after the marshal, so the returned read fd reaches EOF once the compositor
-  has sent the payload. The ghost downcall is removed, and the new public
-  `WaylandDataDevice.offerFor(event)` bridge refuses offer-less events (`Leave`, `Motion`,
-  `Drop`, an empty selection) with `IllegalArgumentException` instead of returning a facade
-  that would marshal on a NULL proxy.
+  has sent the payload, and releases both ends when the request cannot be sent.
 
 ### Removed
 
 - The `macosX64` Native target is gone from `kffi`, `kffi-benchmark-spi`, `kffi-benchmark-native`, and CI: Kotlin 2.5.0 rejects its compilation with `Compilation for this target is no longer supported`, and the target is scheduled for removal upstream. Intel macOS hosts keep the JVM backend.
+- `kffi-wayland` removes `wlProxyReceiveFd`, the public downcall for `wl_proxy_receive`: no such
+  symbol exists in libwayland-client (`wl_data_offer_receive` is a static inline over
+  `wl_proxy_marshal_flags`), so the handle always resolved to `null`.
+  `WaylandDataOffer.receive(mime)` goes through the real request instead.
 
 ## [0.1.0] - 2026-11-14
 
