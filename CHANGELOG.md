@@ -11,6 +11,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- `kffi-objc` adds typed pointer receivers for the chained resource protocols
+  (`MTLTexture`, `MTLBuffer`, `CAMetalDrawable`, `MTLRenderCommandEncoder`):
+  the receiver implements the full inherited surface (`MTLResource`,
+  `MTLAllocation`, `MTLCommandEncoder`, `MTLDrawable`), so texture and buffer
+  resources, drawable presentation state and render-pass encoding become
+  callable from the typed Kotlin surface. Requires the kextract receiver-chain
+  generator (submodule bump included).
 - `kffi-objc` adds typed pointer receivers for the parentless `MTLDrawable`
   and `MTLCommandEncoder` protocols: drawable texture/presentation state and
   `endEncoding` become callable from the generated Kotlin surface instead of

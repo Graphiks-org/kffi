@@ -47,4 +47,32 @@ class MetalSmokeTest {
             )
         }
     }
+
+    @Test
+    fun typedResourceChainAllocatesTextureThroughBuffer() {
+        assumeTrue(System.getProperty("os.name").contains("Mac", ignoreCase = true), "requires macOS")
+        val device = MTLCreateSystemDefaultDevice()
+        assumeTrue(device.address() != 0L, "no Metal device on this host")
+        ObjCRuntime.autoreleasePool {
+            val mtlDevice = device.asMTLDevice()
+            val buffer = mtlDevice
+                .newBufferWithLength_options(length = 256L, options = MTLResourceOptions(rawValue = 0L))
+                .asMTLBuffer()
+            // MTLBuffer inherits MTLResource -> MTLAllocation: the chained receiver must
+            // expose the declaring protocol's members, here the buffer length.
+            assertTrue(buffer.length() == 256L, "typed buffer length mismatch")
+            val descriptor = MTLTextureDescriptor
+                .texture2DDescriptorWithPixelFormat_width_height_mipmapped(
+                    pixelFormat = MTLPixelFormat.MTLPixelFormatBGRA8Unorm,
+                    width = 4L,
+                    height = 4L,
+                    mipmapped = false,
+                )
+            val texture = buffer
+                .newTextureWithDescriptor_offset_bytesPerRow(descriptor = descriptor, offset = 0L, bytesPerRow = 64L)
+                .asMTLTexture()
+            assertTrue(texture.width() == 4L, "typed texture width mismatch")
+            assertTrue(texture.height() == 4L, "typed texture height mismatch")
+        }
+    }
 }
