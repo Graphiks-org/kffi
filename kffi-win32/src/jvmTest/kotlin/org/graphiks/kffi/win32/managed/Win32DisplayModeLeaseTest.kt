@@ -395,6 +395,111 @@ class Win32DisplayModeLeaseTest {
         assertEquals(100, restoration.positionX)
     }
 
+    @Test
+    fun resolutionFindsExactTargetBeyondLegacyByteIndices() {
+        val extraModes = lateModes()
+        val port = FakeDisplayModePort(extraModes = extraModes)
+        val display = port.display()
+        val target = display.modes[271]
+
+        val resolution = resolveNativeDisplayMode(display, target, port)
+
+        assertEquals(target.key, resolution.target.key)
+        assertTrue(resolution.target.hasSameScalars(target))
+        assertEquals((0..272).toList() + listOf(-1), port.enumCalls)
+        assertTrue(port.changes.isEmpty())
+    }
+
+    @Test
+    fun leaseAppliesAndRestoresTargetBeyondLegacyByteIndices() {
+        val port = FakeDisplayModePort(extraModes = lateModes())
+        val broker = Win32DisplayModeBroker(port)
+        val display = port.display()
+        val target = display.modes[271]
+
+        val lease = assertOpened(broker.open(display, target, Thread.currentThread()))
+
+        assertEquals(Win32DisplayModeTerminal.Applied(target.key), lease.readback().terminal)
+        val released = lease.release()
+        assertEquals(Win32DisplayModeTerminal.Restored(lease.initial.key), released.terminal)
+        assertTrue(released.failures.isEmpty())
+        assertEquals(
+            listOf(
+                Win32DisplaySettings.CDS_TEST,
+                Win32DisplaySettings.CDS_FULLSCREEN,
+                0,
+            ),
+            port.flags(),
+        )
+        val restoration = port.changes.last().mode
+        assertEquals(port.initial.fields or TARGET_FIELDS, restoration.fields)
+        assertEquals(port.initial.width, restoration.width)
+        assertEquals(port.initial.height, restoration.height)
+        assertEquals(port.initial.hz, restoration.hz)
+        assertEquals(port.initial.bits, restoration.bits)
+    }
+
+    @Test
+    fun enumerationErrorIsRefusedBeforeProbe() {
+        val port = FakeDisplayModePort().apply { lastErrorValue = 1168 }
+        val broker = Win32DisplayModeBroker(port)
+        val display = port.display()
+
+        val result = assertIs<Win32DisplayModeLeaseOpenResult.FailedBeforeApply>(
+            broker.open(display, display.modes[TARGET_INDEX], Thread.currentThread()),
+        )
+
+        assertEquals(Win32DisplayModeOperation.ResolveTargetMode, result.failure.operation)
+        assertEquals(1168, result.failure.code)
+        assertTrue(port.changes.isEmpty())
+    }
+
+    @Test
+    fun targetFromAnotherDisplaySnapshotIsRefusedBeforeReadsOrWrites() {
+        val portA = FakeDisplayModePort(monitor = 1L)
+        val portB = FakeDisplayModePort(monitor = 2L)
+        val brokerB = Win32DisplayModeBroker(portB)
+        val displayA = portA.display()
+        val displayB = portB.display()
+        val targetA = displayA.modes[TARGET_INDEX]
+        val targetB = displayB.modes[TARGET_INDEX]
+        assertEquals(1L, targetA.key shr 32)
+        assertEquals(2L, targetB.key shr 32)
+        assertTrue(targetA.key != targetB.key)
+
+        val result = assertIs<Win32DisplayModeLeaseOpenResult.FailedBeforeApply>(
+            brokerB.open(displayB, targetA, Thread.currentThread()),
+        )
+
+        assertEquals(Win32DisplayModeOperation.ResolveTargetMode, result.failure.operation)
+        assertTrue(portB.enumCalls.isEmpty())
+        assertTrue(portB.changes.isEmpty())
+    }
+
+    @Test
+    fun strictReadNormalizesMissingNativeErrorCode() {
+        val results = listOf(
+            Win32DisplayEnumerationResult.End,
+            Win32DisplayEnumerationResult.Error(0),
+        )
+
+        for (result in results) {
+            val port = FakeDisplayModePort().apply { currentEnumerationResult = result }
+
+            val failure = assertFailsWith<Win32DisplayModeOperationException> {
+                readNativeDisplayMode(
+                    port,
+                    DEVICE,
+                    MONITOR,
+                    Win32DisplayFlags.ENUM_CURRENT_SETTINGS,
+                    Win32DisplayModeOperation.ReadInitialMode,
+                )
+            }
+
+            assertEquals(Win32Displays.ERROR_GEN_FAILURE, failure.failure.code)
+        }
+    }
+
     private fun assertOpened(
         result: Win32DisplayModeLeaseOpenResult,
     ): Win32DisplayModeLease = assertIs<Win32DisplayModeLeaseOpenResult.Opened>(result).lease
@@ -408,9 +513,11 @@ private data class RecordedDisplayChange(
 
 private class FakeDisplayModePort(
     initialExtra: Int = 0,
+    extraModes: List<Win32NativeDisplayMode> = emptyList(),
+    private val monitor: Long = MONITOR,
 ) : Win32DisplayModeNativePort {
     val initial = nativeMode(
-        key = Win32Displays.modeKey(MONITOR, Win32DisplayFlags.ENUM_CURRENT_SETTINGS),
+        key = Win32Displays.modeKey(monitor, Win32DisplayFlags.ENUM_CURRENT_SETTINGS),
         width = 1920,
         height = 1080,
         hz = 60,
@@ -420,7 +527,7 @@ private class FakeDisplayModePort(
         driverExtra = initialExtra,
     )
     val target = nativeMode(
-        key = Win32Displays.modeKey(MONITOR, TARGET_INDEX),
+        key = Win32Displays.modeKey(monitor, TARGET_INDEX),
         width = 1280,
         height = 720,
         hz = 59,
@@ -435,13 +542,13 @@ private class FakeDisplayModePort(
         positionX = 500,
     )
     private val other = nativeMode(
-        key = Win32Displays.modeKey(MONITOR, 0),
+        key = Win32Displays.modeKey(monitor, 0),
         width = 1024,
         height = 768,
         hz = 60,
         fields = TARGET_FIELDS,
     )
-    private val modes = listOf(other, target)
+    private val modes = listOf(other, target) + extraModes
     var current: Win32NativeDisplayMode = initial
     val changes = mutableListOf<RecordedDisplayChange>()
     val enumCalls = mutableListOf<Int>()
@@ -450,9 +557,11 @@ private class FakeDisplayModePort(
     var restoreResult: Int = 0
     var onChange: (Int, Win32NativeDisplayMode) -> Unit = { _, _ -> }
     var enumError: ((Int) -> Throwable?)? = null
+    var lastErrorValue: Int = 0
+    var currentEnumerationResult: Win32DisplayEnumerationResult? = null
 
     fun display(currentValue: Win32DisplayModeValue = initial.toValue()): Win32DisplaySnapshotValue = Win32DisplaySnapshotValue(
-        monitor = MONITOR,
+        monitor = monitor,
         left = 0,
         top = 0,
         right = initial.width,
@@ -471,24 +580,38 @@ private class FakeDisplayModePort(
 
     fun flags(): List<Int> = changes.map { it.flags }
 
-    override fun enumSettings(device: String, indexOrCurrent: Int, devmode: MemorySegment): Boolean {
+    override fun enumSettings(
+        device: String,
+        indexOrCurrent: Int,
+        devmode: MemorySegment,
+    ): Win32DisplayEnumerationResult {
         check(device == DEVICE)
         enumCalls += indexOrCurrent
         enumError?.invoke(indexOrCurrent)?.let { throw it }
+        if (indexOrCurrent == Win32DisplayFlags.ENUM_CURRENT_SETTINGS) {
+            currentEnumerationResult?.let { return it }
+        }
         val mode = if (indexOrCurrent == Win32DisplayFlags.ENUM_CURRENT_SETTINGS) {
             current
         } else {
-            modes.getOrNull(indexOrCurrent) ?: return false
+            modes.getOrNull(indexOrCurrent)
+        }
+        if (mode == null) {
+            return if (lastErrorValue == 0 || lastErrorValue == 259) {
+                Win32DisplayEnumerationResult.End
+            } else {
+                Win32DisplayEnumerationResult.Error(lastErrorValue)
+            }
         }
         mode.copyTo(devmode)
-        return true
+        return Win32DisplayEnumerationResult.Mode
     }
 
     override fun changeSettings(device: String, devmode: MemorySegment, flags: Int): Int {
         check(device == DEVICE)
         val written = Win32NativeDisplayMode.read(
             devmode,
-            Win32Displays.modeKey(MONITOR, Win32DisplayFlags.ENUM_CURRENT_SETTINGS),
+            Win32Displays.modeKey(monitor, Win32DisplayFlags.ENUM_CURRENT_SETTINGS),
             Win32DisplayModeOperation.Readback,
         )
         changes += RecordedDisplayChange(flags, written)
@@ -503,7 +626,7 @@ private class FakeDisplayModePort(
         return result
     }
 
-    override fun lastError(): Int = 5
+    override fun lastError(): Int = lastErrorValue
 }
 
 private const val MONITOR: Long = 0x1234L
@@ -517,6 +640,16 @@ private val TARGET_FIELDS: Int =
 private val CURRENT_FIELDS: Int =
     TARGET_FIELDS or Win32DisplayModeFieldMarks.POSITION or
         Win32DisplayModeFieldMarks.DISPLAY_FIXED_OUTPUT
+
+private fun lateModes(): List<Win32NativeDisplayMode> = (2..271).map { index ->
+    nativeMode(
+        key = Win32Displays.modeKey(MONITOR, index),
+        width = 1600 + index,
+        height = 900 + index,
+        hz = 60,
+        fields = TARGET_FIELDS,
+    )
+}
 
 private fun nativeMode(
     key: Long,

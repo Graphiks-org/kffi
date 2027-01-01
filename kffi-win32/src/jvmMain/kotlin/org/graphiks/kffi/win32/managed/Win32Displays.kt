@@ -15,6 +15,7 @@ import org.graphiks.kffi.win32.generated.GetDpiForMonitor
 import org.graphiks.kffi.win32.generated.GetLastError
 import org.graphiks.kffi.win32.generated.GetMonitorInfoW
 import org.graphiks.kffi.win32.generated.MONITOR_DPI_TYPE
+import org.graphiks.kffi.win32.generated.SetLastError
 import org.graphiks.kffi.win32.generated._devicemodeW
 import org.graphiks.kffi.win32.generated.init
 
@@ -113,6 +114,19 @@ public class Win32IdentifiedDisplaySnapshot private constructor(
     }
 }
 
+/**
+ * One explicit outcome captured at the native enumeration call site. End follows a false read
+ * with last error cleared and code 0 or ERROR_NO_MORE_ITEMS; a driver failure that sets no error
+ * is indistinguishable from that convention. Publication therefore also requires the current mode
+ * in the enumerated list, identified reads require coherent repetitions, and lease resolution
+ * revalidates target membership and fresh native bytes before any write.
+ */
+internal sealed interface Win32DisplayEnumerationResult {
+    data object Mode : Win32DisplayEnumerationResult
+    data object End : Win32DisplayEnumerationResult
+    data class Error(val code: Int) : Win32DisplayEnumerationResult
+}
+
 /** Native display primitives behind an injectable port, provable without Windows. */
 internal interface Win32DisplayNativePort {
     /** EnumDisplayMonitors; calls [onMonitor] per HMONITOR during the synchronous walk. */
@@ -125,7 +139,11 @@ internal interface Win32DisplayNativePort {
     fun dpiForMonitor(hmonitor: Long, dpiOut: MemorySegment): Boolean
 
     /** EnumDisplaySettingsExW; [indexOrCurrent] is an index or ENUM_CURRENT_SETTINGS. */
-    fun enumSettings(device: String, indexOrCurrent: Int, devmode: MemorySegment): Boolean
+    fun enumSettings(
+        device: String,
+        indexOrCurrent: Int,
+        devmode: MemorySegment,
+    ): Win32DisplayEnumerationResult
 
     fun lastError(): Int
 
@@ -181,12 +199,26 @@ internal interface Win32DisplayNativePort {
                     dpiOut.asSlice(4),
                 ) == 0
 
-            override fun enumSettings(device: String, indexOrCurrent: Int, devmode: MemorySegment): Boolean {
+            override fun enumSettings(
+                device: String,
+                indexOrCurrent: Int,
+                devmode: MemorySegment,
+            ): Win32DisplayEnumerationResult {
                 Arena.ofConfined().use { arena ->
                     val wide = arena.allocate((device.length + 1L) * 2L, 2)
-                    device.forEachIndexed { index, character -> wide.set(ValueLayout.JAVA_CHAR, index * 2L, character) }
+                    device.forEachIndexed { index, character ->
+                        wide.set(ValueLayout.JAVA_CHAR, index * 2L, character)
+                    }
                     wide.set(ValueLayout.JAVA_CHAR, device.length * 2L, '\u0000')
-                    return EnumDisplaySettingsExW(wide, indexOrCurrent, devmode, 0) != 0
+                    SetLastError(0)
+                    val mode = EnumDisplaySettingsExW(wide, indexOrCurrent, devmode, 0) != 0
+                    val error = if (mode) 0 else GetLastError()
+                    return when {
+                        mode -> Win32DisplayEnumerationResult.Mode
+                        error == 0 || error == Win32Displays.ERROR_NO_MORE_ITEMS ->
+                            Win32DisplayEnumerationResult.End
+                        else -> Win32DisplayEnumerationResult.Error(error)
+                    }
                 }
             }
 
@@ -198,8 +230,8 @@ internal interface Win32DisplayNativePort {
  * Managed multi-monitor inventory. One snapshot call enumerates every monitor
  * synchronously and copies everything into scalars: bounds and work area from
  * GetMonitorInfoW, per-monitor scale from GetDpiForMonitor (MDT_EFFECTIVE_DPI),
- * modes from EnumDisplaySettingsExW walked from index 0 until the first miss
- * and capped. A monitor whose scale or modes cannot be read fails the whole
+ * modes from EnumDisplaySettingsExW walked from index 0 until the first miss,
+ * with overflow rejected instead of truncated. A monitor whose scale or modes cannot be read fails the whole
  * snapshot with a typed code instead of being published with approximated
  * values. Thread-confined to the calling thread; the enumeration callback
  * carries no application state and is revoked after use.
@@ -223,10 +255,11 @@ public class Win32Displays private constructor(private val port: Win32DisplayNat
             _devicemodeW.layout.byteOffset(MemoryLayout.PathElement.groupElement("dmDisplayFrequency"))
         internal val DEVMODE_BITS_OFFSET: Long =
             _devicemodeW.layout.byteOffset(MemoryLayout.PathElement.groupElement("dmBitsPerPel"))
-        internal const val MAX_MODES: Int = 256
+        internal const val MAX_MODES: Int = 65536
         private const val MAX_IDENTITY_ATTEMPTS = 3
         private const val ERROR_INVALID_DATA = 13
-        private const val ERROR_GEN_FAILURE = 31
+        internal const val ERROR_GEN_FAILURE = 31
+        internal const val ERROR_NO_MORE_ITEMS = 259
         internal const val E_NO_DISPLAYS: Int = -2147024895 // Retained for ABI compatibility; empty reads no longer throw it.
         internal const val E_SCALE_UNAVAILABLE: Int = -2147024894 // HRESULT_FROM_WIN32(ERROR_NOT_FOUND)
 
@@ -268,9 +301,13 @@ public class Win32Displays private constructor(private val port: Win32DisplayNat
                 lastFailure = null
                 try {
                     val before = readPaths()
-                    val firstDisplays = readDisplays()
+                    val firstDisplays = readDisplays().also { displays ->
+                        ensureUniqueModeKeys(displays)
+                    }
                     val middle = readPaths()
-                    val secondDisplays = readDisplays()
+                    val secondDisplays = readDisplays().also { displays ->
+                        ensureUniqueModeKeys(displays)
+                    }
                     val after = readPaths()
                     if (!samePaths(before, middle) || !samePaths(middle, after) ||
                         !sameDisplays(firstDisplays, secondDisplays)
@@ -305,6 +342,7 @@ public class Win32Displays private constructor(private val port: Win32DisplayNat
             displays: List<Win32DisplaySnapshotValue>,
             read: Win32DisplayConfigRead,
         ): List<Win32IdentifiedDisplaySnapshot>? {
+            ensureUniqueModeKeys(displays)
             val activePaths = ArrayList<Win32DisplayConfigPathObservation>(read.paths.size)
             val sourceEndpoints = HashSet<Pair<Long, Int>>()
             val targetEndpoints = HashSet<Pair<Long, Int>>()
@@ -448,7 +486,9 @@ public class Win32Displays private constructor(private val port: Win32DisplayNat
                     }) || failed[0] != null) {
                     throw Win32DisplayException(port.lastError())
                 }
-                return collected.map { monitor -> copyMonitor(port, arena, monitor) }
+                return collected.map { monitor -> copyMonitor(port, arena, monitor) }.also { displays ->
+                ensureUniqueModeKeys(displays)
+            }
             }
         }
 
@@ -469,10 +509,15 @@ public class Win32Displays private constructor(private val port: Win32DisplayNat
             val current = checkNotNull(
                 readMode(port, device, Win32DisplayFlags.ENUM_CURRENT_SETTINGS, arena, modeKey(monitor, -1)),
             )
-            val modes = ArrayList<Win32DisplayModeValue>()
-            for (index in 0 until MAX_MODES) {
-                val mode = readMode(port, device, index, arena, modeKey(monitor, index)) ?: break
-                modes += mode
+            val modes = readEnumeratedModes { index ->
+                readMode(port, device, index, arena, modeKey(monitor, index))
+            }
+            if (modes.none { mode ->
+                    mode.width == current.width && mode.height == current.height &&
+                        mode.hz == current.hz && mode.bits == current.bits
+                }
+            ) {
+                throw Win32DisplayException(ERROR_GEN_FAILURE)
             }
             return Win32DisplaySnapshotValue(
                 monitor = monitor,
@@ -502,11 +547,19 @@ public class Win32Displays private constructor(private val port: Win32DisplayNat
         ): Win32DisplayModeValue? {
             val devmode = _devicemodeW.allocate(arena)
             devmode.set(ValueLayout.JAVA_SHORT, DEVMODE_SIZE_OFFSET, _devicemodeW.byteSize.toShort())
-            if (!port.enumSettings(device, indexOrCurrent, devmode)) {
-                if (indexOrCurrent == Win32DisplayFlags.ENUM_CURRENT_SETTINGS || indexOrCurrent == 0) {
-                    throw Win32DisplayException(port.lastError().takeIf { it != 0 } ?: ERROR_GEN_FAILURE)
+            when (val result = port.enumSettings(device, indexOrCurrent, devmode)) {
+                Win32DisplayEnumerationResult.Mode -> Unit
+                Win32DisplayEnumerationResult.End -> {
+                    if (indexOrCurrent == Win32DisplayFlags.ENUM_CURRENT_SETTINGS ||
+                        indexOrCurrent == 0
+                    ) {
+                        throw Win32DisplayException(ERROR_GEN_FAILURE)
+                    }
+                    return null
                 }
-                return null
+                is Win32DisplayEnumerationResult.Error -> {
+                    throw Win32DisplayException(result.code.takeIf { it != 0 } ?: ERROR_GEN_FAILURE)
+                }
             }
             return Win32DisplayModeValue(
                 key = key,
@@ -532,6 +585,48 @@ public class Win32Displays private constructor(private val port: Win32DisplayNat
             return characters.joinToString("")
         }
 
-        internal fun modeKey(monitor: Long, index: Int): Long = (monitor shl 8) or (index and 0xff).toLong()
+        /** Reads until the first missing index and rejects overflow instead of truncating the inventory. */
+        internal fun <T> readEnumeratedModes(read: (Int) -> T?): List<T> {
+            val modes = ArrayList<T>()
+            var index = 0
+            while (true) {
+                val mode = read(index) ?: return modes
+                if (index == MAX_MODES) {
+                    throw Win32DisplayException(ERROR_GEN_FAILURE)
+                }
+                modes += mode
+                index++
+            }
+        }
+
+        /**
+         * Packs the significant Windows 32-bit monitor handle and the full index into 64 bits.
+         * Zero- and sign-extended handles share one canonical key; other handle forms are refused.
+         * This identifies an index on a native handle, not a presence incarnation; identified
+         * snapshots remain responsible for detection of handle reuse across monitor presences.
+         */
+        internal fun modeKey(monitor: Long, index: Int): Long {
+            val low = monitor.toInt()
+            val unsigned = low.toLong() and 0xffffffffL
+            val signed = low.toLong()
+            if (monitor != unsigned && monitor != signed) {
+                throw Win32DisplayException(ERROR_INVALID_DATA)
+            }
+            return (signed shl 32) or (index.toLong() and 0xffffffffL)
+        }
+
+        private fun ensureUniqueModeKeys(displays: List<Win32DisplaySnapshotValue>) {
+            val monitorsByKey = HashMap<Long, Long>()
+            fun register(mode: Win32DisplayModeValue, monitor: Long) {
+                val previous = monitorsByKey.putIfAbsent(mode.key, monitor)
+                if (previous != null) {
+                    throw Win32DisplayException(ERROR_INVALID_DATA)
+                }
+            }
+            for (display in displays) {
+                display.modes.forEach { mode -> register(mode, display.monitor) }
+                display.current?.let { mode -> register(mode, display.monitor) }
+            }
+        }
     }
 }
