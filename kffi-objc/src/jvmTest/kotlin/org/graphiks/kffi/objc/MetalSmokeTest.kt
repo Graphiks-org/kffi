@@ -37,7 +37,7 @@ class MetalSmokeTest {
             val queue = device.asMTLDevice().newCommandQueue()
             assumeTrue(queue.address() != 0L, "command queue unavailable")
             val commandBuffer = queue.asMTLCommandQueue().commandBuffer().asMTLCommandBuffer()
-            val encoder = commandBuffer.blitCommandEncoder().asMTLCommandEncoder()
+            val encoder = commandBuffer.blitCommandEncoder().asMTLBlitCommandEncoder()
             encoder.endEncoding()
             commandBuffer.commit()
             commandBuffer.waitUntilCompleted()

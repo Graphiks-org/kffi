@@ -11,6 +11,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- `kffi-objc` adds typed pointer receivers for `MTLFunction`,
+  `MTLRenderPipelineState`, `MTLComputePipelineState`, `MTLDepthStencilState`,
+  `MTLSamplerState`, `MTLComputeCommandEncoder`, `MTLBlitCommandEncoder` and
+  `MTLParallelRenderCommandEncoder`, including their generated inherited
+  surfaces. Native tests exercise shader and pipeline creation, compute and
+  blit encoding, and the parallel-render child/parent lifecycle. Object
+  returns keep the borrowed `MemorySegment` + `as…` convention;
+  `addPresentedHandler`/`addCompletedHandler` remain raw blocks outside the
+  managed block lifecycle.
 - `kffi-objc` adds typed pointer receivers for the chained resource protocols
   (`MTLTexture`, `MTLBuffer`, `CAMetalDrawable`, `MTLRenderCommandEncoder`):
   the receiver implements the full inherited surface (`MTLResource`,

@@ -22,14 +22,32 @@ device, command queues and buffers, encoders, shaders and pipeline states,
 including the Metal 4 (`MTL4*`) surface exposed by the SDK. Typed pointer
 receivers are emitted for the parentless core protocols (`MTLDevice`,
 `MTLCommandQueue`, `MTLCommandBuffer`, `MTLLibrary`, `MTLDrawable`,
-`MTLCommandEncoder`) and for the chained resource protocols (`MTLTexture`,
-`MTLBuffer`, `CAMetalDrawable`, `MTLRenderCommandEncoder` — the receiver
-implements the full inherited surface, so `MTLBuffer` exposes its
-`MTLResource`/`MTLAllocation` members too). Protocol types that
-inherit another protocol and were not requested as receivers stay
-`MemorySegment`-typed. `Metal.framework` is part of the generated
-symbol lookup, and `MTLCreateSystemDefaultDevice()` legitimately returns a
-null pointer on hosts without a Metal device.
+`MTLCommandEncoder`), for the chained resource protocols (`MTLTexture`,
+`MTLBuffer`, `CAMetalDrawable`, `MTLRenderCommandEncoder`), and for the
+renderer protocols (`MTLFunction`, `MTLRenderPipelineState`,
+`MTLComputePipelineState`, `MTLDepthStencilState`, `MTLSamplerState`,
+`MTLComputeCommandEncoder`, `MTLBlitCommandEncoder`,
+`MTLParallelRenderCommandEncoder`). Chained receivers implement the full
+inherited surface, so `MTLBuffer` exposes its `MTLResource`/`MTLAllocation`
+members and the encoder receivers expose `MTLCommandEncoder` members too.
+Protocol types that inherit another protocol and were not requested as
+receivers stay `MemorySegment`-typed.
+
+Every `as…` adapter is borrowed and non-retaining: it does not change the
+native ownership of the pointer and must not outlive it. Methods returning an
+object as `MemorySegment` use an explicit adapter at the call site:
+
+```kotlin
+val drawable = layer.nextDrawable().asCAMetalDrawable() // borrowed drawable
+val queue = device.asMTLDevice().newCommandQueue().asMTLCommandQueue() // caller owns the +1
+```
+
+`addPresentedHandler` and `addCompletedHandler` still take a raw
+`MemorySegment` block. The managed block bridge has no generic `void(object)`
+lifecycle route yet, so these handlers are not covered by managed block
+ownership. `Metal.framework` is part of the generated symbol lookup, and
+`MTLCreateSystemDefaultDevice()` legitimately returns a null pointer on hosts
+without a Metal device.
 
 ## Managed HID inventory
 
