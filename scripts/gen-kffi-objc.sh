@@ -149,6 +149,8 @@ mkdir -p "$STAGING"
     --objc-protocol-receiver MTLCommandQueue \
     --objc-protocol-receiver MTLCommandBuffer \
     --objc-protocol-receiver MTLLibrary \
+    --objc-protocol-receiver MTLDrawable \
+    --objc-protocol-receiver MTLCommandEncoder \
     "${LIBRARY_ARGS[@]}" \
     "${INCLUDE_FRAMEWORK_ARGS[@]}" \
     "${INCLUDE_FUNCTION_ARGS[@]}" \
