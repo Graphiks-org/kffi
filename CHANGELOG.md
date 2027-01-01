@@ -11,6 +11,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- `kffi-objc` adds typed pointer receivers for the parentless `MTLDrawable`
+  and `MTLCommandEncoder` protocols: drawable texture/presentation state and
+  `endEncoding` become callable from the generated Kotlin surface instead of
+  manual `msgSend`. Protocols inheriting other protocols
+  (`MTLTexture`, `MTLBuffer`, `MTLRenderCommandEncoder`, `CAMetalDrawable`)
+  still require a kextract receiver-chain change and stay `MemorySegment`-typed.
 - `kffi-objc` generates the Metal framework umbrella surface (devices, command
   queues, encoders, shaders, pipeline states and the Metal 4 `MTL4*` protocols)
   with typed pointer receivers for the parentless core protocols

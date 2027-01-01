@@ -21,7 +21,8 @@ The Metal umbrella is generated into the same `org.graphiks.kffi.objc` package:
 device, command queues and buffers, encoders, shaders and pipeline states,
 including the Metal 4 (`MTL4*`) surface exposed by the SDK. Typed pointer
 receivers are emitted for the parentless core protocols (`MTLDevice`,
-`MTLCommandQueue`, `MTLCommandBuffer`, `MTLLibrary`); protocol types that
+`MTLCommandQueue`, `MTLCommandBuffer`, `MTLLibrary`, `MTLDrawable`,
+`MTLCommandEncoder`); protocol types that
 inherit another protocol (`MTLBuffer` inherits `MTLResource`, itself extending
 `MTLAllocation`) have no adapter and stay `MemorySegment`-typed, as do
 parentless protocols for which no receiver was requested (for example

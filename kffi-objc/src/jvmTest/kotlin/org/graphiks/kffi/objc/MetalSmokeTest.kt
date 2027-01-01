@@ -27,4 +27,24 @@ class MetalSmokeTest {
         // mean a broken receiver, selector or argument marshalling.
         assertTrue(buffer.address() != 0L, "buffer allocation returned null")
     }
+
+    @Test
+    fun typedCommandChainEncodesBlitAndCompletes() {
+        assumeTrue(System.getProperty("os.name").contains("Mac", ignoreCase = true), "requires macOS")
+        val device = MTLCreateSystemDefaultDevice()
+        assumeTrue(device.address() != 0L, "no Metal device on this host")
+        ObjCRuntime.autoreleasePool {
+            val queue = device.asMTLDevice().newCommandQueue()
+            assumeTrue(queue.address() != 0L, "command queue unavailable")
+            val commandBuffer = queue.asMTLCommandQueue().commandBuffer().asMTLCommandBuffer()
+            val encoder = commandBuffer.blitCommandEncoder().asMTLCommandEncoder()
+            encoder.endEncoding()
+            commandBuffer.commit()
+            commandBuffer.waitUntilCompleted()
+            assertTrue(
+                commandBuffer.status() == MTLCommandBufferStatus.MTLCommandBufferStatusCompleted,
+                "command buffer did not complete: ${commandBuffer.status().rawValue}",
+            )
+        }
+    }
 }
