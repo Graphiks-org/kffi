@@ -60,6 +60,22 @@ val wlProxyGetVersion: MethodHandle? by lazy {
         FunctionDescriptor.of(ValueLayout.JAVA_INT, ValueLayout.ADDRESS))
 }
 
+// uint32_t wl_proxy_get_id(struct wl_proxy *proxy): the 32-bit id travels in
+// a JAVA_INT (client object ids stay below 0xff000000, so it reads back as
+// an unsigned UInt)
+val wlProxyGetId: MethodHandle? by lazy {
+    libWaylandClient.downcall("wl_proxy_get_id",
+        FunctionDescriptor.of(ValueLayout.JAVA_INT, ValueLayout.ADDRESS))
+}
+
+// const char *wl_proxy_get_class(struct wl_proxy *proxy): the interface
+// name is owned by libwayland and only borrowed by the caller — copy it,
+// never free or store the segment
+val wlProxyGetClass: MethodHandle? by lazy {
+    libWaylandClient.downcall("wl_proxy_get_class",
+        FunctionDescriptor.of(ValueLayout.ADDRESS, ValueLayout.ADDRESS))
+}
+
 val wlDisplayRoundtrip: MethodHandle? by lazy {
     libWaylandClient.downcall("wl_display_roundtrip",
         FunctionDescriptor.of(ValueLayout.JAVA_INT, ValueLayout.ADDRESS))
@@ -175,6 +191,32 @@ val wlDisplayFlush: MethodHandle? by lazy {
         "wl_display_flush",
         FunctionDescriptor.of(
             ValueLayout.JAVA_INT,
+            ValueLayout.ADDRESS,
+        )
+    )
+}
+
+val wlDisplayGetError: MethodHandle? by lazy {
+    libWaylandClient.downcall(
+        "wl_display_get_error",
+        FunctionDescriptor.of(
+            ValueLayout.JAVA_INT,
+            ValueLayout.ADDRESS,
+        )
+    )
+}
+
+// int wl_display_get_protocol_error(struct wl_display *display,
+//     const struct wl_interface **interface, uint32_t *id): exactly three
+// parameters. The compositor's error text is not among them — it only ever
+// reaches the wl_log handler.
+val wlDisplayGetProtocolError: MethodHandle? by lazy {
+    libWaylandClient.downcall(
+        "wl_display_get_protocol_error",
+        FunctionDescriptor.of(
+            ValueLayout.JAVA_INT,
+            ValueLayout.ADDRESS,
+            ValueLayout.ADDRESS,
             ValueLayout.ADDRESS,
         )
     )
@@ -349,18 +391,6 @@ val wlProxyMarshalFlagsUintString: MethodHandle? by lazy {
             ValueLayout.JAVA_INT,
             ValueLayout.JAVA_INT,
             ValueLayout.JAVA_INT,
-            ValueLayout.ADDRESS,
-        ))
-}
-
-val wlProxyReceiveFd: MethodHandle? by lazy {
-    // wl_proxy_receive(proxy, mime) -> int fd: the static-inline
-    // wl_data_offer_receive helper delegates here (symbol present in
-    // libwayland-client); the fd is owned by the caller
-    libWaylandClient.downcall("wl_proxy_receive",
-        FunctionDescriptor.of(
-            ValueLayout.JAVA_INT,
-            ValueLayout.ADDRESS,
             ValueLayout.ADDRESS,
         ))
 }

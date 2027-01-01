@@ -60,6 +60,7 @@ tasks.register<Test>("waylandIntegrationTest") {
         includeTestsMatching("org.graphiks.kffi.wayland.WaylandIntegrationTest")
         includeTestsMatching("org.graphiks.kffi.wayland.WaylandClientIntegrationTest")
         includeTestsMatching("org.graphiks.kffi.wayland.WaylandShmRetireIntegrationTest")
+        includeTestsMatching("org.graphiks.kffi.wayland.WaylandDataReceiveIntegrationTest")
     }
 
     systemProperty(

@@ -18,6 +18,7 @@ import org.graphiks.kffi.wayland.wlPointerInterface
 import org.graphiks.kffi.wayland.wlProxyMarshalArrayFlags
 import org.graphiks.kffi.wayland.wlDataDeviceInterface
 import org.graphiks.kffi.wayland.wlDataDeviceManagerInterface
+import org.graphiks.kffi.wayland.virtualKeyboardManagerInterfaceV1
 import org.graphiks.kffi.wayland.zwpTextInputManagerInterfaceV1
 import org.graphiks.kffi.wayland.zwpTextInputInterfaceV1
 import org.graphiks.kffi.wayland.wlSeatInterface
@@ -26,7 +27,9 @@ import org.graphiks.kffi.wayland.wlDisplayConnect
 import org.graphiks.kffi.wayland.wlDisplayDisconnect
 import org.graphiks.kffi.wayland.wlDisplayDispatchPending
 import org.graphiks.kffi.wayland.wlDisplayFlush
+import org.graphiks.kffi.wayland.wlDisplayGetError
 import org.graphiks.kffi.wayland.wlDisplayGetFd
+import org.graphiks.kffi.wayland.wlDisplayGetProtocolError
 import org.graphiks.kffi.wayland.wlDisplayPrepareRead
 import org.graphiks.kffi.wayland.wlDisplayReadEvents
 import org.graphiks.kffi.wayland.wlDisplayRoundtrip
@@ -371,6 +374,8 @@ public class WaylandClient private constructor(
         "wl_seat" -> wlSeatInterface
         "wl_pointer" -> wlPointerInterface
         "wl_keyboard" -> wlKeyboardInterface
+        "wl_data_device_manager" -> wlDataDeviceManagerInterface
+        "zwp_virtual_keyboard_manager_v1" -> virtualKeyboardManagerInterfaceV1
         else -> null
     }
 
@@ -462,6 +467,41 @@ public class WaylandClient private constructor(
 
     /** A read/dispatch/roundtrip primitive returned a display error. */
     public fun hasError(): Boolean = errorSeen.get()
+
+    /**
+     * Detail of the error [hasError] reported, for an explicit consumer call:
+     * a [WaylandDisplayError.Protocol] error the compositor posted, or the
+     * [WaylandDisplayError.Local] errno of the connection. Returns `null`
+     * while the display is healthy, after [close], when a libwayland handle
+     * is unavailable, when the detail cannot be read, or when [hasError]
+     * was raised without libwayland recording an error (a primitive that
+     * failed before reaching the library) — it never throws.
+     * The borrowed interface name is decoded before the confined arena closes;
+     * no native segment outlives the call.
+     */
+    public fun checkError(): WaylandDisplayError? {
+        if (closed.get() || !errorSeen.get()) {
+            return null
+        }
+        val getError = wlDisplayGetError ?: return null
+        val getProtocolError = wlDisplayGetProtocolError ?: return null
+        return try {
+            val localCode = getError.invoke(display) as Int
+            Arena.ofConfined().use { temp ->
+                val interfacePointer = temp.allocate(ValueLayout.ADDRESS)
+                val idSlot = temp.allocate(ValueLayout.JAVA_INT)
+                val protocolCode = getProtocolError.invoke(display, interfacePointer, idSlot) as Int
+                classifyError(
+                    localCode = localCode,
+                    protocolCode = protocolCode,
+                    interfaceName = interfaceNameOf(interfacePointer),
+                    objectId = idSlot.get(ValueLayout.JAVA_INT, 0).toUInt(),
+                )
+            }
+        } catch (_: Throwable) {
+            null
+        }
+    }
 
     internal val managedArena: Arena get() = arena
     internal val managedLock: Any get() = lock
@@ -807,6 +847,102 @@ public class WaylandClient private constructor(
 
     private fun requireHandle(handle: MethodHandle?): MethodHandle =
         requireNotNull(handle) { "required libwayland symbol is unavailable" }
+
+    /**
+     * Decodes a `const struct wl_interface **` out-parameter that
+     * [checkError] allocated: the interface's `name`, or `null` when
+     * libwayland stored no interface. Read inside the caller's confined arena.
+     */
+    private fun interfaceNameOf(interfacePointer: MemorySegment): String? {
+        val descriptor = interfacePointer.get(ValueLayout.ADDRESS, 0)
+        if (descriptor == MemorySegment.NULL) {
+            return null
+        }
+        // struct wl_interface { const char *name; ... }
+        val name = descriptor.reinterpret(ValueLayout.ADDRESS.byteSize()).get(ValueLayout.ADDRESS, 0)
+        return if (name == MemorySegment.NULL) null else name.reinterpret(256).getString(0)
+    }
+}
+
+/**
+ * Detail of the last display error, reported by [WaylandClient.checkError]
+ * once [WaylandClient.hasError] turned `true`. Every string is a copy: no
+ * native segment outlives the call.
+ */
+public sealed class WaylandDisplayError {
+    /**
+     * A local failure of the connection, as an errno (`EPIPE` when the
+     * compositor hung up, `EBADF`, `ENOMEM`...). libwayland reports a
+     * display-object protocol error as `EINVAL` or `EFAULT` as well;
+     * [WaylandClient.checkError] tells those apart through the recorded
+     * interface, so a `Local` with either code is a connection failure.
+     */
+    public data class Local(public val code: Int) : WaylandDisplayError()
+
+    /**
+     * A `wl_display.error` the compositor posted: the protocol [code] (it
+     * compares to the error enum of [interfaceName]) on the object with the
+     * wire id [objectId] — the `object_id` of the `wl_display.error` event
+     * (libwayland's `protocol_error.id`), the object the error was posted
+     * on; `0` for an object unknown to the client. For an error posted on
+     * the display itself, [interfaceName] is `wl_display` and [code] a
+     * `WL_DISPLAY_ERROR_*` value (`invalid_object` for a request on an
+     * object the compositor no longer knows is 0). libwayland-client hands
+     * the compositor's text to its log handler only, so [message] is `null`.
+     */
+    public data class Protocol(
+        public val code: Int,
+        public val interfaceName: String?,
+        public val objectId: UInt,
+        public val message: String?,
+    ) : WaylandDisplayError()
+}
+
+/** Linux `EPROTO`: the errno libwayland keeps for a protocol error. */
+private const val EPROTO: Int = 71
+
+/**
+ * Classifies what libwayland recorded for a failed display into the detail
+ * [WaylandClient.checkError] reports.
+ *
+ * `wl_display_get_protocol_error` returns the recorded code, interface and
+ * object id unconditionally: all zero until the compositor's error has been
+ * read, never reset afterwards. For an error on any object but the display,
+ * libwayland keeps `EPROTO`; for one posted on the display itself it maps the
+ * code to an errno (`invalid_object`/`invalid_method` → `EINVAL`,
+ * `no_memory` → `ENOMEM`, `implementation` → `EPROTO`, anything else →
+ * `EFAULT`), and `invalid_object` — the compositor's answer to a request on
+ * an object it no longer knows — is code 0. So neither the errno nor the code
+ * alone tells a compositor error from a local failure: a recorded interface or
+ * code does; failing both, `EPROTO` with nothing recorded can only be an error
+ * on an object the client no longer knows.
+ *
+ * When `wl_display_get_error` is 0 as well, libwayland recorded no error at
+ * all: [WaylandClient.hasError] was raised by a primitive that failed before
+ * reaching the library (an unavailable handle, a downcall that threw), and
+ * there is no detail to report — `null`.
+ */
+internal fun classifyError(
+    localCode: Int,
+    protocolCode: Int,
+    interfaceName: String?,
+    objectId: UInt,
+): WaylandDisplayError? {
+    // Nothing recorded: hasError() was raised by a primitive that never
+    // reached libwayland (an unavailable handle, a downcall that threw).
+    if (localCode == 0 && protocolCode == 0 && interfaceName == null) {
+        return null
+    }
+    return if (interfaceName != null || protocolCode != 0 || localCode == EPROTO) {
+        WaylandDisplayError.Protocol(
+            code = protocolCode,
+            interfaceName = interfaceName,
+            objectId = objectId,
+            message = null,
+        )
+    } else {
+        WaylandDisplayError.Local(localCode)
+    }
 }
 
 /**
