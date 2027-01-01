@@ -3,6 +3,7 @@ package org.graphiks.kffi.win32.managed
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
+import kotlin.test.assertIs
 import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
@@ -34,10 +35,11 @@ class Win32DisplayIdentitiesTest {
     @Test
     fun identifiedResultsAreDefensiveImmutableCopies() {
         val mode = Win32DisplayModeValue(1L, 1920, 1080, 60, 32)
+        val current = Win32DisplayModeValue(2L, 1920, 1080, 60, 32)
         val source = display(
             1L,
             modes = mutableListOf(mode),
-            current = mode,
+            current = current,
         )
         val joined = assertNotNull(
             Win32Displays.joinIdentities(listOf(source), configRead(path())),
@@ -66,6 +68,27 @@ class Win32DisplayIdentitiesTest {
             listOf(display(1L)),
             configRead(path("\\\\.\\DISPLAY1", null)),
         ))
+    }
+
+    @Test
+    fun duplicateModeKeysAreRejectedBeforeIdentityJoin() {
+        val shared = Win32DisplayModeValue(991L, 1920, 1080, 60, 32)
+        val displays = listOf(
+            display(1L, "\\\\.\\DISPLAY1", modes = listOf(shared)),
+            display(2L, "\\\\.\\DISPLAY2", modes = listOf(shared)),
+        )
+
+        val failure = assertFailsWith<Win32DisplayException> {
+            Win32Displays.joinIdentities(
+                displays,
+                configRead(
+                    path("\\\\.\\DISPLAY1", "\\\\?\\DISPLAY#ABC", sourceId = 1),
+                    path("\\\\.\\DISPLAY2", "\\\\?\\DISPLAY#DEF", sourceId = 2),
+                ),
+            )
+        }
+
+        assertEquals(13, failure.code)
     }
 
     @Test
@@ -301,6 +324,29 @@ class Win32DisplayIdentitiesTest {
         assertTrue(joined.isEmpty())
         assertEquals(6, pathReads)
         assertEquals(4, displayReads)
+    }
+
+    @Test
+    fun identityReadRejectsDuplicateModeKeysAcrossMonitors() {
+        val shared = Win32DisplayModeValue(991L, 1920, 1080, 60, 32)
+        val displays = listOf(
+            display(1L, modes = listOf(shared)),
+            display(2L, modes = listOf(shared)),
+        )
+        var displayReads = 0
+
+        val failure = assertFailsWith<Win32DisplayIdentityException> {
+            Win32Displays.snapshotWithIdentitiesForTesting(
+                readDisplays = {
+                    displayReads++
+                    displays
+                },
+                readPaths = { configRead() },
+            )
+        }
+
+        assertEquals(3, displayReads)
+        assertEquals(13, assertIs<Win32DisplayException>(failure.cause).code)
     }
 
     @Test

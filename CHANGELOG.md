@@ -200,6 +200,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- `Win32Displays` enumerates display modes beyond index 255 and rejects
+  enumeration overflow instead of truncating the inventory. Mode keys remain
+  distinct for `ENUM_CURRENT_SETTINGS` and large indices, and duplicate keys
+  are refused before snapshots are published. Exact target resolution requires
+  membership in the supplied display snapshot and fresh native readback.
 - `Win32Displays.snapshot()` now returns `emptyList()` after a successful
   zero-monitor enumeration instead of throwing before consumers can publish an
   empty topology. Unterminated device names and unreadable current or first

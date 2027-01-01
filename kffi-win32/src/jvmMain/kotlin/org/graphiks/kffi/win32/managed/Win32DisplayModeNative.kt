@@ -219,7 +219,11 @@ internal fun Throwable.toDisplayModeFailure(
 
 /** Closed native port; fakes exchange real DEVMODE bytes without loading Win32. */
 internal interface Win32DisplayModeNativePort {
-    fun enumSettings(device: String, indexOrCurrent: Int, devmode: MemorySegment): Boolean
+    fun enumSettings(
+        device: String,
+        indexOrCurrent: Int,
+        devmode: MemorySegment,
+    ): Win32DisplayEnumerationResult
 
     fun changeSettings(device: String, devmode: MemorySegment, flags: Int): Int
 
@@ -231,7 +235,8 @@ internal interface Win32DisplayModeNativePort {
                 device: String,
                 indexOrCurrent: Int,
                 devmode: MemorySegment,
-            ): Boolean = Win32DisplayNativePort.native.enumSettings(device, indexOrCurrent, devmode)
+            ): Win32DisplayEnumerationResult =
+                Win32DisplayNativePort.native.enumSettings(device, indexOrCurrent, devmode)
 
             override fun changeSettings(
                 device: String,
@@ -265,8 +270,22 @@ internal fun readNativeDisplayMode(
         _devicemodeW.byteSize.toShort(),
     )
     devmode.set(ValueLayout.JAVA_SHORT, DEVMODE_DRIVER_EXTRA_OFFSET.toLong(), 0.toShort())
-    if (!port.enumSettings(device, indexOrCurrent, devmode)) {
-        displayModeFailure(operation, port.lastError(), "EnumDisplaySettingsExW failed for $device")
+    when (val result = port.enumSettings(device, indexOrCurrent, devmode)) {
+        Win32DisplayEnumerationResult.Mode -> Unit
+        Win32DisplayEnumerationResult.End -> {
+            displayModeFailure(
+                operation,
+                Win32Displays.ERROR_GEN_FAILURE,
+                "EnumDisplaySettingsExW ended before reading $device at $indexOrCurrent",
+            )
+        }
+        is Win32DisplayEnumerationResult.Error -> {
+            displayModeFailure(
+                operation,
+                result.code.takeIf { it != 0 } ?: Win32Displays.ERROR_GEN_FAILURE,
+                "EnumDisplaySettingsExW failed for $device at $indexOrCurrent",
+            )
+        }
     }
     Win32NativeDisplayMode.read(
         devmode,
@@ -288,7 +307,26 @@ private fun readEnumeratedDisplayMode(
         _devicemodeW.byteSize.toShort(),
     )
     devmode.set(ValueLayout.JAVA_SHORT, DEVMODE_DRIVER_EXTRA_OFFSET.toLong(), 0.toShort())
-    if (!port.enumSettings(device, index, devmode)) return@use null
+    when (val result = port.enumSettings(device, index, devmode)) {
+        Win32DisplayEnumerationResult.Mode -> Unit
+        Win32DisplayEnumerationResult.End -> {
+            if (index == 0) {
+                displayModeFailure(
+                    Win32DisplayModeOperation.ResolveTargetMode,
+                    Win32Displays.ERROR_GEN_FAILURE,
+                    "EnumDisplaySettingsExW ended before the first mode of $device",
+                )
+            }
+            return@use null
+        }
+        is Win32DisplayEnumerationResult.Error -> {
+            displayModeFailure(
+                Win32DisplayModeOperation.ResolveTargetMode,
+                result.code.takeIf { it != 0 } ?: Win32Displays.ERROR_GEN_FAILURE,
+                "EnumDisplaySettingsExW failed for $device at index $index",
+            )
+        }
+    }
     Win32NativeDisplayMode.read(
         devmode,
         Win32Displays.modeKey(monitor, index),
@@ -310,9 +348,19 @@ internal fun resolveNativeDisplayMode(
             "a live display device name and monitor handle are required",
         )
     }
-    val modes = ArrayList<Win32NativeDisplayMode>()
-    for (index in 0 until Win32Displays.MAX_MODES) {
-        modes += readEnumeratedDisplayMode(port, device, display.monitor, index) ?: break
+    val listed = display.modes.firstOrNull { mode ->
+        mode.key == target.key && mode.width == target.width && mode.height == target.height &&
+            mode.hz == target.hz && mode.bits == target.bits
+    }
+    if (listed == null) {
+        displayModeFailure(
+            Win32DisplayModeOperation.ResolveTargetMode,
+            ERROR_INVALID_PARAMETER,
+            "the target mode is not part of the supplied display snapshot",
+        )
+    }
+    val modes = Win32Displays.readEnumeratedModes { index ->
+        readEnumeratedDisplayMode(port, device, display.monitor, index)
     }
     val matches = modes.filter { it.key == target.key }
     if (matches.size != 1) {

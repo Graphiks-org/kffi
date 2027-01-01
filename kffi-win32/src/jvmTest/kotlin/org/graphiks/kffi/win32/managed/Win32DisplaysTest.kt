@@ -69,19 +69,30 @@ class Win32DisplaysTest {
             return true
         }
 
-        override fun enumSettings(device: String, indexOrCurrent: Int, devmode: MemorySegment): Boolean {
+        override fun enumSettings(
+            device: String,
+            indexOrCurrent: Int,
+            devmode: MemorySegment,
+        ): Win32DisplayEnumerationResult {
             devicesRequested += "$device:$indexOrCurrent"
             val triple = if (indexOrCurrent == Win32DisplayFlags.ENUM_CURRENT_SETTINGS) {
                 currentMode[device]
             } else {
                 modes[device]?.getOrNull(indexOrCurrent)
-            } ?: return false
+            }
+            if (triple == null) {
+                return if (lastErrorValue == 0 || lastErrorValue == 259) {
+                    Win32DisplayEnumerationResult.End
+                } else {
+                    Win32DisplayEnumerationResult.Error(lastErrorValue)
+                }
+            }
             fun offset(field: String): Long = _devicemodeW.layout.byteOffset(MemoryLayout.PathElement.groupElement(field))
             devmode.set(ValueLayout.JAVA_INT, offset("dmPelsWidth"), triple.first)
             devmode.set(ValueLayout.JAVA_INT, offset("dmPelsHeight"), triple.second)
             devmode.set(ValueLayout.JAVA_INT, offset("dmDisplayFrequency"), triple.third)
             devmode.set(ValueLayout.JAVA_INT, offset("dmBitsPerPel"), 32)
-            return true
+            return Win32DisplayEnumerationResult.Mode
         }
 
         override fun lastError(): Int = lastErrorValue
@@ -128,14 +139,152 @@ class Win32DisplaysTest {
         assertEquals(Win32Displays.E_SCALE_UNAVAILABLE, failure.code)
     }
 
-    @Test fun modeEnumerationIsBoundedAndStopsAtTheFirstMissingIndex() {
+    @Test fun modeEnumerationStopsAtTheFirstMissingIndex() {
         val port = FakePort(
             monitors = listOf(100L),
             modes = mapOf("\\\\.\\DISPLAY1" to (1..200).map { Triple(640, 480, it) }),
             currentMode = mapOf("\\\\.\\DISPLAY1" to Triple(640, 480, 60)),
         )
         val snapshot = Win32Displays.snapshot(port)
-        assertTrue(snapshot.single().modes.size <= 256, "the mode walk must be bounded")
+        assertEquals(200, snapshot.single().modes.size)
+        assertEquals("\\\\.\\DISPLAY1:200", port.devicesRequested.last())
+    }
+
+    @Test fun modeEnumerationRejectsNativeErrorAfterFirstMode() {
+        val port = FakePort(
+            monitors = listOf(100L),
+            modes = mapOf(
+                "\\\\.\\DISPLAY1" to listOf(
+                    Triple(640, 480, 60),
+                    Triple(800, 600, 60),
+                ),
+            ),
+            currentMode = mapOf("\\\\.\\DISPLAY1" to Triple(640, 480, 60)),
+            lastErrorValue = 1168,
+        )
+
+        val failure = assertFailsWith<Win32DisplayException> {
+            Win32Displays.snapshot(port)
+        }
+
+        assertEquals(1168, failure.code)
+    }
+
+    @Test fun modeEnumerationAcceptsNoMoreItemsAsNormalEnd() {
+        val port = FakePort(
+            monitors = listOf(100L),
+            modes = mapOf(
+                "\\\\.\\DISPLAY1" to listOf(
+                    Triple(640, 480, 60),
+                    Triple(800, 600, 60),
+                ),
+            ),
+            currentMode = mapOf("\\\\.\\DISPLAY1" to Triple(640, 480, 60)),
+            lastErrorValue = 259,
+        )
+
+        val display = Win32Displays.snapshot(port).single()
+
+        assertEquals(2, display.modes.size)
+        assertEquals("\\\\.\\DISPLAY1:2", port.devicesRequested.last())
+    }
+
+    @Test fun modeEnumerationKeepsCurrentModeBeyondLegacyByteIndices() {
+        val modes = (0..286).map { index -> Triple(800 + index, 600 + index, 60) }
+        val port = FakePort(
+            monitors = listOf(65537L),
+            modes = mapOf("\\\\.\\DISPLAY1" to modes),
+            currentMode = mapOf("\\\\.\\DISPLAY1" to modes[271]),
+        )
+
+        val display = Win32Displays.snapshot(port).single()
+
+        assertEquals(287, display.modes.size)
+        val current = assertNotNull(display.current)
+        assertEquals(display.modes[271].width, current.width)
+        assertEquals(display.modes[271].height, current.height)
+        assertEquals(display.modes[271].hz, current.hz)
+        assertEquals(display.modes[271].bits, current.bits)
+        assertTrue(display.modes[271].key != current.key)
+        assertEquals(288, (display.modes + current).map { it.key }.toSet().size)
+    }
+
+    @Test fun modeKeysStayUniqueBeyondLegacyByteIndices() {
+        val indices = listOf(-1, 0, 1, 255, 256, 271, 286, Int.MAX_VALUE)
+
+        val keys = indices.map { index -> Win32Displays.modeKey(0x1234L, index) }
+
+        assertEquals(indices.size, keys.toSet().size)
+    }
+
+    @Test fun modeKeysPackCanonicalMonitorAndFullIndex() {
+        val first = Win32Displays.modeKey(1L, 271)
+        val second = Win32Displays.modeKey(2L, 271)
+
+        assertEquals(1L, first shr 32)
+        assertEquals(2L, second shr 32)
+        assertEquals(271L, first and 0xffffffffL)
+        assertTrue(first != second)
+        assertEquals(0xffffffffL, Win32Displays.modeKey(1L, -1) and 0xffffffffL)
+        assertEquals(
+            Win32Displays.modeKey(-1L, 271),
+            Win32Displays.modeKey(0xffffffffL, 271),
+        )
+    }
+
+    @Test fun modeKeyRejectsNonCanonicalMonitorHandle() {
+        val failure = assertFailsWith<Win32DisplayException> {
+            Win32Displays.modeKey(0x1_0000_0000L, 0)
+        }
+
+        assertEquals(13, failure.code)
+    }
+
+    @Test fun currentModeMissingFromEnumerationIsRejected() {
+        val port = FakePort(
+            monitors = listOf(100L),
+            modes = mapOf("\\\\.\\DISPLAY1" to listOf(Triple(640, 480, 60))),
+            currentMode = mapOf("\\\\.\\DISPLAY1" to Triple(1920, 1080, 60)),
+        )
+
+        val failure = assertFailsWith<Win32DisplayException> {
+            Win32Displays.snapshot(port)
+        }
+
+        assertEquals(31, failure.code)
+    }
+
+    @Test fun snapshotRejectsDuplicateModeKeys() {
+        val port = FakePort(
+            monitors = listOf(100L, 100L),
+            modes = mapOf("\\\\.\\DISPLAY1" to listOf(Triple(1920, 1080, 60))),
+            currentMode = mapOf("\\\\.\\DISPLAY1" to Triple(1920, 1080, 60)),
+        )
+
+        val failure = assertFailsWith<Win32DisplayException> {
+            Win32Displays.snapshot(port)
+        }
+
+        assertEquals(13, failure.code)
+    }
+
+    @Test fun modeEnumerationOverflowIsRejectedInsteadOfTruncated() {
+        val port = FakePort(
+            monitors = listOf(100L),
+            modes = mapOf(
+                "\\\\.\\DISPLAY1" to (0..Win32Displays.MAX_MODES).map {
+                    Triple(640, 480, 60)
+                },
+            ),
+            currentMode = mapOf("\\\\.\\DISPLAY1" to Triple(640, 480, 60)),
+        )
+
+        val failure = assertFailsWith<Win32DisplayException> {
+            Win32Displays.snapshot(port)
+        }
+
+        assertEquals(31, failure.code)
+        assertEquals("\\\\.\\DISPLAY1:${Win32Displays.MAX_MODES}", port.devicesRequested.last())
     }
 
     @Test fun deviceNameIsParsedFromTheInfoBufferForTheModeWalk() {

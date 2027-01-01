@@ -4,7 +4,6 @@ import java.lang.foreign.Arena
 import java.lang.foreign.MemorySegment
 import java.lang.foreign.ValueLayout
 import org.graphiks.kffi.win32.generated.ChangeDisplaySettingsExW
-import org.graphiks.kffi.win32.generated.EnumDisplaySettingsExW
 import org.graphiks.kffi.win32.generated.GetLastError
 import org.graphiks.kffi.win32.generated.GetMonitorInfoW
 import org.graphiks.kffi.win32.generated._devicemodeW
@@ -21,7 +20,8 @@ public object Win32DisplaySettings {
     /**
      * Applies an exact enumerated mode and returns its owned restoration lease.
      *
-     * The target is re-resolved and probed with [CDS_TEST] before a real `CDS_FULLSCREEN` write.
+     * The target must be a member of [display]'s mode list. It is re-resolved and probed with
+     * [CDS_TEST] before a real `CDS_FULLSCREEN` write.
      * Every opened or recovery lease must be released and certified `Restored` by its caller.
      */
     public fun openLease(
@@ -52,26 +52,27 @@ public object Win32DisplaySettings {
         }
         requireWin32Input()
         return Arena.ofConfined().use { arena ->
-            val device = wideString(arena, readDeviceName(arena, display.monitor))
+            val deviceName = readDeviceName(arena, display.monitor)
+            val device = wideString(arena, deviceName)
             val devmode = _devicemodeW.allocate(arena)
             devmode.set(
                 ValueLayout.JAVA_SHORT,
                 Win32Displays.DEVMODE_SIZE_OFFSET,
                 _devicemodeW.byteSize.toShort(),
             )
-            if (EnumDisplaySettingsExW(device, modeIndex, devmode, 0) == 0) {
-                throw Win32DisplayException(GetLastError())
-            }
-            val result = ChangeDisplaySettingsExW(
-                device,
-                devmode,
-                MemorySegment.NULL,
-                CDS_TEST,
-                MemorySegment.NULL,
-            )
-            when (result) {
-                DISP_CHANGE_SUCCESSFUL, DISP_CHANGE_RESTART -> result
-                else -> throw Win32DisplayException(result)
+            probeDisplayMode(
+                deviceName = deviceName,
+                devmode = devmode,
+                modeIndex = modeIndex,
+                port = Win32DisplayModeNativePort.native,
+            ) {
+                ChangeDisplaySettingsExW(
+                    device,
+                    devmode,
+                    MemorySegment.NULL,
+                    CDS_TEST,
+                    MemorySegment.NULL,
+                )
             }
         }
     }
@@ -102,5 +103,32 @@ public object Win32DisplaySettings {
         }
         result.set(ValueLayout.JAVA_CHAR, value.length * 2L, '\u0000')
         return result
+    }
+}
+
+internal fun probeDisplayMode(
+    deviceName: String,
+    devmode: MemorySegment,
+    modeIndex: Int,
+    port: Win32DisplayModeNativePort,
+    change: () -> Int,
+): Int {
+    when (val result = port.enumSettings(deviceName, modeIndex, devmode)) {
+        Win32DisplayEnumerationResult.Mode -> Unit
+        Win32DisplayEnumerationResult.End -> {
+            throw Win32DisplayException(Win32Displays.ERROR_GEN_FAILURE)
+        }
+        is Win32DisplayEnumerationResult.Error -> {
+            throw Win32DisplayException(
+                result.code.takeIf { it != 0 } ?: Win32Displays.ERROR_GEN_FAILURE,
+            )
+        }
+    }
+    val result = change()
+    return when (result) {
+        Win32DisplaySettings.DISP_CHANGE_SUCCESSFUL,
+        Win32DisplaySettings.DISP_CHANGE_RESTART,
+        -> result
+        else -> throw Win32DisplayException(result)
     }
 }
