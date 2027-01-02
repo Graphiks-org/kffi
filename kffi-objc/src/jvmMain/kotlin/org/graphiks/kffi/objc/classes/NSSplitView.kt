@@ -110,6 +110,16 @@ open class NSSplitView(override val ptr: MemorySegment) : NSView(ptr) {
         ObjCRuntime.msgSend(null, ptr, sel, value)
     }
 
+    /** Convenience overload — returns Kotlin [String] by converting the NSString via UTF8String. */
+    @PlatformAvailability(platform = "ios", unavailable = true)
+    @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 5, introducedSubminor = -1)
+    open fun autosaveNameAsString(): String = ObjCRuntime.toJavaString(autosaveName())
+
+    /** Convenience overload — accepts Kotlin [String] for the NSString property. */
+    @PlatformAvailability(platform = "ios", unavailable = true)
+    @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 5, introducedSubminor = -1)
+    open fun setAutosaveName(value: String) = setAutosaveName(ObjCRuntime.newNSString(Arena.global(), value))
+
     // @property delegate
     /** @return id<NSSplitViewDelegate> */
     @PlatformAvailability(platform = "ios", unavailable = true)
@@ -177,7 +187,7 @@ fun NSSplitView.setArrangesAllSubviews(arrangesAllSubviews: Boolean): Unit {
     ObjCRuntime.msgSend(null, this.ptr, sel, arrangesAllSubviews)
 }
 
-/** @return NSArray<__kindof NSView *> * */
+/** @return API_AVAILABLE(macos(10.11)) NSArray<__kindof NSView *> * */
 @PlatformAvailability(platform = "ios", unavailable = true)
 @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
 fun NSSplitView.arrangedSubviews(): MemorySegment {

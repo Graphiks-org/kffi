@@ -78,7 +78,9 @@ interface MTLFunction {
  * Generated adapter for a borrowed Objective-C receiver conforming to [MTLFunction].
  * The caller owns the native pointer lifetime and must not retain this adapter past it.
  */
-private class MTLFunctionPointerReceiver(private val ptr: MemorySegment) : MTLFunction {
+private class MTLFunctionPointerReceiver(private val ptr: MemorySegment) : MTLFunction, ObjCTypedReturnReceiver {
+    override val objcTypedReturnPointer: MemorySegment get() = ptr
+
     @PlatformAvailability(platform = "ios", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 13, introducedSubminor = -1)
     override fun newArgumentEncoderWithBufferIndex(bufferIndex: Long): MemorySegment {
@@ -175,3 +177,12 @@ private class MTLFunctionPointerReceiver(private val ptr: MemorySegment) : MTLFu
 
 /** Wraps this borrowed native receiver as [MTLFunction] without retaining it. */
 fun MemorySegment.asMTLFunction(): MTLFunction = MTLFunctionPointerReceiver(this)
+
+/**
+ * Unwraps the borrowed native pointer behind this [MTLFunction].
+ * Does not transfer ownership: the caller keeps the native lifetime rules.
+ * Foreign implementations that do not wrap a native receiver are rejected.
+ */
+fun MTLFunction.asMemorySegment(): MemorySegment =
+    (this as? ObjCTypedReturnReceiver)?.objcTypedReturnPointer
+        ?: throw IllegalArgumentException("Object does not wrap a native MTLFunction receiver")

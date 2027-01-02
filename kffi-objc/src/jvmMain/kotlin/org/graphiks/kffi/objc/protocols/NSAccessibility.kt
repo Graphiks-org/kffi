@@ -412,7 +412,7 @@ interface NSAccessibility {
     @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 10, introducedSubminor = -1)
     fun setAccessibilityChildren(accessibilityChildren: MemorySegment): Unit
 
-    /** @return NSArray<id<NSAccessibilityElement>> * */
+    /** @return API_AVAILABLE(macos(10.13)) NSArray<id<NSAccessibilityElement>> * */
     @PlatformAvailability(platform = "ios", unavailable = true)
     @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 13, introducedSubminor = -1)
     fun accessibilityChildrenInNavigationOrder(): MemorySegment
@@ -485,7 +485,7 @@ interface NSAccessibility {
     @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 12, introducedSubminor = -1)
     fun setAccessibilityRequired(accessibilityRequired: Boolean): Unit
 
-    /** @return NSArray<NSAccessibilityCustomRotor *> * */
+    /** @return API_AVAILABLE(macos(10.13)) NSArray<NSAccessibilityCustomRotor *> * */
     @PlatformAvailability(platform = "ios", unavailable = true)
     @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 13, introducedSubminor = -1)
     fun accessibilityCustomRotors(): MemorySegment
@@ -494,7 +494,7 @@ interface NSAccessibility {
     @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 13, introducedSubminor = -1)
     fun setAccessibilityCustomRotors(accessibilityCustomRotors: MemorySegment): Unit
 
-    /** @return NSArray<NSString *> * */
+    /** @return API_AVAILABLE(macos(14.0)) NSArray<NSString *> * */
     @PlatformAvailability(platform = "ios", unavailable = true)
     @PlatformAvailability(platform = "macos", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
     fun accessibilityUserInputLabels(): MemorySegment
@@ -503,7 +503,7 @@ interface NSAccessibility {
     @PlatformAvailability(platform = "macos", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
     fun setAccessibilityUserInputLabels(accessibilityUserInputLabels: MemorySegment): Unit
 
-    /** @return NSArray<NSAttributedString *> * */
+    /** @return API_AVAILABLE(macos(14.0)) NSArray<NSAttributedString *> * */
     @PlatformAvailability(platform = "ios", unavailable = true)
     @PlatformAvailability(platform = "macos", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
     fun accessibilityAttributedUserInputLabels(): MemorySegment
@@ -752,7 +752,7 @@ interface NSAccessibility {
     @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 10, introducedSubminor = -1)
     fun setAccessibilityVerticalScrollBar(accessibilityVerticalScrollBar: MemorySegment): Unit
 
-    /** @return NSArray<NSNumber *> * */
+    /** @return API_AVAILABLE(macos(10.10)) NSArray<NSNumber *> * */
     @PlatformAvailability(platform = "ios", unavailable = true)
     @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 10, introducedSubminor = -1)
     fun accessibilityAllowedValues(): MemorySegment
@@ -1001,7 +1001,7 @@ interface NSAccessibility {
     @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 10, introducedSubminor = -1)
     fun setAccessibilitySelectedTextRange(accessibilitySelectedTextRange: NSRange): Unit
 
-    /** @return NSArray<NSValue *> * */
+    /** @return API_AVAILABLE(macos(10.10)) NSArray<NSValue *> * */
     @PlatformAvailability(platform = "ios", unavailable = true)
     @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 10, introducedSubminor = -1)
     fun accessibilitySelectedTextRanges(): MemorySegment
@@ -1106,7 +1106,7 @@ interface NSAccessibility {
     @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 10, introducedSubminor = -1)
     fun setAccessibilityMinimized(accessibilityMinimized: Boolean): Unit
 
-    /** @return NSArray<NSAccessibilityCustomAction *> * */
+    /** @return API_AVAILABLE(macos(10.13)) NSArray<NSAccessibilityCustomAction *> * */
     @PlatformAvailability(platform = "ios", unavailable = true)
     @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 13, introducedSubminor = -1)
     fun accessibilityCustomActions(): MemorySegment

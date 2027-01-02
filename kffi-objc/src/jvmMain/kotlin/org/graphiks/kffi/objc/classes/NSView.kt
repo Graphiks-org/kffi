@@ -613,9 +613,9 @@ open class NSView(override val ptr: MemorySegment) : NSResponder(ptr) {
     }
 
     @PlatformAvailability(platform = "ios", unavailable = true)
-    open fun getRectsExposedDuringLiveResize_count(exposedRects: NSRectPointer, count: MemorySegment): Unit {
+    open fun getRectsExposedDuringLiveResize_count(exposedRects: MemorySegment, count: MemorySegment): Unit {
         val sel = ObjCRuntime.sel("getRectsExposedDuringLiveResize:count:")
-        ObjCRuntime.msgSend(null, ptr, sel, exposedRects.segment, count)
+        ObjCRuntime.msgSend(null, ptr, sel, exposedRects, count)
     }
 
     @PlatformAvailability(platform = "ios", unavailable = true)
@@ -1043,7 +1043,7 @@ open class NSView(override val ptr: MemorySegment) : NSResponder(ptr) {
     }
 
     // @property backgroundFilters
-    /** @return NSArray<__kindof CIFilter *> * */
+    /** @return API_AVAILABLE(macos(10.5)) NSArray<__kindof CIFilter *> * */
     @PlatformAvailability(platform = "ios", unavailable = true)
     @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 5, introducedSubminor = -1)
     open fun backgroundFilters(): MemorySegment {
@@ -1072,7 +1072,7 @@ open class NSView(override val ptr: MemorySegment) : NSResponder(ptr) {
     }
 
     // @property contentFilters
-    /** @return NSArray<__kindof CIFilter *> * */
+    /** @return API_AVAILABLE(macos(10.5)) NSArray<__kindof CIFilter *> * */
     @PlatformAvailability(platform = "ios", unavailable = true)
     @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 5, introducedSubminor = -1)
     open fun contentFilters(): MemorySegment {
@@ -3329,7 +3329,7 @@ fun NSView.removeGestureRecognizer(gestureRecognizer: MemorySegment): Unit {
     ObjCRuntime.msgSend(null, this.ptr, sel, gestureRecognizer)
 }
 
-/** @return NSArray<__kindof NSGestureRecognizer *> * */
+/** @return API_AVAILABLE(macos(10.10)) NSArray<__kindof NSGestureRecognizer *> * */
 @PlatformAvailability(platform = "ios", unavailable = true)
 @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 10, introducedSubminor = -1)
 fun NSView.gestureRecognizers(): MemorySegment {
@@ -3523,7 +3523,7 @@ fun NSView.removeTrackingRect(tag: Long): Unit {
     ObjCRuntime.msgSend(null, this.ptr, sel, tag)
 }
 
-/** @return NSArray<NSTrackingArea *> * */
+/** @return API_AVAILABLE(macos(10.5)) NSArray<NSTrackingArea *> * */
 @PlatformAvailability(platform = "ios", unavailable = true)
 @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 5, introducedSubminor = -1)
 fun NSView.trackingAreas(): MemorySegment {
@@ -3806,7 +3806,7 @@ fun NSView.lastBaselineAnchor(): MemorySegment {
     return ObjCRuntime.msgSend(ValueLayout.ADDRESS, this.ptr, sel) as MemorySegment
 }
 
-/** @return NSArray<NSLayoutConstraint *> * */
+/** @return API_AVAILABLE(macos(10.7)) NSArray<NSLayoutConstraint *> * */
 @PlatformAvailability(platform = "ios", unavailable = true)
 @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 7, introducedSubminor = -1)
 fun NSView.constraints(): MemorySegment {
@@ -4032,7 +4032,7 @@ fun NSView.removeLayoutGuide(guide: MemorySegment): Unit {
     ObjCRuntime.msgSend(null, this.ptr, sel, guide)
 }
 
-/** @return NSArray<NSLayoutGuide *> * */
+/** @return API_AVAILABLE(macos(10.11)) NSArray<NSLayoutGuide *> * */
 @PlatformAvailability(platform = "ios", unavailable = true)
 @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
 fun NSView.layoutGuides(): MemorySegment {

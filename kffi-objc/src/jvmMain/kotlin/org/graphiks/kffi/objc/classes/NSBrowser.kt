@@ -618,7 +618,7 @@ open class NSBrowser(override val ptr: MemorySegment) : NSControl(ptr) {
     }
 
     // @property selectionIndexPaths
-    /** @return NSArray<NSIndexPath *> * */
+    /** @return API_AVAILABLE(macos(10.6)) NSArray<NSIndexPath *> * */
     @PlatformAvailability(platform = "ios", unavailable = true)
     @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 6, introducedSubminor = -1)
     open fun selectionIndexPaths(): MemorySegment {

@@ -389,7 +389,7 @@ open class NSColor(override val ptr: MemorySegment) : NSObject(ptr) {
             return ObjCRuntime.msgSend(ValueLayout.ADDRESS, _class, sel) as MemorySegment
         }
 
-        /** @return NSArray<NSColor *> * */
+        /** @return API_AVAILABLE(macos(10.14)) NSArray<NSColor *> * */
         @PlatformAvailability(platform = "ios", unavailable = true)
         @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 14, introducedSubminor = -1)
         fun alternatingContentBackgroundColors(): MemorySegment {
@@ -950,9 +950,9 @@ open class NSColor(override val ptr: MemorySegment) : NSObject(ptr) {
     // @property CGColor
     @PlatformAvailability(platform = "ios", unavailable = true)
     @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 8, introducedSubminor = -1)
-    open fun CGColor(): CGColorRef {
+    open fun CGColor(): CGColorPointer {
         val sel = ObjCRuntime.sel("CGColor")
-        return CGColorRef(ObjCRuntime.msgSend(ValueLayout.ADDRESS, ptr, sel) as MemorySegment)
+        return CGColorPointer(ObjCRuntime.msgSend(ValueLayout.ADDRESS, ptr, sel) as MemorySegment)
     }
 
 }

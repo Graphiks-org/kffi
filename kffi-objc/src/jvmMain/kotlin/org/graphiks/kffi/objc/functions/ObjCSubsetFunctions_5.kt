@@ -97,7 +97,7 @@ var NSURLAddedToDirectoryDateKey: MemorySegment
     set(value) = NSURLAddedToDirectoryDateKey_VH.set(NSURLAddedToDirectoryDateKey_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSURLQuarantinePropertiesKey typedef const NSURLResourceKey = (Void)*
+ * {@snippet lang=c : NSURLQuarantinePropertiesKey (Void)*
  */
 private val NSURLQuarantinePropertiesKey_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSURLQuarantinePropertiesKey_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSURLQuarantinePropertiesKey").orElseThrow().reinterpret(NSURLQuarantinePropertiesKey_LAYOUT.byteSize()) }
@@ -352,7 +352,7 @@ var NSURLThumbnailDictionaryKey: MemorySegment
     set(value) = NSURLThumbnailDictionaryKey_VH.set(NSURLThumbnailDictionaryKey_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSURLThumbnailKey typedef const NSURLResourceKey = (Void)*
+ * {@snippet lang=c : NSURLThumbnailKey (Void)*
  */
 private val NSURLThumbnailKey_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSURLThumbnailKey_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSURLThumbnailKey").orElseThrow().reinterpret(NSURLThumbnailKey_LAYOUT.byteSize()) }
@@ -532,7 +532,7 @@ var NSURLFileProtectionCompleteUntilFirstUserAuthentication: MemorySegment
     set(value) = NSURLFileProtectionCompleteUntilFirstUserAuthentication_VH.set(NSURLFileProtectionCompleteUntilFirstUserAuthentication_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSURLFileProtectionCompleteWhenUserInactive typedef const NSURLFileProtectionType = (Void)*
+ * {@snippet lang=c : NSURLFileProtectionCompleteWhenUserInactive (Void)*
  */
 private val NSURLFileProtectionCompleteWhenUserInactive_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSURLFileProtectionCompleteWhenUserInactive_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSURLFileProtectionCompleteWhenUserInactive").orElseThrow().reinterpret(NSURLFileProtectionCompleteWhenUserInactive_LAYOUT.byteSize()) }
@@ -2050,7 +2050,7 @@ var NSFileProtectionCompleteUntilFirstUserAuthentication: MemorySegment
     set(value) = NSFileProtectionCompleteUntilFirstUserAuthentication_VH.set(NSFileProtectionCompleteUntilFirstUserAuthentication_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSFileProtectionCompleteWhenUserInactive typedef const NSFileProtectionType = (Void)*
+ * {@snippet lang=c : NSFileProtectionCompleteWhenUserInactive (Void)*
  */
 private val NSFileProtectionCompleteWhenUserInactive_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSFileProtectionCompleteWhenUserInactive_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSFileProtectionCompleteWhenUserInactive").orElseThrow().reinterpret(NSFileProtectionCompleteWhenUserInactive_LAYOUT.byteSize()) }
@@ -4425,7 +4425,7 @@ fun NSCompareMapTables(arg0: MemorySegment, arg1: MemorySegment): Boolean {
 }
 
 /**
- * {@snippet lang=c : NSCopyMapTableWithZone typedef NSMapTable = (Void)*(typedef NSMapTable = (Void)*,(typedef NSZone = Declared(_NSZone))*)
+ * {@snippet lang=c : NSCopyMapTableWithZone typedef NSMapTable = (Void)*(typedef NSMapTable = (Void)*,(Declared(_NSZone))*)
  */
 private val NSCopyMapTableWithZone_DESC: FunctionDescriptor = FunctionDescriptor.of(ValueLayout.ADDRESS, ValueLayout.ADDRESS, ValueLayout.ADDRESS)
 private val NSCopyMapTableWithZone_ADDR: MemorySegment by lazy { LOOKUP.find("NSCopyMapTableWithZone").orElseThrow() }
@@ -4691,7 +4691,7 @@ fun NSAllMapTableValues(arg0: MemorySegment): MemorySegment {
 }
 
 /**
- * {@snippet lang=c : NSCreateMapTableWithZone typedef NSMapTable = (Void)*(typedef NSMapTableKeyCallBacks = Declared(NSMapTableKeyCallBacks),typedef NSMapTableValueCallBacks = Declared(NSMapTableValueCallBacks),typedef NSUInteger = UNSIGNED = Long,(typedef NSZone = Declared(_NSZone))*)
+ * {@snippet lang=c : NSCreateMapTableWithZone typedef NSMapTable = (Void)*(Declared(NSMapTableKeyCallBacks),Declared(NSMapTableValueCallBacks),UNSIGNED = Long,(Declared(_NSZone))*)
  */
 private val NSCreateMapTableWithZone_DESC: FunctionDescriptor = FunctionDescriptor.of(ValueLayout.ADDRESS, NSMapTableKeyCallBacks.layout, NSMapTableValueCallBacks.layout, ValueLayout.JAVA_LONG, ValueLayout.ADDRESS)
 private val NSCreateMapTableWithZone_ADDR: MemorySegment by lazy { LOOKUP.find("NSCreateMapTableWithZone").orElseThrow() }
@@ -4710,7 +4710,7 @@ fun NSCreateMapTableWithZone(arg0: MemorySegment, arg1: MemorySegment, arg2: Lon
 }
 
 /**
- * {@snippet lang=c : NSCreateMapTable typedef NSMapTable = (Void)*(typedef NSMapTableKeyCallBacks = Declared(NSMapTableKeyCallBacks),typedef NSMapTableValueCallBacks = Declared(NSMapTableValueCallBacks),typedef NSUInteger = UNSIGNED = Long)
+ * {@snippet lang=c : NSCreateMapTable typedef NSMapTable = (Void)*(Declared(NSMapTableKeyCallBacks),Declared(NSMapTableValueCallBacks),UNSIGNED = Long)
  */
 private val NSCreateMapTable_DESC: FunctionDescriptor = FunctionDescriptor.of(ValueLayout.ADDRESS, NSMapTableKeyCallBacks.layout, NSMapTableValueCallBacks.layout, ValueLayout.JAVA_LONG)
 private val NSCreateMapTable_ADDR: MemorySegment by lazy { LOOKUP.find("NSCreateMapTable").orElseThrow() }

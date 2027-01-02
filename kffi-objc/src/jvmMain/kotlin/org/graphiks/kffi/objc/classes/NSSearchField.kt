@@ -123,7 +123,7 @@ open class NSSearchField(override val ptr: MemorySegment) : NSTextField(ptr) {
     }
 
     // @property delegate
-    /** @return id<NSSearchFieldDelegate> */
+    /** @return API_AVAILABLE(macos(10.11)) id<NSSearchFieldDelegate> */
     @PlatformAvailability(platform = "ios", unavailable = true)
     @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
     override fun delegate(): MemorySegment {

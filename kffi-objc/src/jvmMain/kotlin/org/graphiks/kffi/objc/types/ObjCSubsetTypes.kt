@@ -3532,6 +3532,11 @@ class CFSocketContext {
 typealias CFSocketNativeHandle = Int
 
 /**
+ * {@snippet lang=c : typedef UNSIGNED = Char[16] uuid_t;}
+ */
+typealias uuid_t = MemorySegment
+
+/**
  * {@snippet lang=c : typedef typedef Class = (Void)* Class;}
  */
 typealias Class = MemorySegment
@@ -17449,22 +17454,248 @@ typealias MTL4CommitFeedbackHandler = MemorySegment
 /**
  * {@snippet lang=c : STRUCT MTL4UpdateSparseTextureMappingOperation
  */
-class MTL4UpdateSparseTextureMappingOperationPointer internal constructor(internal val segment: MemorySegment)
+class MTL4UpdateSparseTextureMappingOperation {
+    companion object {
+        val layout: GroupLayout = MemoryLayout.structLayout(
+            ValueLayout.JAVA_LONG.withByteAlignment(8).withName("mode"),
+            MTLRegion.layout.withByteAlignment(8).withName("textureRegion"),
+            ValueLayout.JAVA_LONG.withByteAlignment(8).withName("textureLevel"),
+            ValueLayout.JAVA_LONG.withByteAlignment(8).withName("textureSlice"),
+            ValueLayout.JAVA_LONG.withByteAlignment(8).withName("heapOffset")
+        ).withByteAlignment(8L).withName("MTL4UpdateSparseTextureMappingOperation")
+
+        val byteSize: Long
+            get() = layout.byteSize()
+
+        fun allocate(allocator: SegmentAllocator): MemorySegment =
+            allocator.allocate(layout)
+
+        fun allocateArray(elementCount: Long, allocator: SegmentAllocator): MemorySegment =
+            allocator.allocate(MemoryLayout.sequenceLayout(elementCount, layout))
+
+        fun asSlice(array: MemorySegment, index: Long): MemorySegment =
+            array.asSlice(byteSize * index)
+
+        fun reinterpret(addr: MemorySegment): MemorySegment =
+            addr.reinterpret(byteSize)
+
+        fun reinterpret(addr: MemorySegment, elementCount: Long): MemorySegment =
+            addr.reinterpret(byteSize * elementCount)
+
+    } // End companion object
+
+    val mode_VH: VarHandle = layout.varHandle(groupElement("mode"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun mode(segment: MemorySegment): MTLSparseTextureMappingMode =
+        mode_VH.get(segment, 0L) as MTLSparseTextureMappingMode
+
+    fun mode(segment: MemorySegment, value: MTLSparseTextureMappingMode) =
+        mode_VH.set(segment, 0L, value)
+
+    fun textureRegion(segment: MemorySegment): MemorySegment =
+        segment.asSlice(layout.byteOffset(groupElement("textureRegion")), layout.select(groupElement("textureRegion")).byteSize())
+
+    val textureLevel_VH: VarHandle = layout.varHandle(groupElement("textureLevel"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun textureLevel(segment: MemorySegment): Long =
+        textureLevel_VH.get(segment, 0L) as Long
+
+    fun textureLevel(segment: MemorySegment, value: Long) =
+        textureLevel_VH.set(segment, 0L, value)
+
+    val textureSlice_VH: VarHandle = layout.varHandle(groupElement("textureSlice"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun textureSlice(segment: MemorySegment): Long =
+        textureSlice_VH.get(segment, 0L) as Long
+
+    fun textureSlice(segment: MemorySegment, value: Long) =
+        textureSlice_VH.set(segment, 0L, value)
+
+    val heapOffset_VH: VarHandle = layout.varHandle(groupElement("heapOffset"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun heapOffset(segment: MemorySegment): Long =
+        heapOffset_VH.get(segment, 0L) as Long
+
+    fun heapOffset(segment: MemorySegment, value: Long) =
+        heapOffset_VH.set(segment, 0L, value)
+} // End class
 
 /**
  * {@snippet lang=c : STRUCT MTL4CopySparseTextureMappingOperation
  */
-class MTL4CopySparseTextureMappingOperationPointer internal constructor(internal val segment: MemorySegment)
+class MTL4CopySparseTextureMappingOperation {
+    companion object {
+        val layout: GroupLayout = MemoryLayout.structLayout(
+            MTLRegion.layout.withByteAlignment(8).withName("sourceRegion"),
+            ValueLayout.JAVA_LONG.withByteAlignment(8).withName("sourceLevel"),
+            ValueLayout.JAVA_LONG.withByteAlignment(8).withName("sourceSlice"),
+            MTLOrigin.layout.withByteAlignment(8).withName("destinationOrigin"),
+            ValueLayout.JAVA_LONG.withByteAlignment(8).withName("destinationLevel"),
+            ValueLayout.JAVA_LONG.withByteAlignment(8).withName("destinationSlice")
+        ).withByteAlignment(8L).withName("MTL4CopySparseTextureMappingOperation")
+
+        val byteSize: Long
+            get() = layout.byteSize()
+
+        fun allocate(allocator: SegmentAllocator): MemorySegment =
+            allocator.allocate(layout)
+
+        fun allocateArray(elementCount: Long, allocator: SegmentAllocator): MemorySegment =
+            allocator.allocate(MemoryLayout.sequenceLayout(elementCount, layout))
+
+        fun asSlice(array: MemorySegment, index: Long): MemorySegment =
+            array.asSlice(byteSize * index)
+
+        fun reinterpret(addr: MemorySegment): MemorySegment =
+            addr.reinterpret(byteSize)
+
+        fun reinterpret(addr: MemorySegment, elementCount: Long): MemorySegment =
+            addr.reinterpret(byteSize * elementCount)
+
+    } // End companion object
+
+    fun sourceRegion(segment: MemorySegment): MemorySegment =
+        segment.asSlice(layout.byteOffset(groupElement("sourceRegion")), layout.select(groupElement("sourceRegion")).byteSize())
+
+    val sourceLevel_VH: VarHandle = layout.varHandle(groupElement("sourceLevel"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun sourceLevel(segment: MemorySegment): Long =
+        sourceLevel_VH.get(segment, 0L) as Long
+
+    fun sourceLevel(segment: MemorySegment, value: Long) =
+        sourceLevel_VH.set(segment, 0L, value)
+
+    val sourceSlice_VH: VarHandle = layout.varHandle(groupElement("sourceSlice"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun sourceSlice(segment: MemorySegment): Long =
+        sourceSlice_VH.get(segment, 0L) as Long
+
+    fun sourceSlice(segment: MemorySegment, value: Long) =
+        sourceSlice_VH.set(segment, 0L, value)
+
+    fun destinationOrigin(segment: MemorySegment): MemorySegment =
+        segment.asSlice(layout.byteOffset(groupElement("destinationOrigin")), layout.select(groupElement("destinationOrigin")).byteSize())
+
+    val destinationLevel_VH: VarHandle = layout.varHandle(groupElement("destinationLevel"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun destinationLevel(segment: MemorySegment): Long =
+        destinationLevel_VH.get(segment, 0L) as Long
+
+    fun destinationLevel(segment: MemorySegment, value: Long) =
+        destinationLevel_VH.set(segment, 0L, value)
+
+    val destinationSlice_VH: VarHandle = layout.varHandle(groupElement("destinationSlice"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun destinationSlice(segment: MemorySegment): Long =
+        destinationSlice_VH.get(segment, 0L) as Long
+
+    fun destinationSlice(segment: MemorySegment, value: Long) =
+        destinationSlice_VH.set(segment, 0L, value)
+} // End class
 
 /**
  * {@snippet lang=c : STRUCT MTL4UpdateSparseBufferMappingOperation
  */
-class MTL4UpdateSparseBufferMappingOperationPointer internal constructor(internal val segment: MemorySegment)
+class MTL4UpdateSparseBufferMappingOperation {
+    companion object {
+        val layout: GroupLayout = MemoryLayout.structLayout(
+            ValueLayout.JAVA_LONG.withByteAlignment(8).withName("mode"),
+            _NSRange.layout.withByteAlignment(8).withName("bufferRange"),
+            ValueLayout.JAVA_LONG.withByteAlignment(8).withName("heapOffset")
+        ).withByteAlignment(8L).withName("MTL4UpdateSparseBufferMappingOperation")
+
+        val byteSize: Long
+            get() = layout.byteSize()
+
+        fun allocate(allocator: SegmentAllocator): MemorySegment =
+            allocator.allocate(layout)
+
+        fun allocateArray(elementCount: Long, allocator: SegmentAllocator): MemorySegment =
+            allocator.allocate(MemoryLayout.sequenceLayout(elementCount, layout))
+
+        fun asSlice(array: MemorySegment, index: Long): MemorySegment =
+            array.asSlice(byteSize * index)
+
+        fun reinterpret(addr: MemorySegment): MemorySegment =
+            addr.reinterpret(byteSize)
+
+        fun reinterpret(addr: MemorySegment, elementCount: Long): MemorySegment =
+            addr.reinterpret(byteSize * elementCount)
+
+    } // End companion object
+
+    val mode_VH: VarHandle = layout.varHandle(groupElement("mode"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun mode(segment: MemorySegment): MTLSparseTextureMappingMode =
+        mode_VH.get(segment, 0L) as MTLSparseTextureMappingMode
+
+    fun mode(segment: MemorySegment, value: MTLSparseTextureMappingMode) =
+        mode_VH.set(segment, 0L, value)
+
+    fun bufferRange(segment: MemorySegment): MemorySegment =
+        segment.asSlice(layout.byteOffset(groupElement("bufferRange")), layout.select(groupElement("bufferRange")).byteSize())
+
+    val heapOffset_VH: VarHandle = layout.varHandle(groupElement("heapOffset"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun heapOffset(segment: MemorySegment): Long =
+        heapOffset_VH.get(segment, 0L) as Long
+
+    fun heapOffset(segment: MemorySegment, value: Long) =
+        heapOffset_VH.set(segment, 0L, value)
+} // End class
 
 /**
  * {@snippet lang=c : STRUCT MTL4CopySparseBufferMappingOperation
  */
-class MTL4CopySparseBufferMappingOperationPointer internal constructor(internal val segment: MemorySegment)
+class MTL4CopySparseBufferMappingOperation {
+    companion object {
+        val layout: GroupLayout = MemoryLayout.structLayout(
+            _NSRange.layout.withByteAlignment(8).withName("sourceRange"),
+            ValueLayout.JAVA_LONG.withByteAlignment(8).withName("destinationOffset")
+        ).withByteAlignment(8L).withName("MTL4CopySparseBufferMappingOperation")
+
+        val byteSize: Long
+            get() = layout.byteSize()
+
+        fun allocate(allocator: SegmentAllocator): MemorySegment =
+            allocator.allocate(layout)
+
+        fun allocateArray(elementCount: Long, allocator: SegmentAllocator): MemorySegment =
+            allocator.allocate(MemoryLayout.sequenceLayout(elementCount, layout))
+
+        fun asSlice(array: MemorySegment, index: Long): MemorySegment =
+            array.asSlice(byteSize * index)
+
+        fun reinterpret(addr: MemorySegment): MemorySegment =
+            addr.reinterpret(byteSize)
+
+        fun reinterpret(addr: MemorySegment, elementCount: Long): MemorySegment =
+            addr.reinterpret(byteSize * elementCount)
+
+    } // End companion object
+
+    fun sourceRange(segment: MemorySegment): MemorySegment =
+        segment.asSlice(layout.byteOffset(groupElement("sourceRange")), layout.select(groupElement("sourceRange")).byteSize())
+
+    val destinationOffset_VH: VarHandle = layout.varHandle(groupElement("destinationOffset"))
+
+    @Suppress("UNCHECKED_CAST")
+    fun destinationOffset(segment: MemorySegment): Long =
+        destinationOffset_VH.get(segment, 0L) as Long
+
+    fun destinationOffset(segment: MemorySegment, value: Long) =
+        destinationOffset_VH.set(segment, 0L, value)
+} // End class
 
 /**
  * {@snippet lang=c : STRUCT MTLIndirectCommandBufferExecutionRange

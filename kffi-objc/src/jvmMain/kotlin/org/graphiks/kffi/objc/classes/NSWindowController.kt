@@ -162,7 +162,7 @@ open class NSWindowController(override val ptr: MemorySegment) : NSResponder(ptr
     }
 
     // @property previewRepresentableActivityItems
-    /** @return NSArray<id<NSPreviewRepresentableActivityItem>> * */
+    /** @return API_AVAILABLE(macos(13.2)) NSArray<id<NSPreviewRepresentableActivityItem>> * */
     @PlatformAvailability(platform = "ios", unavailable = true)
     @PlatformAvailability(platform = "macos", introducedMajor = 13, introducedMinor = 2, introducedSubminor = -1)
     open fun previewRepresentableActivityItems(): MemorySegment {

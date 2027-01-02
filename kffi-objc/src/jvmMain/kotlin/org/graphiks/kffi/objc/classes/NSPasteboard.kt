@@ -196,7 +196,7 @@ open class NSPasteboard(override val ptr: MemorySegment) : NSObject(ptr) {
     }
 
     // @property pasteboardItems
-    /** @return NSArray<NSPasteboardItem *> * */
+    /** @return API_AVAILABLE(macos(10.6)) NSArray<NSPasteboardItem *> * */
     @PlatformAvailability(platform = "ios", unavailable = true)
     @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 6, introducedSubminor = -1)
     open fun pasteboardItems(): MemorySegment {

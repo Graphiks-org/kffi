@@ -45,6 +45,10 @@ open class NSTouchBarItem(override val ptr: MemorySegment) : NSObject(ptr) {
         return ObjCRuntime.msgSend(ValueLayout.ADDRESS, ptr, sel) as MemorySegment
     }
 
+    /** Convenience overload — returns Kotlin [String] by converting the NSString via UTF8String. */
+    @PlatformAvailability(platform = "ios", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1)
+    open fun identifierAsString(): String = ObjCRuntime.toJavaString(identifier())
+
     // @property visibilityPriority
     @PlatformAvailability(platform = "ios", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1)
     open fun visibilityPriority(): Float {

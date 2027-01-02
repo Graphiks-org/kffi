@@ -829,7 +829,7 @@ open class NSWindow(override val ptr: MemorySegment) : NSResponder(ptr) {
     }
 
     // @property titlebarAccessoryViewControllers
-    /** @return NSArray<__kindof NSTitlebarAccessoryViewController *> * */
+    /** @return API_AVAILABLE(macos(10.10)) NSArray<__kindof NSTitlebarAccessoryViewController *> * */
     @PlatformAvailability(platform = "ios", unavailable = true)
     @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 10, introducedSubminor = -1)
     open fun titlebarAccessoryViewControllers(): MemorySegment {
@@ -1552,7 +1552,7 @@ open class NSWindow(override val ptr: MemorySegment) : NSResponder(ptr) {
     }
 
     // @property sheets
-    /** @return NSArray<__kindof NSWindow *> * */
+    /** @return API_AVAILABLE(macos(10.9)) NSArray<__kindof NSWindow *> * */
     @PlatformAvailability(platform = "ios", unavailable = true)
     @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 9, introducedSubminor = -1)
     open fun sheets(): MemorySegment {
@@ -1603,7 +1603,7 @@ open class NSWindow(override val ptr: MemorySegment) : NSResponder(ptr) {
     }
 
     // @property appearanceSource
-    /** @return NSObject<NSAppearanceCustomization> * */
+    /** @return API_AVAILABLE(macos(10.14)) NSObject<NSAppearanceCustomization> * */
     @PlatformAvailability(platform = "ios", unavailable = true)
     @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 14, introducedSubminor = -1)
     open fun appearanceSource(): MemorySegment {
@@ -1764,8 +1764,18 @@ open class NSWindow(override val ptr: MemorySegment) : NSResponder(ptr) {
         ObjCRuntime.msgSend(null, ptr, sel, value)
     }
 
+    /** Convenience overload — returns Kotlin [String] by converting the NSString via UTF8String. */
+    @PlatformAvailability(platform = "ios", unavailable = true)
+    @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 12, introducedSubminor = -1)
+    open fun tabbingIdentifierAsString(): String = ObjCRuntime.toJavaString(tabbingIdentifier())
+
+    /** Convenience overload — accepts Kotlin [String] for the NSString property. */
+    @PlatformAvailability(platform = "ios", unavailable = true)
+    @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 12, introducedSubminor = -1)
+    open fun setTabbingIdentifier(value: String) = setTabbingIdentifier(ObjCRuntime.newNSString(Arena.global(), value))
+
     // @property tabbedWindows
-    /** @return NSArray<NSWindow *> * */
+    /** @return API_AVAILABLE(macos(10.12)) NSArray<NSWindow *> * */
     @PlatformAvailability(platform = "ios", unavailable = true)
     @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 12, introducedSubminor = -1)
     open fun tabbedWindows(): MemorySegment {
@@ -3999,7 +4009,7 @@ fun NSWindow.visualizeConstraints(constraints: MemorySegment): Unit {
 
 // ── Category: NSDrawers on NSWindow ─────────────────────────────────────────
 
-/** @return NSArray<NSDrawer *> * */
+/** @return API_DEPRECATED("Drawers are deprecated; consider using NSSplitViewController", macos(10.0,10.13)) NSArray<NSDrawer *> * */
 @PlatformAvailability(platform = "ios", unavailable = true)
 @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1, deprecated = true, deprecatedMajor = 10, deprecatedMinor = 13, deprecatedSubminor = -1, message = "Drawers are deprecated; consider using NSSplitViewController")
 fun NSWindow.drawers(): MemorySegment {
@@ -4127,7 +4137,7 @@ fun NSWindow.setRestorable(restorable: Boolean): Unit {
     ObjCRuntime.msgSend(null, this.ptr, sel, restorable)
 }
 
-/** @return Class<NSWindowRestoration> */
+/** @return API_AVAILABLE(macos(10.7)) Class<NSWindowRestoration> */
 @PlatformAvailability(platform = "ios", unavailable = true)
 @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 7, introducedSubminor = -1)
 fun NSWindow.restorationClass(): MemorySegment {

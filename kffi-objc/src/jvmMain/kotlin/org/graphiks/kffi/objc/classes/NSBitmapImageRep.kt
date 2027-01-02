@@ -250,9 +250,9 @@ open class NSBitmapImageRep(override val ptr: MemorySegment) : NSImageRep(ptr) {
     // @property CGImage
     @PlatformAvailability(platform = "ios", unavailable = true)
     @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 5, introducedSubminor = -1)
-    open fun CGImage(): CGImageRef {
+    open fun CGImage(): CGImagePointer {
         val sel = ObjCRuntime.sel("CGImage")
-        return CGImageRef(ObjCRuntime.msgSend(ValueLayout.ADDRESS, ptr, sel) as MemorySegment)
+        return CGImagePointer(ObjCRuntime.msgSend(ValueLayout.ADDRESS, ptr, sel) as MemorySegment)
     }
 
     // @property colorSpace

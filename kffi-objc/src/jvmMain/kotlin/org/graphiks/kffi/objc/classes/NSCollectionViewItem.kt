@@ -81,7 +81,7 @@ open class NSCollectionViewItem(override val ptr: MemorySegment) : NSViewControl
     }
 
     // @property draggingImageComponents
-    /** @return NSArray<NSDraggingImageComponent *> * */
+    /** @return API_AVAILABLE(macos(10.7)) NSArray<NSDraggingImageComponent *> * */
     @PlatformAvailability(platform = "ios", unavailable = true)
     @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 7, introducedSubminor = -1)
     open fun draggingImageComponents(): MemorySegment {

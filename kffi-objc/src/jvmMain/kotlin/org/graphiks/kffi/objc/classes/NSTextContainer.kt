@@ -104,7 +104,7 @@ open class NSTextContainer(override val ptr: MemorySegment) : NSObject(ptr) {
     }
 
     // @property exclusionPaths
-    /** @return NSArray<NSBezierPath *> * */
+    /** @return API_UNAVAILABLE(watchos) NSArray<NSBezierPath *> * */
     @PlatformAvailability(platform = "ios", introducedMajor = 7, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
     @PlatformAvailability(platform = "tvos", introducedMajor = 9, introducedMinor = 0, introducedSubminor = -1)

@@ -171,9 +171,9 @@ open class CIColor(override val ptr: MemorySegment) : NSObject(ptr) {
 
     // @property colorSpace
     @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 4, introducedSubminor = -1)
-    open fun colorSpace(): CGColorSpaceRef {
+    open fun colorSpace(): CGColorSpacePointer {
         val sel = ObjCRuntime.sel("colorSpace")
-        return CGColorSpaceRef(ObjCRuntime.msgSend(ValueLayout.ADDRESS, ptr, sel) as MemorySegment)
+        return CGColorSpacePointer(ObjCRuntime.msgSend(ValueLayout.ADDRESS, ptr, sel) as MemorySegment)
     }
 
     // @property red

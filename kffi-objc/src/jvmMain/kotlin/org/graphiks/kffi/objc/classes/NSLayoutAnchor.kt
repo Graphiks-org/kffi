@@ -99,7 +99,7 @@ open class NSLayoutAnchor(override val ptr: MemorySegment) : NSObject(ptr) {
     }
 
     // @property constraintsAffectingLayout
-    /** @return NSArray<NSLayoutConstraint *> * */
+    /** @return API_AVAILABLE(macos(10.12)) NSArray<NSLayoutConstraint *> * */
     @PlatformAvailability(platform = "ios", unavailable = true)
     @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 12, introducedSubminor = -1)
     @PlatformAvailability(platform = "tvos", unavailable = true)

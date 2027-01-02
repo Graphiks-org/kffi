@@ -140,9 +140,9 @@ open class NSColorSpace(override val ptr: MemorySegment) : NSObject(ptr) {
     // @property CGColorSpace
     @PlatformAvailability(platform = "ios", unavailable = true)
     @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 5, introducedSubminor = -1)
-    open fun CGColorSpace(): CGColorSpaceRef {
+    open fun CGColorSpace(): CGColorSpacePointer {
         val sel = ObjCRuntime.sel("CGColorSpace")
-        return CGColorSpaceRef(ObjCRuntime.msgSend(ValueLayout.ADDRESS, ptr, sel) as MemorySegment)
+        return CGColorSpacePointer(ObjCRuntime.msgSend(ValueLayout.ADDRESS, ptr, sel) as MemorySegment)
     }
 
     // @property numberOfColorComponents

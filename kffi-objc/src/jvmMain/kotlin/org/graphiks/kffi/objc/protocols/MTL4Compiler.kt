@@ -31,27 +31,27 @@ interface MTL4Compiler {
     /** @return id<MTLComputePipelineState> */
     @PlatformAvailability(platform = "ios", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "macos", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
-    fun newComputePipelineStateWithDescriptor_compilerTaskOptions_error(descriptor: MemorySegment, compilerTaskOptions: MemorySegment, error: MemorySegment): MemorySegment
+    fun newComputePipelineStateWithDescriptor_compilerTaskOptions_error(descriptor: MemorySegment, compilerTaskOptions: MemorySegment, error: MemorySegment): MTLComputePipelineState?
 
     /** @return id<MTLComputePipelineState> */
     @PlatformAvailability(platform = "ios", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "macos", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
-    fun newComputePipelineStateWithDescriptor_dynamicLinkingDescriptor_compilerTaskOptions_error(descriptor: MemorySegment, dynamicLinkingDescriptor: MemorySegment, compilerTaskOptions: MemorySegment, error: MemorySegment): MemorySegment
+    fun newComputePipelineStateWithDescriptor_dynamicLinkingDescriptor_compilerTaskOptions_error(descriptor: MemorySegment, dynamicLinkingDescriptor: MemorySegment, compilerTaskOptions: MemorySegment, error: MemorySegment): MTLComputePipelineState?
 
     /** @return id<MTLRenderPipelineState> */
     @PlatformAvailability(platform = "ios", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "macos", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
-    fun newRenderPipelineStateWithDescriptor_compilerTaskOptions_error(descriptor: MemorySegment, compilerTaskOptions: MemorySegment, error: MemorySegment): MemorySegment
+    fun newRenderPipelineStateWithDescriptor_compilerTaskOptions_error(descriptor: MemorySegment, compilerTaskOptions: MemorySegment, error: MemorySegment): MTLRenderPipelineState?
 
     /** @return id<MTLRenderPipelineState> */
     @PlatformAvailability(platform = "ios", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "macos", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
-    fun newRenderPipelineStateWithDescriptor_dynamicLinkingDescriptor_compilerTaskOptions_error(descriptor: MemorySegment, dynamicLinkingDescriptor: MemorySegment, compilerTaskOptions: MemorySegment, error: MemorySegment): MemorySegment
+    fun newRenderPipelineStateWithDescriptor_dynamicLinkingDescriptor_compilerTaskOptions_error(descriptor: MemorySegment, dynamicLinkingDescriptor: MemorySegment, compilerTaskOptions: MemorySegment, error: MemorySegment): MTLRenderPipelineState?
 
     /** @return id<MTLRenderPipelineState> */
     @PlatformAvailability(platform = "ios", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "macos", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
-    fun newRenderPipelineStateBySpecializationWithDescriptor_pipeline_error(descriptor: MemorySegment, pipeline: MemorySegment, error: MemorySegment): MemorySegment
+    fun newRenderPipelineStateBySpecializationWithDescriptor_pipeline_error(descriptor: MemorySegment, pipeline: MemorySegment, error: MemorySegment): MTLRenderPipelineState?
 
     /** @return id<MTL4BinaryFunction> */
     @PlatformAvailability(platform = "ios", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)

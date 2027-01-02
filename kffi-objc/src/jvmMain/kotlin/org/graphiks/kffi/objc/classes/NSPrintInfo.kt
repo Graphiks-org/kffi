@@ -298,7 +298,7 @@ open class NSPrintInfo(override val ptr: MemorySegment) : NSObject(ptr) {
     open fun localizedPaperNameAsString(): String = ObjCRuntime.toJavaString(localizedPaperName())
 
     // @property printSettings
-    /** @return NSMutableDictionary<NSPrintInfoSettingKey,id> * */
+    /** @return API_AVAILABLE(macos(10.5)) NSMutableDictionary<NSPrintInfoSettingKey,id> * */
     @PlatformAvailability(platform = "ios", unavailable = true)
     @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 5, introducedSubminor = -1)
     open fun printSettings(): MemorySegment {

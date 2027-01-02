@@ -527,7 +527,7 @@ open class CIImage(override val ptr: MemorySegment) : NSObject(ptr) {
     }
 
     // @property properties
-    /** @return NSDictionary<NSString *,id> * */
+    /** @return NS_AVAILABLE(10_8, 5_0) NSDictionary<NSString *,id> * */
     @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 8, introducedSubminor = -1)
     open fun properties(): MemorySegment {
         val sel = ObjCRuntime.sel("properties")
@@ -550,9 +550,9 @@ open class CIImage(override val ptr: MemorySegment) : NSObject(ptr) {
 
     // @property colorSpace
     @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 4, introducedSubminor = -1)
-    open fun colorSpace(): CGColorSpaceRef {
+    open fun colorSpace(): CGColorSpacePointer {
         val sel = ObjCRuntime.sel("colorSpace")
-        return CGColorSpaceRef(ObjCRuntime.msgSend(ValueLayout.ADDRESS, ptr, sel) as MemorySegment)
+        return CGColorSpacePointer(ObjCRuntime.msgSend(ValueLayout.ADDRESS, ptr, sel) as MemorySegment)
     }
 
     // @property contentHeadroom
@@ -571,20 +571,20 @@ open class CIImage(override val ptr: MemorySegment) : NSObject(ptr) {
 
     // @property pixelBuffer
     @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 12, introducedSubminor = -1)
-    open fun pixelBuffer(): CVPixelBufferRef {
+    open fun pixelBuffer(): _CVBufferPointer {
         val sel = ObjCRuntime.sel("pixelBuffer")
-        return CVPixelBufferRef(ObjCRuntime.msgSend(ValueLayout.ADDRESS, ptr, sel) as MemorySegment)
+        return _CVBufferPointer(ObjCRuntime.msgSend(ValueLayout.ADDRESS, ptr, sel) as MemorySegment)
     }
 
     // @property CGImage
     @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 12, introducedSubminor = -1)
-    open fun CGImage(): CGImageRef {
+    open fun CGImage(): CGImagePointer {
         val sel = ObjCRuntime.sel("CGImage")
-        return CGImageRef(ObjCRuntime.msgSend(ValueLayout.ADDRESS, ptr, sel) as MemorySegment)
+        return CGImagePointer(ObjCRuntime.msgSend(ValueLayout.ADDRESS, ptr, sel) as MemorySegment)
     }
 
     // @property metalTexture
-    /** @return id<MTLTexture> */
+    /** @return NS_AVAILABLE(15_0, 18_0) id<MTLTexture> */
     @PlatformAvailability(platform = "macos", introducedMajor = 15, introducedMinor = 0, introducedSubminor = -1)
     open fun metalTexture(): MemorySegment {
         val sel = ObjCRuntime.sel("metalTexture")

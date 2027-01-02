@@ -7,7 +7,7 @@ import java.lang.foreign.*
 import java.lang.foreign.MemoryLayout.PathElement.*
 
 /**
- * {@snippet lang=c : NSImageNameMobileMe typedef const NSImageName = (Void)*
+ * {@snippet lang=c : NSImageNameMobileMe (Void)*
  */
 private val NSImageNameMobileMe_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSImageNameMobileMe_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSImageNameMobileMe").orElseThrow().reinterpret(NSImageNameMobileMe_LAYOUT.byteSize()) }
@@ -20,7 +20,7 @@ var NSImageNameMobileMe: MemorySegment
     set(value) = NSImageNameMobileMe_VH.set(NSImageNameMobileMe_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSImageNameMultipleDocuments typedef const NSImageName = (Void)*
+ * {@snippet lang=c : NSImageNameMultipleDocuments (Void)*
  */
 private val NSImageNameMultipleDocuments_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSImageNameMultipleDocuments_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSImageNameMultipleDocuments").orElseThrow().reinterpret(NSImageNameMultipleDocuments_LAYOUT.byteSize()) }
@@ -33,7 +33,7 @@ var NSImageNameMultipleDocuments: MemorySegment
     set(value) = NSImageNameMultipleDocuments_VH.set(NSImageNameMultipleDocuments_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSImageNameUserAccounts typedef const NSImageName = (Void)*
+ * {@snippet lang=c : NSImageNameUserAccounts (Void)*
  */
 private val NSImageNameUserAccounts_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSImageNameUserAccounts_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSImageNameUserAccounts").orElseThrow().reinterpret(NSImageNameUserAccounts_LAYOUT.byteSize()) }
@@ -46,7 +46,7 @@ var NSImageNameUserAccounts: MemorySegment
     set(value) = NSImageNameUserAccounts_VH.set(NSImageNameUserAccounts_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSImageNamePreferencesGeneral typedef const NSImageName = (Void)*
+ * {@snippet lang=c : NSImageNamePreferencesGeneral (Void)*
  */
 private val NSImageNamePreferencesGeneral_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSImageNamePreferencesGeneral_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSImageNamePreferencesGeneral").orElseThrow().reinterpret(NSImageNamePreferencesGeneral_LAYOUT.byteSize()) }
@@ -59,7 +59,7 @@ var NSImageNamePreferencesGeneral: MemorySegment
     set(value) = NSImageNamePreferencesGeneral_VH.set(NSImageNamePreferencesGeneral_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSImageNameAdvanced typedef const NSImageName = (Void)*
+ * {@snippet lang=c : NSImageNameAdvanced (Void)*
  */
 private val NSImageNameAdvanced_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSImageNameAdvanced_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSImageNameAdvanced").orElseThrow().reinterpret(NSImageNameAdvanced_LAYOUT.byteSize()) }
@@ -72,7 +72,7 @@ var NSImageNameAdvanced: MemorySegment
     set(value) = NSImageNameAdvanced_VH.set(NSImageNameAdvanced_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSImageNameInfo typedef const NSImageName = (Void)*
+ * {@snippet lang=c : NSImageNameInfo (Void)*
  */
 private val NSImageNameInfo_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSImageNameInfo_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSImageNameInfo").orElseThrow().reinterpret(NSImageNameInfo_LAYOUT.byteSize()) }
@@ -85,7 +85,7 @@ var NSImageNameInfo: MemorySegment
     set(value) = NSImageNameInfo_VH.set(NSImageNameInfo_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSImageNameFontPanel typedef const NSImageName = (Void)*
+ * {@snippet lang=c : NSImageNameFontPanel (Void)*
  */
 private val NSImageNameFontPanel_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSImageNameFontPanel_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSImageNameFontPanel").orElseThrow().reinterpret(NSImageNameFontPanel_LAYOUT.byteSize()) }
@@ -98,7 +98,7 @@ var NSImageNameFontPanel: MemorySegment
     set(value) = NSImageNameFontPanel_VH.set(NSImageNameFontPanel_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSImageNameColorPanel typedef const NSImageName = (Void)*
+ * {@snippet lang=c : NSImageNameColorPanel (Void)*
  */
 private val NSImageNameColorPanel_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSImageNameColorPanel_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSImageNameColorPanel").orElseThrow().reinterpret(NSImageNameColorPanel_LAYOUT.byteSize()) }
@@ -111,7 +111,7 @@ var NSImageNameColorPanel: MemorySegment
     set(value) = NSImageNameColorPanel_VH.set(NSImageNameColorPanel_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSImageNameUser typedef const NSImageName = (Void)*
+ * {@snippet lang=c : NSImageNameUser (Void)*
  */
 private val NSImageNameUser_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSImageNameUser_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSImageNameUser").orElseThrow().reinterpret(NSImageNameUser_LAYOUT.byteSize()) }
@@ -124,7 +124,7 @@ var NSImageNameUser: MemorySegment
     set(value) = NSImageNameUser_VH.set(NSImageNameUser_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSImageNameUserGroup typedef const NSImageName = (Void)*
+ * {@snippet lang=c : NSImageNameUserGroup (Void)*
  */
 private val NSImageNameUserGroup_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSImageNameUserGroup_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSImageNameUserGroup").orElseThrow().reinterpret(NSImageNameUserGroup_LAYOUT.byteSize()) }
@@ -137,7 +137,7 @@ var NSImageNameUserGroup: MemorySegment
     set(value) = NSImageNameUserGroup_VH.set(NSImageNameUserGroup_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSImageNameEveryone typedef const NSImageName = (Void)*
+ * {@snippet lang=c : NSImageNameEveryone (Void)*
  */
 private val NSImageNameEveryone_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSImageNameEveryone_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSImageNameEveryone").orElseThrow().reinterpret(NSImageNameEveryone_LAYOUT.byteSize()) }
@@ -150,7 +150,7 @@ var NSImageNameEveryone: MemorySegment
     set(value) = NSImageNameEveryone_VH.set(NSImageNameEveryone_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSImageNameUserGuest typedef const NSImageName = (Void)*
+ * {@snippet lang=c : NSImageNameUserGuest (Void)*
  */
 private val NSImageNameUserGuest_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSImageNameUserGuest_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSImageNameUserGuest").orElseThrow().reinterpret(NSImageNameUserGuest_LAYOUT.byteSize()) }
@@ -163,7 +163,7 @@ var NSImageNameUserGuest: MemorySegment
     set(value) = NSImageNameUserGuest_VH.set(NSImageNameUserGuest_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSImageNameMenuOnStateTemplate typedef const NSImageName = (Void)*
+ * {@snippet lang=c : NSImageNameMenuOnStateTemplate (Void)*
  */
 private val NSImageNameMenuOnStateTemplate_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSImageNameMenuOnStateTemplate_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSImageNameMenuOnStateTemplate").orElseThrow().reinterpret(NSImageNameMenuOnStateTemplate_LAYOUT.byteSize()) }
@@ -176,7 +176,7 @@ var NSImageNameMenuOnStateTemplate: MemorySegment
     set(value) = NSImageNameMenuOnStateTemplate_VH.set(NSImageNameMenuOnStateTemplate_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSImageNameMenuMixedStateTemplate typedef const NSImageName = (Void)*
+ * {@snippet lang=c : NSImageNameMenuMixedStateTemplate (Void)*
  */
 private val NSImageNameMenuMixedStateTemplate_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSImageNameMenuMixedStateTemplate_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSImageNameMenuMixedStateTemplate").orElseThrow().reinterpret(NSImageNameMenuMixedStateTemplate_LAYOUT.byteSize()) }
@@ -189,7 +189,7 @@ var NSImageNameMenuMixedStateTemplate: MemorySegment
     set(value) = NSImageNameMenuMixedStateTemplate_VH.set(NSImageNameMenuMixedStateTemplate_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSImageNameApplicationIcon typedef const NSImageName = (Void)*
+ * {@snippet lang=c : NSImageNameApplicationIcon (Void)*
  */
 private val NSImageNameApplicationIcon_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSImageNameApplicationIcon_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSImageNameApplicationIcon").orElseThrow().reinterpret(NSImageNameApplicationIcon_LAYOUT.byteSize()) }
@@ -1190,7 +1190,7 @@ var NSImageNameTouchBarVolumeUpTemplate: MemorySegment
     set(value) = NSImageNameTouchBarVolumeUpTemplate_VH.set(NSImageNameTouchBarVolumeUpTemplate_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSImageNameTouchBarPlayheadTemplate typedef const NSImageName = (Void)*
+ * {@snippet lang=c : NSImageNameTouchBarPlayheadTemplate (Void)*
  */
 private val NSImageNameTouchBarPlayheadTemplate_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSImageNameTouchBarPlayheadTemplate_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSImageNameTouchBarPlayheadTemplate").orElseThrow().reinterpret(NSImageNameTouchBarPlayheadTemplate_LAYOUT.byteSize()) }
@@ -1203,7 +1203,7 @@ var NSImageNameTouchBarPlayheadTemplate: MemorySegment
     set(value) = NSImageNameTouchBarPlayheadTemplate_VH.set(NSImageNameTouchBarPlayheadTemplate_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSSharingServiceNameComposeEmail typedef const NSSharingServiceName = (Void)*
+ * {@snippet lang=c : NSSharingServiceNameComposeEmail (Void)*
  */
 private val NSSharingServiceNameComposeEmail_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSSharingServiceNameComposeEmail_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSSharingServiceNameComposeEmail").orElseThrow().reinterpret(NSSharingServiceNameComposeEmail_LAYOUT.byteSize()) }
@@ -1216,7 +1216,7 @@ var NSSharingServiceNameComposeEmail: MemorySegment
     set(value) = NSSharingServiceNameComposeEmail_VH.set(NSSharingServiceNameComposeEmail_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSSharingServiceNameComposeMessage typedef const NSSharingServiceName = (Void)*
+ * {@snippet lang=c : NSSharingServiceNameComposeMessage (Void)*
  */
 private val NSSharingServiceNameComposeMessage_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSSharingServiceNameComposeMessage_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSSharingServiceNameComposeMessage").orElseThrow().reinterpret(NSSharingServiceNameComposeMessage_LAYOUT.byteSize()) }
@@ -1229,7 +1229,7 @@ var NSSharingServiceNameComposeMessage: MemorySegment
     set(value) = NSSharingServiceNameComposeMessage_VH.set(NSSharingServiceNameComposeMessage_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSSharingServiceNameSendViaAirDrop typedef const NSSharingServiceName = (Void)*
+ * {@snippet lang=c : NSSharingServiceNameSendViaAirDrop (Void)*
  */
 private val NSSharingServiceNameSendViaAirDrop_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSSharingServiceNameSendViaAirDrop_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSSharingServiceNameSendViaAirDrop").orElseThrow().reinterpret(NSSharingServiceNameSendViaAirDrop_LAYOUT.byteSize()) }
@@ -1242,7 +1242,7 @@ var NSSharingServiceNameSendViaAirDrop: MemorySegment
     set(value) = NSSharingServiceNameSendViaAirDrop_VH.set(NSSharingServiceNameSendViaAirDrop_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSSharingServiceNameAddToSafariReadingList typedef const NSSharingServiceName = (Void)*
+ * {@snippet lang=c : NSSharingServiceNameAddToSafariReadingList (Void)*
  */
 private val NSSharingServiceNameAddToSafariReadingList_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSSharingServiceNameAddToSafariReadingList_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSSharingServiceNameAddToSafariReadingList").orElseThrow().reinterpret(NSSharingServiceNameAddToSafariReadingList_LAYOUT.byteSize()) }
@@ -1255,7 +1255,7 @@ var NSSharingServiceNameAddToSafariReadingList: MemorySegment
     set(value) = NSSharingServiceNameAddToSafariReadingList_VH.set(NSSharingServiceNameAddToSafariReadingList_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSSharingServiceNameAddToIPhoto typedef const NSSharingServiceName = (Void)*
+ * {@snippet lang=c : NSSharingServiceNameAddToIPhoto (Void)*
  */
 private val NSSharingServiceNameAddToIPhoto_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSSharingServiceNameAddToIPhoto_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSSharingServiceNameAddToIPhoto").orElseThrow().reinterpret(NSSharingServiceNameAddToIPhoto_LAYOUT.byteSize()) }
@@ -1268,7 +1268,7 @@ var NSSharingServiceNameAddToIPhoto: MemorySegment
     set(value) = NSSharingServiceNameAddToIPhoto_VH.set(NSSharingServiceNameAddToIPhoto_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSSharingServiceNameAddToAperture typedef const NSSharingServiceName = (Void)*
+ * {@snippet lang=c : NSSharingServiceNameAddToAperture (Void)*
  */
 private val NSSharingServiceNameAddToAperture_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSSharingServiceNameAddToAperture_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSSharingServiceNameAddToAperture").orElseThrow().reinterpret(NSSharingServiceNameAddToAperture_LAYOUT.byteSize()) }
@@ -1281,7 +1281,7 @@ var NSSharingServiceNameAddToAperture: MemorySegment
     set(value) = NSSharingServiceNameAddToAperture_VH.set(NSSharingServiceNameAddToAperture_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSSharingServiceNameUseAsDesktopPicture typedef const NSSharingServiceName = (Void)*
+ * {@snippet lang=c : NSSharingServiceNameUseAsDesktopPicture (Void)*
  */
 private val NSSharingServiceNameUseAsDesktopPicture_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSSharingServiceNameUseAsDesktopPicture_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSSharingServiceNameUseAsDesktopPicture").orElseThrow().reinterpret(NSSharingServiceNameUseAsDesktopPicture_LAYOUT.byteSize()) }
@@ -1294,7 +1294,7 @@ var NSSharingServiceNameUseAsDesktopPicture: MemorySegment
     set(value) = NSSharingServiceNameUseAsDesktopPicture_VH.set(NSSharingServiceNameUseAsDesktopPicture_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSSharingServiceNamePostOnFacebook typedef const NSSharingServiceName = (Void)*
+ * {@snippet lang=c : NSSharingServiceNamePostOnFacebook (Void)*
  */
 private val NSSharingServiceNamePostOnFacebook_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSSharingServiceNamePostOnFacebook_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSSharingServiceNamePostOnFacebook").orElseThrow().reinterpret(NSSharingServiceNamePostOnFacebook_LAYOUT.byteSize()) }
@@ -1307,7 +1307,7 @@ var NSSharingServiceNamePostOnFacebook: MemorySegment
     set(value) = NSSharingServiceNamePostOnFacebook_VH.set(NSSharingServiceNamePostOnFacebook_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSSharingServiceNamePostOnTwitter typedef const NSSharingServiceName = (Void)*
+ * {@snippet lang=c : NSSharingServiceNamePostOnTwitter (Void)*
  */
 private val NSSharingServiceNamePostOnTwitter_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSSharingServiceNamePostOnTwitter_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSSharingServiceNamePostOnTwitter").orElseThrow().reinterpret(NSSharingServiceNamePostOnTwitter_LAYOUT.byteSize()) }
@@ -1320,7 +1320,7 @@ var NSSharingServiceNamePostOnTwitter: MemorySegment
     set(value) = NSSharingServiceNamePostOnTwitter_VH.set(NSSharingServiceNamePostOnTwitter_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSSharingServiceNamePostOnSinaWeibo typedef const NSSharingServiceName = (Void)*
+ * {@snippet lang=c : NSSharingServiceNamePostOnSinaWeibo (Void)*
  */
 private val NSSharingServiceNamePostOnSinaWeibo_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSSharingServiceNamePostOnSinaWeibo_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSSharingServiceNamePostOnSinaWeibo").orElseThrow().reinterpret(NSSharingServiceNamePostOnSinaWeibo_LAYOUT.byteSize()) }
@@ -1333,7 +1333,7 @@ var NSSharingServiceNamePostOnSinaWeibo: MemorySegment
     set(value) = NSSharingServiceNamePostOnSinaWeibo_VH.set(NSSharingServiceNamePostOnSinaWeibo_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSSharingServiceNamePostOnTencentWeibo typedef const NSSharingServiceName = (Void)*
+ * {@snippet lang=c : NSSharingServiceNamePostOnTencentWeibo (Void)*
  */
 private val NSSharingServiceNamePostOnTencentWeibo_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSSharingServiceNamePostOnTencentWeibo_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSSharingServiceNamePostOnTencentWeibo").orElseThrow().reinterpret(NSSharingServiceNamePostOnTencentWeibo_LAYOUT.byteSize()) }
@@ -1346,7 +1346,7 @@ var NSSharingServiceNamePostOnTencentWeibo: MemorySegment
     set(value) = NSSharingServiceNamePostOnTencentWeibo_VH.set(NSSharingServiceNamePostOnTencentWeibo_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSSharingServiceNamePostOnLinkedIn typedef const NSSharingServiceName = (Void)*
+ * {@snippet lang=c : NSSharingServiceNamePostOnLinkedIn (Void)*
  */
 private val NSSharingServiceNamePostOnLinkedIn_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSSharingServiceNamePostOnLinkedIn_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSSharingServiceNamePostOnLinkedIn").orElseThrow().reinterpret(NSSharingServiceNamePostOnLinkedIn_LAYOUT.byteSize()) }
@@ -1359,7 +1359,7 @@ var NSSharingServiceNamePostOnLinkedIn: MemorySegment
     set(value) = NSSharingServiceNamePostOnLinkedIn_VH.set(NSSharingServiceNamePostOnLinkedIn_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSSharingServiceNameUseAsTwitterProfileImage typedef const NSSharingServiceName = (Void)*
+ * {@snippet lang=c : NSSharingServiceNameUseAsTwitterProfileImage (Void)*
  */
 private val NSSharingServiceNameUseAsTwitterProfileImage_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSSharingServiceNameUseAsTwitterProfileImage_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSSharingServiceNameUseAsTwitterProfileImage").orElseThrow().reinterpret(NSSharingServiceNameUseAsTwitterProfileImage_LAYOUT.byteSize()) }
@@ -1372,7 +1372,7 @@ var NSSharingServiceNameUseAsTwitterProfileImage: MemorySegment
     set(value) = NSSharingServiceNameUseAsTwitterProfileImage_VH.set(NSSharingServiceNameUseAsTwitterProfileImage_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSSharingServiceNameUseAsFacebookProfileImage typedef const NSSharingServiceName = (Void)*
+ * {@snippet lang=c : NSSharingServiceNameUseAsFacebookProfileImage (Void)*
  */
 private val NSSharingServiceNameUseAsFacebookProfileImage_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSSharingServiceNameUseAsFacebookProfileImage_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSSharingServiceNameUseAsFacebookProfileImage").orElseThrow().reinterpret(NSSharingServiceNameUseAsFacebookProfileImage_LAYOUT.byteSize()) }
@@ -1385,7 +1385,7 @@ var NSSharingServiceNameUseAsFacebookProfileImage: MemorySegment
     set(value) = NSSharingServiceNameUseAsFacebookProfileImage_VH.set(NSSharingServiceNameUseAsFacebookProfileImage_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSSharingServiceNameUseAsLinkedInProfileImage typedef const NSSharingServiceName = (Void)*
+ * {@snippet lang=c : NSSharingServiceNameUseAsLinkedInProfileImage (Void)*
  */
 private val NSSharingServiceNameUseAsLinkedInProfileImage_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSSharingServiceNameUseAsLinkedInProfileImage_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSSharingServiceNameUseAsLinkedInProfileImage").orElseThrow().reinterpret(NSSharingServiceNameUseAsLinkedInProfileImage_LAYOUT.byteSize()) }
@@ -1398,7 +1398,7 @@ var NSSharingServiceNameUseAsLinkedInProfileImage: MemorySegment
     set(value) = NSSharingServiceNameUseAsLinkedInProfileImage_VH.set(NSSharingServiceNameUseAsLinkedInProfileImage_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSSharingServiceNamePostImageOnFlickr typedef const NSSharingServiceName = (Void)*
+ * {@snippet lang=c : NSSharingServiceNamePostImageOnFlickr (Void)*
  */
 private val NSSharingServiceNamePostImageOnFlickr_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSSharingServiceNamePostImageOnFlickr_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSSharingServiceNamePostImageOnFlickr").orElseThrow().reinterpret(NSSharingServiceNamePostImageOnFlickr_LAYOUT.byteSize()) }
@@ -1411,7 +1411,7 @@ var NSSharingServiceNamePostImageOnFlickr: MemorySegment
     set(value) = NSSharingServiceNamePostImageOnFlickr_VH.set(NSSharingServiceNamePostImageOnFlickr_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSSharingServiceNamePostVideoOnVimeo typedef const NSSharingServiceName = (Void)*
+ * {@snippet lang=c : NSSharingServiceNamePostVideoOnVimeo (Void)*
  */
 private val NSSharingServiceNamePostVideoOnVimeo_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSSharingServiceNamePostVideoOnVimeo_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSSharingServiceNamePostVideoOnVimeo").orElseThrow().reinterpret(NSSharingServiceNamePostVideoOnVimeo_LAYOUT.byteSize()) }
@@ -1424,7 +1424,7 @@ var NSSharingServiceNamePostVideoOnVimeo: MemorySegment
     set(value) = NSSharingServiceNamePostVideoOnVimeo_VH.set(NSSharingServiceNamePostVideoOnVimeo_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSSharingServiceNamePostVideoOnYouku typedef const NSSharingServiceName = (Void)*
+ * {@snippet lang=c : NSSharingServiceNamePostVideoOnYouku (Void)*
  */
 private val NSSharingServiceNamePostVideoOnYouku_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSSharingServiceNamePostVideoOnYouku_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSSharingServiceNamePostVideoOnYouku").orElseThrow().reinterpret(NSSharingServiceNamePostVideoOnYouku_LAYOUT.byteSize()) }
@@ -1437,7 +1437,7 @@ var NSSharingServiceNamePostVideoOnYouku: MemorySegment
     set(value) = NSSharingServiceNamePostVideoOnYouku_VH.set(NSSharingServiceNamePostVideoOnYouku_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSSharingServiceNamePostVideoOnTudou typedef const NSSharingServiceName = (Void)*
+ * {@snippet lang=c : NSSharingServiceNamePostVideoOnTudou (Void)*
  */
 private val NSSharingServiceNamePostVideoOnTudou_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSSharingServiceNamePostVideoOnTudou_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSSharingServiceNamePostVideoOnTudou").orElseThrow().reinterpret(NSSharingServiceNamePostVideoOnTudou_LAYOUT.byteSize()) }
@@ -1450,7 +1450,7 @@ var NSSharingServiceNamePostVideoOnTudou: MemorySegment
     set(value) = NSSharingServiceNamePostVideoOnTudou_VH.set(NSSharingServiceNamePostVideoOnTudou_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSSharingServiceNameCloudSharing typedef const NSSharingServiceName = (Void)*
+ * {@snippet lang=c : NSSharingServiceNameCloudSharing (Void)*
  */
 private val NSSharingServiceNameCloudSharing_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSSharingServiceNameCloudSharing_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSSharingServiceNameCloudSharing").orElseThrow().reinterpret(NSSharingServiceNameCloudSharing_LAYOUT.byteSize()) }
@@ -1554,7 +1554,7 @@ var NSVoiceDemoText: MemorySegment
     set(value) = NSVoiceDemoText_VH.set(NSVoiceDemoText_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSVoiceLocaleIdentifier typedef const NSVoiceAttributeKey = (Void)*
+ * {@snippet lang=c : NSVoiceLocaleIdentifier (Void)*
  */
 private val NSVoiceLocaleIdentifier_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSVoiceLocaleIdentifier_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSVoiceLocaleIdentifier").orElseThrow().reinterpret(NSVoiceLocaleIdentifier_LAYOUT.byteSize()) }
@@ -1567,7 +1567,7 @@ var NSVoiceLocaleIdentifier: MemorySegment
     set(value) = NSVoiceLocaleIdentifier_VH.set(NSVoiceLocaleIdentifier_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSVoiceSupportedCharacters typedef const NSVoiceAttributeKey = (Void)*
+ * {@snippet lang=c : NSVoiceSupportedCharacters (Void)*
  */
 private val NSVoiceSupportedCharacters_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSVoiceSupportedCharacters_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSVoiceSupportedCharacters").orElseThrow().reinterpret(NSVoiceSupportedCharacters_LAYOUT.byteSize()) }
@@ -1580,7 +1580,7 @@ var NSVoiceSupportedCharacters: MemorySegment
     set(value) = NSVoiceSupportedCharacters_VH.set(NSVoiceSupportedCharacters_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSVoiceIndividuallySpokenCharacters typedef const NSVoiceAttributeKey = (Void)*
+ * {@snippet lang=c : NSVoiceIndividuallySpokenCharacters (Void)*
  */
 private val NSVoiceIndividuallySpokenCharacters_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSVoiceIndividuallySpokenCharacters_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSVoiceIndividuallySpokenCharacters").orElseThrow().reinterpret(NSVoiceIndividuallySpokenCharacters_LAYOUT.byteSize()) }
@@ -1593,7 +1593,7 @@ var NSVoiceIndividuallySpokenCharacters: MemorySegment
     set(value) = NSVoiceIndividuallySpokenCharacters_VH.set(NSVoiceIndividuallySpokenCharacters_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSSpeechDictionaryLocaleIdentifier typedef const NSSpeechDictionaryKey = (Void)*
+ * {@snippet lang=c : NSSpeechDictionaryLocaleIdentifier (Void)*
  */
 private val NSSpeechDictionaryLocaleIdentifier_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSSpeechDictionaryLocaleIdentifier_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSSpeechDictionaryLocaleIdentifier").orElseThrow().reinterpret(NSSpeechDictionaryLocaleIdentifier_LAYOUT.byteSize()) }
@@ -1606,7 +1606,7 @@ var NSSpeechDictionaryLocaleIdentifier: MemorySegment
     set(value) = NSSpeechDictionaryLocaleIdentifier_VH.set(NSSpeechDictionaryLocaleIdentifier_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSSpeechDictionaryModificationDate typedef const NSSpeechDictionaryKey = (Void)*
+ * {@snippet lang=c : NSSpeechDictionaryModificationDate (Void)*
  */
 private val NSSpeechDictionaryModificationDate_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSSpeechDictionaryModificationDate_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSSpeechDictionaryModificationDate").orElseThrow().reinterpret(NSSpeechDictionaryModificationDate_LAYOUT.byteSize()) }
@@ -1619,7 +1619,7 @@ var NSSpeechDictionaryModificationDate: MemorySegment
     set(value) = NSSpeechDictionaryModificationDate_VH.set(NSSpeechDictionaryModificationDate_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSSpeechDictionaryPronunciations typedef const NSSpeechDictionaryKey = (Void)*
+ * {@snippet lang=c : NSSpeechDictionaryPronunciations (Void)*
  */
 private val NSSpeechDictionaryPronunciations_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSSpeechDictionaryPronunciations_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSSpeechDictionaryPronunciations").orElseThrow().reinterpret(NSSpeechDictionaryPronunciations_LAYOUT.byteSize()) }
@@ -1632,7 +1632,7 @@ var NSSpeechDictionaryPronunciations: MemorySegment
     set(value) = NSSpeechDictionaryPronunciations_VH.set(NSSpeechDictionaryPronunciations_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSSpeechDictionaryAbbreviations typedef const NSSpeechDictionaryKey = (Void)*
+ * {@snippet lang=c : NSSpeechDictionaryAbbreviations (Void)*
  */
 private val NSSpeechDictionaryAbbreviations_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSSpeechDictionaryAbbreviations_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSSpeechDictionaryAbbreviations").orElseThrow().reinterpret(NSSpeechDictionaryAbbreviations_LAYOUT.byteSize()) }
@@ -1645,7 +1645,7 @@ var NSSpeechDictionaryAbbreviations: MemorySegment
     set(value) = NSSpeechDictionaryAbbreviations_VH.set(NSSpeechDictionaryAbbreviations_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSSpeechDictionaryEntrySpelling typedef const NSSpeechDictionaryKey = (Void)*
+ * {@snippet lang=c : NSSpeechDictionaryEntrySpelling (Void)*
  */
 private val NSSpeechDictionaryEntrySpelling_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSSpeechDictionaryEntrySpelling_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSSpeechDictionaryEntrySpelling").orElseThrow().reinterpret(NSSpeechDictionaryEntrySpelling_LAYOUT.byteSize()) }
@@ -1658,7 +1658,7 @@ var NSSpeechDictionaryEntrySpelling: MemorySegment
     set(value) = NSSpeechDictionaryEntrySpelling_VH.set(NSSpeechDictionaryEntrySpelling_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSSpeechDictionaryEntryPhonemes typedef const NSSpeechDictionaryKey = (Void)*
+ * {@snippet lang=c : NSSpeechDictionaryEntryPhonemes (Void)*
  */
 private val NSSpeechDictionaryEntryPhonemes_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSSpeechDictionaryEntryPhonemes_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSSpeechDictionaryEntryPhonemes").orElseThrow().reinterpret(NSSpeechDictionaryEntryPhonemes_LAYOUT.byteSize()) }
@@ -1710,7 +1710,7 @@ var NSVoiceGenderFemale: MemorySegment
     set(value) = NSVoiceGenderFemale_VH.set(NSVoiceGenderFemale_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSVoiceGenderNeutral typedef const NSVoiceGenderName = (Void)*
+ * {@snippet lang=c : NSVoiceGenderNeutral (Void)*
  */
 private val NSVoiceGenderNeutral_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSVoiceGenderNeutral_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSVoiceGenderNeutral").orElseThrow().reinterpret(NSVoiceGenderNeutral_LAYOUT.byteSize()) }
@@ -1723,7 +1723,7 @@ var NSVoiceGenderNeutral: MemorySegment
     set(value) = NSVoiceGenderNeutral_VH.set(NSVoiceGenderNeutral_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSSpeechStatusProperty typedef const NSSpeechPropertyKey = (Void)*
+ * {@snippet lang=c : NSSpeechStatusProperty (Void)*
  */
 private val NSSpeechStatusProperty_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSSpeechStatusProperty_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSSpeechStatusProperty").orElseThrow().reinterpret(NSSpeechStatusProperty_LAYOUT.byteSize()) }
@@ -1736,7 +1736,7 @@ var NSSpeechStatusProperty: MemorySegment
     set(value) = NSSpeechStatusProperty_VH.set(NSSpeechStatusProperty_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSSpeechErrorsProperty typedef const NSSpeechPropertyKey = (Void)*
+ * {@snippet lang=c : NSSpeechErrorsProperty (Void)*
  */
 private val NSSpeechErrorsProperty_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSSpeechErrorsProperty_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSSpeechErrorsProperty").orElseThrow().reinterpret(NSSpeechErrorsProperty_LAYOUT.byteSize()) }
@@ -1749,7 +1749,7 @@ var NSSpeechErrorsProperty: MemorySegment
     set(value) = NSSpeechErrorsProperty_VH.set(NSSpeechErrorsProperty_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSSpeechInputModeProperty typedef const NSSpeechPropertyKey = (Void)*
+ * {@snippet lang=c : NSSpeechInputModeProperty (Void)*
  */
 private val NSSpeechInputModeProperty_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSSpeechInputModeProperty_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSSpeechInputModeProperty").orElseThrow().reinterpret(NSSpeechInputModeProperty_LAYOUT.byteSize()) }
@@ -1762,7 +1762,7 @@ var NSSpeechInputModeProperty: MemorySegment
     set(value) = NSSpeechInputModeProperty_VH.set(NSSpeechInputModeProperty_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSSpeechCharacterModeProperty typedef const NSSpeechPropertyKey = (Void)*
+ * {@snippet lang=c : NSSpeechCharacterModeProperty (Void)*
  */
 private val NSSpeechCharacterModeProperty_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSSpeechCharacterModeProperty_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSSpeechCharacterModeProperty").orElseThrow().reinterpret(NSSpeechCharacterModeProperty_LAYOUT.byteSize()) }
@@ -1775,7 +1775,7 @@ var NSSpeechCharacterModeProperty: MemorySegment
     set(value) = NSSpeechCharacterModeProperty_VH.set(NSSpeechCharacterModeProperty_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSSpeechNumberModeProperty typedef const NSSpeechPropertyKey = (Void)*
+ * {@snippet lang=c : NSSpeechNumberModeProperty (Void)*
  */
 private val NSSpeechNumberModeProperty_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSSpeechNumberModeProperty_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSSpeechNumberModeProperty").orElseThrow().reinterpret(NSSpeechNumberModeProperty_LAYOUT.byteSize()) }
@@ -1788,7 +1788,7 @@ var NSSpeechNumberModeProperty: MemorySegment
     set(value) = NSSpeechNumberModeProperty_VH.set(NSSpeechNumberModeProperty_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSSpeechRateProperty typedef const NSSpeechPropertyKey = (Void)*
+ * {@snippet lang=c : NSSpeechRateProperty (Void)*
  */
 private val NSSpeechRateProperty_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSSpeechRateProperty_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSSpeechRateProperty").orElseThrow().reinterpret(NSSpeechRateProperty_LAYOUT.byteSize()) }
@@ -1801,7 +1801,7 @@ var NSSpeechRateProperty: MemorySegment
     set(value) = NSSpeechRateProperty_VH.set(NSSpeechRateProperty_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSSpeechPitchBaseProperty typedef const NSSpeechPropertyKey = (Void)*
+ * {@snippet lang=c : NSSpeechPitchBaseProperty (Void)*
  */
 private val NSSpeechPitchBaseProperty_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSSpeechPitchBaseProperty_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSSpeechPitchBaseProperty").orElseThrow().reinterpret(NSSpeechPitchBaseProperty_LAYOUT.byteSize()) }
@@ -1814,7 +1814,7 @@ var NSSpeechPitchBaseProperty: MemorySegment
     set(value) = NSSpeechPitchBaseProperty_VH.set(NSSpeechPitchBaseProperty_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSSpeechPitchModProperty typedef const NSSpeechPropertyKey = (Void)*
+ * {@snippet lang=c : NSSpeechPitchModProperty (Void)*
  */
 private val NSSpeechPitchModProperty_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSSpeechPitchModProperty_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSSpeechPitchModProperty").orElseThrow().reinterpret(NSSpeechPitchModProperty_LAYOUT.byteSize()) }
@@ -1827,7 +1827,7 @@ var NSSpeechPitchModProperty: MemorySegment
     set(value) = NSSpeechPitchModProperty_VH.set(NSSpeechPitchModProperty_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSSpeechVolumeProperty typedef const NSSpeechPropertyKey = (Void)*
+ * {@snippet lang=c : NSSpeechVolumeProperty (Void)*
  */
 private val NSSpeechVolumeProperty_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSSpeechVolumeProperty_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSSpeechVolumeProperty").orElseThrow().reinterpret(NSSpeechVolumeProperty_LAYOUT.byteSize()) }
@@ -1840,7 +1840,7 @@ var NSSpeechVolumeProperty: MemorySegment
     set(value) = NSSpeechVolumeProperty_VH.set(NSSpeechVolumeProperty_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSSpeechSynthesizerInfoProperty typedef const NSSpeechPropertyKey = (Void)*
+ * {@snippet lang=c : NSSpeechSynthesizerInfoProperty (Void)*
  */
 private val NSSpeechSynthesizerInfoProperty_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSSpeechSynthesizerInfoProperty_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSSpeechSynthesizerInfoProperty").orElseThrow().reinterpret(NSSpeechSynthesizerInfoProperty_LAYOUT.byteSize()) }
@@ -1853,7 +1853,7 @@ var NSSpeechSynthesizerInfoProperty: MemorySegment
     set(value) = NSSpeechSynthesizerInfoProperty_VH.set(NSSpeechSynthesizerInfoProperty_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSSpeechRecentSyncProperty typedef const NSSpeechPropertyKey = (Void)*
+ * {@snippet lang=c : NSSpeechRecentSyncProperty (Void)*
  */
 private val NSSpeechRecentSyncProperty_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSSpeechRecentSyncProperty_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSSpeechRecentSyncProperty").orElseThrow().reinterpret(NSSpeechRecentSyncProperty_LAYOUT.byteSize()) }
@@ -1866,7 +1866,7 @@ var NSSpeechRecentSyncProperty: MemorySegment
     set(value) = NSSpeechRecentSyncProperty_VH.set(NSSpeechRecentSyncProperty_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSSpeechPhonemeSymbolsProperty typedef const NSSpeechPropertyKey = (Void)*
+ * {@snippet lang=c : NSSpeechPhonemeSymbolsProperty (Void)*
  */
 private val NSSpeechPhonemeSymbolsProperty_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSSpeechPhonemeSymbolsProperty_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSSpeechPhonemeSymbolsProperty").orElseThrow().reinterpret(NSSpeechPhonemeSymbolsProperty_LAYOUT.byteSize()) }
@@ -1879,7 +1879,7 @@ var NSSpeechPhonemeSymbolsProperty: MemorySegment
     set(value) = NSSpeechPhonemeSymbolsProperty_VH.set(NSSpeechPhonemeSymbolsProperty_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSSpeechCurrentVoiceProperty typedef const NSSpeechPropertyKey = (Void)*
+ * {@snippet lang=c : NSSpeechCurrentVoiceProperty (Void)*
  */
 private val NSSpeechCurrentVoiceProperty_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSSpeechCurrentVoiceProperty_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSSpeechCurrentVoiceProperty").orElseThrow().reinterpret(NSSpeechCurrentVoiceProperty_LAYOUT.byteSize()) }
@@ -1892,7 +1892,7 @@ var NSSpeechCurrentVoiceProperty: MemorySegment
     set(value) = NSSpeechCurrentVoiceProperty_VH.set(NSSpeechCurrentVoiceProperty_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSSpeechCommandDelimiterProperty typedef const NSSpeechPropertyKey = (Void)*
+ * {@snippet lang=c : NSSpeechCommandDelimiterProperty (Void)*
  */
 private val NSSpeechCommandDelimiterProperty_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSSpeechCommandDelimiterProperty_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSSpeechCommandDelimiterProperty").orElseThrow().reinterpret(NSSpeechCommandDelimiterProperty_LAYOUT.byteSize()) }
@@ -1905,7 +1905,7 @@ var NSSpeechCommandDelimiterProperty: MemorySegment
     set(value) = NSSpeechCommandDelimiterProperty_VH.set(NSSpeechCommandDelimiterProperty_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSSpeechResetProperty typedef const NSSpeechPropertyKey = (Void)*
+ * {@snippet lang=c : NSSpeechResetProperty (Void)*
  */
 private val NSSpeechResetProperty_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSSpeechResetProperty_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSSpeechResetProperty").orElseThrow().reinterpret(NSSpeechResetProperty_LAYOUT.byteSize()) }
@@ -1918,7 +1918,7 @@ var NSSpeechResetProperty: MemorySegment
     set(value) = NSSpeechResetProperty_VH.set(NSSpeechResetProperty_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSSpeechOutputToFileURLProperty typedef const NSSpeechPropertyKey = (Void)*
+ * {@snippet lang=c : NSSpeechOutputToFileURLProperty (Void)*
  */
 private val NSSpeechOutputToFileURLProperty_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSSpeechOutputToFileURLProperty_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSSpeechOutputToFileURLProperty").orElseThrow().reinterpret(NSSpeechOutputToFileURLProperty_LAYOUT.byteSize()) }
@@ -1931,7 +1931,7 @@ var NSSpeechOutputToFileURLProperty: MemorySegment
     set(value) = NSSpeechOutputToFileURLProperty_VH.set(NSSpeechOutputToFileURLProperty_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSVoiceLanguage typedef const NSVoiceAttributeKey = (Void)*
+ * {@snippet lang=c : NSVoiceLanguage (Void)*
  */
 private val NSVoiceLanguage_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSVoiceLanguage_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSVoiceLanguage").orElseThrow().reinterpret(NSVoiceLanguage_LAYOUT.byteSize()) }
@@ -1944,7 +1944,7 @@ var NSVoiceLanguage: MemorySegment
     set(value) = NSVoiceLanguage_VH.set(NSVoiceLanguage_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSSpeechModeText typedef const NSSpeechMode = (Void)*
+ * {@snippet lang=c : NSSpeechModeText (Void)*
  */
 private val NSSpeechModeText_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSSpeechModeText_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSSpeechModeText").orElseThrow().reinterpret(NSSpeechModeText_LAYOUT.byteSize()) }
@@ -1957,7 +1957,7 @@ var NSSpeechModeText: MemorySegment
     set(value) = NSSpeechModeText_VH.set(NSSpeechModeText_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSSpeechModePhoneme typedef const NSSpeechMode = (Void)*
+ * {@snippet lang=c : NSSpeechModePhoneme (Void)*
  */
 private val NSSpeechModePhoneme_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSSpeechModePhoneme_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSSpeechModePhoneme").orElseThrow().reinterpret(NSSpeechModePhoneme_LAYOUT.byteSize()) }
@@ -1970,7 +1970,7 @@ var NSSpeechModePhoneme: MemorySegment
     set(value) = NSSpeechModePhoneme_VH.set(NSSpeechModePhoneme_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSSpeechModeNormal typedef const NSSpeechMode = (Void)*
+ * {@snippet lang=c : NSSpeechModeNormal (Void)*
  */
 private val NSSpeechModeNormal_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSSpeechModeNormal_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSSpeechModeNormal").orElseThrow().reinterpret(NSSpeechModeNormal_LAYOUT.byteSize()) }
@@ -1983,7 +1983,7 @@ var NSSpeechModeNormal: MemorySegment
     set(value) = NSSpeechModeNormal_VH.set(NSSpeechModeNormal_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSSpeechModeLiteral typedef const NSSpeechMode = (Void)*
+ * {@snippet lang=c : NSSpeechModeLiteral (Void)*
  */
 private val NSSpeechModeLiteral_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSSpeechModeLiteral_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSSpeechModeLiteral").orElseThrow().reinterpret(NSSpeechModeLiteral_LAYOUT.byteSize()) }
@@ -1996,7 +1996,7 @@ var NSSpeechModeLiteral: MemorySegment
     set(value) = NSSpeechModeLiteral_VH.set(NSSpeechModeLiteral_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSSpeechStatusOutputBusy typedef const NSSpeechStatusKey = (Void)*
+ * {@snippet lang=c : NSSpeechStatusOutputBusy (Void)*
  */
 private val NSSpeechStatusOutputBusy_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSSpeechStatusOutputBusy_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSSpeechStatusOutputBusy").orElseThrow().reinterpret(NSSpeechStatusOutputBusy_LAYOUT.byteSize()) }
@@ -2009,7 +2009,7 @@ var NSSpeechStatusOutputBusy: MemorySegment
     set(value) = NSSpeechStatusOutputBusy_VH.set(NSSpeechStatusOutputBusy_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSSpeechStatusOutputPaused typedef const NSSpeechStatusKey = (Void)*
+ * {@snippet lang=c : NSSpeechStatusOutputPaused (Void)*
  */
 private val NSSpeechStatusOutputPaused_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSSpeechStatusOutputPaused_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSSpeechStatusOutputPaused").orElseThrow().reinterpret(NSSpeechStatusOutputPaused_LAYOUT.byteSize()) }
@@ -2022,7 +2022,7 @@ var NSSpeechStatusOutputPaused: MemorySegment
     set(value) = NSSpeechStatusOutputPaused_VH.set(NSSpeechStatusOutputPaused_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSSpeechStatusNumberOfCharactersLeft typedef const NSSpeechStatusKey = (Void)*
+ * {@snippet lang=c : NSSpeechStatusNumberOfCharactersLeft (Void)*
  */
 private val NSSpeechStatusNumberOfCharactersLeft_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSSpeechStatusNumberOfCharactersLeft_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSSpeechStatusNumberOfCharactersLeft").orElseThrow().reinterpret(NSSpeechStatusNumberOfCharactersLeft_LAYOUT.byteSize()) }
@@ -2035,7 +2035,7 @@ var NSSpeechStatusNumberOfCharactersLeft: MemorySegment
     set(value) = NSSpeechStatusNumberOfCharactersLeft_VH.set(NSSpeechStatusNumberOfCharactersLeft_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSSpeechStatusPhonemeCode typedef const NSSpeechStatusKey = (Void)*
+ * {@snippet lang=c : NSSpeechStatusPhonemeCode (Void)*
  */
 private val NSSpeechStatusPhonemeCode_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSSpeechStatusPhonemeCode_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSSpeechStatusPhonemeCode").orElseThrow().reinterpret(NSSpeechStatusPhonemeCode_LAYOUT.byteSize()) }
@@ -2048,7 +2048,7 @@ var NSSpeechStatusPhonemeCode: MemorySegment
     set(value) = NSSpeechStatusPhonemeCode_VH.set(NSSpeechStatusPhonemeCode_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSSpeechErrorCount typedef const NSSpeechErrorKey = (Void)*
+ * {@snippet lang=c : NSSpeechErrorCount (Void)*
  */
 private val NSSpeechErrorCount_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSSpeechErrorCount_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSSpeechErrorCount").orElseThrow().reinterpret(NSSpeechErrorCount_LAYOUT.byteSize()) }
@@ -2061,7 +2061,7 @@ var NSSpeechErrorCount: MemorySegment
     set(value) = NSSpeechErrorCount_VH.set(NSSpeechErrorCount_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSSpeechErrorOldestCode typedef const NSSpeechErrorKey = (Void)*
+ * {@snippet lang=c : NSSpeechErrorOldestCode (Void)*
  */
 private val NSSpeechErrorOldestCode_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSSpeechErrorOldestCode_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSSpeechErrorOldestCode").orElseThrow().reinterpret(NSSpeechErrorOldestCode_LAYOUT.byteSize()) }
@@ -2074,7 +2074,7 @@ var NSSpeechErrorOldestCode: MemorySegment
     set(value) = NSSpeechErrorOldestCode_VH.set(NSSpeechErrorOldestCode_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSSpeechErrorOldestCharacterOffset typedef const NSSpeechErrorKey = (Void)*
+ * {@snippet lang=c : NSSpeechErrorOldestCharacterOffset (Void)*
  */
 private val NSSpeechErrorOldestCharacterOffset_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSSpeechErrorOldestCharacterOffset_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSSpeechErrorOldestCharacterOffset").orElseThrow().reinterpret(NSSpeechErrorOldestCharacterOffset_LAYOUT.byteSize()) }
@@ -2087,7 +2087,7 @@ var NSSpeechErrorOldestCharacterOffset: MemorySegment
     set(value) = NSSpeechErrorOldestCharacterOffset_VH.set(NSSpeechErrorOldestCharacterOffset_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSSpeechErrorNewestCode typedef const NSSpeechErrorKey = (Void)*
+ * {@snippet lang=c : NSSpeechErrorNewestCode (Void)*
  */
 private val NSSpeechErrorNewestCode_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSSpeechErrorNewestCode_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSSpeechErrorNewestCode").orElseThrow().reinterpret(NSSpeechErrorNewestCode_LAYOUT.byteSize()) }
@@ -2100,7 +2100,7 @@ var NSSpeechErrorNewestCode: MemorySegment
     set(value) = NSSpeechErrorNewestCode_VH.set(NSSpeechErrorNewestCode_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSSpeechErrorNewestCharacterOffset typedef const NSSpeechErrorKey = (Void)*
+ * {@snippet lang=c : NSSpeechErrorNewestCharacterOffset (Void)*
  */
 private val NSSpeechErrorNewestCharacterOffset_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSSpeechErrorNewestCharacterOffset_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSSpeechErrorNewestCharacterOffset").orElseThrow().reinterpret(NSSpeechErrorNewestCharacterOffset_LAYOUT.byteSize()) }
@@ -2113,7 +2113,7 @@ var NSSpeechErrorNewestCharacterOffset: MemorySegment
     set(value) = NSSpeechErrorNewestCharacterOffset_VH.set(NSSpeechErrorNewestCharacterOffset_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSSpeechSynthesizerInfoIdentifier typedef const NSSpeechSynthesizerInfoKey = (Void)*
+ * {@snippet lang=c : NSSpeechSynthesizerInfoIdentifier (Void)*
  */
 private val NSSpeechSynthesizerInfoIdentifier_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSSpeechSynthesizerInfoIdentifier_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSSpeechSynthesizerInfoIdentifier").orElseThrow().reinterpret(NSSpeechSynthesizerInfoIdentifier_LAYOUT.byteSize()) }
@@ -2126,7 +2126,7 @@ var NSSpeechSynthesizerInfoIdentifier: MemorySegment
     set(value) = NSSpeechSynthesizerInfoIdentifier_VH.set(NSSpeechSynthesizerInfoIdentifier_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSSpeechSynthesizerInfoVersion typedef const NSSpeechSynthesizerInfoKey = (Void)*
+ * {@snippet lang=c : NSSpeechSynthesizerInfoVersion (Void)*
  */
 private val NSSpeechSynthesizerInfoVersion_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSSpeechSynthesizerInfoVersion_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSSpeechSynthesizerInfoVersion").orElseThrow().reinterpret(NSSpeechSynthesizerInfoVersion_LAYOUT.byteSize()) }
@@ -2139,7 +2139,7 @@ var NSSpeechSynthesizerInfoVersion: MemorySegment
     set(value) = NSSpeechSynthesizerInfoVersion_VH.set(NSSpeechSynthesizerInfoVersion_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSSpeechPhonemeInfoOpcode typedef const NSSpeechPhonemeInfoKey = (Void)*
+ * {@snippet lang=c : NSSpeechPhonemeInfoOpcode (Void)*
  */
 private val NSSpeechPhonemeInfoOpcode_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSSpeechPhonemeInfoOpcode_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSSpeechPhonemeInfoOpcode").orElseThrow().reinterpret(NSSpeechPhonemeInfoOpcode_LAYOUT.byteSize()) }
@@ -2152,7 +2152,7 @@ var NSSpeechPhonemeInfoOpcode: MemorySegment
     set(value) = NSSpeechPhonemeInfoOpcode_VH.set(NSSpeechPhonemeInfoOpcode_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSSpeechPhonemeInfoSymbol typedef const NSSpeechPhonemeInfoKey = (Void)*
+ * {@snippet lang=c : NSSpeechPhonemeInfoSymbol (Void)*
  */
 private val NSSpeechPhonemeInfoSymbol_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSSpeechPhonemeInfoSymbol_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSSpeechPhonemeInfoSymbol").orElseThrow().reinterpret(NSSpeechPhonemeInfoSymbol_LAYOUT.byteSize()) }
@@ -2165,7 +2165,7 @@ var NSSpeechPhonemeInfoSymbol: MemorySegment
     set(value) = NSSpeechPhonemeInfoSymbol_VH.set(NSSpeechPhonemeInfoSymbol_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSSpeechPhonemeInfoExample typedef const NSSpeechPhonemeInfoKey = (Void)*
+ * {@snippet lang=c : NSSpeechPhonemeInfoExample (Void)*
  */
 private val NSSpeechPhonemeInfoExample_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSSpeechPhonemeInfoExample_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSSpeechPhonemeInfoExample").orElseThrow().reinterpret(NSSpeechPhonemeInfoExample_LAYOUT.byteSize()) }
@@ -2178,7 +2178,7 @@ var NSSpeechPhonemeInfoExample: MemorySegment
     set(value) = NSSpeechPhonemeInfoExample_VH.set(NSSpeechPhonemeInfoExample_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSSpeechPhonemeInfoHiliteStart typedef const NSSpeechPhonemeInfoKey = (Void)*
+ * {@snippet lang=c : NSSpeechPhonemeInfoHiliteStart (Void)*
  */
 private val NSSpeechPhonemeInfoHiliteStart_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSSpeechPhonemeInfoHiliteStart_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSSpeechPhonemeInfoHiliteStart").orElseThrow().reinterpret(NSSpeechPhonemeInfoHiliteStart_LAYOUT.byteSize()) }
@@ -2191,7 +2191,7 @@ var NSSpeechPhonemeInfoHiliteStart: MemorySegment
     set(value) = NSSpeechPhonemeInfoHiliteStart_VH.set(NSSpeechPhonemeInfoHiliteStart_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSSpeechPhonemeInfoHiliteEnd typedef const NSSpeechPhonemeInfoKey = (Void)*
+ * {@snippet lang=c : NSSpeechPhonemeInfoHiliteEnd (Void)*
  */
 private val NSSpeechPhonemeInfoHiliteEnd_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSSpeechPhonemeInfoHiliteEnd_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSSpeechPhonemeInfoHiliteEnd").orElseThrow().reinterpret(NSSpeechPhonemeInfoHiliteEnd_LAYOUT.byteSize()) }
@@ -2204,7 +2204,7 @@ var NSSpeechPhonemeInfoHiliteEnd: MemorySegment
     set(value) = NSSpeechPhonemeInfoHiliteEnd_VH.set(NSSpeechPhonemeInfoHiliteEnd_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSSpeechCommandPrefix typedef const NSSpeechCommandDelimiterKey = (Void)*
+ * {@snippet lang=c : NSSpeechCommandPrefix (Void)*
  */
 private val NSSpeechCommandPrefix_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSSpeechCommandPrefix_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSSpeechCommandPrefix").orElseThrow().reinterpret(NSSpeechCommandPrefix_LAYOUT.byteSize()) }
@@ -2217,7 +2217,7 @@ var NSSpeechCommandPrefix: MemorySegment
     set(value) = NSSpeechCommandPrefix_VH.set(NSSpeechCommandPrefix_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSSpeechCommandSuffix typedef const NSSpeechCommandDelimiterKey = (Void)*
+ * {@snippet lang=c : NSSpeechCommandSuffix (Void)*
  */
 private val NSSpeechCommandSuffix_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSSpeechCommandSuffix_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSSpeechCommandSuffix").orElseThrow().reinterpret(NSSpeechCommandSuffix_LAYOUT.byteSize()) }
@@ -2230,7 +2230,7 @@ var NSSpeechCommandSuffix: MemorySegment
     set(value) = NSSpeechCommandSuffix_VH.set(NSSpeechCommandSuffix_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSTextCheckingOrthographyKey typedef NSTextCheckingOptionKey = typedef NSString = (Void)*
+ * {@snippet lang=c : NSTextCheckingOrthographyKey (Void)*
  */
 private val NSTextCheckingOrthographyKey_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSTextCheckingOrthographyKey_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSTextCheckingOrthographyKey").orElseThrow().reinterpret(NSTextCheckingOrthographyKey_LAYOUT.byteSize()) }
@@ -2243,7 +2243,7 @@ var NSTextCheckingOrthographyKey: MemorySegment
     set(value) = NSTextCheckingOrthographyKey_VH.set(NSTextCheckingOrthographyKey_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSTextCheckingQuotesKey typedef NSTextCheckingOptionKey = typedef NSString = (Void)*
+ * {@snippet lang=c : NSTextCheckingQuotesKey (Void)*
  */
 private val NSTextCheckingQuotesKey_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSTextCheckingQuotesKey_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSTextCheckingQuotesKey").orElseThrow().reinterpret(NSTextCheckingQuotesKey_LAYOUT.byteSize()) }
@@ -2256,7 +2256,7 @@ var NSTextCheckingQuotesKey: MemorySegment
     set(value) = NSTextCheckingQuotesKey_VH.set(NSTextCheckingQuotesKey_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSTextCheckingReplacementsKey typedef NSTextCheckingOptionKey = typedef NSString = (Void)*
+ * {@snippet lang=c : NSTextCheckingReplacementsKey (Void)*
  */
 private val NSTextCheckingReplacementsKey_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSTextCheckingReplacementsKey_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSTextCheckingReplacementsKey").orElseThrow().reinterpret(NSTextCheckingReplacementsKey_LAYOUT.byteSize()) }
@@ -2269,7 +2269,7 @@ var NSTextCheckingReplacementsKey: MemorySegment
     set(value) = NSTextCheckingReplacementsKey_VH.set(NSTextCheckingReplacementsKey_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSTextCheckingReferenceDateKey typedef NSTextCheckingOptionKey = typedef NSString = (Void)*
+ * {@snippet lang=c : NSTextCheckingReferenceDateKey (Void)*
  */
 private val NSTextCheckingReferenceDateKey_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSTextCheckingReferenceDateKey_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSTextCheckingReferenceDateKey").orElseThrow().reinterpret(NSTextCheckingReferenceDateKey_LAYOUT.byteSize()) }
@@ -2282,7 +2282,7 @@ var NSTextCheckingReferenceDateKey: MemorySegment
     set(value) = NSTextCheckingReferenceDateKey_VH.set(NSTextCheckingReferenceDateKey_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSTextCheckingReferenceTimeZoneKey typedef NSTextCheckingOptionKey = typedef NSString = (Void)*
+ * {@snippet lang=c : NSTextCheckingReferenceTimeZoneKey (Void)*
  */
 private val NSTextCheckingReferenceTimeZoneKey_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSTextCheckingReferenceTimeZoneKey_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSTextCheckingReferenceTimeZoneKey").orElseThrow().reinterpret(NSTextCheckingReferenceTimeZoneKey_LAYOUT.byteSize()) }
@@ -2295,7 +2295,7 @@ var NSTextCheckingReferenceTimeZoneKey: MemorySegment
     set(value) = NSTextCheckingReferenceTimeZoneKey_VH.set(NSTextCheckingReferenceTimeZoneKey_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSTextCheckingDocumentURLKey typedef NSTextCheckingOptionKey = typedef NSString = (Void)*
+ * {@snippet lang=c : NSTextCheckingDocumentURLKey (Void)*
  */
 private val NSTextCheckingDocumentURLKey_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSTextCheckingDocumentURLKey_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSTextCheckingDocumentURLKey").orElseThrow().reinterpret(NSTextCheckingDocumentURLKey_LAYOUT.byteSize()) }
@@ -2308,7 +2308,7 @@ var NSTextCheckingDocumentURLKey: MemorySegment
     set(value) = NSTextCheckingDocumentURLKey_VH.set(NSTextCheckingDocumentURLKey_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSTextCheckingDocumentTitleKey typedef NSTextCheckingOptionKey = typedef NSString = (Void)*
+ * {@snippet lang=c : NSTextCheckingDocumentTitleKey (Void)*
  */
 private val NSTextCheckingDocumentTitleKey_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSTextCheckingDocumentTitleKey_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSTextCheckingDocumentTitleKey").orElseThrow().reinterpret(NSTextCheckingDocumentTitleKey_LAYOUT.byteSize()) }
@@ -2321,7 +2321,7 @@ var NSTextCheckingDocumentTitleKey: MemorySegment
     set(value) = NSTextCheckingDocumentTitleKey_VH.set(NSTextCheckingDocumentTitleKey_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSTextCheckingDocumentAuthorKey typedef NSTextCheckingOptionKey = typedef NSString = (Void)*
+ * {@snippet lang=c : NSTextCheckingDocumentAuthorKey (Void)*
  */
 private val NSTextCheckingDocumentAuthorKey_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSTextCheckingDocumentAuthorKey_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSTextCheckingDocumentAuthorKey").orElseThrow().reinterpret(NSTextCheckingDocumentAuthorKey_LAYOUT.byteSize()) }
@@ -2334,7 +2334,7 @@ var NSTextCheckingDocumentAuthorKey: MemorySegment
     set(value) = NSTextCheckingDocumentAuthorKey_VH.set(NSTextCheckingDocumentAuthorKey_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSTextCheckingRegularExpressionsKey typedef NSTextCheckingOptionKey = typedef NSString = (Void)*
+ * {@snippet lang=c : NSTextCheckingRegularExpressionsKey (Void)*
  */
 private val NSTextCheckingRegularExpressionsKey_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSTextCheckingRegularExpressionsKey_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSTextCheckingRegularExpressionsKey").orElseThrow().reinterpret(NSTextCheckingRegularExpressionsKey_LAYOUT.byteSize()) }
@@ -2347,7 +2347,7 @@ var NSTextCheckingRegularExpressionsKey: MemorySegment
     set(value) = NSTextCheckingRegularExpressionsKey_VH.set(NSTextCheckingRegularExpressionsKey_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSTextCheckingSelectedRangeKey typedef NSTextCheckingOptionKey = typedef NSString = (Void)*
+ * {@snippet lang=c : NSTextCheckingSelectedRangeKey (Void)*
  */
 private val NSTextCheckingSelectedRangeKey_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSTextCheckingSelectedRangeKey_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSTextCheckingSelectedRangeKey").orElseThrow().reinterpret(NSTextCheckingSelectedRangeKey_LAYOUT.byteSize()) }
@@ -2360,7 +2360,7 @@ var NSTextCheckingSelectedRangeKey: MemorySegment
     set(value) = NSTextCheckingSelectedRangeKey_VH.set(NSTextCheckingSelectedRangeKey_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSTextCheckingGenerateInlinePredictionsKey typedef NSTextCheckingOptionKey = typedef NSString = (Void)*
+ * {@snippet lang=c : NSTextCheckingGenerateInlinePredictionsKey (Void)*
  */
 private val NSTextCheckingGenerateInlinePredictionsKey_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSTextCheckingGenerateInlinePredictionsKey_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSTextCheckingGenerateInlinePredictionsKey").orElseThrow().reinterpret(NSTextCheckingGenerateInlinePredictionsKey_LAYOUT.byteSize()) }
@@ -2373,7 +2373,7 @@ var NSTextCheckingGenerateInlinePredictionsKey: MemorySegment
     set(value) = NSTextCheckingGenerateInlinePredictionsKey_VH.set(NSTextCheckingGenerateInlinePredictionsKey_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSTextCheckingAutomaticCapitalizationEnabledKey typedef NSTextCheckingOptionKey = typedef NSString = (Void)*
+ * {@snippet lang=c : NSTextCheckingAutomaticCapitalizationEnabledKey (Void)*
  */
 private val NSTextCheckingAutomaticCapitalizationEnabledKey_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSTextCheckingAutomaticCapitalizationEnabledKey_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSTextCheckingAutomaticCapitalizationEnabledKey").orElseThrow().reinterpret(NSTextCheckingAutomaticCapitalizationEnabledKey_LAYOUT.byteSize()) }
@@ -2386,7 +2386,7 @@ var NSTextCheckingAutomaticCapitalizationEnabledKey: MemorySegment
     set(value) = NSTextCheckingAutomaticCapitalizationEnabledKey_VH.set(NSTextCheckingAutomaticCapitalizationEnabledKey_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSTextCheckingWaitForAllGrammarCheckingResultsKey typedef NSTextCheckingOptionKey = typedef NSString = (Void)*
+ * {@snippet lang=c : NSTextCheckingWaitForAllGrammarCheckingResultsKey (Void)*
  */
 private val NSTextCheckingWaitForAllGrammarCheckingResultsKey_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSTextCheckingWaitForAllGrammarCheckingResultsKey_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSTextCheckingWaitForAllGrammarCheckingResultsKey").orElseThrow().reinterpret(NSTextCheckingWaitForAllGrammarCheckingResultsKey_LAYOUT.byteSize()) }
@@ -2399,7 +2399,7 @@ var NSTextCheckingWaitForAllGrammarCheckingResultsKey: MemorySegment
     set(value) = NSTextCheckingWaitForAllGrammarCheckingResultsKey_VH.set(NSTextCheckingWaitForAllGrammarCheckingResultsKey_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSSpellCheckerDidChangeAutomaticSpellingCorrectionNotification typedef const NSNotificationName = (Void)*
+ * {@snippet lang=c : NSSpellCheckerDidChangeAutomaticSpellingCorrectionNotification (Void)*
  */
 private val NSSpellCheckerDidChangeAutomaticSpellingCorrectionNotification_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSSpellCheckerDidChangeAutomaticSpellingCorrectionNotification_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSSpellCheckerDidChangeAutomaticSpellingCorrectionNotification").orElseThrow().reinterpret(NSSpellCheckerDidChangeAutomaticSpellingCorrectionNotification_LAYOUT.byteSize()) }
@@ -2412,7 +2412,7 @@ var NSSpellCheckerDidChangeAutomaticSpellingCorrectionNotification: MemorySegmen
     set(value) = NSSpellCheckerDidChangeAutomaticSpellingCorrectionNotification_VH.set(NSSpellCheckerDidChangeAutomaticSpellingCorrectionNotification_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSSpellCheckerDidChangeAutomaticTextReplacementNotification typedef const NSNotificationName = (Void)*
+ * {@snippet lang=c : NSSpellCheckerDidChangeAutomaticTextReplacementNotification (Void)*
  */
 private val NSSpellCheckerDidChangeAutomaticTextReplacementNotification_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSSpellCheckerDidChangeAutomaticTextReplacementNotification_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSSpellCheckerDidChangeAutomaticTextReplacementNotification").orElseThrow().reinterpret(NSSpellCheckerDidChangeAutomaticTextReplacementNotification_LAYOUT.byteSize()) }
@@ -2425,7 +2425,7 @@ var NSSpellCheckerDidChangeAutomaticTextReplacementNotification: MemorySegment
     set(value) = NSSpellCheckerDidChangeAutomaticTextReplacementNotification_VH.set(NSSpellCheckerDidChangeAutomaticTextReplacementNotification_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSSpellCheckerDidChangeAutomaticQuoteSubstitutionNotification typedef const NSNotificationName = (Void)*
+ * {@snippet lang=c : NSSpellCheckerDidChangeAutomaticQuoteSubstitutionNotification (Void)*
  */
 private val NSSpellCheckerDidChangeAutomaticQuoteSubstitutionNotification_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSSpellCheckerDidChangeAutomaticQuoteSubstitutionNotification_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSSpellCheckerDidChangeAutomaticQuoteSubstitutionNotification").orElseThrow().reinterpret(NSSpellCheckerDidChangeAutomaticQuoteSubstitutionNotification_LAYOUT.byteSize()) }
@@ -2438,7 +2438,7 @@ var NSSpellCheckerDidChangeAutomaticQuoteSubstitutionNotification: MemorySegment
     set(value) = NSSpellCheckerDidChangeAutomaticQuoteSubstitutionNotification_VH.set(NSSpellCheckerDidChangeAutomaticQuoteSubstitutionNotification_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSSpellCheckerDidChangeAutomaticDashSubstitutionNotification typedef const NSNotificationName = (Void)*
+ * {@snippet lang=c : NSSpellCheckerDidChangeAutomaticDashSubstitutionNotification (Void)*
  */
 private val NSSpellCheckerDidChangeAutomaticDashSubstitutionNotification_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSSpellCheckerDidChangeAutomaticDashSubstitutionNotification_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSSpellCheckerDidChangeAutomaticDashSubstitutionNotification").orElseThrow().reinterpret(NSSpellCheckerDidChangeAutomaticDashSubstitutionNotification_LAYOUT.byteSize()) }
@@ -2451,7 +2451,7 @@ var NSSpellCheckerDidChangeAutomaticDashSubstitutionNotification: MemorySegment
     set(value) = NSSpellCheckerDidChangeAutomaticDashSubstitutionNotification_VH.set(NSSpellCheckerDidChangeAutomaticDashSubstitutionNotification_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSSpellCheckerDidChangeAutomaticCapitalizationNotification typedef const NSNotificationName = (Void)*
+ * {@snippet lang=c : NSSpellCheckerDidChangeAutomaticCapitalizationNotification (Void)*
  */
 private val NSSpellCheckerDidChangeAutomaticCapitalizationNotification_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSSpellCheckerDidChangeAutomaticCapitalizationNotification_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSSpellCheckerDidChangeAutomaticCapitalizationNotification").orElseThrow().reinterpret(NSSpellCheckerDidChangeAutomaticCapitalizationNotification_LAYOUT.byteSize()) }
@@ -2464,7 +2464,7 @@ var NSSpellCheckerDidChangeAutomaticCapitalizationNotification: MemorySegment
     set(value) = NSSpellCheckerDidChangeAutomaticCapitalizationNotification_VH.set(NSSpellCheckerDidChangeAutomaticCapitalizationNotification_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSSpellCheckerDidChangeAutomaticPeriodSubstitutionNotification typedef const NSNotificationName = (Void)*
+ * {@snippet lang=c : NSSpellCheckerDidChangeAutomaticPeriodSubstitutionNotification (Void)*
  */
 private val NSSpellCheckerDidChangeAutomaticPeriodSubstitutionNotification_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSSpellCheckerDidChangeAutomaticPeriodSubstitutionNotification_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSSpellCheckerDidChangeAutomaticPeriodSubstitutionNotification").orElseThrow().reinterpret(NSSpellCheckerDidChangeAutomaticPeriodSubstitutionNotification_LAYOUT.byteSize()) }
@@ -2477,7 +2477,7 @@ var NSSpellCheckerDidChangeAutomaticPeriodSubstitutionNotification: MemorySegmen
     set(value) = NSSpellCheckerDidChangeAutomaticPeriodSubstitutionNotification_VH.set(NSSpellCheckerDidChangeAutomaticPeriodSubstitutionNotification_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSSpellCheckerDidChangeAutomaticTextCompletionNotification typedef const NSNotificationName = (Void)*
+ * {@snippet lang=c : NSSpellCheckerDidChangeAutomaticTextCompletionNotification (Void)*
  */
 private val NSSpellCheckerDidChangeAutomaticTextCompletionNotification_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSSpellCheckerDidChangeAutomaticTextCompletionNotification_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSSpellCheckerDidChangeAutomaticTextCompletionNotification").orElseThrow().reinterpret(NSSpellCheckerDidChangeAutomaticTextCompletionNotification_LAYOUT.byteSize()) }
@@ -2490,7 +2490,7 @@ var NSSpellCheckerDidChangeAutomaticTextCompletionNotification: MemorySegment
     set(value) = NSSpellCheckerDidChangeAutomaticTextCompletionNotification_VH.set(NSSpellCheckerDidChangeAutomaticTextCompletionNotification_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSSpellCheckerDidChangeAutomaticInlinePredictionNotification typedef const NSNotificationName = (Void)*
+ * {@snippet lang=c : NSSpellCheckerDidChangeAutomaticInlinePredictionNotification (Void)*
  */
 private val NSSpellCheckerDidChangeAutomaticInlinePredictionNotification_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSSpellCheckerDidChangeAutomaticInlinePredictionNotification_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSSpellCheckerDidChangeAutomaticInlinePredictionNotification").orElseThrow().reinterpret(NSSpellCheckerDidChangeAutomaticInlinePredictionNotification_LAYOUT.byteSize()) }
@@ -2601,7 +2601,7 @@ var NSPrintPhotoJobStyleHint: MemorySegment
     set(value) = NSPrintPhotoJobStyleHint_VH.set(NSPrintPhotoJobStyleHint_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSPrintAllPresetsJobStyleHint typedef const NSPrintPanelJobStyleHint = (Void)*
+ * {@snippet lang=c : NSPrintAllPresetsJobStyleHint (Void)*
  */
 private val NSPrintAllPresetsJobStyleHint_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSPrintAllPresetsJobStyleHint_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSPrintAllPresetsJobStyleHint").orElseThrow().reinterpret(NSPrintAllPresetsJobStyleHint_LAYOUT.byteSize()) }
@@ -2614,7 +2614,7 @@ var NSPrintAllPresetsJobStyleHint: MemorySegment
     set(value) = NSPrintAllPresetsJobStyleHint_VH.set(NSPrintAllPresetsJobStyleHint_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSPrintNoPresetsJobStyleHint typedef const NSPrintPanelJobStyleHint = (Void)*
+ * {@snippet lang=c : NSPrintNoPresetsJobStyleHint (Void)*
  */
 private val NSPrintNoPresetsJobStyleHint_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSPrintNoPresetsJobStyleHint_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSPrintNoPresetsJobStyleHint").orElseThrow().reinterpret(NSPrintNoPresetsJobStyleHint_LAYOUT.byteSize()) }
@@ -2627,7 +2627,7 @@ var NSPrintNoPresetsJobStyleHint: MemorySegment
     set(value) = NSPrintNoPresetsJobStyleHint_VH.set(NSPrintNoPresetsJobStyleHint_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSPrintPanelAccessorySummaryItemNameKey typedef const NSPrintPanelAccessorySummaryKey = (Void)*
+ * {@snippet lang=c : NSPrintPanelAccessorySummaryItemNameKey (Void)*
  */
 private val NSPrintPanelAccessorySummaryItemNameKey_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSPrintPanelAccessorySummaryItemNameKey_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSPrintPanelAccessorySummaryItemNameKey").orElseThrow().reinterpret(NSPrintPanelAccessorySummaryItemNameKey_LAYOUT.byteSize()) }
@@ -2640,7 +2640,7 @@ var NSPrintPanelAccessorySummaryItemNameKey: MemorySegment
     set(value) = NSPrintPanelAccessorySummaryItemNameKey_VH.set(NSPrintPanelAccessorySummaryItemNameKey_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSPrintPanelAccessorySummaryItemDescriptionKey typedef const NSPrintPanelAccessorySummaryKey = (Void)*
+ * {@snippet lang=c : NSPrintPanelAccessorySummaryItemDescriptionKey (Void)*
  */
 private val NSPrintPanelAccessorySummaryItemDescriptionKey_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSPrintPanelAccessorySummaryItemDescriptionKey_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSPrintPanelAccessorySummaryItemDescriptionKey").orElseThrow().reinterpret(NSPrintPanelAccessorySummaryItemDescriptionKey_LAYOUT.byteSize()) }
@@ -2653,7 +2653,7 @@ var NSPrintPanelAccessorySummaryItemDescriptionKey: MemorySegment
     set(value) = NSPrintPanelAccessorySummaryItemDescriptionKey_VH.set(NSPrintPanelAccessorySummaryItemDescriptionKey_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSScreenColorSpaceDidChangeNotification typedef const NSNotificationName = (Void)*
+ * {@snippet lang=c : NSScreenColorSpaceDidChangeNotification (Void)*
  */
 private val NSScreenColorSpaceDidChangeNotification_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSScreenColorSpaceDidChangeNotification_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSScreenColorSpaceDidChangeNotification").orElseThrow().reinterpret(NSScreenColorSpaceDidChangeNotification_LAYOUT.byteSize()) }
@@ -2666,7 +2666,7 @@ var NSScreenColorSpaceDidChangeNotification: MemorySegment
     set(value) = NSScreenColorSpaceDidChangeNotification_VH.set(NSScreenColorSpaceDidChangeNotification_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSPreferredScrollerStyleDidChangeNotification typedef const NSNotificationName = (Void)*
+ * {@snippet lang=c : NSPreferredScrollerStyleDidChangeNotification (Void)*
  */
 private val NSPreferredScrollerStyleDidChangeNotification_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSPreferredScrollerStyleDidChangeNotification_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSPreferredScrollerStyleDidChangeNotification").orElseThrow().reinterpret(NSPreferredScrollerStyleDidChangeNotification_LAYOUT.byteSize()) }
@@ -2679,7 +2679,7 @@ var NSPreferredScrollerStyleDidChangeNotification: MemorySegment
     set(value) = NSPreferredScrollerStyleDidChangeNotification_VH.set(NSPreferredScrollerStyleDidChangeNotification_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSTextFinderCaseInsensitiveKey typedef const NSPasteboardTypeTextFinderOptionKey = (Void)*
+ * {@snippet lang=c : NSTextFinderCaseInsensitiveKey (Void)*
  */
 private val NSTextFinderCaseInsensitiveKey_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSTextFinderCaseInsensitiveKey_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSTextFinderCaseInsensitiveKey").orElseThrow().reinterpret(NSTextFinderCaseInsensitiveKey_LAYOUT.byteSize()) }
@@ -2692,7 +2692,7 @@ var NSTextFinderCaseInsensitiveKey: MemorySegment
     set(value) = NSTextFinderCaseInsensitiveKey_VH.set(NSTextFinderCaseInsensitiveKey_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSTextFinderMatchingTypeKey typedef const NSPasteboardTypeTextFinderOptionKey = (Void)*
+ * {@snippet lang=c : NSTextFinderMatchingTypeKey (Void)*
  */
 private val NSTextFinderMatchingTypeKey_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSTextFinderMatchingTypeKey_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSTextFinderMatchingTypeKey").orElseThrow().reinterpret(NSTextFinderMatchingTypeKey_LAYOUT.byteSize()) }
@@ -2705,7 +2705,7 @@ var NSTextFinderMatchingTypeKey: MemorySegment
     set(value) = NSTextFinderMatchingTypeKey_VH.set(NSTextFinderMatchingTypeKey_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSScrollViewWillStartLiveMagnifyNotification typedef const NSNotificationName = (Void)*
+ * {@snippet lang=c : NSScrollViewWillStartLiveMagnifyNotification (Void)*
  */
 private val NSScrollViewWillStartLiveMagnifyNotification_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSScrollViewWillStartLiveMagnifyNotification_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSScrollViewWillStartLiveMagnifyNotification").orElseThrow().reinterpret(NSScrollViewWillStartLiveMagnifyNotification_LAYOUT.byteSize()) }
@@ -2718,7 +2718,7 @@ var NSScrollViewWillStartLiveMagnifyNotification: MemorySegment
     set(value) = NSScrollViewWillStartLiveMagnifyNotification_VH.set(NSScrollViewWillStartLiveMagnifyNotification_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSScrollViewDidEndLiveMagnifyNotification typedef const NSNotificationName = (Void)*
+ * {@snippet lang=c : NSScrollViewDidEndLiveMagnifyNotification (Void)*
  */
 private val NSScrollViewDidEndLiveMagnifyNotification_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSScrollViewDidEndLiveMagnifyNotification_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSScrollViewDidEndLiveMagnifyNotification").orElseThrow().reinterpret(NSScrollViewDidEndLiveMagnifyNotification_LAYOUT.byteSize()) }
@@ -2731,7 +2731,7 @@ var NSScrollViewDidEndLiveMagnifyNotification: MemorySegment
     set(value) = NSScrollViewDidEndLiveMagnifyNotification_VH.set(NSScrollViewDidEndLiveMagnifyNotification_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSScrollViewWillStartLiveScrollNotification typedef const NSNotificationName = (Void)*
+ * {@snippet lang=c : NSScrollViewWillStartLiveScrollNotification (Void)*
  */
 private val NSScrollViewWillStartLiveScrollNotification_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSScrollViewWillStartLiveScrollNotification_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSScrollViewWillStartLiveScrollNotification").orElseThrow().reinterpret(NSScrollViewWillStartLiveScrollNotification_LAYOUT.byteSize()) }
@@ -2744,7 +2744,7 @@ var NSScrollViewWillStartLiveScrollNotification: MemorySegment
     set(value) = NSScrollViewWillStartLiveScrollNotification_VH.set(NSScrollViewWillStartLiveScrollNotification_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSScrollViewDidLiveScrollNotification typedef const NSNotificationName = (Void)*
+ * {@snippet lang=c : NSScrollViewDidLiveScrollNotification (Void)*
  */
 private val NSScrollViewDidLiveScrollNotification_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSScrollViewDidLiveScrollNotification_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSScrollViewDidLiveScrollNotification").orElseThrow().reinterpret(NSScrollViewDidLiveScrollNotification_LAYOUT.byteSize()) }
@@ -2757,7 +2757,7 @@ var NSScrollViewDidLiveScrollNotification: MemorySegment
     set(value) = NSScrollViewDidLiveScrollNotification_VH.set(NSScrollViewDidLiveScrollNotification_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSScrollViewDidEndLiveScrollNotification typedef const NSNotificationName = (Void)*
+ * {@snippet lang=c : NSScrollViewDidEndLiveScrollNotification (Void)*
  */
 private val NSScrollViewDidEndLiveScrollNotification_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSScrollViewDidEndLiveScrollNotification_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSScrollViewDidEndLiveScrollNotification").orElseThrow().reinterpret(NSScrollViewDidEndLiveScrollNotification_LAYOUT.byteSize()) }

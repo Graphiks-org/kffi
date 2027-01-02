@@ -48,7 +48,9 @@ interface MTLParallelRenderCommandEncoder : MTLCommandEncoder {
  * Generated adapter for a borrowed Objective-C receiver conforming to [MTLParallelRenderCommandEncoder].
  * The caller owns the native pointer lifetime and must not retain this adapter past it.
  */
-private class MTLParallelRenderCommandEncoderPointerReceiver(private val ptr: MemorySegment) : MTLParallelRenderCommandEncoder {
+private class MTLParallelRenderCommandEncoderPointerReceiver(private val ptr: MemorySegment) : MTLParallelRenderCommandEncoder, ObjCTypedReturnReceiver {
+    override val objcTypedReturnPointer: MemorySegment get() = ptr
+
     @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
     override fun endEncoding(): Unit {
@@ -158,3 +160,12 @@ private class MTLParallelRenderCommandEncoderPointerReceiver(private val ptr: Me
 
 /** Wraps this borrowed native receiver as [MTLParallelRenderCommandEncoder] without retaining it. */
 fun MemorySegment.asMTLParallelRenderCommandEncoder(): MTLParallelRenderCommandEncoder = MTLParallelRenderCommandEncoderPointerReceiver(this)
+
+/**
+ * Unwraps the borrowed native pointer behind this [MTLParallelRenderCommandEncoder].
+ * Does not transfer ownership: the caller keeps the native lifetime rules.
+ * Foreign implementations that do not wrap a native receiver are rejected.
+ */
+fun MTLParallelRenderCommandEncoder.asMemorySegment(): MemorySegment =
+    (this as? ObjCTypedReturnReceiver)?.objcTypedReturnPointer
+        ?: throw IllegalArgumentException("Object does not wrap a native MTLParallelRenderCommandEncoder receiver")

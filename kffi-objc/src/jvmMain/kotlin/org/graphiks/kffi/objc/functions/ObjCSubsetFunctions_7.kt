@@ -892,7 +892,7 @@ var NSNetServicesErrorCode: MemorySegment
     set(value) = NSNetServicesErrorCode_VH.set(NSNetServicesErrorCode_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSNetServicesErrorDomain typedef const NSErrorDomain = (Void)*
+ * {@snippet lang=c : NSNetServicesErrorDomain (Void)*
  */
 private val NSNetServicesErrorDomain_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSNetServicesErrorDomain_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSNetServicesErrorDomain").orElseThrow().reinterpret(NSNetServicesErrorDomain_LAYOUT.byteSize()) }
@@ -2056,7 +2056,7 @@ var NSCustomColorSpace: MemorySegment
     set(value) = NSCustomColorSpace_VH.set(NSCustomColorSpace_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSCalibratedBlackColorSpace typedef NSColorSpaceName = typedef NSString = (Void)*
+ * {@snippet lang=c : NSCalibratedBlackColorSpace (Void)*
  */
 private val NSCalibratedBlackColorSpace_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSCalibratedBlackColorSpace_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSCalibratedBlackColorSpace").orElseThrow().reinterpret(NSCalibratedBlackColorSpace_LAYOUT.byteSize()) }
@@ -2069,7 +2069,7 @@ var NSCalibratedBlackColorSpace: MemorySegment
     set(value) = NSCalibratedBlackColorSpace_VH.set(NSCalibratedBlackColorSpace_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSDeviceBlackColorSpace typedef NSColorSpaceName = typedef NSString = (Void)*
+ * {@snippet lang=c : NSDeviceBlackColorSpace (Void)*
  */
 private val NSDeviceBlackColorSpace_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSDeviceBlackColorSpace_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSDeviceBlackColorSpace").orElseThrow().reinterpret(NSDeviceBlackColorSpace_LAYOUT.byteSize()) }
@@ -4008,7 +4008,7 @@ fun CGColorSpaceCreateDeviceCMYK(): MemorySegment {
 }
 
 /**
- * {@snippet lang=c : CGColorSpaceCreateCalibratedGray typedef CGColorSpaceRef = (Declared(CGColorSpace))*((typedef CGFloat = Double)*,(typedef CGFloat = Double)*,typedef CGFloat = Double)
+ * {@snippet lang=c : CGColorSpaceCreateCalibratedGray typedef CGColorSpaceRef = (Declared(CGColorSpace))*((typedef const CGFloat = Double)*,(typedef const CGFloat = Double)*,typedef CGFloat = Double)
  */
 private val CGColorSpaceCreateCalibratedGray_DESC: FunctionDescriptor = FunctionDescriptor.of(ValueLayout.ADDRESS, ValueLayout.ADDRESS, ValueLayout.ADDRESS, ValueLayout.JAVA_DOUBLE)
 private val CGColorSpaceCreateCalibratedGray_ADDR: MemorySegment by lazy { LOOKUP.find("CGColorSpaceCreateCalibratedGray").orElseThrow() }
@@ -4029,7 +4029,7 @@ fun CGColorSpaceCreateCalibratedGray(arg0: MemorySegment, arg1: MemorySegment, a
 }
 
 /**
- * {@snippet lang=c : CGColorSpaceCreateCalibratedRGB typedef CGColorSpaceRef = (Declared(CGColorSpace))*((typedef CGFloat = Double)*,(typedef CGFloat = Double)*,(typedef CGFloat = Double)*,(typedef CGFloat = Double)*)
+ * {@snippet lang=c : CGColorSpaceCreateCalibratedRGB typedef CGColorSpaceRef = (Declared(CGColorSpace))*((typedef const CGFloat = Double)*,(typedef const CGFloat = Double)*,(typedef const CGFloat = Double)*,(typedef const CGFloat = Double)*)
  */
 private val CGColorSpaceCreateCalibratedRGB_DESC: FunctionDescriptor = FunctionDescriptor.of(ValueLayout.ADDRESS, ValueLayout.ADDRESS, ValueLayout.ADDRESS, ValueLayout.ADDRESS, ValueLayout.ADDRESS)
 private val CGColorSpaceCreateCalibratedRGB_ADDR: MemorySegment by lazy { LOOKUP.find("CGColorSpaceCreateCalibratedRGB").orElseThrow() }
@@ -4050,7 +4050,7 @@ fun CGColorSpaceCreateCalibratedRGB(arg0: MemorySegment, arg1: MemorySegment, ar
 }
 
 /**
- * {@snippet lang=c : CGColorSpaceCreateLab typedef CGColorSpaceRef = (Declared(CGColorSpace))*((typedef CGFloat = Double)*,(typedef CGFloat = Double)*,(typedef CGFloat = Double)*)
+ * {@snippet lang=c : CGColorSpaceCreateLab typedef CGColorSpaceRef = (Declared(CGColorSpace))*((typedef const CGFloat = Double)*,(typedef const CGFloat = Double)*,(typedef const CGFloat = Double)*)
  */
 private val CGColorSpaceCreateLab_DESC: FunctionDescriptor = FunctionDescriptor.of(ValueLayout.ADDRESS, ValueLayout.ADDRESS, ValueLayout.ADDRESS, ValueLayout.ADDRESS)
 private val CGColorSpaceCreateLab_ADDR: MemorySegment by lazy { LOOKUP.find("CGColorSpaceCreateLab").orElseThrow() }
@@ -4229,7 +4229,7 @@ fun CGColorSpaceRetain(arg0: MemorySegment): MemorySegment {
 }
 
 /**
- * {@snippet lang=c : CGColorSpaceRelease Void(typedef CGColorSpaceRef = (Declared(CGColorSpace))*)
+ * {@snippet lang=c : CGColorSpaceRelease Void((Declared(CGColorSpace))*)
  */
 private val CGColorSpaceRelease_DESC: FunctionDescriptor = FunctionDescriptor.ofVoid(ValueLayout.ADDRESS)
 private val CGColorSpaceRelease_ADDR: MemorySegment by lazy { LOOKUP.find("CGColorSpaceRelease").orElseThrow() }

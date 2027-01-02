@@ -87,7 +87,9 @@ interface NSDraggingInfo {
  * Generated adapter for a borrowed Objective-C receiver conforming to [NSDraggingInfo].
  * The caller owns the native pointer lifetime and must not retain this adapter past it.
  */
-private class NSDraggingInfoPointerReceiver(private val ptr: MemorySegment) : NSDraggingInfo {
+private class NSDraggingInfoPointerReceiver(private val ptr: MemorySegment) : NSDraggingInfo, ObjCTypedReturnReceiver {
+    override val objcTypedReturnPointer: MemorySegment get() = ptr
+
     @PlatformAvailability(platform = "ios", unavailable = true)
     override fun slideDraggedImageTo(screenPoint: NSPoint): Unit {
         val sel = ObjCRuntime.sel("slideDraggedImageTo:")

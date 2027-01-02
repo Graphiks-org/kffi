@@ -85,7 +85,7 @@ open class NSToolbarItem(override val ptr: MemorySegment) : NSObject(ptr) {
     open fun setPaletteLabel(value: String) = setPaletteLabel(ObjCRuntime.newNSString(Arena.global(), value))
 
     // @property possibleLabels
-    /** @return NSSet<NSString *> * */
+    /** @return API_AVAILABLE(macos(13.0)) NSSet<NSString *> * */
     @PlatformAvailability(platform = "macos", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1)
     open fun possibleLabels(): MemorySegment {
         val sel = ObjCRuntime.sel("possibleLabels")

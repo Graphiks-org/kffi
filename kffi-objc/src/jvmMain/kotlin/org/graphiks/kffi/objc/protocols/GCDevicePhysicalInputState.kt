@@ -14,7 +14,7 @@ import java.lang.foreign.MemoryLayout.PathElement.*
 @PlatformAvailability(platform = "macos", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1)
 @PlatformAvailability(platform = "tvos", introducedMajor = 16, introducedMinor = 0, introducedSubminor = -1)
 interface GCDevicePhysicalInputState {
-    /** @return __kindof id<GCPhysicalInputElement> */
+    /** @return id<GCPhysicalInputElement> */
     @PlatformAvailability(platform = "ios", introducedMajor = 16, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "macos", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "tvos", introducedMajor = 16, introducedMinor = 0, introducedSubminor = -1)
@@ -36,31 +36,31 @@ interface GCDevicePhysicalInputState {
     @PlatformAvailability(platform = "tvos", introducedMajor = 16, introducedMinor = 0, introducedSubminor = -1)
     fun lastEventLatency(): Double
 
-    /** @return GCPhysicalInputElementCollection<NSString<GCPhysicalInputElementName> *,id<GCPhysicalInputElement>> * */
+    /** @return NS_REFINED_FOR_SWIFT GCPhysicalInputElementCollection<NSString<GCPhysicalInputElementName> *,id<GCPhysicalInputElement>> * */
     @PlatformAvailability(platform = "ios", introducedMajor = 16, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "macos", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "tvos", introducedMajor = 16, introducedMinor = 0, introducedSubminor = -1)
     fun elements(): MemorySegment
 
-    /** @return GCPhysicalInputElementCollection<NSString<GCButtonElementName> *,id<GCButtonElement>> * */
+    /** @return NS_REFINED_FOR_SWIFT GCPhysicalInputElementCollection<NSString<GCButtonElementName> *,id<GCButtonElement>> * */
     @PlatformAvailability(platform = "ios", introducedMajor = 16, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "macos", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "tvos", introducedMajor = 16, introducedMinor = 0, introducedSubminor = -1)
     fun buttons(): MemorySegment
 
-    /** @return GCPhysicalInputElementCollection<NSString<GCAxisElementName> *,id<GCAxisElement>> * */
+    /** @return NS_REFINED_FOR_SWIFT GCPhysicalInputElementCollection<NSString<GCAxisElementName> *,id<GCAxisElement>> * */
     @PlatformAvailability(platform = "ios", introducedMajor = 16, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "macos", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "tvos", introducedMajor = 16, introducedMinor = 0, introducedSubminor = -1)
     fun axes(): MemorySegment
 
-    /** @return GCPhysicalInputElementCollection<NSString<GCSwitchElementName> *,id<GCSwitchElement>> * */
+    /** @return NS_REFINED_FOR_SWIFT GCPhysicalInputElementCollection<NSString<GCSwitchElementName> *,id<GCSwitchElement>> * */
     @PlatformAvailability(platform = "ios", introducedMajor = 16, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "macos", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "tvos", introducedMajor = 16, introducedMinor = 0, introducedSubminor = -1)
     fun switches(): MemorySegment
 
-    /** @return GCPhysicalInputElementCollection<NSString<GCDirectionPadElementName> *,id<GCDirectionPadElement>> * */
+    /** @return NS_REFINED_FOR_SWIFT GCPhysicalInputElementCollection<NSString<GCDirectionPadElementName> *,id<GCDirectionPadElement>> * */
     @PlatformAvailability(platform = "ios", introducedMajor = 16, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "macos", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "tvos", introducedMajor = 16, introducedMinor = 0, introducedSubminor = -1)

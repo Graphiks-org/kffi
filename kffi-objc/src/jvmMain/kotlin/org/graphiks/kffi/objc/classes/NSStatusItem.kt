@@ -98,8 +98,18 @@ open class NSStatusItem(override val ptr: MemorySegment) : NSObject(ptr) {
         ObjCRuntime.msgSend(null, ptr, sel, value)
     }
 
+    /** Convenience overload — returns Kotlin [String] by converting the NSString via UTF8String. */
+    @PlatformAvailability(platform = "ios", unavailable = true)
+    @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 12, introducedSubminor = -1)
+    open fun autosaveNameAsString(): String = ObjCRuntime.toJavaString(autosaveName())
+
+    /** Convenience overload — accepts Kotlin [String] for the NSString property. */
+    @PlatformAvailability(platform = "ios", unavailable = true)
+    @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 12, introducedSubminor = -1)
+    open fun setAutosaveName(value: String) = setAutosaveName(ObjCRuntime.newNSString(Arena.global(), value))
+
     // @property expandedInterfaceDelegate
-    /** @return id<NSStatusItemExpandedInterfaceDelegate> */
+    /** @return API_AVAILABLE(macos(27.0)) id<NSStatusItemExpandedInterfaceDelegate> */
     @PlatformAvailability(platform = "ios", unavailable = true)
     @PlatformAvailability(platform = "macos", introducedMajor = 27, introducedMinor = 0, introducedSubminor = -1)
     open fun expandedInterfaceDelegate(): MemorySegment {

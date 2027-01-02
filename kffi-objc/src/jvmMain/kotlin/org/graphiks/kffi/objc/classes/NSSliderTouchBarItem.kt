@@ -19,7 +19,7 @@ open class NSSliderTouchBarItem(override val ptr: MemorySegment) : NSTouchBarIte
     }
 
     // @property view
-    /** @return NSView<NSUserInterfaceCompression> * */
+    /** @return API_UNAVAILABLE(ios) NSView<NSUserInterfaceCompression> * */
     @PlatformAvailability(platform = "ios", unavailable = true)
     override fun view(): MemorySegment {
         val sel = ObjCRuntime.sel("view")

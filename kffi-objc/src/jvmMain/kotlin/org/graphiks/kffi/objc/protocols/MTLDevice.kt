@@ -64,7 +64,7 @@ interface MTLDevice {
     /** @return id<MTLDepthStencilState> */
     @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
-    fun newDepthStencilStateWithDescriptor(descriptor: MemorySegment): MemorySegment
+    fun newDepthStencilStateWithDescriptor(descriptor: MemorySegment): MTLDepthStencilState?
 
     /** @return id<MTLTexture> */
     @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
@@ -89,7 +89,7 @@ interface MTLDevice {
     /** @return id<MTLSamplerState> */
     @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
-    fun newSamplerStateWithDescriptor(descriptor: MemorySegment): MemorySegment
+    fun newSamplerStateWithDescriptor(descriptor: MemorySegment): MTLSamplerState?
 
     /** @return id<MTLLibrary> */
     @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
@@ -137,12 +137,12 @@ interface MTLDevice {
     /** @return id<MTLRenderPipelineState> */
     @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
-    fun newRenderPipelineStateWithDescriptor_error(descriptor: MemorySegment, error: MemorySegment): MemorySegment
+    fun newRenderPipelineStateWithDescriptor_error(descriptor: MemorySegment, error: MemorySegment): MTLRenderPipelineState?
 
     /** @return id<MTLRenderPipelineState> */
     @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
-    fun newRenderPipelineStateWithDescriptor_options_reflection_error(descriptor: MemorySegment, options: MTLPipelineOption, reflection: MemorySegment, error: MemorySegment): MemorySegment
+    fun newRenderPipelineStateWithDescriptor_options_reflection_error(descriptor: MemorySegment, options: MTLPipelineOption, reflection: MemorySegment, error: MemorySegment): MTLRenderPipelineState?
 
     @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
@@ -155,12 +155,12 @@ interface MTLDevice {
     /** @return id<MTLComputePipelineState> */
     @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
-    fun newComputePipelineStateWithFunction_error(computeFunction: MemorySegment, error: MemorySegment): MemorySegment
+    fun newComputePipelineStateWithFunction_error(computeFunction: MemorySegment, error: MemorySegment): MTLComputePipelineState?
 
     /** @return id<MTLComputePipelineState> */
     @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
-    fun newComputePipelineStateWithFunction_options_reflection_error(computeFunction: MemorySegment, options: MTLPipelineOption, reflection: MemorySegment, error: MemorySegment): MemorySegment
+    fun newComputePipelineStateWithFunction_options_reflection_error(computeFunction: MemorySegment, options: MTLPipelineOption, reflection: MemorySegment, error: MemorySegment): MTLComputePipelineState?
 
     @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
@@ -173,7 +173,7 @@ interface MTLDevice {
     /** @return id<MTLComputePipelineState> */
     @PlatformAvailability(platform = "ios", introducedMajor = 9, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
-    fun newComputePipelineStateWithDescriptor_options_reflection_error(descriptor: MemorySegment, options: MTLPipelineOption, reflection: MemorySegment, error: MemorySegment): MemorySegment
+    fun newComputePipelineStateWithDescriptor_options_reflection_error(descriptor: MemorySegment, options: MTLPipelineOption, reflection: MemorySegment, error: MemorySegment): MTLComputePipelineState?
 
     @PlatformAvailability(platform = "ios", introducedMajor = 9, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
@@ -210,7 +210,7 @@ interface MTLDevice {
     @PlatformAvailability(platform = "maccatalyst", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "tvos", introducedMajor = 14, introducedMinor = 5, introducedSubminor = -1)
-    fun newRenderPipelineStateWithTileDescriptor_options_reflection_error(descriptor: MemorySegment, options: MTLPipelineOption, reflection: MemorySegment, error: MemorySegment): MemorySegment
+    fun newRenderPipelineStateWithTileDescriptor_options_reflection_error(descriptor: MemorySegment, options: MTLPipelineOption, reflection: MemorySegment, error: MemorySegment): MTLRenderPipelineState?
 
     @PlatformAvailability(platform = "ios", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "maccatalyst", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
@@ -221,7 +221,7 @@ interface MTLDevice {
     /** @return id<MTLRenderPipelineState> */
     @PlatformAvailability(platform = "ios", introducedMajor = 16, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "macos", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1)
-    fun newRenderPipelineStateWithMeshDescriptor_options_reflection_error(descriptor: MemorySegment, options: MTLPipelineOption, reflection: MemorySegment, error: MemorySegment): MemorySegment
+    fun newRenderPipelineStateWithMeshDescriptor_options_reflection_error(descriptor: MemorySegment, options: MTLPipelineOption, reflection: MemorySegment, error: MemorySegment): MTLRenderPipelineState?
 
     @PlatformAvailability(platform = "ios", introducedMajor = 16, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "macos", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1)
@@ -305,7 +305,7 @@ interface MTLDevice {
     @PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "tvos", introducedMajor = 16, introducedMinor = 0, introducedSubminor = -1)
     // @optional
-    fun convertSparsePixelRegions_toTileRegions_withTileSize_alignmentMode_numRegions(pixelRegions: MTLRegionPointer, tileRegions: MTLRegionPointer, tileSize: MTLSize, mode: MTLSparseTextureRegionAlignmentMode, numRegions: Long): Unit =
+    fun convertSparsePixelRegions_toTileRegions_withTileSize_alignmentMode_numRegions(pixelRegions: MemorySegment, tileRegions: MemorySegment, tileSize: MTLSize, mode: MTLSparseTextureRegionAlignmentMode, numRegions: Long): Unit =
         throw UnsupportedOperationException("Optional ObjC method 'convertSparsePixelRegions:toTileRegions:withTileSize:alignmentMode:numRegions:' not implemented")
 
     @PlatformAvailability(platform = "ios", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1)
@@ -313,7 +313,7 @@ interface MTLDevice {
     @PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "tvos", introducedMajor = 16, introducedMinor = 0, introducedSubminor = -1)
     // @optional
-    fun convertSparseTileRegions_toPixelRegions_withTileSize_numRegions(tileRegions: MTLRegionPointer, pixelRegions: MTLRegionPointer, tileSize: MTLSize, numRegions: Long): Unit =
+    fun convertSparseTileRegions_toPixelRegions_withTileSize_numRegions(tileRegions: MemorySegment, pixelRegions: MemorySegment, tileSize: MTLSize, numRegions: Long): Unit =
         throw UnsupportedOperationException("Optional ObjC method 'convertSparseTileRegions:toPixelRegions:withTileSize:numRegions:' not implemented")
 
     @PlatformAvailability(platform = "ios", introducedMajor = 16, introducedMinor = 0, introducedSubminor = -1)
@@ -685,7 +685,9 @@ interface MTLDevice {
  * Generated adapter for a borrowed Objective-C receiver conforming to [MTLDevice].
  * The caller owns the native pointer lifetime and must not retain this adapter past it.
  */
-private class MTLDevicePointerReceiver(private val ptr: MemorySegment) : MTLDevice {
+private class MTLDevicePointerReceiver(private val ptr: MemorySegment) : MTLDevice, ObjCTypedReturnReceiver {
+    override val objcTypedReturnPointer: MemorySegment get() = ptr
+
     @PlatformAvailability(platform = "ios", introducedMajor = 18, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "macos", introducedMajor = 15, introducedMinor = 0, introducedSubminor = -1)
     override fun newLogStateWithDescriptor_error(descriptor: MemorySegment, error: MemorySegment): MemorySegment {
@@ -758,9 +760,9 @@ private class MTLDevicePointerReceiver(private val ptr: MemorySegment) : MTLDevi
 
     @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
-    override fun newDepthStencilStateWithDescriptor(descriptor: MemorySegment): MemorySegment {
+    override fun newDepthStencilStateWithDescriptor(descriptor: MemorySegment): MTLDepthStencilState? {
         val sel = ObjCRuntime.sel("newDepthStencilStateWithDescriptor:")
-        return ObjCRuntime.msgSend(ValueLayout.ADDRESS, ptr, sel, descriptor) as MemorySegment
+        return (ObjCRuntime.msgSend(ValueLayout.ADDRESS, ptr, sel, descriptor) as MemorySegment).let { value -> if (value == MemorySegment.NULL) null else value.asMTLDepthStencilState() }
     }
 
     @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
@@ -793,9 +795,9 @@ private class MTLDevicePointerReceiver(private val ptr: MemorySegment) : MTLDevi
 
     @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
-    override fun newSamplerStateWithDescriptor(descriptor: MemorySegment): MemorySegment {
+    override fun newSamplerStateWithDescriptor(descriptor: MemorySegment): MTLSamplerState? {
         val sel = ObjCRuntime.sel("newSamplerStateWithDescriptor:")
-        return ObjCRuntime.msgSend(ValueLayout.ADDRESS, ptr, sel, descriptor) as MemorySegment
+        return (ObjCRuntime.msgSend(ValueLayout.ADDRESS, ptr, sel, descriptor) as MemorySegment).let { value -> if (value == MemorySegment.NULL) null else value.asMTLSamplerState() }
     }
 
     @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
@@ -863,16 +865,16 @@ private class MTLDevicePointerReceiver(private val ptr: MemorySegment) : MTLDevi
 
     @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
-    override fun newRenderPipelineStateWithDescriptor_error(descriptor: MemorySegment, error: MemorySegment): MemorySegment {
+    override fun newRenderPipelineStateWithDescriptor_error(descriptor: MemorySegment, error: MemorySegment): MTLRenderPipelineState? {
         val sel = ObjCRuntime.sel("newRenderPipelineStateWithDescriptor:error:")
-        return ObjCRuntime.msgSend(ValueLayout.ADDRESS, ptr, sel, descriptor, error) as MemorySegment
+        return (ObjCRuntime.msgSend(ValueLayout.ADDRESS, ptr, sel, descriptor, error) as MemorySegment).let { value -> if (value == MemorySegment.NULL) null else value.asMTLRenderPipelineState() }
     }
 
     @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
-    override fun newRenderPipelineStateWithDescriptor_options_reflection_error(descriptor: MemorySegment, options: MTLPipelineOption, reflection: MemorySegment, error: MemorySegment): MemorySegment {
+    override fun newRenderPipelineStateWithDescriptor_options_reflection_error(descriptor: MemorySegment, options: MTLPipelineOption, reflection: MemorySegment, error: MemorySegment): MTLRenderPipelineState? {
         val sel = ObjCRuntime.sel("newRenderPipelineStateWithDescriptor:options:reflection:error:")
-        return ObjCRuntime.msgSend(ValueLayout.ADDRESS, ptr, sel, descriptor, options.rawValue, reflection, error) as MemorySegment
+        return (ObjCRuntime.msgSend(ValueLayout.ADDRESS, ptr, sel, descriptor, options.rawValue, reflection, error) as MemorySegment).let { value -> if (value == MemorySegment.NULL) null else value.asMTLRenderPipelineState() }
     }
 
     @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
@@ -891,16 +893,16 @@ private class MTLDevicePointerReceiver(private val ptr: MemorySegment) : MTLDevi
 
     @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
-    override fun newComputePipelineStateWithFunction_error(computeFunction: MemorySegment, error: MemorySegment): MemorySegment {
+    override fun newComputePipelineStateWithFunction_error(computeFunction: MemorySegment, error: MemorySegment): MTLComputePipelineState? {
         val sel = ObjCRuntime.sel("newComputePipelineStateWithFunction:error:")
-        return ObjCRuntime.msgSend(ValueLayout.ADDRESS, ptr, sel, computeFunction, error) as MemorySegment
+        return (ObjCRuntime.msgSend(ValueLayout.ADDRESS, ptr, sel, computeFunction, error) as MemorySegment).let { value -> if (value == MemorySegment.NULL) null else value.asMTLComputePipelineState() }
     }
 
     @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
-    override fun newComputePipelineStateWithFunction_options_reflection_error(computeFunction: MemorySegment, options: MTLPipelineOption, reflection: MemorySegment, error: MemorySegment): MemorySegment {
+    override fun newComputePipelineStateWithFunction_options_reflection_error(computeFunction: MemorySegment, options: MTLPipelineOption, reflection: MemorySegment, error: MemorySegment): MTLComputePipelineState? {
         val sel = ObjCRuntime.sel("newComputePipelineStateWithFunction:options:reflection:error:")
-        return ObjCRuntime.msgSend(ValueLayout.ADDRESS, ptr, sel, computeFunction, options.rawValue, reflection, error) as MemorySegment
+        return (ObjCRuntime.msgSend(ValueLayout.ADDRESS, ptr, sel, computeFunction, options.rawValue, reflection, error) as MemorySegment).let { value -> if (value == MemorySegment.NULL) null else value.asMTLComputePipelineState() }
     }
 
     @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
@@ -919,9 +921,9 @@ private class MTLDevicePointerReceiver(private val ptr: MemorySegment) : MTLDevi
 
     @PlatformAvailability(platform = "ios", introducedMajor = 9, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
-    override fun newComputePipelineStateWithDescriptor_options_reflection_error(descriptor: MemorySegment, options: MTLPipelineOption, reflection: MemorySegment, error: MemorySegment): MemorySegment {
+    override fun newComputePipelineStateWithDescriptor_options_reflection_error(descriptor: MemorySegment, options: MTLPipelineOption, reflection: MemorySegment, error: MemorySegment): MTLComputePipelineState? {
         val sel = ObjCRuntime.sel("newComputePipelineStateWithDescriptor:options:reflection:error:")
-        return ObjCRuntime.msgSend(ValueLayout.ADDRESS, ptr, sel, descriptor, options.rawValue, reflection, error) as MemorySegment
+        return (ObjCRuntime.msgSend(ValueLayout.ADDRESS, ptr, sel, descriptor, options.rawValue, reflection, error) as MemorySegment).let { value -> if (value == MemorySegment.NULL) null else value.asMTLComputePipelineState() }
     }
 
     @PlatformAvailability(platform = "ios", introducedMajor = 9, introducedMinor = 0, introducedSubminor = -1)
@@ -978,9 +980,9 @@ private class MTLDevicePointerReceiver(private val ptr: MemorySegment) : MTLDevi
     @PlatformAvailability(platform = "maccatalyst", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "tvos", introducedMajor = 14, introducedMinor = 5, introducedSubminor = -1)
-    override fun newRenderPipelineStateWithTileDescriptor_options_reflection_error(descriptor: MemorySegment, options: MTLPipelineOption, reflection: MemorySegment, error: MemorySegment): MemorySegment {
+    override fun newRenderPipelineStateWithTileDescriptor_options_reflection_error(descriptor: MemorySegment, options: MTLPipelineOption, reflection: MemorySegment, error: MemorySegment): MTLRenderPipelineState? {
         val sel = ObjCRuntime.sel("newRenderPipelineStateWithTileDescriptor:options:reflection:error:")
-        return ObjCRuntime.msgSend(ValueLayout.ADDRESS, ptr, sel, descriptor, options.rawValue, reflection, error) as MemorySegment
+        return (ObjCRuntime.msgSend(ValueLayout.ADDRESS, ptr, sel, descriptor, options.rawValue, reflection, error) as MemorySegment).let { value -> if (value == MemorySegment.NULL) null else value.asMTLRenderPipelineState() }
     }
 
     @PlatformAvailability(platform = "ios", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
@@ -994,9 +996,9 @@ private class MTLDevicePointerReceiver(private val ptr: MemorySegment) : MTLDevi
 
     @PlatformAvailability(platform = "ios", introducedMajor = 16, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "macos", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1)
-    override fun newRenderPipelineStateWithMeshDescriptor_options_reflection_error(descriptor: MemorySegment, options: MTLPipelineOption, reflection: MemorySegment, error: MemorySegment): MemorySegment {
+    override fun newRenderPipelineStateWithMeshDescriptor_options_reflection_error(descriptor: MemorySegment, options: MTLPipelineOption, reflection: MemorySegment, error: MemorySegment): MTLRenderPipelineState? {
         val sel = ObjCRuntime.sel("newRenderPipelineStateWithMeshDescriptor:options:reflection:error:")
-        return ObjCRuntime.msgSend(ValueLayout.ADDRESS, ptr, sel, descriptor, options.rawValue, reflection, error) as MemorySegment
+        return (ObjCRuntime.msgSend(ValueLayout.ADDRESS, ptr, sel, descriptor, options.rawValue, reflection, error) as MemorySegment).let { value -> if (value == MemorySegment.NULL) null else value.asMTLRenderPipelineState() }
     }
 
     @PlatformAvailability(platform = "ios", introducedMajor = 16, introducedMinor = 0, introducedSubminor = -1)
@@ -1114,18 +1116,18 @@ private class MTLDevicePointerReceiver(private val ptr: MemorySegment) : MTLDevi
     @PlatformAvailability(platform = "maccatalyst", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "tvos", introducedMajor = 16, introducedMinor = 0, introducedSubminor = -1)
-    override fun convertSparsePixelRegions_toTileRegions_withTileSize_alignmentMode_numRegions(pixelRegions: MTLRegionPointer, tileRegions: MTLRegionPointer, tileSize: MTLSize, mode: MTLSparseTextureRegionAlignmentMode, numRegions: Long): Unit {
+    override fun convertSparsePixelRegions_toTileRegions_withTileSize_alignmentMode_numRegions(pixelRegions: MemorySegment, tileRegions: MemorySegment, tileSize: MTLSize, mode: MTLSparseTextureRegionAlignmentMode, numRegions: Long): Unit {
         val sel = ObjCRuntime.sel("convertSparsePixelRegions:toTileRegions:withTileSize:alignmentMode:numRegions:")
-        ObjCRuntime.msgSend(null, ptr, sel, pixelRegions.segment, tileRegions.segment, ObjCRuntime.ObjCStructArg(tileSize.segment, MTLSize.layout), mode.rawValue, numRegions)
+        ObjCRuntime.msgSend(null, ptr, sel, pixelRegions, tileRegions, ObjCRuntime.ObjCStructArg(tileSize.segment, MTLSize.layout), mode.rawValue, numRegions)
     }
 
     @PlatformAvailability(platform = "ios", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "maccatalyst", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "tvos", introducedMajor = 16, introducedMinor = 0, introducedSubminor = -1)
-    override fun convertSparseTileRegions_toPixelRegions_withTileSize_numRegions(tileRegions: MTLRegionPointer, pixelRegions: MTLRegionPointer, tileSize: MTLSize, numRegions: Long): Unit {
+    override fun convertSparseTileRegions_toPixelRegions_withTileSize_numRegions(tileRegions: MemorySegment, pixelRegions: MemorySegment, tileSize: MTLSize, numRegions: Long): Unit {
         val sel = ObjCRuntime.sel("convertSparseTileRegions:toPixelRegions:withTileSize:numRegions:")
-        ObjCRuntime.msgSend(null, ptr, sel, tileRegions.segment, pixelRegions.segment, ObjCRuntime.ObjCStructArg(tileSize.segment, MTLSize.layout), numRegions)
+        ObjCRuntime.msgSend(null, ptr, sel, tileRegions, pixelRegions, ObjCRuntime.ObjCStructArg(tileSize.segment, MTLSize.layout), numRegions)
     }
 
     @PlatformAvailability(platform = "ios", introducedMajor = 16, introducedMinor = 0, introducedSubminor = -1)

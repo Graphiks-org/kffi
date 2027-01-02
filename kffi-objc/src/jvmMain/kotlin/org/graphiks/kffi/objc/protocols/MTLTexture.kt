@@ -178,7 +178,7 @@ interface MTLTexture : MTLResource {
     @PlatformAvailability(platform = "macos", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1)
     fun gpuResourceID(): MTLResourceID
 
-    /** @return id<MTLTexture> */
+    /** @return API_DEPRECATED("Not applicable on Apple Silicon", macos(10.15, 27.0)) id<MTLTexture> */
     @PlatformAvailability(platform = "ios", unavailable = true)
     @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 15, introducedSubminor = -1, deprecated = true, deprecatedMajor = 27, deprecatedMinor = 0, deprecatedSubminor = -1, message = "Not applicable on Apple Silicon")
     fun remoteStorageTexture(): MemorySegment
@@ -201,7 +201,9 @@ interface MTLTexture : MTLResource {
  * Generated adapter for a borrowed Objective-C receiver conforming to [MTLTexture].
  * The caller owns the native pointer lifetime and must not retain this adapter past it.
  */
-private class MTLTexturePointerReceiver(private val ptr: MemorySegment) : MTLTexture {
+private class MTLTexturePointerReceiver(private val ptr: MemorySegment) : MTLTexture, ObjCTypedReturnReceiver {
+    override val objcTypedReturnPointer: MemorySegment get() = ptr
+
     @PlatformAvailability(platform = "ios", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 13, introducedSubminor = -1)
     override fun allocatedSize(): Long {

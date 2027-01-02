@@ -956,7 +956,7 @@ open class NSDocument(override val ptr: MemorySegment) : NSObject(ptr) {
     }
 
     // @property previewRepresentableActivityItems
-    /** @return NSArray<id<NSPreviewRepresentableActivityItem>> * */
+    /** @return API_AVAILABLE(macos(13.2)) NSArray<id<NSPreviewRepresentableActivityItem>> * */
     @PlatformAvailability(platform = "ios", unavailable = true)
     @PlatformAvailability(platform = "macos", introducedMajor = 13, introducedMinor = 2, introducedSubminor = -1)
     open fun previewRepresentableActivityItems(): MemorySegment {
@@ -1060,7 +1060,7 @@ open class NSDocument(override val ptr: MemorySegment) : NSObject(ptr) {
     }
 
     // @property observedPresentedItemUbiquityAttributes
-    /** @return NSSet<NSURLResourceKey> * */
+    /** @return API_AVAILABLE(macos(10.13)) NSSet<NSURLResourceKey> * */
     @PlatformAvailability(platform = "ios", unavailable = true)
     @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 13, introducedSubminor = -1)
     open fun observedPresentedItemUbiquityAttributes(): MemorySegment {

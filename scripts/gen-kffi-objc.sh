@@ -163,6 +163,14 @@ mkdir -p "$STAGING"
     --objc-protocol-receiver MTLComputeCommandEncoder \
     --objc-protocol-receiver MTLBlitCommandEncoder \
     --objc-protocol-receiver MTLParallelRenderCommandEncoder \
+    --objc-typed-return-protocol MTLFunction \
+    --objc-typed-return-protocol MTLRenderPipelineState \
+    --objc-typed-return-protocol MTLComputePipelineState \
+    --objc-typed-return-protocol MTLDepthStencilState \
+    --objc-typed-return-protocol MTLSamplerState \
+    --objc-typed-return-protocol MTLComputeCommandEncoder \
+    --objc-typed-return-protocol MTLBlitCommandEncoder \
+    --objc-typed-return-protocol MTLParallelRenderCommandEncoder \
     "${LIBRARY_ARGS[@]}" \
     "${INCLUDE_FRAMEWORK_ARGS[@]}" \
     "${INCLUDE_FUNCTION_ARGS[@]}" \

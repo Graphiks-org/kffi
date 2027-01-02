@@ -15,6 +15,17 @@ import java.lang.foreign.ValueLayout
 import java.util.concurrent.ConcurrentHashMap
 
 /**
+ * Internal carrier implemented by generated Objective-C pointer receivers when
+ * typed returns are active. `P.asMemorySegment()` unwraps the borrowed native
+ * pointer through this interface; the unwrap does not transfer ownership, and
+ * foreign implementations that do not wrap a native receiver are rejected with
+ * IllegalArgumentException.
+ */
+internal interface ObjCTypedReturnReceiver {
+    val objcTypedReturnPointer: MemorySegment
+}
+
+/**
  * Classifies C POD aggregate returns for the Objective-C entry-point split.
  *
  * Apple x86-64 follows the SysV aggregate rule: values larger than two

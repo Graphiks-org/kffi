@@ -600,7 +600,7 @@ fun CGFontCanCreatePostScriptSubset(arg0: MemorySegment, arg1: CGFontPostScriptF
 }
 
 /**
- * {@snippet lang=c : CGFontCreatePostScriptSubset typedef CFDataRef = (Declared(__CFData))*(typedef CGFontRef = (Declared(CGFont))*,typedef CFStringRef = (Declared(__CFString))*,typedef CGFontPostScriptFormat = Declared(CGFontPostScriptFormat),(typedef CGGlyph = UNSIGNED = Short)*,typedef size_t = UNSIGNED = Long,(typedef CGGlyph = UNSIGNED = Short)*)
+ * {@snippet lang=c : CGFontCreatePostScriptSubset typedef CFDataRef = (Declared(__CFData))*(typedef CGFontRef = (Declared(CGFont))*,typedef CFStringRef = (Declared(__CFString))*,typedef CGFontPostScriptFormat = Declared(CGFontPostScriptFormat),(typedef CGGlyph = UNSIGNED = Short)*,typedef size_t = UNSIGNED = Long,(typedef const CGGlyph = UNSIGNED = Short)*)
  */
 private val CGFontCreatePostScriptSubset_DESC: FunctionDescriptor = FunctionDescriptor.of(ValueLayout.ADDRESS, ValueLayout.ADDRESS, ValueLayout.ADDRESS, ValueLayout.JAVA_INT, ValueLayout.ADDRESS, ValueLayout.JAVA_LONG, ValueLayout.ADDRESS)
 private val CGFontCreatePostScriptSubset_ADDR: MemorySegment by lazy { LOOKUP.find("CGFontCreatePostScriptSubset").orElseThrow() }
@@ -621,7 +621,7 @@ fun CGFontCreatePostScriptSubset(arg0: MemorySegment, arg1: MemorySegment, arg2:
 }
 
 /**
- * {@snippet lang=c : CGFontCreatePostScriptEncoding typedef CFDataRef = (Declared(__CFData))*(typedef CGFontRef = (Declared(CGFont))*,(typedef CGGlyph = UNSIGNED = Short)*)
+ * {@snippet lang=c : CGFontCreatePostScriptEncoding typedef CFDataRef = (Declared(__CFData))*(typedef CGFontRef = (Declared(CGFont))*,(typedef const CGGlyph = UNSIGNED = Short)*)
  */
 private val CGFontCreatePostScriptEncoding_DESC: FunctionDescriptor = FunctionDescriptor.of(ValueLayout.ADDRESS, ValueLayout.ADDRESS, ValueLayout.ADDRESS)
 private val CGFontCreatePostScriptEncoding_ADDR: MemorySegment by lazy { LOOKUP.find("CGFontCreatePostScriptEncoding").orElseThrow() }
@@ -4670,7 +4670,7 @@ var kCGUseLegacyHDREcosystem: MemorySegment
     set(value) = kCGUseLegacyHDREcosystem_VH.set(kCGUseLegacyHDREcosystem_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : kCGPreferredDynamicRange typedef CFStringRef = (Declared(__CFString))*
+ * {@snippet lang=c : kCGPreferredDynamicRange (Declared(__CFString))*
  */
 private val kCGPreferredDynamicRange_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val kCGPreferredDynamicRange_SEGMENT: MemorySegment by lazy { LOOKUP.find("kCGPreferredDynamicRange").orElseThrow().reinterpret(kCGPreferredDynamicRange_LAYOUT.byteSize()) }
@@ -4686,7 +4686,7 @@ var kCGPreferredDynamicRange: MemorySegment
     set(value) = kCGPreferredDynamicRange_VH.set(kCGPreferredDynamicRange_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : kCGDynamicRangeHigh typedef CFStringRef = (Declared(__CFString))*
+ * {@snippet lang=c : kCGDynamicRangeHigh (Declared(__CFString))*
  */
 private val kCGDynamicRangeHigh_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val kCGDynamicRangeHigh_SEGMENT: MemorySegment by lazy { LOOKUP.find("kCGDynamicRangeHigh").orElseThrow().reinterpret(kCGDynamicRangeHigh_LAYOUT.byteSize()) }
@@ -4702,7 +4702,7 @@ var kCGDynamicRangeHigh: MemorySegment
     set(value) = kCGDynamicRangeHigh_VH.set(kCGDynamicRangeHigh_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : kCGDynamicRangeConstrained typedef CFStringRef = (Declared(__CFString))*
+ * {@snippet lang=c : kCGDynamicRangeConstrained (Declared(__CFString))*
  */
 private val kCGDynamicRangeConstrained_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val kCGDynamicRangeConstrained_SEGMENT: MemorySegment by lazy { LOOKUP.find("kCGDynamicRangeConstrained").orElseThrow().reinterpret(kCGDynamicRangeConstrained_LAYOUT.byteSize()) }
@@ -4718,7 +4718,7 @@ var kCGDynamicRangeConstrained: MemorySegment
     set(value) = kCGDynamicRangeConstrained_VH.set(kCGDynamicRangeConstrained_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : kCGDynamicRangeStandard typedef CFStringRef = (Declared(__CFString))*
+ * {@snippet lang=c : kCGDynamicRangeStandard (Declared(__CFString))*
  */
 private val kCGDynamicRangeStandard_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val kCGDynamicRangeStandard_SEGMENT: MemorySegment by lazy { LOOKUP.find("kCGDynamicRangeStandard").orElseThrow().reinterpret(kCGDynamicRangeStandard_LAYOUT.byteSize()) }
@@ -4734,7 +4734,7 @@ var kCGDynamicRangeStandard: MemorySegment
     set(value) = kCGDynamicRangeStandard_VH.set(kCGDynamicRangeStandard_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : kCGContentAverageLightLevel typedef CFStringRef = (Declared(__CFString))*
+ * {@snippet lang=c : kCGContentAverageLightLevel (Declared(__CFString))*
  */
 private val kCGContentAverageLightLevel_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val kCGContentAverageLightLevel_SEGMENT: MemorySegment by lazy { LOOKUP.find("kCGContentAverageLightLevel").orElseThrow().reinterpret(kCGContentAverageLightLevel_LAYOUT.byteSize()) }
@@ -4750,7 +4750,7 @@ var kCGContentAverageLightLevel: MemorySegment
     set(value) = kCGContentAverageLightLevel_VH.set(kCGContentAverageLightLevel_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : kCGContentAverageLightLevelNits typedef CFStringRef = (Declared(__CFString))*
+ * {@snippet lang=c : kCGContentAverageLightLevelNits (Declared(__CFString))*
  */
 private val kCGContentAverageLightLevelNits_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val kCGContentAverageLightLevelNits_SEGMENT: MemorySegment by lazy { LOOKUP.find("kCGContentAverageLightLevelNits").orElseThrow().reinterpret(kCGContentAverageLightLevelNits_LAYOUT.byteSize()) }

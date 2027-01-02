@@ -866,7 +866,7 @@ open class NSTableView(override val ptr: MemorySegment) : NSControl(ptr) {
     }
 
     // @property registeredNibsByIdentifier
-    /** @return NSDictionary<NSUserInterfaceItemIdentifier,NSNib *> * */
+    /** @return API_AVAILABLE(macos(10.8)) NSDictionary<NSUserInterfaceItemIdentifier,NSNib *> * */
     @PlatformAvailability(platform = "ios", unavailable = true)
     @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 8, introducedSubminor = -1)
     open fun registeredNibsByIdentifier(): MemorySegment {

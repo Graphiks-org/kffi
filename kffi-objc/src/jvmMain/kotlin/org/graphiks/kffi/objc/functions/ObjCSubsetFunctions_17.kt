@@ -1099,7 +1099,7 @@ fun MTLCopyAllDevices(): MemorySegment {
 }
 
 /**
- * {@snippet lang=c : MTLDeviceWasAddedNotification typedef const MTLDeviceNotificationName = (Void)*
+ * {@snippet lang=c : MTLDeviceWasAddedNotification (Void)*
  */
 private val MTLDeviceWasAddedNotification_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val MTLDeviceWasAddedNotification_SEGMENT: MemorySegment by lazy { LOOKUP.find("MTLDeviceWasAddedNotification").orElseThrow().reinterpret(MTLDeviceWasAddedNotification_LAYOUT.byteSize()) }
@@ -1112,7 +1112,7 @@ var MTLDeviceWasAddedNotification: MemorySegment
     set(value) = MTLDeviceWasAddedNotification_VH.set(MTLDeviceWasAddedNotification_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : MTLDeviceRemovalRequestedNotification typedef const MTLDeviceNotificationName = (Void)*
+ * {@snippet lang=c : MTLDeviceRemovalRequestedNotification (Void)*
  */
 private val MTLDeviceRemovalRequestedNotification_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val MTLDeviceRemovalRequestedNotification_SEGMENT: MemorySegment by lazy { LOOKUP.find("MTLDeviceRemovalRequestedNotification").orElseThrow().reinterpret(MTLDeviceRemovalRequestedNotification_LAYOUT.byteSize()) }
@@ -1125,7 +1125,7 @@ var MTLDeviceRemovalRequestedNotification: MemorySegment
     set(value) = MTLDeviceRemovalRequestedNotification_VH.set(MTLDeviceRemovalRequestedNotification_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : MTLDeviceWasRemovedNotification typedef const MTLDeviceNotificationName = (Void)*
+ * {@snippet lang=c : MTLDeviceWasRemovedNotification (Void)*
  */
 private val MTLDeviceWasRemovedNotification_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val MTLDeviceWasRemovedNotification_SEGMENT: MemorySegment by lazy { LOOKUP.find("MTLDeviceWasRemovedNotification").orElseThrow().reinterpret(MTLDeviceWasRemovedNotification_LAYOUT.byteSize()) }
@@ -1138,7 +1138,7 @@ var MTLDeviceWasRemovedNotification: MemorySegment
     set(value) = MTLDeviceWasRemovedNotification_VH.set(MTLDeviceWasRemovedNotification_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : MTLCopyAllDevicesWithObserver (Void)*(((Void)*)*,typedef MTLDeviceNotificationHandler = (Void)*)
+ * {@snippet lang=c : MTLCopyAllDevicesWithObserver (Void)*(((Void)*)*,(Void)*)
  */
 private val MTLCopyAllDevicesWithObserver_DESC: FunctionDescriptor = FunctionDescriptor.of(ValueLayout.ADDRESS, ValueLayout.ADDRESS, ValueLayout.ADDRESS)
 private val MTLCopyAllDevicesWithObserver_ADDR: MemorySegment by lazy { LOOKUP.find("MTLCopyAllDevicesWithObserver").orElseThrow() }
@@ -4173,7 +4173,7 @@ var SCStreamFrameInfoPresenterOverlayContentRect: MemorySegment
     set(value) = SCStreamFrameInfoPresenterOverlayContentRect_VH.set(SCStreamFrameInfoPresenterOverlayContentRect_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : SCStreamFrameInfoVideoOrientation typedef const SCStreamFrameInfo = (Void)*
+ * {@snippet lang=c : SCStreamFrameInfoVideoOrientation (Void)*
  */
 private val SCStreamFrameInfoVideoOrientation_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val SCStreamFrameInfoVideoOrientation_SEGMENT: MemorySegment by lazy { LOOKUP.find("SCStreamFrameInfoVideoOrientation").orElseThrow().reinterpret(SCStreamFrameInfoVideoOrientation_LAYOUT.byteSize()) }

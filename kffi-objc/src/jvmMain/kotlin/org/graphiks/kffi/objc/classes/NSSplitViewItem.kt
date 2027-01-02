@@ -285,7 +285,7 @@ open class NSSplitViewItem(override val ptr: MemorySegment) : NSObject(ptr) {
     }
 
     // @property topAlignedAccessoryViewControllers
-    /** @return NSArray<NSSplitViewItemAccessoryViewController *> * */
+    /** @return API_AVAILABLE(macos(26.0)) NSArray<NSSplitViewItemAccessoryViewController *> * */
     @PlatformAvailability(platform = "ios", unavailable = true)
     @PlatformAvailability(platform = "macos", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
     open fun topAlignedAccessoryViewControllers(): MemorySegment {
@@ -300,7 +300,7 @@ open class NSSplitViewItem(override val ptr: MemorySegment) : NSObject(ptr) {
     }
 
     // @property bottomAlignedAccessoryViewControllers
-    /** @return NSArray<NSSplitViewItemAccessoryViewController *> * */
+    /** @return API_AVAILABLE(macos(26.0)) NSArray<NSSplitViewItemAccessoryViewController *> * */
     @PlatformAvailability(platform = "ios", unavailable = true)
     @PlatformAvailability(platform = "macos", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
     open fun bottomAlignedAccessoryViewControllers(): MemorySegment {

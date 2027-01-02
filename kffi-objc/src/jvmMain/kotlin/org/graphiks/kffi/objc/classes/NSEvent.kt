@@ -442,9 +442,9 @@ open class NSEvent(override val ptr: MemorySegment) : NSObject(ptr) {
     // @property CGEvent
     @PlatformAvailability(platform = "ios", unavailable = true)
     @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 5, introducedSubminor = -1)
-    open fun CGEvent(): CGEventRef {
+    open fun CGEvent(): _CGEventPointer {
         val sel = ObjCRuntime.sel("CGEvent")
-        return CGEventRef(ObjCRuntime.msgSend(ValueLayout.ADDRESS, ptr, sel) as MemorySegment)
+        return _CGEventPointer(ObjCRuntime.msgSend(ValueLayout.ADDRESS, ptr, sel) as MemorySegment)
     }
 
     // @property magnification

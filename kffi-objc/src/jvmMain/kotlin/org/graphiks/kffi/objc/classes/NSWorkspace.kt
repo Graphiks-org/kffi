@@ -281,7 +281,7 @@ open class NSWorkspace(override val ptr: MemorySegment) : NSObject(ptr) {
     }
 
     // @property fileLabels
-    /** @return NSArray<NSString *> * */
+    /** @return API_AVAILABLE(macos(10.6)) NSArray<NSString *> * */
     @PlatformAvailability(platform = "ios", unavailable = true)
     @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 6, introducedSubminor = -1)
     open fun fileLabels(): MemorySegment {
@@ -290,7 +290,7 @@ open class NSWorkspace(override val ptr: MemorySegment) : NSObject(ptr) {
     }
 
     // @property fileLabelColors
-    /** @return NSArray<NSColor *> * */
+    /** @return API_AVAILABLE(macos(10.6)) NSArray<NSColor *> * */
     @PlatformAvailability(platform = "ios", unavailable = true)
     @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 6, introducedSubminor = -1)
     open fun fileLabelColors(): MemorySegment {
@@ -644,7 +644,7 @@ fun NSWorkspace.isSwitchControlEnabled(): Boolean {
 
 // ── Category: NSWorkspaceRunningApplications on NSWorkspace ─────────────────────────────────────────
 
-/** @return NSArray<NSRunningApplication *> * */
+/** @return API_AVAILABLE(macos(10.6)) NSArray<NSRunningApplication *> * */
 @PlatformAvailability(platform = "ios", unavailable = true)
 @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 6, introducedSubminor = -1)
 fun NSWorkspace.runningApplications(): MemorySegment {

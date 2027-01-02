@@ -296,7 +296,7 @@ open class NSCollectionView(override val ptr: MemorySegment) : NSView(ptr) {
     }
 
     // @property dataSource
-    /** @return id<NSCollectionViewDataSource> */
+    /** @return API_AVAILABLE(macos(10.11)) id<NSCollectionViewDataSource> */
     @PlatformAvailability(platform = "ios", unavailable = true)
     @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
     open fun dataSource(): MemorySegment {
@@ -311,7 +311,7 @@ open class NSCollectionView(override val ptr: MemorySegment) : NSView(ptr) {
     }
 
     // @property prefetchDataSource
-    /** @return id<NSCollectionViewPrefetching> */
+    /** @return API_AVAILABLE(macos(10.13)) id<NSCollectionViewPrefetching> */
     @PlatformAvailability(platform = "ios", unavailable = true)
     @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 13, introducedSubminor = -1)
     open fun prefetchDataSource(): MemorySegment {
@@ -472,7 +472,7 @@ open class NSCollectionView(override val ptr: MemorySegment) : NSView(ptr) {
     }
 
     // @property selectionIndexPaths
-    /** @return NSSet<NSIndexPath *> * */
+    /** @return API_AVAILABLE(macos(10.11)) NSSet<NSIndexPath *> * */
     @PlatformAvailability(platform = "ios", unavailable = true)
     @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
     open fun selectionIndexPaths(): MemorySegment {

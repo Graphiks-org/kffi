@@ -11,13 +11,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- `kffi-objc` types the generated Objective-C object returns of eight
+  ratified Metal protocols — `MTLFunction`, `MTLRenderPipelineState`,
+  `MTLComputePipelineState`, `MTLDepthStencilState`, `MTLSamplerState`,
+  `MTLComputeCommandEncoder`, `MTLBlitCommandEncoder` and
+  `MTLParallelRenderCommandEncoder` — enabled by the eight
+  `--objc-typed-return-protocol` flags in `scripts/gen-kffi-objc.sh`
+  (pinned kextract `98cab73`). A declaration returning `id<P>` for a target
+  `P` now returns the typed receiver (`P?` or `P`) instead of a raw
+  `MemorySegment`, and each ratified protocol gains a public
+  `P.asMemorySegment()` unwrap for raw boundaries, rejecting foreign
+  implementations with `IllegalArgumentException`. Adapters stay borrowed
+  and non-retaining; parameters and setters are unchanged.
 - `kffi-objc` adds typed pointer receivers for `MTLFunction`,
   `MTLRenderPipelineState`, `MTLComputePipelineState`, `MTLDepthStencilState`,
   `MTLSamplerState`, `MTLComputeCommandEncoder`, `MTLBlitCommandEncoder` and
   `MTLParallelRenderCommandEncoder`, including their generated inherited
   surfaces. Native tests exercise shader and pipeline creation, compute and
   blit encoding, and the parallel-render child/parent lifecycle. Object
-  returns keep the borrowed `MemorySegment` + `as…` convention;
+  returns keep the borrowed `MemorySegment` + `as…` convention except for
+  the eight ratified protocols typed above;
   `addPresentedHandler`/`addCompletedHandler` remain raw blocks outside the
   managed block lifecycle.
 - `kffi-objc` adds typed pointer receivers for the chained resource protocols
@@ -205,6 +218,48 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- `kffi-objc` retypes 40 generated method signatures (38 distinct selectors,
+  29 generated files) from raw `MemorySegment` to the typed Metal protocol
+  returns above — a breaking change for call sites that consumed those
+  returns as raw segments: unwrap with `P.asMemorySegment()` or handle
+  `null`. 39 of the 40 returns are nullable (native NULL maps to `null`);
+  the single non-null return,
+  `MTLTileRenderPipelineDescriptor.tileFunction(): MTLFunction`, now throws
+  `IllegalStateException` on native NULL instead of returning a NULL segment
+  as before. Because the flags key on the return type, typed
+  returns also appear on non-target declarers (`MTLDevice`, `MTLLibrary`,
+  `MTLCommandBuffer`, `MTL4Archive`, `MTL4Compiler`, `MTLFunctionLog` and
+  the pipeline-descriptor classes) as a direct consequence of the flag
+  semantics. This migration is independent of the four Metal 4 pointer-class
+  removals documented in the kextract `98cab73` pin entry below; external
+  users must migrate both. The module is JVM-only, so `.kar`/KMP publications
+  are unaffected.
+- `kffi-objc` pins `kextract` to `98cab730b55cf9c9686d88469232c0c67144dd0d`
+  (klang-toolkit/kextract PR #69) and regenerates the Objective-C bindings with
+  the typed-return flags off. The pin drift is isolated in this change: 87
+  generated files, +1339/−975 raw diff lines including headers (content lines
+  +1252/−888). The regeneration adds NSString convenience
+  overloads (`AsString` getters and `String` setter overloads), respells CF
+  typedef use sites (the aliases are unchanged, e.g. `CGColorSpaceRef`), and
+  simplifies pointer-typed parameters to `MemorySegment`. The four Metal 4
+  pointer classes `MTL4UpdateSparseTextureMappingOperationPointer`,
+  `MTL4UpdateSparseBufferMappingOperationPointer`,
+  `MTL4CopySparseTextureMappingOperationPointer` and
+  `MTL4CopySparseBufferMappingOperationPointer` are removed and replaced by
+  four full struct classes (`MTL4UpdateSparseTextureMappingOperation`,
+  `MTL4CopySparseTextureMappingOperation`,
+  `MTL4UpdateSparseBufferMappingOperation`,
+  `MTL4CopySparseBufferMappingOperation`) with `layout`, `byteSize`,
+  `allocate`, `allocateArray`, `asSlice`, `reinterpret` and VarHandle field
+  accessors, while the sparse-mapping methods now take raw `MemorySegment`
+  operation arrays (e.g.
+  `MTL4CommandQueue.updateTextureMappings_heap_operations_count` now takes
+  `operations: MemorySegment` instead of the pointer wrapper); the
+  regeneration also adds `typealias uuid_t = MemorySegment`. No in-repository
+  consumer is affected (census: 0); external users of those Metal 4
+  sparse/mapping and encoder-array APIs (`setViewports_count`,
+  `setScissorRects_count`, sparse region conversions, buffer/texture mapping
+  methods) must migrate.
 - Objective-C bindings regenerated with `kextract` from the Xcode 27.0 / macOS 27.0
   SDK, so `scripts/gen-kffi-objc.sh --check` is green again on that toolchain.
 - `GCHapticsLocality` was removed by the regeneration: macOS 27 no longer declares

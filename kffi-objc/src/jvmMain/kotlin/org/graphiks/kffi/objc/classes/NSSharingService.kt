@@ -124,7 +124,7 @@ open class NSSharingService(override val ptr: MemorySegment) : NSObject(ptr) {
     open fun setMenuItemTitle(value: String) = setMenuItemTitle(ObjCRuntime.newNSString(Arena.global(), value))
 
     // @property recipients
-    /** @return NSArray<NSString *> * */
+    /** @return API_AVAILABLE(macos(10.9)) NSArray<NSString *> * */
     @PlatformAvailability(platform = "ios", unavailable = true)
     @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 9, introducedSubminor = -1)
     open fun recipients(): MemorySegment {
@@ -197,7 +197,7 @@ open class NSSharingService(override val ptr: MemorySegment) : NSObject(ptr) {
     open fun accountNameAsString(): String = ObjCRuntime.toJavaString(accountName())
 
     // @property attachmentFileURLs
-    /** @return NSArray<NSURL *> * */
+    /** @return API_AVAILABLE(macos(10.9)) NSArray<NSURL *> * */
     @PlatformAvailability(platform = "ios", unavailable = true)
     @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 9, introducedSubminor = -1)
     open fun attachmentFileURLs(): MemorySegment {

@@ -7,6 +7,7 @@ import org.graphiks.kffi.objc.managed.allocate
 import org.graphiks.kffi.objc.managed.release
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
+import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Assumptions.assumeTrue
 import org.junit.jupiter.api.Test
@@ -20,6 +21,30 @@ class MetalRendererReceiverTest {
         assertEquals("kffiKernel", ObjCRuntime.toJavaString(function.name()))
         assertEquals(MTLFunctionType.MTLFunctionTypeKernel, function.functionType())
         assertEquals(fixture.devicePointer.address(), function.device().address())
+    }
+
+    @Test
+    fun unknownFunctionNameReturnsNull() = withMetalFixture { fixture ->
+        val library = fixture.library()
+        Arena.ofConfined().use { arena ->
+            val missing = library.asMTLLibrary()
+                .newFunctionWithName(ObjCRuntime.newNSString(arena, "kffiFunctionThatDoesNotExist"))
+            assertNull(missing, "unknown function name must map native NULL to null")
+        }
+    }
+
+    @Test
+    fun typedFunctionReturnReadsNameAndType() = withMetalFixture { fixture ->
+        val library = fixture.library()
+        Arena.ofConfined().use { arena ->
+            val function = library.asMTLLibrary()
+                .newFunctionWithName(ObjCRuntime.newNSString(arena, "kffiKernel"))
+                ?: throw AssertionError("known function name must return a typed adapter")
+            fixture.own(function.asMemorySegment(), "newFunctionWithName(kffiKernel)")
+            assertEquals("kffiKernel", ObjCRuntime.toJavaString(function.name()))
+            assertEquals(MTLFunctionType.MTLFunctionTypeKernel, function.functionType())
+            assertEquals(fixture.devicePointer.address(), function.device().address())
+        }
     }
 
     @Test
@@ -58,10 +83,9 @@ class MetalRendererReceiverTest {
     @Test
     fun depthStencilReceiverReadsDevice() = withMetalFixture { fixture ->
         val descriptor = MTLDepthStencilDescriptor(fixture.newInitialized("MTLDepthStencilDescriptor"))
-        val state = fixture.own(
-            fixture.device.newDepthStencilStateWithDescriptor(descriptor.ptr),
-            "newDepthStencilStateWithDescriptor",
-        ).asMTLDepthStencilState()
+        val state = fixture.device.newDepthStencilStateWithDescriptor(descriptor.ptr)
+            ?: throw AssertionError("newDepthStencilStateWithDescriptor returned null")
+        fixture.own(state.asMemorySegment(), "newDepthStencilStateWithDescriptor")
 
         assertEquals(fixture.devicePointer.address(), state.device().address())
     }
@@ -69,10 +93,9 @@ class MetalRendererReceiverTest {
     @Test
     fun samplerReceiverReadsDevice() = withMetalFixture { fixture ->
         val descriptor = MTLSamplerDescriptor(fixture.newInitialized("MTLSamplerDescriptor"))
-        val state = fixture.own(
-            fixture.device.newSamplerStateWithDescriptor(descriptor.ptr),
-            "newSamplerStateWithDescriptor",
-        ).asMTLSamplerState()
+        val state = fixture.device.newSamplerStateWithDescriptor(descriptor.ptr)
+            ?: throw AssertionError("newSamplerStateWithDescriptor returned null")
+        fixture.own(state.asMemorySegment(), "newSamplerStateWithDescriptor")
 
         assertEquals(fixture.devicePointer.address(), state.device().address())
     }
@@ -83,7 +106,7 @@ class MetalRendererReceiverTest {
         val pipeline = fixture.computePipeline(kernel)
         val buffer = fixture.bufferWithFloats(0.0f, 0.0f, 0.0f, 0.0f)
         val commandBuffer = fixture.commandBuffer(fixture.commandQueue())
-        val encoder = commandBuffer.computeCommandEncoder().asMTLComputeCommandEncoder()
+        val encoder = commandBuffer.computeCommandEncoder() ?: throw AssertionError("computeCommandEncoder returned null")
 
         encoder.setComputePipelineState(pipeline)
         encoder.setBuffer_offset_atIndex(buffer, 0L, 0L)
@@ -105,7 +128,7 @@ class MetalRendererReceiverTest {
     fun blitEncoderReceiverFillsBufferAndCompletes() = withMetalFixture { fixture ->
         val buffer = fixture.buffer(16L)
         val commandBuffer = fixture.commandBuffer(fixture.commandQueue())
-        val encoder = commandBuffer.blitCommandEncoder().asMTLBlitCommandEncoder()
+        val encoder = commandBuffer.blitCommandEncoder() ?: throw AssertionError("blitCommandEncoder returned null")
         val expected = 0x5a.toByte()
 
         encoder.fillBuffer_range_value(buffer, NSRange(0L, 16L), expected)
@@ -144,7 +167,7 @@ class MetalRendererReceiverTest {
         colorAttachment.setStoreAction(MTLStoreAction.MTLStoreActionDontCare)
         val commandBuffer = fixture.commandBuffer(fixture.commandQueue())
         val parallel = commandBuffer.parallelRenderCommandEncoderWithDescriptor(renderPass.ptr)
-            .asMTLParallelRenderCommandEncoder()
+            ?: throw AssertionError("parallelRenderCommandEncoderWithDescriptor returned null")
 
         parallel.setColorStoreAction_atIndex(MTLStoreAction.MTLStoreActionDontCare, 0L)
         assertEquals(fixture.devicePointer.address(), parallel.device().address())
@@ -217,28 +240,20 @@ class MetalRendererReceiverTest {
         }
 
         fun function(library: MemorySegment, name: String): MemorySegment = Arena.ofConfined().use { arena ->
-            own(
-                library.asMTLLibrary().newFunctionWithName(ObjCRuntime.newNSString(arena, name)),
-                "newFunctionWithName($name)",
-            )
+            val function = library.asMTLLibrary().newFunctionWithName(ObjCRuntime.newNSString(arena, name))
+            own(function?.asMemorySegment() ?: MemorySegment.NULL, "newFunctionWithName($name)")
         }
 
         fun renderPipeline(descriptor: MemorySegment): MemorySegment = Arena.ofConfined().use { arena ->
             val error = errorSlot(arena)
-            own(
-                device.newRenderPipelineStateWithDescriptor_error(descriptor, error),
-                "newRenderPipelineStateWithDescriptor",
-                error,
-            )
+            val pipeline = device.newRenderPipelineStateWithDescriptor_error(descriptor, error)
+            own(pipeline?.asMemorySegment() ?: MemorySegment.NULL, "newRenderPipelineStateWithDescriptor", error)
         }
 
         fun computePipeline(function: MemorySegment): MemorySegment = Arena.ofConfined().use { arena ->
             val error = errorSlot(arena)
-            own(
-                device.newComputePipelineStateWithFunction_error(function, error),
-                "newComputePipelineStateWithFunction",
-                error,
-            )
+            val pipeline = device.newComputePipelineStateWithFunction_error(function, error)
+            own(pipeline?.asMemorySegment() ?: MemorySegment.NULL, "newComputePipelineStateWithFunction", error)
         }
 
         fun buffer(length: Long): MemorySegment = own(

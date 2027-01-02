@@ -35,9 +35,9 @@ open class NSOpenGLPixelBuffer(override val ptr: MemorySegment) : NSObject(ptr) 
     // @property CGLPBufferObj
     @PlatformAvailability(platform = "ios", unavailable = true)
     @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 6, introducedSubminor = -1)
-    open fun CGLPBufferObj(): CGLPBufferObj {
+    open fun CGLPBufferObj(): _CGLPBufferObjectPointer {
         val sel = ObjCRuntime.sel("CGLPBufferObj")
-        return CGLPBufferObj(ObjCRuntime.msgSend(ValueLayout.ADDRESS, ptr, sel) as MemorySegment)
+        return _CGLPBufferObjectPointer(ObjCRuntime.msgSend(ValueLayout.ADDRESS, ptr, sel) as MemorySegment)
     }
 
     // @property pixelsWide
