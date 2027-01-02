@@ -102,9 +102,9 @@ open class NSGraphicsContext(override val ptr: MemorySegment) : NSObject(ptr) {
     // @property CGContext
     @PlatformAvailability(platform = "ios", unavailable = true)
     @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 10, introducedSubminor = -1)
-    open fun CGContext(): CGContextRef {
+    open fun CGContext(): CGContextPointer {
         val sel = ObjCRuntime.sel("CGContext")
-        return CGContextRef(ObjCRuntime.msgSend(ValueLayout.ADDRESS, ptr, sel) as MemorySegment)
+        return CGContextPointer(ObjCRuntime.msgSend(ValueLayout.ADDRESS, ptr, sel) as MemorySegment)
     }
 
     // @property flipped

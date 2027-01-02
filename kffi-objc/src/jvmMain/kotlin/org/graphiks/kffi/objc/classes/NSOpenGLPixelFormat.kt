@@ -68,9 +68,9 @@ open class NSOpenGLPixelFormat(override val ptr: MemorySegment) : NSObject(ptr) 
 
     // @property CGLPixelFormatObj
     @PlatformAvailability(platform = "ios", unavailable = true)
-    open fun CGLPixelFormatObj(): CGLPixelFormatObj {
+    open fun CGLPixelFormatObj(): _CGLPixelFormatObjectPointer {
         val sel = ObjCRuntime.sel("CGLPixelFormatObj")
-        return CGLPixelFormatObj(ObjCRuntime.msgSend(ValueLayout.ADDRESS, ptr, sel) as MemorySegment)
+        return _CGLPixelFormatObjectPointer(ObjCRuntime.msgSend(ValueLayout.ADDRESS, ptr, sel) as MemorySegment)
     }
 
 }

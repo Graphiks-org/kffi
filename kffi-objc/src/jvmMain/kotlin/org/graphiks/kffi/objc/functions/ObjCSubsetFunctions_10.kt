@@ -7,7 +7,7 @@ import java.lang.foreign.*
 import java.lang.foreign.MemoryLayout.PathElement.*
 
 /**
- * {@snippet lang=c : NSAccessibilityShowAlternateUIAction typedef const NSAccessibilityActionName = (Void)*
+ * {@snippet lang=c : NSAccessibilityShowAlternateUIAction (Void)*
  */
 private val NSAccessibilityShowAlternateUIAction_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSAccessibilityShowAlternateUIAction_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSAccessibilityShowAlternateUIAction").orElseThrow().reinterpret(NSAccessibilityShowAlternateUIAction_LAYOUT.byteSize()) }
@@ -20,7 +20,7 @@ var NSAccessibilityShowAlternateUIAction: MemorySegment
     set(value) = NSAccessibilityShowAlternateUIAction_VH.set(NSAccessibilityShowAlternateUIAction_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSAccessibilityShowDefaultUIAction typedef const NSAccessibilityActionName = (Void)*
+ * {@snippet lang=c : NSAccessibilityShowDefaultUIAction (Void)*
  */
 private val NSAccessibilityShowDefaultUIAction_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSAccessibilityShowDefaultUIAction_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSAccessibilityShowDefaultUIAction").orElseThrow().reinterpret(NSAccessibilityShowDefaultUIAction_LAYOUT.byteSize()) }
@@ -273,7 +273,7 @@ var NSAccessibilityCreatedNotification: MemorySegment
     set(value) = NSAccessibilityCreatedNotification_VH.set(NSAccessibilityCreatedNotification_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSAccessibilityLayoutChangedNotification typedef const NSAccessibilityNotificationName = (Void)*
+ * {@snippet lang=c : NSAccessibilityLayoutChangedNotification (Void)*
  */
 private val NSAccessibilityLayoutChangedNotification_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSAccessibilityLayoutChangedNotification_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSAccessibilityLayoutChangedNotification").orElseThrow().reinterpret(NSAccessibilityLayoutChangedNotification_LAYOUT.byteSize()) }
@@ -358,7 +358,7 @@ var NSAccessibilitySelectedColumnsChangedNotification: MemorySegment
     set(value) = NSAccessibilitySelectedColumnsChangedNotification_VH.set(NSAccessibilitySelectedColumnsChangedNotification_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSAccessibilityRowExpandedNotification typedef const NSAccessibilityNotificationName = (Void)*
+ * {@snippet lang=c : NSAccessibilityRowExpandedNotification (Void)*
  */
 private val NSAccessibilityRowExpandedNotification_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSAccessibilityRowExpandedNotification_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSAccessibilityRowExpandedNotification").orElseThrow().reinterpret(NSAccessibilityRowExpandedNotification_LAYOUT.byteSize()) }
@@ -371,7 +371,7 @@ var NSAccessibilityRowExpandedNotification: MemorySegment
     set(value) = NSAccessibilityRowExpandedNotification_VH.set(NSAccessibilityRowExpandedNotification_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSAccessibilityRowCollapsedNotification typedef const NSAccessibilityNotificationName = (Void)*
+ * {@snippet lang=c : NSAccessibilityRowCollapsedNotification (Void)*
  */
 private val NSAccessibilityRowCollapsedNotification_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSAccessibilityRowCollapsedNotification_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSAccessibilityRowCollapsedNotification").orElseThrow().reinterpret(NSAccessibilityRowCollapsedNotification_LAYOUT.byteSize()) }
@@ -384,7 +384,7 @@ var NSAccessibilityRowCollapsedNotification: MemorySegment
     set(value) = NSAccessibilityRowCollapsedNotification_VH.set(NSAccessibilityRowCollapsedNotification_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSAccessibilityAutocorrectionOccurredNotification typedef const NSAccessibilityNotificationName = (Void)*
+ * {@snippet lang=c : NSAccessibilityAutocorrectionOccurredNotification (Void)*
  */
 private val NSAccessibilityAutocorrectionOccurredNotification_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSAccessibilityAutocorrectionOccurredNotification_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSAccessibilityAutocorrectionOccurredNotification").orElseThrow().reinterpret(NSAccessibilityAutocorrectionOccurredNotification_LAYOUT.byteSize()) }
@@ -397,7 +397,7 @@ var NSAccessibilityAutocorrectionOccurredNotification: MemorySegment
     set(value) = NSAccessibilityAutocorrectionOccurredNotification_VH.set(NSAccessibilityAutocorrectionOccurredNotification_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSAccessibilityTextInputMarkingSessionBeganNotification typedef const NSAccessibilityNotificationName = (Void)*
+ * {@snippet lang=c : NSAccessibilityTextInputMarkingSessionBeganNotification (Void)*
  */
 private val NSAccessibilityTextInputMarkingSessionBeganNotification_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSAccessibilityTextInputMarkingSessionBeganNotification_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSAccessibilityTextInputMarkingSessionBeganNotification").orElseThrow().reinterpret(NSAccessibilityTextInputMarkingSessionBeganNotification_LAYOUT.byteSize()) }
@@ -410,7 +410,7 @@ var NSAccessibilityTextInputMarkingSessionBeganNotification: MemorySegment
     set(value) = NSAccessibilityTextInputMarkingSessionBeganNotification_VH.set(NSAccessibilityTextInputMarkingSessionBeganNotification_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSAccessibilityTextInputMarkingSessionEndedNotification typedef const NSAccessibilityNotificationName = (Void)*
+ * {@snippet lang=c : NSAccessibilityTextInputMarkingSessionEndedNotification (Void)*
  */
 private val NSAccessibilityTextInputMarkingSessionEndedNotification_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSAccessibilityTextInputMarkingSessionEndedNotification_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSAccessibilityTextInputMarkingSessionEndedNotification").orElseThrow().reinterpret(NSAccessibilityTextInputMarkingSessionEndedNotification_LAYOUT.byteSize()) }
@@ -423,7 +423,7 @@ var NSAccessibilityTextInputMarkingSessionEndedNotification: MemorySegment
     set(value) = NSAccessibilityTextInputMarkingSessionEndedNotification_VH.set(NSAccessibilityTextInputMarkingSessionEndedNotification_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSAccessibilityDraggingSourceDragBeganNotification typedef const NSAccessibilityNotificationName = (Void)*
+ * {@snippet lang=c : NSAccessibilityDraggingSourceDragBeganNotification (Void)*
  */
 private val NSAccessibilityDraggingSourceDragBeganNotification_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSAccessibilityDraggingSourceDragBeganNotification_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSAccessibilityDraggingSourceDragBeganNotification").orElseThrow().reinterpret(NSAccessibilityDraggingSourceDragBeganNotification_LAYOUT.byteSize()) }
@@ -436,7 +436,7 @@ var NSAccessibilityDraggingSourceDragBeganNotification: MemorySegment
     set(value) = NSAccessibilityDraggingSourceDragBeganNotification_VH.set(NSAccessibilityDraggingSourceDragBeganNotification_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSAccessibilityDraggingSourceDragEndedNotification typedef const NSAccessibilityNotificationName = (Void)*
+ * {@snippet lang=c : NSAccessibilityDraggingSourceDragEndedNotification (Void)*
  */
 private val NSAccessibilityDraggingSourceDragEndedNotification_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSAccessibilityDraggingSourceDragEndedNotification_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSAccessibilityDraggingSourceDragEndedNotification").orElseThrow().reinterpret(NSAccessibilityDraggingSourceDragEndedNotification_LAYOUT.byteSize()) }
@@ -449,7 +449,7 @@ var NSAccessibilityDraggingSourceDragEndedNotification: MemorySegment
     set(value) = NSAccessibilityDraggingSourceDragEndedNotification_VH.set(NSAccessibilityDraggingSourceDragEndedNotification_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSAccessibilityDraggingDestinationDropAllowedNotification typedef const NSAccessibilityNotificationName = (Void)*
+ * {@snippet lang=c : NSAccessibilityDraggingDestinationDropAllowedNotification (Void)*
  */
 private val NSAccessibilityDraggingDestinationDropAllowedNotification_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSAccessibilityDraggingDestinationDropAllowedNotification_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSAccessibilityDraggingDestinationDropAllowedNotification").orElseThrow().reinterpret(NSAccessibilityDraggingDestinationDropAllowedNotification_LAYOUT.byteSize()) }
@@ -462,7 +462,7 @@ var NSAccessibilityDraggingDestinationDropAllowedNotification: MemorySegment
     set(value) = NSAccessibilityDraggingDestinationDropAllowedNotification_VH.set(NSAccessibilityDraggingDestinationDropAllowedNotification_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSAccessibilityDraggingDestinationDropNotAllowedNotification typedef const NSAccessibilityNotificationName = (Void)*
+ * {@snippet lang=c : NSAccessibilityDraggingDestinationDropNotAllowedNotification (Void)*
  */
 private val NSAccessibilityDraggingDestinationDropNotAllowedNotification_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSAccessibilityDraggingDestinationDropNotAllowedNotification_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSAccessibilityDraggingDestinationDropNotAllowedNotification").orElseThrow().reinterpret(NSAccessibilityDraggingDestinationDropNotAllowedNotification_LAYOUT.byteSize()) }
@@ -475,7 +475,7 @@ var NSAccessibilityDraggingDestinationDropNotAllowedNotification: MemorySegment
     set(value) = NSAccessibilityDraggingDestinationDropNotAllowedNotification_VH.set(NSAccessibilityDraggingDestinationDropNotAllowedNotification_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSAccessibilityDraggingDestinationDragAcceptedNotification typedef const NSAccessibilityNotificationName = (Void)*
+ * {@snippet lang=c : NSAccessibilityDraggingDestinationDragAcceptedNotification (Void)*
  */
 private val NSAccessibilityDraggingDestinationDragAcceptedNotification_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSAccessibilityDraggingDestinationDragAcceptedNotification_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSAccessibilityDraggingDestinationDragAcceptedNotification").orElseThrow().reinterpret(NSAccessibilityDraggingDestinationDragAcceptedNotification_LAYOUT.byteSize()) }
@@ -488,7 +488,7 @@ var NSAccessibilityDraggingDestinationDragAcceptedNotification: MemorySegment
     set(value) = NSAccessibilityDraggingDestinationDragAcceptedNotification_VH.set(NSAccessibilityDraggingDestinationDragAcceptedNotification_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSAccessibilityDraggingDestinationDragNotAcceptedNotification typedef const NSAccessibilityNotificationName = (Void)*
+ * {@snippet lang=c : NSAccessibilityDraggingDestinationDragNotAcceptedNotification (Void)*
  */
 private val NSAccessibilityDraggingDestinationDragNotAcceptedNotification_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSAccessibilityDraggingDestinationDragNotAcceptedNotification_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSAccessibilityDraggingDestinationDragNotAcceptedNotification").orElseThrow().reinterpret(NSAccessibilityDraggingDestinationDragNotAcceptedNotification_LAYOUT.byteSize()) }
@@ -501,7 +501,7 @@ var NSAccessibilityDraggingDestinationDragNotAcceptedNotification: MemorySegment
     set(value) = NSAccessibilityDraggingDestinationDragNotAcceptedNotification_VH.set(NSAccessibilityDraggingDestinationDragNotAcceptedNotification_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSAccessibilitySelectedCellsChangedNotification typedef const NSAccessibilityNotificationName = (Void)*
+ * {@snippet lang=c : NSAccessibilitySelectedCellsChangedNotification (Void)*
  */
 private val NSAccessibilitySelectedCellsChangedNotification_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSAccessibilitySelectedCellsChangedNotification_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSAccessibilitySelectedCellsChangedNotification").orElseThrow().reinterpret(NSAccessibilitySelectedCellsChangedNotification_LAYOUT.byteSize()) }
@@ -514,7 +514,7 @@ var NSAccessibilitySelectedCellsChangedNotification: MemorySegment
     set(value) = NSAccessibilitySelectedCellsChangedNotification_VH.set(NSAccessibilitySelectedCellsChangedNotification_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSAccessibilityUnitsChangedNotification typedef const NSAccessibilityNotificationName = (Void)*
+ * {@snippet lang=c : NSAccessibilityUnitsChangedNotification (Void)*
  */
 private val NSAccessibilityUnitsChangedNotification_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSAccessibilityUnitsChangedNotification_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSAccessibilityUnitsChangedNotification").orElseThrow().reinterpret(NSAccessibilityUnitsChangedNotification_LAYOUT.byteSize()) }
@@ -527,7 +527,7 @@ var NSAccessibilityUnitsChangedNotification: MemorySegment
     set(value) = NSAccessibilityUnitsChangedNotification_VH.set(NSAccessibilityUnitsChangedNotification_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSAccessibilitySelectedChildrenMovedNotification typedef const NSAccessibilityNotificationName = (Void)*
+ * {@snippet lang=c : NSAccessibilitySelectedChildrenMovedNotification (Void)*
  */
 private val NSAccessibilitySelectedChildrenMovedNotification_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSAccessibilitySelectedChildrenMovedNotification_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSAccessibilitySelectedChildrenMovedNotification").orElseThrow().reinterpret(NSAccessibilitySelectedChildrenMovedNotification_LAYOUT.byteSize()) }
@@ -540,7 +540,7 @@ var NSAccessibilitySelectedChildrenMovedNotification: MemorySegment
     set(value) = NSAccessibilitySelectedChildrenMovedNotification_VH.set(NSAccessibilitySelectedChildrenMovedNotification_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSAccessibilityAnnouncementRequestedNotification typedef const NSAccessibilityNotificationName = (Void)*
+ * {@snippet lang=c : NSAccessibilityAnnouncementRequestedNotification (Void)*
  */
 private val NSAccessibilityAnnouncementRequestedNotification_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSAccessibilityAnnouncementRequestedNotification_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSAccessibilityAnnouncementRequestedNotification").orElseThrow().reinterpret(NSAccessibilityAnnouncementRequestedNotification_LAYOUT.byteSize()) }
@@ -805,7 +805,7 @@ var NSAccessibilityMenuBarRole: MemorySegment
     set(value) = NSAccessibilityMenuBarRole_VH.set(NSAccessibilityMenuBarRole_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSAccessibilityMenuBarItemRole typedef const NSAccessibilityRole = (Void)*
+ * {@snippet lang=c : NSAccessibilityMenuBarItemRole (Void)*
  */
 private val NSAccessibilityMenuBarItemRole_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSAccessibilityMenuBarItemRole_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSAccessibilityMenuBarItemRole").orElseThrow().reinterpret(NSAccessibilityMenuBarItemRole_LAYOUT.byteSize()) }
@@ -1106,7 +1106,7 @@ var NSAccessibilityLinkRole: MemorySegment
     set(value) = NSAccessibilityLinkRole_VH.set(NSAccessibilityLinkRole_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSAccessibilityDisclosureTriangleRole typedef const NSAccessibilityRole = (Void)*
+ * {@snippet lang=c : NSAccessibilityDisclosureTriangleRole (Void)*
  */
 private val NSAccessibilityDisclosureTriangleRole_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSAccessibilityDisclosureTriangleRole_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSAccessibilityDisclosureTriangleRole").orElseThrow().reinterpret(NSAccessibilityDisclosureTriangleRole_LAYOUT.byteSize()) }
@@ -1119,7 +1119,7 @@ var NSAccessibilityDisclosureTriangleRole: MemorySegment
     set(value) = NSAccessibilityDisclosureTriangleRole_VH.set(NSAccessibilityDisclosureTriangleRole_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSAccessibilityGridRole typedef const NSAccessibilityRole = (Void)*
+ * {@snippet lang=c : NSAccessibilityGridRole (Void)*
  */
 private val NSAccessibilityGridRole_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSAccessibilityGridRole_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSAccessibilityGridRole").orElseThrow().reinterpret(NSAccessibilityGridRole_LAYOUT.byteSize()) }
@@ -1156,7 +1156,7 @@ var NSAccessibilityDateTimeAreaRole: MemorySegment
     set(value) = NSAccessibilityDateTimeAreaRole_VH.set(NSAccessibilityDateTimeAreaRole_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSAccessibilityLevelIndicatorRole typedef const NSAccessibilityRole = (Void)*
+ * {@snippet lang=c : NSAccessibilityLevelIndicatorRole (Void)*
  */
 private val NSAccessibilityLevelIndicatorRole_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSAccessibilityLevelIndicatorRole_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSAccessibilityLevelIndicatorRole").orElseThrow().reinterpret(NSAccessibilityLevelIndicatorRole_LAYOUT.byteSize()) }
@@ -1169,7 +1169,7 @@ var NSAccessibilityLevelIndicatorRole: MemorySegment
     set(value) = NSAccessibilityLevelIndicatorRole_VH.set(NSAccessibilityLevelIndicatorRole_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSAccessibilityCellRole typedef const NSAccessibilityRole = (Void)*
+ * {@snippet lang=c : NSAccessibilityCellRole (Void)*
  */
 private val NSAccessibilityCellRole_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSAccessibilityCellRole_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSAccessibilityCellRole").orElseThrow().reinterpret(NSAccessibilityCellRole_LAYOUT.byteSize()) }
@@ -1182,7 +1182,7 @@ var NSAccessibilityCellRole: MemorySegment
     set(value) = NSAccessibilityCellRole_VH.set(NSAccessibilityCellRole_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSAccessibilityPopoverRole typedef const NSAccessibilityRole = (Void)*
+ * {@snippet lang=c : NSAccessibilityPopoverRole (Void)*
  */
 private val NSAccessibilityPopoverRole_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSAccessibilityPopoverRole_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSAccessibilityPopoverRole").orElseThrow().reinterpret(NSAccessibilityPopoverRole_LAYOUT.byteSize()) }
@@ -1195,7 +1195,7 @@ var NSAccessibilityPopoverRole: MemorySegment
     set(value) = NSAccessibilityPopoverRole_VH.set(NSAccessibilityPopoverRole_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSAccessibilityPageRole typedef const NSAccessibilityRole = (Void)*
+ * {@snippet lang=c : NSAccessibilityPageRole (Void)*
  */
 private val NSAccessibilityPageRole_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSAccessibilityPageRole_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSAccessibilityPageRole").orElseThrow().reinterpret(NSAccessibilityPageRole_LAYOUT.byteSize()) }
@@ -1208,7 +1208,7 @@ var NSAccessibilityPageRole: MemorySegment
     set(value) = NSAccessibilityPageRole_VH.set(NSAccessibilityPageRole_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSAccessibilityHeadingRole typedef const NSAccessibilityRole = (Void)*
+ * {@snippet lang=c : NSAccessibilityHeadingRole (Void)*
  */
 private val NSAccessibilityHeadingRole_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSAccessibilityHeadingRole_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSAccessibilityHeadingRole").orElseThrow().reinterpret(NSAccessibilityHeadingRole_LAYOUT.byteSize()) }
@@ -1221,7 +1221,7 @@ var NSAccessibilityHeadingRole: MemorySegment
     set(value) = NSAccessibilityHeadingRole_VH.set(NSAccessibilityHeadingRole_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSAccessibilityListMarkerRole typedef const NSAccessibilityRole = (Void)*
+ * {@snippet lang=c : NSAccessibilityListMarkerRole (Void)*
  */
 private val NSAccessibilityListMarkerRole_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSAccessibilityListMarkerRole_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSAccessibilityListMarkerRole").orElseThrow().reinterpret(NSAccessibilityListMarkerRole_LAYOUT.byteSize()) }
@@ -1234,7 +1234,7 @@ var NSAccessibilityListMarkerRole: MemorySegment
     set(value) = NSAccessibilityListMarkerRole_VH.set(NSAccessibilityListMarkerRole_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSAccessibilityWebAreaRole typedef const NSAccessibilityRole = (Void)*
+ * {@snippet lang=c : NSAccessibilityWebAreaRole (Void)*
  */
 private val NSAccessibilityWebAreaRole_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSAccessibilityWebAreaRole_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSAccessibilityWebAreaRole").orElseThrow().reinterpret(NSAccessibilityWebAreaRole_LAYOUT.byteSize()) }
@@ -1247,7 +1247,7 @@ var NSAccessibilityWebAreaRole: MemorySegment
     set(value) = NSAccessibilityWebAreaRole_VH.set(NSAccessibilityWebAreaRole_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSAccessibilityLayoutAreaRole typedef const NSAccessibilityRole = (Void)*
+ * {@snippet lang=c : NSAccessibilityLayoutAreaRole (Void)*
  */
 private val NSAccessibilityLayoutAreaRole_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSAccessibilityLayoutAreaRole_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSAccessibilityLayoutAreaRole").orElseThrow().reinterpret(NSAccessibilityLayoutAreaRole_LAYOUT.byteSize()) }
@@ -1260,7 +1260,7 @@ var NSAccessibilityLayoutAreaRole: MemorySegment
     set(value) = NSAccessibilityLayoutAreaRole_VH.set(NSAccessibilityLayoutAreaRole_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSAccessibilityLayoutItemRole typedef const NSAccessibilityRole = (Void)*
+ * {@snippet lang=c : NSAccessibilityLayoutItemRole (Void)*
  */
 private val NSAccessibilityLayoutItemRole_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSAccessibilityLayoutItemRole_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSAccessibilityLayoutItemRole").orElseThrow().reinterpret(NSAccessibilityLayoutItemRole_LAYOUT.byteSize()) }
@@ -1273,7 +1273,7 @@ var NSAccessibilityLayoutItemRole: MemorySegment
     set(value) = NSAccessibilityLayoutItemRole_VH.set(NSAccessibilityLayoutItemRole_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSAccessibilityHandleRole typedef const NSAccessibilityRole = (Void)*
+ * {@snippet lang=c : NSAccessibilityHandleRole (Void)*
  */
 private val NSAccessibilityHandleRole_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSAccessibilityHandleRole_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSAccessibilityHandleRole").orElseThrow().reinterpret(NSAccessibilityHandleRole_LAYOUT.byteSize()) }
@@ -1526,7 +1526,7 @@ var NSAccessibilityTextLinkSubrole: MemorySegment
     set(value) = NSAccessibilityTextLinkSubrole_VH.set(NSAccessibilityTextLinkSubrole_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSAccessibilityTimelineSubrole typedef const NSAccessibilitySubrole = (Void)*
+ * {@snippet lang=c : NSAccessibilityTimelineSubrole (Void)*
  */
 private val NSAccessibilityTimelineSubrole_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSAccessibilityTimelineSubrole_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSAccessibilityTimelineSubrole").orElseThrow().reinterpret(NSAccessibilityTimelineSubrole_LAYOUT.byteSize()) }
@@ -1539,7 +1539,7 @@ var NSAccessibilityTimelineSubrole: MemorySegment
     set(value) = NSAccessibilityTimelineSubrole_VH.set(NSAccessibilityTimelineSubrole_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSAccessibilitySortButtonSubrole typedef const NSAccessibilitySubrole = (Void)*
+ * {@snippet lang=c : NSAccessibilitySortButtonSubrole (Void)*
  */
 private val NSAccessibilitySortButtonSubrole_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSAccessibilitySortButtonSubrole_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSAccessibilitySortButtonSubrole").orElseThrow().reinterpret(NSAccessibilitySortButtonSubrole_LAYOUT.byteSize()) }
@@ -1552,7 +1552,7 @@ var NSAccessibilitySortButtonSubrole: MemorySegment
     set(value) = NSAccessibilitySortButtonSubrole_VH.set(NSAccessibilitySortButtonSubrole_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSAccessibilityRatingIndicatorSubrole typedef const NSAccessibilitySubrole = (Void)*
+ * {@snippet lang=c : NSAccessibilityRatingIndicatorSubrole (Void)*
  */
 private val NSAccessibilityRatingIndicatorSubrole_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSAccessibilityRatingIndicatorSubrole_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSAccessibilityRatingIndicatorSubrole").orElseThrow().reinterpret(NSAccessibilityRatingIndicatorSubrole_LAYOUT.byteSize()) }
@@ -1565,7 +1565,7 @@ var NSAccessibilityRatingIndicatorSubrole: MemorySegment
     set(value) = NSAccessibilityRatingIndicatorSubrole_VH.set(NSAccessibilityRatingIndicatorSubrole_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSAccessibilityContentListSubrole typedef const NSAccessibilitySubrole = (Void)*
+ * {@snippet lang=c : NSAccessibilityContentListSubrole (Void)*
  */
 private val NSAccessibilityContentListSubrole_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSAccessibilityContentListSubrole_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSAccessibilityContentListSubrole").orElseThrow().reinterpret(NSAccessibilityContentListSubrole_LAYOUT.byteSize()) }
@@ -1578,7 +1578,7 @@ var NSAccessibilityContentListSubrole: MemorySegment
     set(value) = NSAccessibilityContentListSubrole_VH.set(NSAccessibilityContentListSubrole_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSAccessibilityDefinitionListSubrole typedef const NSAccessibilitySubrole = (Void)*
+ * {@snippet lang=c : NSAccessibilityDefinitionListSubrole (Void)*
  */
 private val NSAccessibilityDefinitionListSubrole_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSAccessibilityDefinitionListSubrole_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSAccessibilityDefinitionListSubrole").orElseThrow().reinterpret(NSAccessibilityDefinitionListSubrole_LAYOUT.byteSize()) }
@@ -1591,7 +1591,7 @@ var NSAccessibilityDefinitionListSubrole: MemorySegment
     set(value) = NSAccessibilityDefinitionListSubrole_VH.set(NSAccessibilityDefinitionListSubrole_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSAccessibilityFullScreenButtonSubrole typedef const NSAccessibilitySubrole = (Void)*
+ * {@snippet lang=c : NSAccessibilityFullScreenButtonSubrole (Void)*
  */
 private val NSAccessibilityFullScreenButtonSubrole_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSAccessibilityFullScreenButtonSubrole_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSAccessibilityFullScreenButtonSubrole").orElseThrow().reinterpret(NSAccessibilityFullScreenButtonSubrole_LAYOUT.byteSize()) }
@@ -1604,7 +1604,7 @@ var NSAccessibilityFullScreenButtonSubrole: MemorySegment
     set(value) = NSAccessibilityFullScreenButtonSubrole_VH.set(NSAccessibilityFullScreenButtonSubrole_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSAccessibilityToggleSubrole typedef const NSAccessibilitySubrole = (Void)*
+ * {@snippet lang=c : NSAccessibilityToggleSubrole (Void)*
  */
 private val NSAccessibilityToggleSubrole_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSAccessibilityToggleSubrole_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSAccessibilityToggleSubrole").orElseThrow().reinterpret(NSAccessibilityToggleSubrole_LAYOUT.byteSize()) }
@@ -1617,7 +1617,7 @@ var NSAccessibilityToggleSubrole: MemorySegment
     set(value) = NSAccessibilityToggleSubrole_VH.set(NSAccessibilityToggleSubrole_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSAccessibilitySwitchSubrole typedef const NSAccessibilitySubrole = (Void)*
+ * {@snippet lang=c : NSAccessibilitySwitchSubrole (Void)*
  */
 private val NSAccessibilitySwitchSubrole_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSAccessibilitySwitchSubrole_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSAccessibilitySwitchSubrole").orElseThrow().reinterpret(NSAccessibilitySwitchSubrole_LAYOUT.byteSize()) }
@@ -1630,7 +1630,7 @@ var NSAccessibilitySwitchSubrole: MemorySegment
     set(value) = NSAccessibilitySwitchSubrole_VH.set(NSAccessibilitySwitchSubrole_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSAccessibilityDescriptionListSubrole typedef const NSAccessibilitySubrole = (Void)*
+ * {@snippet lang=c : NSAccessibilityDescriptionListSubrole (Void)*
  */
 private val NSAccessibilityDescriptionListSubrole_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSAccessibilityDescriptionListSubrole_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSAccessibilityDescriptionListSubrole").orElseThrow().reinterpret(NSAccessibilityDescriptionListSubrole_LAYOUT.byteSize()) }
@@ -1643,7 +1643,7 @@ var NSAccessibilityDescriptionListSubrole: MemorySegment
     set(value) = NSAccessibilityDescriptionListSubrole_VH.set(NSAccessibilityDescriptionListSubrole_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSAccessibilityTabButtonSubrole typedef const NSAccessibilitySubrole = (Void)*
+ * {@snippet lang=c : NSAccessibilityTabButtonSubrole (Void)*
  */
 private val NSAccessibilityTabButtonSubrole_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSAccessibilityTabButtonSubrole_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSAccessibilityTabButtonSubrole").orElseThrow().reinterpret(NSAccessibilityTabButtonSubrole_LAYOUT.byteSize()) }
@@ -1656,7 +1656,7 @@ var NSAccessibilityTabButtonSubrole: MemorySegment
     set(value) = NSAccessibilityTabButtonSubrole_VH.set(NSAccessibilityTabButtonSubrole_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSAccessibilityCollectionListSubrole typedef const NSAccessibilitySubrole = (Void)*
+ * {@snippet lang=c : NSAccessibilityCollectionListSubrole (Void)*
  */
 private val NSAccessibilityCollectionListSubrole_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSAccessibilityCollectionListSubrole_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSAccessibilityCollectionListSubrole").orElseThrow().reinterpret(NSAccessibilityCollectionListSubrole_LAYOUT.byteSize()) }
@@ -1669,7 +1669,7 @@ var NSAccessibilityCollectionListSubrole: MemorySegment
     set(value) = NSAccessibilityCollectionListSubrole_VH.set(NSAccessibilityCollectionListSubrole_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSAccessibilitySectionListSubrole typedef const NSAccessibilitySubrole = (Void)*
+ * {@snippet lang=c : NSAccessibilitySectionListSubrole (Void)*
  */
 private val NSAccessibilitySectionListSubrole_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSAccessibilitySectionListSubrole_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSAccessibilitySectionListSubrole").orElseThrow().reinterpret(NSAccessibilitySectionListSubrole_LAYOUT.byteSize()) }
@@ -1682,7 +1682,7 @@ var NSAccessibilitySectionListSubrole: MemorySegment
     set(value) = NSAccessibilitySectionListSubrole_VH.set(NSAccessibilitySectionListSubrole_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSAccessibilitySuggestionSubrole typedef const NSAccessibilitySubrole = (Void)*
+ * {@snippet lang=c : NSAccessibilitySuggestionSubrole (Void)*
  */
 private val NSAccessibilitySuggestionSubrole_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSAccessibilitySuggestionSubrole_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSAccessibilitySuggestionSubrole").orElseThrow().reinterpret(NSAccessibilitySuggestionSubrole_LAYOUT.byteSize()) }
@@ -1695,7 +1695,7 @@ var NSAccessibilitySuggestionSubrole: MemorySegment
     set(value) = NSAccessibilitySuggestionSubrole_VH.set(NSAccessibilitySuggestionSubrole_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSAccessibilityUIElementsKey typedef const NSAccessibilityNotificationUserInfoKey = (Void)*
+ * {@snippet lang=c : NSAccessibilityUIElementsKey (Void)*
  */
 private val NSAccessibilityUIElementsKey_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSAccessibilityUIElementsKey_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSAccessibilityUIElementsKey").orElseThrow().reinterpret(NSAccessibilityUIElementsKey_LAYOUT.byteSize()) }
@@ -1708,7 +1708,7 @@ var NSAccessibilityUIElementsKey: MemorySegment
     set(value) = NSAccessibilityUIElementsKey_VH.set(NSAccessibilityUIElementsKey_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSAccessibilityPriorityKey typedef const NSAccessibilityNotificationUserInfoKey = (Void)*
+ * {@snippet lang=c : NSAccessibilityPriorityKey (Void)*
  */
 private val NSAccessibilityPriorityKey_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSAccessibilityPriorityKey_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSAccessibilityPriorityKey").orElseThrow().reinterpret(NSAccessibilityPriorityKey_LAYOUT.byteSize()) }
@@ -1721,7 +1721,7 @@ var NSAccessibilityPriorityKey: MemorySegment
     set(value) = NSAccessibilityPriorityKey_VH.set(NSAccessibilityPriorityKey_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSAccessibilityAnnouncementKey typedef const NSAccessibilityNotificationUserInfoKey = (Void)*
+ * {@snippet lang=c : NSAccessibilityAnnouncementKey (Void)*
  */
 private val NSAccessibilityAnnouncementKey_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSAccessibilityAnnouncementKey_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSAccessibilityAnnouncementKey").orElseThrow().reinterpret(NSAccessibilityAnnouncementKey_LAYOUT.byteSize()) }
@@ -1755,7 +1755,7 @@ fun NSAccessibilityPostNotificationWithUserInfo(arg0: MemorySegment, arg1: Memor
 }
 
 /**
- * {@snippet lang=c : NSAccessibilityUIElementsForSearchPredicateParameterizedAttribute typedef const NSAccessibilityParameterizedAttributeName = (Void)*
+ * {@snippet lang=c : NSAccessibilityUIElementsForSearchPredicateParameterizedAttribute (Void)*
  */
 private val NSAccessibilityUIElementsForSearchPredicateParameterizedAttribute_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSAccessibilityUIElementsForSearchPredicateParameterizedAttribute_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSAccessibilityUIElementsForSearchPredicateParameterizedAttribute").orElseThrow().reinterpret(NSAccessibilityUIElementsForSearchPredicateParameterizedAttribute_LAYOUT.byteSize()) }
@@ -1768,7 +1768,7 @@ var NSAccessibilityUIElementsForSearchPredicateParameterizedAttribute: MemorySeg
     set(value) = NSAccessibilityUIElementsForSearchPredicateParameterizedAttribute_VH.set(NSAccessibilityUIElementsForSearchPredicateParameterizedAttribute_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSAccessibilityResultsForSearchPredicateParameterizedAttribute typedef const NSAccessibilityParameterizedAttributeName = (Void)*
+ * {@snippet lang=c : NSAccessibilityResultsForSearchPredicateParameterizedAttribute (Void)*
  */
 private val NSAccessibilityResultsForSearchPredicateParameterizedAttribute_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSAccessibilityResultsForSearchPredicateParameterizedAttribute_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSAccessibilityResultsForSearchPredicateParameterizedAttribute").orElseThrow().reinterpret(NSAccessibilityResultsForSearchPredicateParameterizedAttribute_LAYOUT.byteSize()) }
@@ -1937,7 +1937,7 @@ var NSAccessibilitySearchResultLoaderKey: MemorySegment
     set(value) = NSAccessibilitySearchResultLoaderKey_VH.set(NSAccessibilitySearchResultLoaderKey_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSAccessibilityAnyTypeSearchKey typedef const NSAccessibilitySearchKey = (Void)*
+ * {@snippet lang=c : NSAccessibilityAnyTypeSearchKey (Void)*
  */
 private val NSAccessibilityAnyTypeSearchKey_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSAccessibilityAnyTypeSearchKey_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSAccessibilityAnyTypeSearchKey").orElseThrow().reinterpret(NSAccessibilityAnyTypeSearchKey_LAYOUT.byteSize()) }
@@ -1950,7 +1950,7 @@ var NSAccessibilityAnyTypeSearchKey: MemorySegment
     set(value) = NSAccessibilityAnyTypeSearchKey_VH.set(NSAccessibilityAnyTypeSearchKey_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSAccessibilityArticleSearchKey typedef const NSAccessibilitySearchKey = (Void)*
+ * {@snippet lang=c : NSAccessibilityArticleSearchKey (Void)*
  */
 private val NSAccessibilityArticleSearchKey_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSAccessibilityArticleSearchKey_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSAccessibilityArticleSearchKey").orElseThrow().reinterpret(NSAccessibilityArticleSearchKey_LAYOUT.byteSize()) }
@@ -1963,7 +1963,7 @@ var NSAccessibilityArticleSearchKey: MemorySegment
     set(value) = NSAccessibilityArticleSearchKey_VH.set(NSAccessibilityArticleSearchKey_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSAccessibilityBlockquoteSameLevelSearchKey typedef const NSAccessibilitySearchKey = (Void)*
+ * {@snippet lang=c : NSAccessibilityBlockquoteSameLevelSearchKey (Void)*
  */
 private val NSAccessibilityBlockquoteSameLevelSearchKey_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSAccessibilityBlockquoteSameLevelSearchKey_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSAccessibilityBlockquoteSameLevelSearchKey").orElseThrow().reinterpret(NSAccessibilityBlockquoteSameLevelSearchKey_LAYOUT.byteSize()) }
@@ -1976,7 +1976,7 @@ var NSAccessibilityBlockquoteSameLevelSearchKey: MemorySegment
     set(value) = NSAccessibilityBlockquoteSameLevelSearchKey_VH.set(NSAccessibilityBlockquoteSameLevelSearchKey_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSAccessibilityBlockquoteSearchKey typedef const NSAccessibilitySearchKey = (Void)*
+ * {@snippet lang=c : NSAccessibilityBlockquoteSearchKey (Void)*
  */
 private val NSAccessibilityBlockquoteSearchKey_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSAccessibilityBlockquoteSearchKey_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSAccessibilityBlockquoteSearchKey").orElseThrow().reinterpret(NSAccessibilityBlockquoteSearchKey_LAYOUT.byteSize()) }
@@ -1989,7 +1989,7 @@ var NSAccessibilityBlockquoteSearchKey: MemorySegment
     set(value) = NSAccessibilityBlockquoteSearchKey_VH.set(NSAccessibilityBlockquoteSearchKey_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSAccessibilityBoldFontSearchKey typedef const NSAccessibilitySearchKey = (Void)*
+ * {@snippet lang=c : NSAccessibilityBoldFontSearchKey (Void)*
  */
 private val NSAccessibilityBoldFontSearchKey_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSAccessibilityBoldFontSearchKey_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSAccessibilityBoldFontSearchKey").orElseThrow().reinterpret(NSAccessibilityBoldFontSearchKey_LAYOUT.byteSize()) }
@@ -2002,7 +2002,7 @@ var NSAccessibilityBoldFontSearchKey: MemorySegment
     set(value) = NSAccessibilityBoldFontSearchKey_VH.set(NSAccessibilityBoldFontSearchKey_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSAccessibilityButtonSearchKey typedef const NSAccessibilitySearchKey = (Void)*
+ * {@snippet lang=c : NSAccessibilityButtonSearchKey (Void)*
  */
 private val NSAccessibilityButtonSearchKey_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSAccessibilityButtonSearchKey_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSAccessibilityButtonSearchKey").orElseThrow().reinterpret(NSAccessibilityButtonSearchKey_LAYOUT.byteSize()) }
@@ -2015,7 +2015,7 @@ var NSAccessibilityButtonSearchKey: MemorySegment
     set(value) = NSAccessibilityButtonSearchKey_VH.set(NSAccessibilityButtonSearchKey_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSAccessibilityCheckBoxSearchKey typedef const NSAccessibilitySearchKey = (Void)*
+ * {@snippet lang=c : NSAccessibilityCheckBoxSearchKey (Void)*
  */
 private val NSAccessibilityCheckBoxSearchKey_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSAccessibilityCheckBoxSearchKey_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSAccessibilityCheckBoxSearchKey").orElseThrow().reinterpret(NSAccessibilityCheckBoxSearchKey_LAYOUT.byteSize()) }
@@ -2028,7 +2028,7 @@ var NSAccessibilityCheckBoxSearchKey: MemorySegment
     set(value) = NSAccessibilityCheckBoxSearchKey_VH.set(NSAccessibilityCheckBoxSearchKey_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSAccessibilityControlSearchKey typedef const NSAccessibilitySearchKey = (Void)*
+ * {@snippet lang=c : NSAccessibilityControlSearchKey (Void)*
  */
 private val NSAccessibilityControlSearchKey_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSAccessibilityControlSearchKey_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSAccessibilityControlSearchKey").orElseThrow().reinterpret(NSAccessibilityControlSearchKey_LAYOUT.byteSize()) }
@@ -2041,7 +2041,7 @@ var NSAccessibilityControlSearchKey: MemorySegment
     set(value) = NSAccessibilityControlSearchKey_VH.set(NSAccessibilityControlSearchKey_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSAccessibilityDifferentTypeSearchKey typedef const NSAccessibilitySearchKey = (Void)*
+ * {@snippet lang=c : NSAccessibilityDifferentTypeSearchKey (Void)*
  */
 private val NSAccessibilityDifferentTypeSearchKey_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSAccessibilityDifferentTypeSearchKey_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSAccessibilityDifferentTypeSearchKey").orElseThrow().reinterpret(NSAccessibilityDifferentTypeSearchKey_LAYOUT.byteSize()) }
@@ -2054,7 +2054,7 @@ var NSAccessibilityDifferentTypeSearchKey: MemorySegment
     set(value) = NSAccessibilityDifferentTypeSearchKey_VH.set(NSAccessibilityDifferentTypeSearchKey_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSAccessibilityFontChangeSearchKey typedef const NSAccessibilitySearchKey = (Void)*
+ * {@snippet lang=c : NSAccessibilityFontChangeSearchKey (Void)*
  */
 private val NSAccessibilityFontChangeSearchKey_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSAccessibilityFontChangeSearchKey_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSAccessibilityFontChangeSearchKey").orElseThrow().reinterpret(NSAccessibilityFontChangeSearchKey_LAYOUT.byteSize()) }
@@ -2067,7 +2067,7 @@ var NSAccessibilityFontChangeSearchKey: MemorySegment
     set(value) = NSAccessibilityFontChangeSearchKey_VH.set(NSAccessibilityFontChangeSearchKey_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSAccessibilityFontColorChangeSearchKey typedef const NSAccessibilitySearchKey = (Void)*
+ * {@snippet lang=c : NSAccessibilityFontColorChangeSearchKey (Void)*
  */
 private val NSAccessibilityFontColorChangeSearchKey_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSAccessibilityFontColorChangeSearchKey_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSAccessibilityFontColorChangeSearchKey").orElseThrow().reinterpret(NSAccessibilityFontColorChangeSearchKey_LAYOUT.byteSize()) }
@@ -2080,7 +2080,7 @@ var NSAccessibilityFontColorChangeSearchKey: MemorySegment
     set(value) = NSAccessibilityFontColorChangeSearchKey_VH.set(NSAccessibilityFontColorChangeSearchKey_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSAccessibilityFrameSearchKey typedef const NSAccessibilitySearchKey = (Void)*
+ * {@snippet lang=c : NSAccessibilityFrameSearchKey (Void)*
  */
 private val NSAccessibilityFrameSearchKey_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSAccessibilityFrameSearchKey_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSAccessibilityFrameSearchKey").orElseThrow().reinterpret(NSAccessibilityFrameSearchKey_LAYOUT.byteSize()) }
@@ -2093,7 +2093,7 @@ var NSAccessibilityFrameSearchKey: MemorySegment
     set(value) = NSAccessibilityFrameSearchKey_VH.set(NSAccessibilityFrameSearchKey_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSAccessibilityGraphicSearchKey typedef const NSAccessibilitySearchKey = (Void)*
+ * {@snippet lang=c : NSAccessibilityGraphicSearchKey (Void)*
  */
 private val NSAccessibilityGraphicSearchKey_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSAccessibilityGraphicSearchKey_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSAccessibilityGraphicSearchKey").orElseThrow().reinterpret(NSAccessibilityGraphicSearchKey_LAYOUT.byteSize()) }
@@ -2106,7 +2106,7 @@ var NSAccessibilityGraphicSearchKey: MemorySegment
     set(value) = NSAccessibilityGraphicSearchKey_VH.set(NSAccessibilityGraphicSearchKey_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSAccessibilityHeadingLevel1SearchKey typedef const NSAccessibilitySearchKey = (Void)*
+ * {@snippet lang=c : NSAccessibilityHeadingLevel1SearchKey (Void)*
  */
 private val NSAccessibilityHeadingLevel1SearchKey_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSAccessibilityHeadingLevel1SearchKey_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSAccessibilityHeadingLevel1SearchKey").orElseThrow().reinterpret(NSAccessibilityHeadingLevel1SearchKey_LAYOUT.byteSize()) }
@@ -2119,7 +2119,7 @@ var NSAccessibilityHeadingLevel1SearchKey: MemorySegment
     set(value) = NSAccessibilityHeadingLevel1SearchKey_VH.set(NSAccessibilityHeadingLevel1SearchKey_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSAccessibilityHeadingLevel2SearchKey typedef const NSAccessibilitySearchKey = (Void)*
+ * {@snippet lang=c : NSAccessibilityHeadingLevel2SearchKey (Void)*
  */
 private val NSAccessibilityHeadingLevel2SearchKey_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSAccessibilityHeadingLevel2SearchKey_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSAccessibilityHeadingLevel2SearchKey").orElseThrow().reinterpret(NSAccessibilityHeadingLevel2SearchKey_LAYOUT.byteSize()) }
@@ -2132,7 +2132,7 @@ var NSAccessibilityHeadingLevel2SearchKey: MemorySegment
     set(value) = NSAccessibilityHeadingLevel2SearchKey_VH.set(NSAccessibilityHeadingLevel2SearchKey_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSAccessibilityHeadingLevel3SearchKey typedef const NSAccessibilitySearchKey = (Void)*
+ * {@snippet lang=c : NSAccessibilityHeadingLevel3SearchKey (Void)*
  */
 private val NSAccessibilityHeadingLevel3SearchKey_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSAccessibilityHeadingLevel3SearchKey_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSAccessibilityHeadingLevel3SearchKey").orElseThrow().reinterpret(NSAccessibilityHeadingLevel3SearchKey_LAYOUT.byteSize()) }
@@ -2145,7 +2145,7 @@ var NSAccessibilityHeadingLevel3SearchKey: MemorySegment
     set(value) = NSAccessibilityHeadingLevel3SearchKey_VH.set(NSAccessibilityHeadingLevel3SearchKey_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSAccessibilityHeadingLevel4SearchKey typedef const NSAccessibilitySearchKey = (Void)*
+ * {@snippet lang=c : NSAccessibilityHeadingLevel4SearchKey (Void)*
  */
 private val NSAccessibilityHeadingLevel4SearchKey_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSAccessibilityHeadingLevel4SearchKey_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSAccessibilityHeadingLevel4SearchKey").orElseThrow().reinterpret(NSAccessibilityHeadingLevel4SearchKey_LAYOUT.byteSize()) }
@@ -2158,7 +2158,7 @@ var NSAccessibilityHeadingLevel4SearchKey: MemorySegment
     set(value) = NSAccessibilityHeadingLevel4SearchKey_VH.set(NSAccessibilityHeadingLevel4SearchKey_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSAccessibilityHeadingLevel5SearchKey typedef const NSAccessibilitySearchKey = (Void)*
+ * {@snippet lang=c : NSAccessibilityHeadingLevel5SearchKey (Void)*
  */
 private val NSAccessibilityHeadingLevel5SearchKey_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSAccessibilityHeadingLevel5SearchKey_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSAccessibilityHeadingLevel5SearchKey").orElseThrow().reinterpret(NSAccessibilityHeadingLevel5SearchKey_LAYOUT.byteSize()) }
@@ -2171,7 +2171,7 @@ var NSAccessibilityHeadingLevel5SearchKey: MemorySegment
     set(value) = NSAccessibilityHeadingLevel5SearchKey_VH.set(NSAccessibilityHeadingLevel5SearchKey_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSAccessibilityHeadingLevel6SearchKey typedef const NSAccessibilitySearchKey = (Void)*
+ * {@snippet lang=c : NSAccessibilityHeadingLevel6SearchKey (Void)*
  */
 private val NSAccessibilityHeadingLevel6SearchKey_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSAccessibilityHeadingLevel6SearchKey_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSAccessibilityHeadingLevel6SearchKey").orElseThrow().reinterpret(NSAccessibilityHeadingLevel6SearchKey_LAYOUT.byteSize()) }
@@ -2184,7 +2184,7 @@ var NSAccessibilityHeadingLevel6SearchKey: MemorySegment
     set(value) = NSAccessibilityHeadingLevel6SearchKey_VH.set(NSAccessibilityHeadingLevel6SearchKey_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSAccessibilityHeadingSameLevelSearchKey typedef const NSAccessibilitySearchKey = (Void)*
+ * {@snippet lang=c : NSAccessibilityHeadingSameLevelSearchKey (Void)*
  */
 private val NSAccessibilityHeadingSameLevelSearchKey_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSAccessibilityHeadingSameLevelSearchKey_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSAccessibilityHeadingSameLevelSearchKey").orElseThrow().reinterpret(NSAccessibilityHeadingSameLevelSearchKey_LAYOUT.byteSize()) }
@@ -2197,7 +2197,7 @@ var NSAccessibilityHeadingSameLevelSearchKey: MemorySegment
     set(value) = NSAccessibilityHeadingSameLevelSearchKey_VH.set(NSAccessibilityHeadingSameLevelSearchKey_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSAccessibilityHeadingSearchKey typedef const NSAccessibilitySearchKey = (Void)*
+ * {@snippet lang=c : NSAccessibilityHeadingSearchKey (Void)*
  */
 private val NSAccessibilityHeadingSearchKey_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSAccessibilityHeadingSearchKey_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSAccessibilityHeadingSearchKey").orElseThrow().reinterpret(NSAccessibilityHeadingSearchKey_LAYOUT.byteSize()) }
@@ -2210,7 +2210,7 @@ var NSAccessibilityHeadingSearchKey: MemorySegment
     set(value) = NSAccessibilityHeadingSearchKey_VH.set(NSAccessibilityHeadingSearchKey_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSAccessibilityItalicFontSearchKey typedef const NSAccessibilitySearchKey = (Void)*
+ * {@snippet lang=c : NSAccessibilityItalicFontSearchKey (Void)*
  */
 private val NSAccessibilityItalicFontSearchKey_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSAccessibilityItalicFontSearchKey_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSAccessibilityItalicFontSearchKey").orElseThrow().reinterpret(NSAccessibilityItalicFontSearchKey_LAYOUT.byteSize()) }
@@ -2223,7 +2223,7 @@ var NSAccessibilityItalicFontSearchKey: MemorySegment
     set(value) = NSAccessibilityItalicFontSearchKey_VH.set(NSAccessibilityItalicFontSearchKey_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSAccessibilityKeyboardFocusableSearchKey typedef const NSAccessibilitySearchKey = (Void)*
+ * {@snippet lang=c : NSAccessibilityKeyboardFocusableSearchKey (Void)*
  */
 private val NSAccessibilityKeyboardFocusableSearchKey_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSAccessibilityKeyboardFocusableSearchKey_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSAccessibilityKeyboardFocusableSearchKey").orElseThrow().reinterpret(NSAccessibilityKeyboardFocusableSearchKey_LAYOUT.byteSize()) }
@@ -2236,7 +2236,7 @@ var NSAccessibilityKeyboardFocusableSearchKey: MemorySegment
     set(value) = NSAccessibilityKeyboardFocusableSearchKey_VH.set(NSAccessibilityKeyboardFocusableSearchKey_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSAccessibilityLandmarkSearchKey typedef const NSAccessibilitySearchKey = (Void)*
+ * {@snippet lang=c : NSAccessibilityLandmarkSearchKey (Void)*
  */
 private val NSAccessibilityLandmarkSearchKey_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSAccessibilityLandmarkSearchKey_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSAccessibilityLandmarkSearchKey").orElseThrow().reinterpret(NSAccessibilityLandmarkSearchKey_LAYOUT.byteSize()) }
@@ -2249,7 +2249,7 @@ var NSAccessibilityLandmarkSearchKey: MemorySegment
     set(value) = NSAccessibilityLandmarkSearchKey_VH.set(NSAccessibilityLandmarkSearchKey_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSAccessibilityLinkSearchKey typedef const NSAccessibilitySearchKey = (Void)*
+ * {@snippet lang=c : NSAccessibilityLinkSearchKey (Void)*
  */
 private val NSAccessibilityLinkSearchKey_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSAccessibilityLinkSearchKey_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSAccessibilityLinkSearchKey").orElseThrow().reinterpret(NSAccessibilityLinkSearchKey_LAYOUT.byteSize()) }
@@ -2262,7 +2262,7 @@ var NSAccessibilityLinkSearchKey: MemorySegment
     set(value) = NSAccessibilityLinkSearchKey_VH.set(NSAccessibilityLinkSearchKey_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSAccessibilityListSearchKey typedef const NSAccessibilitySearchKey = (Void)*
+ * {@snippet lang=c : NSAccessibilityListSearchKey (Void)*
  */
 private val NSAccessibilityListSearchKey_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSAccessibilityListSearchKey_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSAccessibilityListSearchKey").orElseThrow().reinterpret(NSAccessibilityListSearchKey_LAYOUT.byteSize()) }
@@ -2275,7 +2275,7 @@ var NSAccessibilityListSearchKey: MemorySegment
     set(value) = NSAccessibilityListSearchKey_VH.set(NSAccessibilityListSearchKey_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSAccessibilityLiveRegionSearchKey typedef const NSAccessibilitySearchKey = (Void)*
+ * {@snippet lang=c : NSAccessibilityLiveRegionSearchKey (Void)*
  */
 private val NSAccessibilityLiveRegionSearchKey_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSAccessibilityLiveRegionSearchKey_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSAccessibilityLiveRegionSearchKey").orElseThrow().reinterpret(NSAccessibilityLiveRegionSearchKey_LAYOUT.byteSize()) }
@@ -2288,7 +2288,7 @@ var NSAccessibilityLiveRegionSearchKey: MemorySegment
     set(value) = NSAccessibilityLiveRegionSearchKey_VH.set(NSAccessibilityLiveRegionSearchKey_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSAccessibilityMisspelledWordSearchKey typedef const NSAccessibilitySearchKey = (Void)*
+ * {@snippet lang=c : NSAccessibilityMisspelledWordSearchKey (Void)*
  */
 private val NSAccessibilityMisspelledWordSearchKey_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSAccessibilityMisspelledWordSearchKey_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSAccessibilityMisspelledWordSearchKey").orElseThrow().reinterpret(NSAccessibilityMisspelledWordSearchKey_LAYOUT.byteSize()) }
@@ -2301,7 +2301,7 @@ var NSAccessibilityMisspelledWordSearchKey: MemorySegment
     set(value) = NSAccessibilityMisspelledWordSearchKey_VH.set(NSAccessibilityMisspelledWordSearchKey_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSAccessibilityOutlineSearchKey typedef const NSAccessibilitySearchKey = (Void)*
+ * {@snippet lang=c : NSAccessibilityOutlineSearchKey (Void)*
  */
 private val NSAccessibilityOutlineSearchKey_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSAccessibilityOutlineSearchKey_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSAccessibilityOutlineSearchKey").orElseThrow().reinterpret(NSAccessibilityOutlineSearchKey_LAYOUT.byteSize()) }
@@ -2314,7 +2314,7 @@ var NSAccessibilityOutlineSearchKey: MemorySegment
     set(value) = NSAccessibilityOutlineSearchKey_VH.set(NSAccessibilityOutlineSearchKey_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSAccessibilityPlainTextSearchKey typedef const NSAccessibilitySearchKey = (Void)*
+ * {@snippet lang=c : NSAccessibilityPlainTextSearchKey (Void)*
  */
 private val NSAccessibilityPlainTextSearchKey_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSAccessibilityPlainTextSearchKey_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSAccessibilityPlainTextSearchKey").orElseThrow().reinterpret(NSAccessibilityPlainTextSearchKey_LAYOUT.byteSize()) }
@@ -2327,7 +2327,7 @@ var NSAccessibilityPlainTextSearchKey: MemorySegment
     set(value) = NSAccessibilityPlainTextSearchKey_VH.set(NSAccessibilityPlainTextSearchKey_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSAccessibilityRadioGroupSearchKey typedef const NSAccessibilitySearchKey = (Void)*
+ * {@snippet lang=c : NSAccessibilityRadioGroupSearchKey (Void)*
  */
 private val NSAccessibilityRadioGroupSearchKey_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSAccessibilityRadioGroupSearchKey_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSAccessibilityRadioGroupSearchKey").orElseThrow().reinterpret(NSAccessibilityRadioGroupSearchKey_LAYOUT.byteSize()) }
@@ -2340,7 +2340,7 @@ var NSAccessibilityRadioGroupSearchKey: MemorySegment
     set(value) = NSAccessibilityRadioGroupSearchKey_VH.set(NSAccessibilityRadioGroupSearchKey_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSAccessibilitySameTypeSearchKey typedef const NSAccessibilitySearchKey = (Void)*
+ * {@snippet lang=c : NSAccessibilitySameTypeSearchKey (Void)*
  */
 private val NSAccessibilitySameTypeSearchKey_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSAccessibilitySameTypeSearchKey_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSAccessibilitySameTypeSearchKey").orElseThrow().reinterpret(NSAccessibilitySameTypeSearchKey_LAYOUT.byteSize()) }
@@ -2353,7 +2353,7 @@ var NSAccessibilitySameTypeSearchKey: MemorySegment
     set(value) = NSAccessibilitySameTypeSearchKey_VH.set(NSAccessibilitySameTypeSearchKey_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSAccessibilityStaticTextSearchKey typedef const NSAccessibilitySearchKey = (Void)*
+ * {@snippet lang=c : NSAccessibilityStaticTextSearchKey (Void)*
  */
 private val NSAccessibilityStaticTextSearchKey_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSAccessibilityStaticTextSearchKey_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSAccessibilityStaticTextSearchKey").orElseThrow().reinterpret(NSAccessibilityStaticTextSearchKey_LAYOUT.byteSize()) }
@@ -2366,7 +2366,7 @@ var NSAccessibilityStaticTextSearchKey: MemorySegment
     set(value) = NSAccessibilityStaticTextSearchKey_VH.set(NSAccessibilityStaticTextSearchKey_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSAccessibilityStyleChangeSearchKey typedef const NSAccessibilitySearchKey = (Void)*
+ * {@snippet lang=c : NSAccessibilityStyleChangeSearchKey (Void)*
  */
 private val NSAccessibilityStyleChangeSearchKey_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSAccessibilityStyleChangeSearchKey_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSAccessibilityStyleChangeSearchKey").orElseThrow().reinterpret(NSAccessibilityStyleChangeSearchKey_LAYOUT.byteSize()) }
@@ -2379,7 +2379,7 @@ var NSAccessibilityStyleChangeSearchKey: MemorySegment
     set(value) = NSAccessibilityStyleChangeSearchKey_VH.set(NSAccessibilityStyleChangeSearchKey_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSAccessibilityTableSameLevelSearchKey typedef const NSAccessibilitySearchKey = (Void)*
+ * {@snippet lang=c : NSAccessibilityTableSameLevelSearchKey (Void)*
  */
 private val NSAccessibilityTableSameLevelSearchKey_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSAccessibilityTableSameLevelSearchKey_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSAccessibilityTableSameLevelSearchKey").orElseThrow().reinterpret(NSAccessibilityTableSameLevelSearchKey_LAYOUT.byteSize()) }
@@ -2392,7 +2392,7 @@ var NSAccessibilityTableSameLevelSearchKey: MemorySegment
     set(value) = NSAccessibilityTableSameLevelSearchKey_VH.set(NSAccessibilityTableSameLevelSearchKey_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSAccessibilityTableSearchKey typedef const NSAccessibilitySearchKey = (Void)*
+ * {@snippet lang=c : NSAccessibilityTableSearchKey (Void)*
  */
 private val NSAccessibilityTableSearchKey_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSAccessibilityTableSearchKey_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSAccessibilityTableSearchKey").orElseThrow().reinterpret(NSAccessibilityTableSearchKey_LAYOUT.byteSize()) }
@@ -2405,7 +2405,7 @@ var NSAccessibilityTableSearchKey: MemorySegment
     set(value) = NSAccessibilityTableSearchKey_VH.set(NSAccessibilityTableSearchKey_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSAccessibilityTextFieldSearchKey typedef const NSAccessibilitySearchKey = (Void)*
+ * {@snippet lang=c : NSAccessibilityTextFieldSearchKey (Void)*
  */
 private val NSAccessibilityTextFieldSearchKey_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSAccessibilityTextFieldSearchKey_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSAccessibilityTextFieldSearchKey").orElseThrow().reinterpret(NSAccessibilityTextFieldSearchKey_LAYOUT.byteSize()) }
@@ -2418,7 +2418,7 @@ var NSAccessibilityTextFieldSearchKey: MemorySegment
     set(value) = NSAccessibilityTextFieldSearchKey_VH.set(NSAccessibilityTextFieldSearchKey_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSAccessibilityTextStateChangeTypeKey typedef const NSAccessibilitySearchKey = (Void)*
+ * {@snippet lang=c : NSAccessibilityTextStateChangeTypeKey (Void)*
  */
 private val NSAccessibilityTextStateChangeTypeKey_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSAccessibilityTextStateChangeTypeKey_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSAccessibilityTextStateChangeTypeKey").orElseThrow().reinterpret(NSAccessibilityTextStateChangeTypeKey_LAYOUT.byteSize()) }
@@ -2431,7 +2431,7 @@ var NSAccessibilityTextStateChangeTypeKey: MemorySegment
     set(value) = NSAccessibilityTextStateChangeTypeKey_VH.set(NSAccessibilityTextStateChangeTypeKey_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSAccessibilityTextStateSyncKey typedef const NSAccessibilitySearchKey = (Void)*
+ * {@snippet lang=c : NSAccessibilityTextStateSyncKey (Void)*
  */
 private val NSAccessibilityTextStateSyncKey_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSAccessibilityTextStateSyncKey_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSAccessibilityTextStateSyncKey").orElseThrow().reinterpret(NSAccessibilityTextStateSyncKey_LAYOUT.byteSize()) }
@@ -2444,7 +2444,7 @@ var NSAccessibilityTextStateSyncKey: MemorySegment
     set(value) = NSAccessibilityTextStateSyncKey_VH.set(NSAccessibilityTextStateSyncKey_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSAccessibilityUnderlineSearchKey typedef const NSAccessibilitySearchKey = (Void)*
+ * {@snippet lang=c : NSAccessibilityUnderlineSearchKey (Void)*
  */
 private val NSAccessibilityUnderlineSearchKey_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSAccessibilityUnderlineSearchKey_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSAccessibilityUnderlineSearchKey").orElseThrow().reinterpret(NSAccessibilityUnderlineSearchKey_LAYOUT.byteSize()) }
@@ -2457,7 +2457,7 @@ var NSAccessibilityUnderlineSearchKey: MemorySegment
     set(value) = NSAccessibilityUnderlineSearchKey_VH.set(NSAccessibilityUnderlineSearchKey_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSAccessibilityUnvisitedLinkSearchKey typedef const NSAccessibilitySearchKey = (Void)*
+ * {@snippet lang=c : NSAccessibilityUnvisitedLinkSearchKey (Void)*
  */
 private val NSAccessibilityUnvisitedLinkSearchKey_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSAccessibilityUnvisitedLinkSearchKey_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSAccessibilityUnvisitedLinkSearchKey").orElseThrow().reinterpret(NSAccessibilityUnvisitedLinkSearchKey_LAYOUT.byteSize()) }
@@ -2470,7 +2470,7 @@ var NSAccessibilityUnvisitedLinkSearchKey: MemorySegment
     set(value) = NSAccessibilityUnvisitedLinkSearchKey_VH.set(NSAccessibilityUnvisitedLinkSearchKey_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSAccessibilityVisitedLinkSearchKey typedef const NSAccessibilitySearchKey = (Void)*
+ * {@snippet lang=c : NSAccessibilityVisitedLinkSearchKey (Void)*
  */
 private val NSAccessibilityVisitedLinkSearchKey_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSAccessibilityVisitedLinkSearchKey_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSAccessibilityVisitedLinkSearchKey").orElseThrow().reinterpret(NSAccessibilityVisitedLinkSearchKey_LAYOUT.byteSize()) }
@@ -2483,7 +2483,7 @@ var NSAccessibilityVisitedLinkSearchKey: MemorySegment
     set(value) = NSAccessibilityVisitedLinkSearchKey_VH.set(NSAccessibilityVisitedLinkSearchKey_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSAccessibilitySortButtonRole typedef const NSAccessibilityRole = (Void)*
+ * {@snippet lang=c : NSAccessibilitySortButtonRole (Void)*
  */
 private val NSAccessibilitySortButtonRole_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSAccessibilitySortButtonRole_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSAccessibilitySortButtonRole").orElseThrow().reinterpret(NSAccessibilitySortButtonRole_LAYOUT.byteSize()) }
@@ -2496,7 +2496,7 @@ var NSAccessibilitySortButtonRole: MemorySegment
     set(value) = NSAccessibilitySortButtonRole_VH.set(NSAccessibilitySortButtonRole_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSWorkspaceDesktopImageScalingKey typedef const NSWorkspaceDesktopImageOptionKey = (Void)*
+ * {@snippet lang=c : NSWorkspaceDesktopImageScalingKey (Void)*
  */
 private val NSWorkspaceDesktopImageScalingKey_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSWorkspaceDesktopImageScalingKey_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSWorkspaceDesktopImageScalingKey").orElseThrow().reinterpret(NSWorkspaceDesktopImageScalingKey_LAYOUT.byteSize()) }
@@ -2509,7 +2509,7 @@ var NSWorkspaceDesktopImageScalingKey: MemorySegment
     set(value) = NSWorkspaceDesktopImageScalingKey_VH.set(NSWorkspaceDesktopImageScalingKey_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSWorkspaceDesktopImageAllowClippingKey typedef const NSWorkspaceDesktopImageOptionKey = (Void)*
+ * {@snippet lang=c : NSWorkspaceDesktopImageAllowClippingKey (Void)*
  */
 private val NSWorkspaceDesktopImageAllowClippingKey_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSWorkspaceDesktopImageAllowClippingKey_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSWorkspaceDesktopImageAllowClippingKey").orElseThrow().reinterpret(NSWorkspaceDesktopImageAllowClippingKey_LAYOUT.byteSize()) }
@@ -2522,7 +2522,7 @@ var NSWorkspaceDesktopImageAllowClippingKey: MemorySegment
     set(value) = NSWorkspaceDesktopImageAllowClippingKey_VH.set(NSWorkspaceDesktopImageAllowClippingKey_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSWorkspaceDesktopImageFillColorKey typedef const NSWorkspaceDesktopImageOptionKey = (Void)*
+ * {@snippet lang=c : NSWorkspaceDesktopImageFillColorKey (Void)*
  */
 private val NSWorkspaceDesktopImageFillColorKey_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSWorkspaceDesktopImageFillColorKey_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSWorkspaceDesktopImageFillColorKey").orElseThrow().reinterpret(NSWorkspaceDesktopImageFillColorKey_LAYOUT.byteSize()) }
@@ -2584,7 +2584,7 @@ var NSWorkspaceDidTerminateApplicationNotification: MemorySegment
     set(value) = NSWorkspaceDidTerminateApplicationNotification_VH.set(NSWorkspaceDidTerminateApplicationNotification_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSWorkspaceDidHideApplicationNotification typedef const NSNotificationName = (Void)*
+ * {@snippet lang=c : NSWorkspaceDidHideApplicationNotification (Void)*
  */
 private val NSWorkspaceDidHideApplicationNotification_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSWorkspaceDidHideApplicationNotification_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSWorkspaceDidHideApplicationNotification").orElseThrow().reinterpret(NSWorkspaceDidHideApplicationNotification_LAYOUT.byteSize()) }
@@ -2597,7 +2597,7 @@ var NSWorkspaceDidHideApplicationNotification: MemorySegment
     set(value) = NSWorkspaceDidHideApplicationNotification_VH.set(NSWorkspaceDidHideApplicationNotification_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSWorkspaceDidUnhideApplicationNotification typedef const NSNotificationName = (Void)*
+ * {@snippet lang=c : NSWorkspaceDidUnhideApplicationNotification (Void)*
  */
 private val NSWorkspaceDidUnhideApplicationNotification_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSWorkspaceDidUnhideApplicationNotification_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSWorkspaceDidUnhideApplicationNotification").orElseThrow().reinterpret(NSWorkspaceDidUnhideApplicationNotification_LAYOUT.byteSize()) }
@@ -2610,7 +2610,7 @@ var NSWorkspaceDidUnhideApplicationNotification: MemorySegment
     set(value) = NSWorkspaceDidUnhideApplicationNotification_VH.set(NSWorkspaceDidUnhideApplicationNotification_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSWorkspaceDidActivateApplicationNotification typedef const NSNotificationName = (Void)*
+ * {@snippet lang=c : NSWorkspaceDidActivateApplicationNotification (Void)*
  */
 private val NSWorkspaceDidActivateApplicationNotification_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSWorkspaceDidActivateApplicationNotification_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSWorkspaceDidActivateApplicationNotification").orElseThrow().reinterpret(NSWorkspaceDidActivateApplicationNotification_LAYOUT.byteSize()) }
@@ -2623,7 +2623,7 @@ var NSWorkspaceDidActivateApplicationNotification: MemorySegment
     set(value) = NSWorkspaceDidActivateApplicationNotification_VH.set(NSWorkspaceDidActivateApplicationNotification_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSWorkspaceDidDeactivateApplicationNotification typedef const NSNotificationName = (Void)*
+ * {@snippet lang=c : NSWorkspaceDidDeactivateApplicationNotification (Void)*
  */
 private val NSWorkspaceDidDeactivateApplicationNotification_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSWorkspaceDidDeactivateApplicationNotification_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSWorkspaceDidDeactivateApplicationNotification").orElseThrow().reinterpret(NSWorkspaceDidDeactivateApplicationNotification_LAYOUT.byteSize()) }
@@ -2724,7 +2724,7 @@ var NSWorkspaceWillUnmountNotification: MemorySegment
     set(value) = NSWorkspaceWillUnmountNotification_VH.set(NSWorkspaceWillUnmountNotification_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSWorkspaceDidRenameVolumeNotification typedef const NSNotificationName = (Void)*
+ * {@snippet lang=c : NSWorkspaceDidRenameVolumeNotification (Void)*
  */
 private val NSWorkspaceDidRenameVolumeNotification_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSWorkspaceDidRenameVolumeNotification_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSWorkspaceDidRenameVolumeNotification").orElseThrow().reinterpret(NSWorkspaceDidRenameVolumeNotification_LAYOUT.byteSize()) }
@@ -2773,7 +2773,7 @@ var NSWorkspaceDidWakeNotification: MemorySegment
     set(value) = NSWorkspaceDidWakeNotification_VH.set(NSWorkspaceDidWakeNotification_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSWorkspaceScreensDidSleepNotification typedef const NSNotificationName = (Void)*
+ * {@snippet lang=c : NSWorkspaceScreensDidSleepNotification (Void)*
  */
 private val NSWorkspaceScreensDidSleepNotification_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSWorkspaceScreensDidSleepNotification_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSWorkspaceScreensDidSleepNotification").orElseThrow().reinterpret(NSWorkspaceScreensDidSleepNotification_LAYOUT.byteSize()) }
@@ -2786,7 +2786,7 @@ var NSWorkspaceScreensDidSleepNotification: MemorySegment
     set(value) = NSWorkspaceScreensDidSleepNotification_VH.set(NSWorkspaceScreensDidSleepNotification_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSWorkspaceScreensDidWakeNotification typedef const NSNotificationName = (Void)*
+ * {@snippet lang=c : NSWorkspaceScreensDidWakeNotification (Void)*
  */
 private val NSWorkspaceScreensDidWakeNotification_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSWorkspaceScreensDidWakeNotification_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSWorkspaceScreensDidWakeNotification").orElseThrow().reinterpret(NSWorkspaceScreensDidWakeNotification_LAYOUT.byteSize()) }
@@ -2823,7 +2823,7 @@ var NSWorkspaceSessionDidResignActiveNotification: MemorySegment
     set(value) = NSWorkspaceSessionDidResignActiveNotification_VH.set(NSWorkspaceSessionDidResignActiveNotification_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSWorkspaceDidChangeFileLabelsNotification typedef const NSNotificationName = (Void)*
+ * {@snippet lang=c : NSWorkspaceDidChangeFileLabelsNotification (Void)*
  */
 private val NSWorkspaceDidChangeFileLabelsNotification_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSWorkspaceDidChangeFileLabelsNotification_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSWorkspaceDidChangeFileLabelsNotification").orElseThrow().reinterpret(NSWorkspaceDidChangeFileLabelsNotification_LAYOUT.byteSize()) }
@@ -2836,7 +2836,7 @@ var NSWorkspaceDidChangeFileLabelsNotification: MemorySegment
     set(value) = NSWorkspaceDidChangeFileLabelsNotification_VH.set(NSWorkspaceDidChangeFileLabelsNotification_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSWorkspaceActiveSpaceDidChangeNotification typedef const NSNotificationName = (Void)*
+ * {@snippet lang=c : NSWorkspaceActiveSpaceDidChangeNotification (Void)*
  */
 private val NSWorkspaceActiveSpaceDidChangeNotification_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSWorkspaceActiveSpaceDidChangeNotification_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSWorkspaceActiveSpaceDidChangeNotification").orElseThrow().reinterpret(NSWorkspaceActiveSpaceDidChangeNotification_LAYOUT.byteSize()) }
@@ -2849,7 +2849,7 @@ var NSWorkspaceActiveSpaceDidChangeNotification: MemorySegment
     set(value) = NSWorkspaceActiveSpaceDidChangeNotification_VH.set(NSWorkspaceActiveSpaceDidChangeNotification_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSWorkspaceLaunchConfigurationAppleEvent typedef const NSWorkspaceLaunchConfigurationKey = (Void)*
+ * {@snippet lang=c : NSWorkspaceLaunchConfigurationAppleEvent (Void)*
  */
 private val NSWorkspaceLaunchConfigurationAppleEvent_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSWorkspaceLaunchConfigurationAppleEvent_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSWorkspaceLaunchConfigurationAppleEvent").orElseThrow().reinterpret(NSWorkspaceLaunchConfigurationAppleEvent_LAYOUT.byteSize()) }
@@ -2862,7 +2862,7 @@ var NSWorkspaceLaunchConfigurationAppleEvent: MemorySegment
     set(value) = NSWorkspaceLaunchConfigurationAppleEvent_VH.set(NSWorkspaceLaunchConfigurationAppleEvent_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSWorkspaceLaunchConfigurationArguments typedef const NSWorkspaceLaunchConfigurationKey = (Void)*
+ * {@snippet lang=c : NSWorkspaceLaunchConfigurationArguments (Void)*
  */
 private val NSWorkspaceLaunchConfigurationArguments_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSWorkspaceLaunchConfigurationArguments_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSWorkspaceLaunchConfigurationArguments").orElseThrow().reinterpret(NSWorkspaceLaunchConfigurationArguments_LAYOUT.byteSize()) }
@@ -2875,7 +2875,7 @@ var NSWorkspaceLaunchConfigurationArguments: MemorySegment
     set(value) = NSWorkspaceLaunchConfigurationArguments_VH.set(NSWorkspaceLaunchConfigurationArguments_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSWorkspaceLaunchConfigurationEnvironment typedef const NSWorkspaceLaunchConfigurationKey = (Void)*
+ * {@snippet lang=c : NSWorkspaceLaunchConfigurationEnvironment (Void)*
  */
 private val NSWorkspaceLaunchConfigurationEnvironment_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSWorkspaceLaunchConfigurationEnvironment_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSWorkspaceLaunchConfigurationEnvironment").orElseThrow().reinterpret(NSWorkspaceLaunchConfigurationEnvironment_LAYOUT.byteSize()) }
@@ -2888,7 +2888,7 @@ var NSWorkspaceLaunchConfigurationEnvironment: MemorySegment
     set(value) = NSWorkspaceLaunchConfigurationEnvironment_VH.set(NSWorkspaceLaunchConfigurationEnvironment_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSWorkspaceLaunchConfigurationArchitecture typedef const NSWorkspaceLaunchConfigurationKey = (Void)*
+ * {@snippet lang=c : NSWorkspaceLaunchConfigurationArchitecture (Void)*
  */
 private val NSWorkspaceLaunchConfigurationArchitecture_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSWorkspaceLaunchConfigurationArchitecture_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSWorkspaceLaunchConfigurationArchitecture").orElseThrow().reinterpret(NSWorkspaceLaunchConfigurationArchitecture_LAYOUT.byteSize()) }
@@ -2901,7 +2901,7 @@ var NSWorkspaceLaunchConfigurationArchitecture: MemorySegment
     set(value) = NSWorkspaceLaunchConfigurationArchitecture_VH.set(NSWorkspaceLaunchConfigurationArchitecture_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSWorkspaceMoveOperation typedef NSWorkspaceFileOperationName = typedef NSString = (Void)*
+ * {@snippet lang=c : NSWorkspaceMoveOperation (Void)*
  */
 private val NSWorkspaceMoveOperation_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSWorkspaceMoveOperation_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSWorkspaceMoveOperation").orElseThrow().reinterpret(NSWorkspaceMoveOperation_LAYOUT.byteSize()) }
@@ -2914,7 +2914,7 @@ var NSWorkspaceMoveOperation: MemorySegment
     set(value) = NSWorkspaceMoveOperation_VH.set(NSWorkspaceMoveOperation_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSWorkspaceCopyOperation typedef NSWorkspaceFileOperationName = typedef NSString = (Void)*
+ * {@snippet lang=c : NSWorkspaceCopyOperation (Void)*
  */
 private val NSWorkspaceCopyOperation_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSWorkspaceCopyOperation_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSWorkspaceCopyOperation").orElseThrow().reinterpret(NSWorkspaceCopyOperation_LAYOUT.byteSize()) }
@@ -2927,7 +2927,7 @@ var NSWorkspaceCopyOperation: MemorySegment
     set(value) = NSWorkspaceCopyOperation_VH.set(NSWorkspaceCopyOperation_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSWorkspaceLinkOperation typedef NSWorkspaceFileOperationName = typedef NSString = (Void)*
+ * {@snippet lang=c : NSWorkspaceLinkOperation (Void)*
  */
 private val NSWorkspaceLinkOperation_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSWorkspaceLinkOperation_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSWorkspaceLinkOperation").orElseThrow().reinterpret(NSWorkspaceLinkOperation_LAYOUT.byteSize()) }
@@ -2940,7 +2940,7 @@ var NSWorkspaceLinkOperation: MemorySegment
     set(value) = NSWorkspaceLinkOperation_VH.set(NSWorkspaceLinkOperation_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSWorkspaceCompressOperation typedef NSWorkspaceFileOperationName = typedef NSString = (Void)*
+ * {@snippet lang=c : NSWorkspaceCompressOperation (Void)*
  */
 private val NSWorkspaceCompressOperation_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSWorkspaceCompressOperation_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSWorkspaceCompressOperation").orElseThrow().reinterpret(NSWorkspaceCompressOperation_LAYOUT.byteSize()) }
@@ -2953,7 +2953,7 @@ var NSWorkspaceCompressOperation: MemorySegment
     set(value) = NSWorkspaceCompressOperation_VH.set(NSWorkspaceCompressOperation_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSWorkspaceDecompressOperation typedef NSWorkspaceFileOperationName = typedef NSString = (Void)*
+ * {@snippet lang=c : NSWorkspaceDecompressOperation (Void)*
  */
 private val NSWorkspaceDecompressOperation_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSWorkspaceDecompressOperation_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSWorkspaceDecompressOperation").orElseThrow().reinterpret(NSWorkspaceDecompressOperation_LAYOUT.byteSize()) }
@@ -2966,7 +2966,7 @@ var NSWorkspaceDecompressOperation: MemorySegment
     set(value) = NSWorkspaceDecompressOperation_VH.set(NSWorkspaceDecompressOperation_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSWorkspaceEncryptOperation typedef NSWorkspaceFileOperationName = typedef NSString = (Void)*
+ * {@snippet lang=c : NSWorkspaceEncryptOperation (Void)*
  */
 private val NSWorkspaceEncryptOperation_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSWorkspaceEncryptOperation_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSWorkspaceEncryptOperation").orElseThrow().reinterpret(NSWorkspaceEncryptOperation_LAYOUT.byteSize()) }
@@ -2979,7 +2979,7 @@ var NSWorkspaceEncryptOperation: MemorySegment
     set(value) = NSWorkspaceEncryptOperation_VH.set(NSWorkspaceEncryptOperation_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSWorkspaceDecryptOperation typedef NSWorkspaceFileOperationName = typedef NSString = (Void)*
+ * {@snippet lang=c : NSWorkspaceDecryptOperation (Void)*
  */
 private val NSWorkspaceDecryptOperation_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSWorkspaceDecryptOperation_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSWorkspaceDecryptOperation").orElseThrow().reinterpret(NSWorkspaceDecryptOperation_LAYOUT.byteSize()) }
@@ -2992,7 +2992,7 @@ var NSWorkspaceDecryptOperation: MemorySegment
     set(value) = NSWorkspaceDecryptOperation_VH.set(NSWorkspaceDecryptOperation_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSWorkspaceDestroyOperation typedef NSWorkspaceFileOperationName = typedef NSString = (Void)*
+ * {@snippet lang=c : NSWorkspaceDestroyOperation (Void)*
  */
 private val NSWorkspaceDestroyOperation_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSWorkspaceDestroyOperation_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSWorkspaceDestroyOperation").orElseThrow().reinterpret(NSWorkspaceDestroyOperation_LAYOUT.byteSize()) }
@@ -3005,7 +3005,7 @@ var NSWorkspaceDestroyOperation: MemorySegment
     set(value) = NSWorkspaceDestroyOperation_VH.set(NSWorkspaceDestroyOperation_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSWorkspaceRecycleOperation typedef NSWorkspaceFileOperationName = typedef NSString = (Void)*
+ * {@snippet lang=c : NSWorkspaceRecycleOperation (Void)*
  */
 private val NSWorkspaceRecycleOperation_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSWorkspaceRecycleOperation_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSWorkspaceRecycleOperation").orElseThrow().reinterpret(NSWorkspaceRecycleOperation_LAYOUT.byteSize()) }
@@ -3018,7 +3018,7 @@ var NSWorkspaceRecycleOperation: MemorySegment
     set(value) = NSWorkspaceRecycleOperation_VH.set(NSWorkspaceRecycleOperation_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSWorkspaceDuplicateOperation typedef NSWorkspaceFileOperationName = typedef NSString = (Void)*
+ * {@snippet lang=c : NSWorkspaceDuplicateOperation (Void)*
  */
 private val NSWorkspaceDuplicateOperation_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSWorkspaceDuplicateOperation_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSWorkspaceDuplicateOperation").orElseThrow().reinterpret(NSWorkspaceDuplicateOperation_LAYOUT.byteSize()) }
@@ -3031,7 +3031,7 @@ var NSWorkspaceDuplicateOperation: MemorySegment
     set(value) = NSWorkspaceDuplicateOperation_VH.set(NSWorkspaceDuplicateOperation_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSWorkspaceDidPerformFileOperationNotification typedef NSNotificationName = typedef NSString = (Void)*
+ * {@snippet lang=c : NSWorkspaceDidPerformFileOperationNotification (Void)*
  */
 private val NSWorkspaceDidPerformFileOperationNotification_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSWorkspaceDidPerformFileOperationNotification_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSWorkspaceDidPerformFileOperationNotification").orElseThrow().reinterpret(NSWorkspaceDidPerformFileOperationNotification_LAYOUT.byteSize()) }
@@ -3044,7 +3044,7 @@ var NSWorkspaceDidPerformFileOperationNotification: MemorySegment
     set(value) = NSWorkspaceDidPerformFileOperationNotification_VH.set(NSWorkspaceDidPerformFileOperationNotification_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSPlainFileType typedef NSString = (Void)*
+ * {@snippet lang=c : NSPlainFileType (Void)*
  */
 private val NSPlainFileType_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSPlainFileType_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSPlainFileType").orElseThrow().reinterpret(NSPlainFileType_LAYOUT.byteSize()) }
@@ -3057,7 +3057,7 @@ var NSPlainFileType: MemorySegment
     set(value) = NSPlainFileType_VH.set(NSPlainFileType_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSDirectoryFileType typedef NSString = (Void)*
+ * {@snippet lang=c : NSDirectoryFileType (Void)*
  */
 private val NSDirectoryFileType_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSDirectoryFileType_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSDirectoryFileType").orElseThrow().reinterpret(NSDirectoryFileType_LAYOUT.byteSize()) }
@@ -3070,7 +3070,7 @@ var NSDirectoryFileType: MemorySegment
     set(value) = NSDirectoryFileType_VH.set(NSDirectoryFileType_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSApplicationFileType typedef NSString = (Void)*
+ * {@snippet lang=c : NSApplicationFileType (Void)*
  */
 private val NSApplicationFileType_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSApplicationFileType_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSApplicationFileType").orElseThrow().reinterpret(NSApplicationFileType_LAYOUT.byteSize()) }
@@ -3083,7 +3083,7 @@ var NSApplicationFileType: MemorySegment
     set(value) = NSApplicationFileType_VH.set(NSApplicationFileType_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSFilesystemFileType typedef NSString = (Void)*
+ * {@snippet lang=c : NSFilesystemFileType (Void)*
  */
 private val NSFilesystemFileType_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSFilesystemFileType_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSFilesystemFileType").orElseThrow().reinterpret(NSFilesystemFileType_LAYOUT.byteSize()) }
@@ -3096,7 +3096,7 @@ var NSFilesystemFileType: MemorySegment
     set(value) = NSFilesystemFileType_VH.set(NSFilesystemFileType_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSShellCommandFileType typedef NSString = (Void)*
+ * {@snippet lang=c : NSShellCommandFileType (Void)*
  */
 private val NSShellCommandFileType_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSShellCommandFileType_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSShellCommandFileType").orElseThrow().reinterpret(NSShellCommandFileType_LAYOUT.byteSize()) }
@@ -3109,7 +3109,7 @@ var NSShellCommandFileType: MemorySegment
     set(value) = NSShellCommandFileType_VH.set(NSShellCommandFileType_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSWorkspaceAccessibilityDisplayOptionsDidChangeNotification typedef const NSNotificationName = (Void)*
+ * {@snippet lang=c : NSWorkspaceAccessibilityDisplayOptionsDidChangeNotification (Void)*
  */
 private val NSWorkspaceAccessibilityDisplayOptionsDidChangeNotification_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSWorkspaceAccessibilityDisplayOptionsDidChangeNotification_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSWorkspaceAccessibilityDisplayOptionsDidChangeNotification").orElseThrow().reinterpret(NSWorkspaceAccessibilityDisplayOptionsDidChangeNotification_LAYOUT.byteSize()) }
@@ -3587,7 +3587,7 @@ fun CGBitmapContextCreateAdaptive(arg0: Long, arg1: Long, arg2: MemorySegment, a
 }
 
 /**
- * {@snippet lang=c : kCGAdaptiveMaximumBitDepth typedef const CFStringRef = (Declared(__CFString))*
+ * {@snippet lang=c : kCGAdaptiveMaximumBitDepth (Declared(__CFString))*
  */
 private val kCGAdaptiveMaximumBitDepth_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val kCGAdaptiveMaximumBitDepth_SEGMENT: MemorySegment by lazy { LOOKUP.find("kCGAdaptiveMaximumBitDepth").orElseThrow().reinterpret(kCGAdaptiveMaximumBitDepth_LAYOUT.byteSize()) }

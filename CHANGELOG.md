@@ -205,6 +205,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- `kffi-objc` pins `kextract` to `98cab730b55cf9c9686d88469232c0c67144dd0d`
+  (klang-toolkit/kextract PR #69) and regenerates the Objective-C bindings with
+  the typed-return flags off. The pin drift is isolated in this change: 87
+  generated files, +1339/−975 lines. The regeneration adds NSString convenience
+  overloads (`AsString` getters and `String` setter overloads), respells CF
+  typedef use sites (the aliases are unchanged, e.g. `CGColorSpaceRef`), and
+  simplifies pointer-typed parameters to `MemorySegment`. The four Metal 4
+  pointer classes `MTL4UpdateSparseTextureMappingOperationPointer`,
+  `MTL4UpdateSparseBufferMappingOperationPointer`,
+  `MTL4CopySparseTextureMappingOperationPointer` and
+  `MTL4CopySparseBufferMappingOperationPointer` are removed. No in-repository
+  consumer is affected (census: 0); external users of those Metal 4
+  sparse/mapping and encoder-array APIs (`setViewports_count`,
+  `setScissorRects_count`, sparse region conversions, buffer/texture mapping
+  methods) must migrate.
 - Objective-C bindings regenerated with `kextract` from the Xcode 27.0 / macOS 27.0
   SDK, so `scripts/gen-kffi-objc.sh --check` is green again on that toolchain.
 - `GCHapticsLocality` was removed by the regeneration: macOS 27 no longer declares

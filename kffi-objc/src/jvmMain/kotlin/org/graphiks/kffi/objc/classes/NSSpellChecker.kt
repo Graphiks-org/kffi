@@ -460,7 +460,7 @@ open class NSSpellChecker(override val ptr: MemorySegment) : NSObject(ptr) {
     fun setLanguage(language: String): Boolean = setLanguage(ObjCRuntime.newNSString(Arena.global(), language))
 
     // @property userReplacementsDictionary
-    /** @return NSDictionary<NSString *,NSString *> * */
+    /** @return API_AVAILABLE(macos(10.6)) NSDictionary<NSString *,NSString *> * */
     @PlatformAvailability(platform = "ios", unavailable = true)
     @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 6, introducedSubminor = -1)
     open fun userReplacementsDictionary(): MemorySegment {
@@ -510,7 +510,7 @@ open class NSSpellChecker(override val ptr: MemorySegment) : NSObject(ptr) {
     }
 
     // @property availableLanguages
-    /** @return NSArray<NSString *> * */
+    /** @return API_AVAILABLE(macos(10.5)) NSArray<NSString *> * */
     @PlatformAvailability(platform = "ios", unavailable = true)
     @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 5, introducedSubminor = -1)
     open fun availableLanguages(): MemorySegment {
@@ -519,7 +519,7 @@ open class NSSpellChecker(override val ptr: MemorySegment) : NSObject(ptr) {
     }
 
     // @property userPreferredLanguages
-    /** @return NSArray<NSString *> * */
+    /** @return API_AVAILABLE(macos(10.6)) NSArray<NSString *> * */
     @PlatformAvailability(platform = "ios", unavailable = true)
     @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 6, introducedSubminor = -1)
     open fun userPreferredLanguages(): MemorySegment {

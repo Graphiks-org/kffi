@@ -244,7 +244,7 @@ fun NSViewController.dismissController(sender: MemorySegment): Unit {
     ObjCRuntime.msgSend(null, this.ptr, sel, sender)
 }
 
-/** @return NSArray<__kindof NSViewController *> * */
+/** @return API_AVAILABLE(macos(10.10)) NSArray<__kindof NSViewController *> * */
 @PlatformAvailability(platform = "ios", unavailable = true)
 @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 10, introducedSubminor = -1)
 fun NSViewController.presentedViewControllers(): MemorySegment {
@@ -347,7 +347,7 @@ fun NSViewController.parentViewController(): MemorySegment {
     return ObjCRuntime.msgSend(ValueLayout.ADDRESS, this.ptr, sel) as MemorySegment
 }
 
-/** @return NSArray<__kindof NSViewController *> * */
+/** @return API_AVAILABLE(macos(10.10)) NSArray<__kindof NSViewController *> * */
 @PlatformAvailability(platform = "ios", unavailable = true)
 @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 10, introducedSubminor = -1)
 fun NSViewController.childViewControllers(): MemorySegment {

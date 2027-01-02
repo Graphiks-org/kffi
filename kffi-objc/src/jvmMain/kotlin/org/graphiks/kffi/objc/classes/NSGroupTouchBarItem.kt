@@ -113,7 +113,7 @@ open class NSGroupTouchBarItem(override val ptr: MemorySegment) : NSTouchBarItem
     }
 
     // @property prioritizedCompressionOptions
-    /** @return NSArray<NSUserInterfaceCompressionOptions *> * */
+    /** @return API_AVAILABLE(macos(10.13)) NSArray<NSUserInterfaceCompressionOptions *> * */
     @PlatformAvailability(platform = "ios", unavailable = true)
     @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 13, introducedSubminor = -1)
     open fun prioritizedCompressionOptions(): MemorySegment {

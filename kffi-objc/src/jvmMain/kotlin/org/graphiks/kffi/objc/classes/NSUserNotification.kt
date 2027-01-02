@@ -464,7 +464,7 @@ open class NSUserNotification(override val ptr: MemorySegment) : NSObject(ptr) {
     }
 
     // @property additionalActions
-    /** @return NSArray<NSUserNotificationAction *> * */
+    /** @return API_AVAILABLE(macos(10.10)) NSArray<NSUserNotificationAction *> * */
     @PlatformAvailability(platform = "ios", unavailable = true)
     @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 10, introducedSubminor = -1)
     @PlatformAvailability(platform = "tvos", unavailable = true)

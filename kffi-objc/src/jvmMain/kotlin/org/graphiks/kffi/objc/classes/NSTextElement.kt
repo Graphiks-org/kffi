@@ -72,7 +72,7 @@ open class NSTextElement(override val ptr: MemorySegment) : NSObject(ptr) {
     }
 
     // @property childElements
-    /** @return NSArray<__kindof NSTextElement *> * */
+    /** @return API_UNAVAILABLE(watchos) NSArray<__kindof NSTextElement *> * */
     @PlatformAvailability(platform = "ios", introducedMajor = 16, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "macos", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "tvos", introducedMajor = 16, introducedMinor = 0, introducedSubminor = -1)

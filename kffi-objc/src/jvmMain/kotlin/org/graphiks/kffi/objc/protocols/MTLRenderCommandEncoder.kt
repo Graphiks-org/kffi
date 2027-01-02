@@ -105,7 +105,7 @@ interface MTLRenderCommandEncoder : MTLCommandEncoder {
     @PlatformAvailability(platform = "ios", introducedMajor = 12, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 13, introducedSubminor = -1)
     @PlatformAvailability(platform = "tvos", introducedMajor = 14, introducedMinor = 5, introducedSubminor = -1)
-    fun setViewports_count(viewports: MTLViewportPointer, count: Long): Unit
+    fun setViewports_count(viewports: MemorySegment, count: Long): Unit
 
     @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
@@ -140,7 +140,7 @@ interface MTLRenderCommandEncoder : MTLCommandEncoder {
     @PlatformAvailability(platform = "ios", introducedMajor = 12, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 13, introducedSubminor = -1)
     @PlatformAvailability(platform = "tvos", introducedMajor = 14, introducedMinor = 5, introducedSubminor = -1)
-    fun setScissorRects_count(scissorRects: MTLScissorRectPointer, count: Long): Unit
+    fun setScissorRects_count(scissorRects: MemorySegment, count: Long): Unit
 
     @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
@@ -807,9 +807,9 @@ private class MTLRenderCommandEncoderPointerReceiver(private val ptr: MemorySegm
     @PlatformAvailability(platform = "ios", introducedMajor = 12, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 13, introducedSubminor = -1)
     @PlatformAvailability(platform = "tvos", introducedMajor = 14, introducedMinor = 5, introducedSubminor = -1)
-    override fun setViewports_count(viewports: MTLViewportPointer, count: Long): Unit {
+    override fun setViewports_count(viewports: MemorySegment, count: Long): Unit {
         val sel = ObjCRuntime.sel("setViewports:count:")
-        ObjCRuntime.msgSend(null, ptr, sel, viewports.segment, count)
+        ObjCRuntime.msgSend(null, ptr, sel, viewports, count)
     }
 
     @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
@@ -866,9 +866,9 @@ private class MTLRenderCommandEncoderPointerReceiver(private val ptr: MemorySegm
     @PlatformAvailability(platform = "ios", introducedMajor = 12, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 13, introducedSubminor = -1)
     @PlatformAvailability(platform = "tvos", introducedMajor = 14, introducedMinor = 5, introducedSubminor = -1)
-    override fun setScissorRects_count(scissorRects: MTLScissorRectPointer, count: Long): Unit {
+    override fun setScissorRects_count(scissorRects: MemorySegment, count: Long): Unit {
         val sel = ObjCRuntime.sel("setScissorRects:count:")
-        ObjCRuntime.msgSend(null, ptr, sel, scissorRects.segment, count)
+        ObjCRuntime.msgSend(null, ptr, sel, scissorRects, count)
     }
 
     @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)

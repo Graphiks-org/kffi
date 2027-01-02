@@ -64,7 +64,7 @@ open class NSPageLayout(override val ptr: MemorySegment) : NSObject(ptr) {
     }
 
     // @property accessoryControllers
-    /** @return NSArray<__kindof NSViewController *> * */
+    /** @return API_AVAILABLE(macos(10.5)) NSArray<__kindof NSViewController *> * */
     @PlatformAvailability(platform = "ios", unavailable = true)
     @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 5, introducedSubminor = -1)
     open fun accessoryControllers(): MemorySegment {

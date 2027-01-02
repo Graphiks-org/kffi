@@ -130,7 +130,7 @@ open class NSTextFieldCell(override val ptr: MemorySegment) : NSActionCell(ptr) 
     }
 
     // @property allowedInputSourceLocales
-    /** @return NSArray<NSString *> * */
+    /** @return API_AVAILABLE(macos(10.5)) NSArray<NSString *> * */
     @PlatformAvailability(platform = "ios", unavailable = true)
     @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 5, introducedSubminor = -1)
     open fun allowedInputSourceLocales(): MemorySegment {

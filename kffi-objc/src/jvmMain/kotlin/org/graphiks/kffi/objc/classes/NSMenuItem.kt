@@ -46,7 +46,7 @@ open class NSMenuItem(override val ptr: MemorySegment) : NSObject(ptr) {
             ObjCRuntime.msgSend(null, _class, sel, usesUserKeyEquivalents)
         }
 
-        /** @return NSArray<NSMenuItem *> * */
+        /** @return API_AVAILABLE(macos(15.2)) NSArray<NSMenuItem *> * */
         @PlatformAvailability(platform = "ios", unavailable = true)
         @PlatformAvailability(platform = "macos", introducedMajor = 15, introducedMinor = 2, introducedSubminor = -1)
         fun writingToolsItems(): MemorySegment {

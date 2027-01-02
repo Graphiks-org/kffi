@@ -20,7 +20,7 @@ interface NSAnimatablePropertyContainer {
     @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 5, introducedSubminor = -1)
     fun animationForKey(key: MemorySegment): MemorySegment
 
-    /** @return NSDictionary<NSAnimatablePropertyKey,id> * */
+    /** @return API_AVAILABLE(macos(10.5)) NSDictionary<NSAnimatablePropertyKey,id> * */
     @PlatformAvailability(platform = "ios", unavailable = true)
     @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 5, introducedSubminor = -1)
     fun animations(): MemorySegment

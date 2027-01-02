@@ -203,7 +203,7 @@ open class NSTextAttachment(override val ptr: MemorySegment) : NSObject(ptr) {
     }
 
     // @property attachmentCell
-    /** @return id<NSTextAttachmentCell> */
+    /** @return API_AVAILABLE(macos(10.0)) id<NSTextAttachmentCell> */
     @PlatformAvailability(platform = "ios", unavailable = true)
     @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "tvos", unavailable = true)

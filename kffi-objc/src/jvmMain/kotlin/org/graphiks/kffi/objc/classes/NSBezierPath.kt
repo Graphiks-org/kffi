@@ -346,13 +346,13 @@ open class NSBezierPath(override val ptr: MemorySegment) : NSObject(ptr) {
     // @property CGPath
     @PlatformAvailability(platform = "ios", unavailable = true)
     @PlatformAvailability(platform = "macos", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
-    open fun CGPath(): CGPathRef {
+    open fun CGPath(): CGPathPointer {
         val sel = ObjCRuntime.sel("CGPath")
-        return CGPathRef(ObjCRuntime.msgSend(ValueLayout.ADDRESS, ptr, sel) as MemorySegment)
+        return CGPathPointer(ObjCRuntime.msgSend(ValueLayout.ADDRESS, ptr, sel) as MemorySegment)
     }
     @PlatformAvailability(platform = "ios", unavailable = true)
     @PlatformAvailability(platform = "macos", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
-    open fun setCGPath(value: CGPathRef) {
+    open fun setCGPath(value: CGPathPointer) {
         val sel = ObjCRuntime.sel("setCGPath:")
         ObjCRuntime.msgSend(null, ptr, sel, value.segment)
     }

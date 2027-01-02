@@ -39,7 +39,7 @@ open class NSPathControl(override val ptr: MemorySegment) : NSControl(ptr) {
     }
 
     // @property allowedTypes
-    /** @return NSArray<NSString *> * */
+    /** @return API_AVAILABLE(macos(10.10)) NSArray<NSString *> * */
     @PlatformAvailability(platform = "ios", unavailable = true)
     @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 10, introducedSubminor = -1)
     open fun allowedTypes(): MemorySegment {
@@ -136,7 +136,7 @@ open class NSPathControl(override val ptr: MemorySegment) : NSControl(ptr) {
     }
 
     // @property pathItems
-    /** @return NSArray<NSPathControlItem *> * */
+    /** @return API_AVAILABLE(macos(10.10)) NSArray<NSPathControlItem *> * */
     @PlatformAvailability(platform = "ios", unavailable = true)
     @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 10, introducedSubminor = -1)
     open fun pathItems(): MemorySegment {

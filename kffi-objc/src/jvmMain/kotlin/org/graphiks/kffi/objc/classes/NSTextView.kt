@@ -1060,7 +1060,7 @@ fun NSTextView.setRulerVisible(rulerVisible: Boolean): Unit {
     ObjCRuntime.msgSend(null, this.ptr, sel, rulerVisible)
 }
 
-/** @return NSArray<NSString *> * */
+/** @return API_AVAILABLE(macos(10.5)) NSArray<NSString *> * */
 @PlatformAvailability(platform = "ios", unavailable = true)
 @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 5, introducedSubminor = -1)
 fun NSTextView.allowedInputSourceLocales(): MemorySegment {
@@ -1570,7 +1570,7 @@ fun NSTextView.highlight(sender: MemorySegment): Unit {
     ObjCRuntime.msgSend(null, this.ptr, sel, sender)
 }
 
-/** @return NSDictionary<NSAttributedStringKey,id> * */
+/** @return API_AVAILABLE(macos(15.0)) NSDictionary<NSAttributedStringKey,id> * */
 @PlatformAvailability(platform = "ios", unavailable = true)
 @PlatformAvailability(platform = "macos", introducedMajor = 15, introducedMinor = 0, introducedSubminor = -1)
 fun NSTextView.textHighlightAttributes(): MemorySegment {

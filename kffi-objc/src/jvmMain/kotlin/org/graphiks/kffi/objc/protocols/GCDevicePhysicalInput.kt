@@ -14,19 +14,19 @@ import java.lang.foreign.MemoryLayout.PathElement.*
 @PlatformAvailability(platform = "macos", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1)
 @PlatformAvailability(platform = "tvos", introducedMajor = 16, introducedMinor = 0, introducedSubminor = -1)
 interface GCDevicePhysicalInput : GCDevicePhysicalInputState {
-    /** @return __kindof id<GCDevicePhysicalInputState> */
+    /** @return id<GCDevicePhysicalInputState> */
     @PlatformAvailability(platform = "ios", introducedMajor = 16, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "macos", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "tvos", introducedMajor = 16, introducedMinor = 0, introducedSubminor = -1)
     fun capture(): MemorySegment
 
-    /** @return __kindof id<GCDevicePhysicalInputState,GCDevicePhysicalInputStateDiff> */
+    /** @return id<GCDevicePhysicalInputState,GCDevicePhysicalInputStateDiff> */
     @PlatformAvailability(platform = "ios", introducedMajor = 16, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "macos", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "tvos", introducedMajor = 16, introducedMinor = 0, introducedSubminor = -1)
     fun nextInputState(): MemorySegment
 
-    /** @return __kindof id<GCDevicePhysicalInputState> */
+    /** @return id<GCDevicePhysicalInputState> */
     @PlatformAvailability(platform = "ios", unavailable = true)
     @PlatformAvailability(platform = "macos", unavailable = true)
     @PlatformAvailability(platform = "tvos", unavailable = true)

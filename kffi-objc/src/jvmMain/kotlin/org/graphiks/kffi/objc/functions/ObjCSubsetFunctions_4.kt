@@ -1556,7 +1556,7 @@ var NSProgressFileCompletedCountKey: MemorySegment
     set(value) = NSProgressFileCompletedCountKey_VH.set(NSProgressFileCompletedCountKey_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSProgressFileAnimationImageKey typedef const NSProgressUserInfoKey = (Void)*
+ * {@snippet lang=c : NSProgressFileAnimationImageKey (Void)*
  */
 private val NSProgressFileAnimationImageKey_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSProgressFileAnimationImageKey_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSProgressFileAnimationImageKey").orElseThrow().reinterpret(NSProgressFileAnimationImageKey_LAYOUT.byteSize()) }
@@ -1571,7 +1571,7 @@ var NSProgressFileAnimationImageKey: MemorySegment
     set(value) = NSProgressFileAnimationImageKey_VH.set(NSProgressFileAnimationImageKey_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSProgressFileAnimationImageOriginalRectKey typedef const NSProgressUserInfoKey = (Void)*
+ * {@snippet lang=c : NSProgressFileAnimationImageOriginalRectKey (Void)*
  */
 private val NSProgressFileAnimationImageOriginalRectKey_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSProgressFileAnimationImageOriginalRectKey_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSProgressFileAnimationImageOriginalRectKey").orElseThrow().reinterpret(NSProgressFileAnimationImageOriginalRectKey_LAYOUT.byteSize()) }
@@ -1586,7 +1586,7 @@ var NSProgressFileAnimationImageOriginalRectKey: MemorySegment
     set(value) = NSProgressFileAnimationImageOriginalRectKey_VH.set(NSProgressFileAnimationImageOriginalRectKey_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSProgressFileIconKey typedef const NSProgressUserInfoKey = (Void)*
+ * {@snippet lang=c : NSProgressFileIconKey (Void)*
  */
 private val NSProgressFileIconKey_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSProgressFileIconKey_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSProgressFileIconKey").orElseThrow().reinterpret(NSProgressFileIconKey_LAYOUT.byteSize()) }
@@ -1623,7 +1623,7 @@ var NSLoadedClasses: MemorySegment
     set(value) = NSLoadedClasses_VH.set(NSLoadedClasses_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSBundleResourceRequestLowDiskSpaceNotification typedef const NSNotificationName = (Void)*
+ * {@snippet lang=c : NSBundleResourceRequestLowDiskSpaceNotification (Void)*
  */
 private val NSBundleResourceRequestLowDiskSpaceNotification_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSBundleResourceRequestLowDiskSpaceNotification_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSBundleResourceRequestLowDiskSpaceNotification").orElseThrow().reinterpret(NSBundleResourceRequestLowDiskSpaceNotification_LAYOUT.byteSize()) }
@@ -2137,7 +2137,7 @@ var NSInflectionConceptsKey: MemorySegment
     set(value) = NSInflectionConceptsKey_VH.set(NSInflectionConceptsKey_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSInlinePresentationIntentAttributeName typedef const NSAttributedStringKey = (Void)*
+ * {@snippet lang=c : NSInlinePresentationIntentAttributeName (Void)*
  */
 private val NSInlinePresentationIntentAttributeName_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSInlinePresentationIntentAttributeName_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSInlinePresentationIntentAttributeName").orElseThrow().reinterpret(NSInlinePresentationIntentAttributeName_LAYOUT.byteSize()) }
@@ -2152,7 +2152,7 @@ var NSInlinePresentationIntentAttributeName: MemorySegment
     set(value) = NSInlinePresentationIntentAttributeName_VH.set(NSInlinePresentationIntentAttributeName_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSAlternateDescriptionAttributeName typedef const NSAttributedStringKey = (Void)*
+ * {@snippet lang=c : NSAlternateDescriptionAttributeName (Void)*
  */
 private val NSAlternateDescriptionAttributeName_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSAlternateDescriptionAttributeName_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSAlternateDescriptionAttributeName").orElseThrow().reinterpret(NSAlternateDescriptionAttributeName_LAYOUT.byteSize()) }
@@ -2167,7 +2167,7 @@ var NSAlternateDescriptionAttributeName: MemorySegment
     set(value) = NSAlternateDescriptionAttributeName_VH.set(NSAlternateDescriptionAttributeName_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSImageURLAttributeName typedef const NSAttributedStringKey = (Void)*
+ * {@snippet lang=c : NSImageURLAttributeName (Void)*
  */
 private val NSImageURLAttributeName_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSImageURLAttributeName_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSImageURLAttributeName").orElseThrow().reinterpret(NSImageURLAttributeName_LAYOUT.byteSize()) }
@@ -2182,7 +2182,7 @@ var NSImageURLAttributeName: MemorySegment
     set(value) = NSImageURLAttributeName_VH.set(NSImageURLAttributeName_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSLanguageIdentifierAttributeName typedef const NSAttributedStringKey = (Void)*
+ * {@snippet lang=c : NSLanguageIdentifierAttributeName (Void)*
  */
 private val NSLanguageIdentifierAttributeName_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSLanguageIdentifierAttributeName_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSLanguageIdentifierAttributeName").orElseThrow().reinterpret(NSLanguageIdentifierAttributeName_LAYOUT.byteSize()) }
@@ -2197,7 +2197,7 @@ var NSLanguageIdentifierAttributeName: MemorySegment
     set(value) = NSLanguageIdentifierAttributeName_VH.set(NSLanguageIdentifierAttributeName_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSMarkdownSourcePositionAttributeName typedef const NSAttributedStringKey = (Void)*
+ * {@snippet lang=c : NSMarkdownSourcePositionAttributeName (Void)*
  */
 private val NSMarkdownSourcePositionAttributeName_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSMarkdownSourcePositionAttributeName_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSMarkdownSourcePositionAttributeName").orElseThrow().reinterpret(NSMarkdownSourcePositionAttributeName_LAYOUT.byteSize()) }
@@ -2212,7 +2212,7 @@ var NSMarkdownSourcePositionAttributeName: MemorySegment
     set(value) = NSMarkdownSourcePositionAttributeName_VH.set(NSMarkdownSourcePositionAttributeName_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSReplacementIndexAttributeName typedef const NSAttributedStringKey = (Void)*
+ * {@snippet lang=c : NSReplacementIndexAttributeName (Void)*
  */
 private val NSReplacementIndexAttributeName_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSReplacementIndexAttributeName_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSReplacementIndexAttributeName").orElseThrow().reinterpret(NSReplacementIndexAttributeName_LAYOUT.byteSize()) }
@@ -2227,7 +2227,7 @@ var NSReplacementIndexAttributeName: MemorySegment
     set(value) = NSReplacementIndexAttributeName_VH.set(NSReplacementIndexAttributeName_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSMorphologyAttributeName typedef const NSAttributedStringKey = (Void)*
+ * {@snippet lang=c : NSMorphologyAttributeName (Void)*
  */
 private val NSMorphologyAttributeName_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSMorphologyAttributeName_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSMorphologyAttributeName").orElseThrow().reinterpret(NSMorphologyAttributeName_LAYOUT.byteSize()) }
@@ -2242,7 +2242,7 @@ var NSMorphologyAttributeName: MemorySegment
     set(value) = NSMorphologyAttributeName_VH.set(NSMorphologyAttributeName_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSInflectionRuleAttributeName typedef const NSAttributedStringKey = (Void)*
+ * {@snippet lang=c : NSInflectionRuleAttributeName (Void)*
  */
 private val NSInflectionRuleAttributeName_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSInflectionRuleAttributeName_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSInflectionRuleAttributeName").orElseThrow().reinterpret(NSInflectionRuleAttributeName_LAYOUT.byteSize()) }
@@ -2257,7 +2257,7 @@ var NSInflectionRuleAttributeName: MemorySegment
     set(value) = NSInflectionRuleAttributeName_VH.set(NSInflectionRuleAttributeName_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSInflectionAgreementArgumentAttributeName typedef const NSAttributedStringKey = (Void)*
+ * {@snippet lang=c : NSInflectionAgreementArgumentAttributeName (Void)*
  */
 private val NSInflectionAgreementArgumentAttributeName_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSInflectionAgreementArgumentAttributeName_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSInflectionAgreementArgumentAttributeName").orElseThrow().reinterpret(NSInflectionAgreementArgumentAttributeName_LAYOUT.byteSize()) }
@@ -2272,7 +2272,7 @@ var NSInflectionAgreementArgumentAttributeName: MemorySegment
     set(value) = NSInflectionAgreementArgumentAttributeName_VH.set(NSInflectionAgreementArgumentAttributeName_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSInflectionAgreementConceptAttributeName typedef const NSAttributedStringKey = (Void)*
+ * {@snippet lang=c : NSInflectionAgreementConceptAttributeName (Void)*
  */
 private val NSInflectionAgreementConceptAttributeName_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSInflectionAgreementConceptAttributeName_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSInflectionAgreementConceptAttributeName").orElseThrow().reinterpret(NSInflectionAgreementConceptAttributeName_LAYOUT.byteSize()) }
@@ -2287,7 +2287,7 @@ var NSInflectionAgreementConceptAttributeName: MemorySegment
     set(value) = NSInflectionAgreementConceptAttributeName_VH.set(NSInflectionAgreementConceptAttributeName_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSInflectionReferentConceptAttributeName typedef const NSAttributedStringKey = (Void)*
+ * {@snippet lang=c : NSInflectionReferentConceptAttributeName (Void)*
  */
 private val NSInflectionReferentConceptAttributeName_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSInflectionReferentConceptAttributeName_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSInflectionReferentConceptAttributeName").orElseThrow().reinterpret(NSInflectionReferentConceptAttributeName_LAYOUT.byteSize()) }
@@ -2302,7 +2302,7 @@ var NSInflectionReferentConceptAttributeName: MemorySegment
     set(value) = NSInflectionReferentConceptAttributeName_VH.set(NSInflectionReferentConceptAttributeName_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSInflectionAlternativeAttributeName typedef const NSAttributedStringKey = (Void)*
+ * {@snippet lang=c : NSInflectionAlternativeAttributeName (Void)*
  */
 private val NSInflectionAlternativeAttributeName_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSInflectionAlternativeAttributeName_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSInflectionAlternativeAttributeName").orElseThrow().reinterpret(NSInflectionAlternativeAttributeName_LAYOUT.byteSize()) }
@@ -2317,7 +2317,7 @@ var NSInflectionAlternativeAttributeName: MemorySegment
     set(value) = NSInflectionAlternativeAttributeName_VH.set(NSInflectionAlternativeAttributeName_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSLocalizedNumberFormatAttributeName typedef const NSAttributedStringKey = (Void)*
+ * {@snippet lang=c : NSLocalizedNumberFormatAttributeName (Void)*
  */
 private val NSLocalizedNumberFormatAttributeName_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSLocalizedNumberFormatAttributeName_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSLocalizedNumberFormatAttributeName").orElseThrow().reinterpret(NSLocalizedNumberFormatAttributeName_LAYOUT.byteSize()) }
@@ -2332,7 +2332,7 @@ var NSLocalizedNumberFormatAttributeName: MemorySegment
     set(value) = NSLocalizedNumberFormatAttributeName_VH.set(NSLocalizedNumberFormatAttributeName_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSListItemDelimiterAttributeName typedef const NSAttributedStringKey = (Void)*
+ * {@snippet lang=c : NSListItemDelimiterAttributeName (Void)*
  */
 private val NSListItemDelimiterAttributeName_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSListItemDelimiterAttributeName_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSListItemDelimiterAttributeName").orElseThrow().reinterpret(NSListItemDelimiterAttributeName_LAYOUT.byteSize()) }
@@ -4143,7 +4143,7 @@ var NSURLIsApplicationKey: MemorySegment
     set(value) = NSURLIsApplicationKey_VH.set(NSURLIsApplicationKey_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSURLApplicationIsScriptableKey typedef const NSURLResourceKey = (Void)*
+ * {@snippet lang=c : NSURLApplicationIsScriptableKey (Void)*
  */
 private val NSURLApplicationIsScriptableKey_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSURLApplicationIsScriptableKey_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSURLApplicationIsScriptableKey").orElseThrow().reinterpret(NSURLApplicationIsScriptableKey_LAYOUT.byteSize()) }
@@ -4563,7 +4563,7 @@ var NSURLIsExcludedFromBackupKey: MemorySegment
     set(value) = NSURLIsExcludedFromBackupKey_VH.set(NSURLIsExcludedFromBackupKey_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSURLTagNamesKey typedef const NSURLResourceKey = (Void)*
+ * {@snippet lang=c : NSURLTagNamesKey (Void)*
  */
 private val NSURLTagNamesKey_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSURLTagNamesKey_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSURLTagNamesKey").orElseThrow().reinterpret(NSURLTagNamesKey_LAYOUT.byteSize()) }

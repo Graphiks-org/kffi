@@ -4297,7 +4297,7 @@ var kCFStreamErrorDomainSOCKS: Int
     set(value) = kCFStreamErrorDomainSOCKS_VH.set(kCFStreamErrorDomainSOCKS_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : kCFStreamPropertySOCKSProxy typedef CFStringRef = (Declared(__CFString))*
+ * {@snippet lang=c : kCFStreamPropertySOCKSProxy (Declared(__CFString))*
  */
 private val kCFStreamPropertySOCKSProxy_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val kCFStreamPropertySOCKSProxy_SEGMENT: MemorySegment by lazy { LOOKUP.find("kCFStreamPropertySOCKSProxy").orElseThrow().reinterpret(kCFStreamPropertySOCKSProxy_LAYOUT.byteSize()) }
@@ -4309,7 +4309,7 @@ var kCFStreamPropertySOCKSProxy: MemorySegment
     set(value) = kCFStreamPropertySOCKSProxy_VH.set(kCFStreamPropertySOCKSProxy_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : kCFStreamPropertySOCKSProxyHost typedef CFStringRef = (Declared(__CFString))*
+ * {@snippet lang=c : kCFStreamPropertySOCKSProxyHost (Declared(__CFString))*
  */
 private val kCFStreamPropertySOCKSProxyHost_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val kCFStreamPropertySOCKSProxyHost_SEGMENT: MemorySegment by lazy { LOOKUP.find("kCFStreamPropertySOCKSProxyHost").orElseThrow().reinterpret(kCFStreamPropertySOCKSProxyHost_LAYOUT.byteSize()) }
@@ -4321,7 +4321,7 @@ var kCFStreamPropertySOCKSProxyHost: MemorySegment
     set(value) = kCFStreamPropertySOCKSProxyHost_VH.set(kCFStreamPropertySOCKSProxyHost_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : kCFStreamPropertySOCKSProxyPort typedef CFStringRef = (Declared(__CFString))*
+ * {@snippet lang=c : kCFStreamPropertySOCKSProxyPort (Declared(__CFString))*
  */
 private val kCFStreamPropertySOCKSProxyPort_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val kCFStreamPropertySOCKSProxyPort_SEGMENT: MemorySegment by lazy { LOOKUP.find("kCFStreamPropertySOCKSProxyPort").orElseThrow().reinterpret(kCFStreamPropertySOCKSProxyPort_LAYOUT.byteSize()) }
@@ -4333,7 +4333,7 @@ var kCFStreamPropertySOCKSProxyPort: MemorySegment
     set(value) = kCFStreamPropertySOCKSProxyPort_VH.set(kCFStreamPropertySOCKSProxyPort_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : kCFStreamPropertySOCKSVersion typedef CFStringRef = (Declared(__CFString))*
+ * {@snippet lang=c : kCFStreamPropertySOCKSVersion (Declared(__CFString))*
  */
 private val kCFStreamPropertySOCKSVersion_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val kCFStreamPropertySOCKSVersion_SEGMENT: MemorySegment by lazy { LOOKUP.find("kCFStreamPropertySOCKSVersion").orElseThrow().reinterpret(kCFStreamPropertySOCKSVersion_LAYOUT.byteSize()) }
@@ -4345,7 +4345,7 @@ var kCFStreamPropertySOCKSVersion: MemorySegment
     set(value) = kCFStreamPropertySOCKSVersion_VH.set(kCFStreamPropertySOCKSVersion_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : kCFStreamSocketSOCKSVersion4 typedef CFStringRef = (Declared(__CFString))*
+ * {@snippet lang=c : kCFStreamSocketSOCKSVersion4 (Declared(__CFString))*
  */
 private val kCFStreamSocketSOCKSVersion4_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val kCFStreamSocketSOCKSVersion4_SEGMENT: MemorySegment by lazy { LOOKUP.find("kCFStreamSocketSOCKSVersion4").orElseThrow().reinterpret(kCFStreamSocketSOCKSVersion4_LAYOUT.byteSize()) }
@@ -4357,7 +4357,7 @@ var kCFStreamSocketSOCKSVersion4: MemorySegment
     set(value) = kCFStreamSocketSOCKSVersion4_VH.set(kCFStreamSocketSOCKSVersion4_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : kCFStreamSocketSOCKSVersion5 typedef CFStringRef = (Declared(__CFString))*
+ * {@snippet lang=c : kCFStreamSocketSOCKSVersion5 (Declared(__CFString))*
  */
 private val kCFStreamSocketSOCKSVersion5_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val kCFStreamSocketSOCKSVersion5_SEGMENT: MemorySegment by lazy { LOOKUP.find("kCFStreamSocketSOCKSVersion5").orElseThrow().reinterpret(kCFStreamSocketSOCKSVersion5_LAYOUT.byteSize()) }
@@ -4369,7 +4369,7 @@ var kCFStreamSocketSOCKSVersion5: MemorySegment
     set(value) = kCFStreamSocketSOCKSVersion5_VH.set(kCFStreamSocketSOCKSVersion5_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : kCFStreamPropertySOCKSUser typedef CFStringRef = (Declared(__CFString))*
+ * {@snippet lang=c : kCFStreamPropertySOCKSUser (Declared(__CFString))*
  */
 private val kCFStreamPropertySOCKSUser_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val kCFStreamPropertySOCKSUser_SEGMENT: MemorySegment by lazy { LOOKUP.find("kCFStreamPropertySOCKSUser").orElseThrow().reinterpret(kCFStreamPropertySOCKSUser_LAYOUT.byteSize()) }
@@ -4381,7 +4381,7 @@ var kCFStreamPropertySOCKSUser: MemorySegment
     set(value) = kCFStreamPropertySOCKSUser_VH.set(kCFStreamPropertySOCKSUser_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : kCFStreamPropertySOCKSPassword typedef CFStringRef = (Declared(__CFString))*
+ * {@snippet lang=c : kCFStreamPropertySOCKSPassword (Declared(__CFString))*
  */
 private val kCFStreamPropertySOCKSPassword_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val kCFStreamPropertySOCKSPassword_SEGMENT: MemorySegment by lazy { LOOKUP.find("kCFStreamPropertySOCKSPassword").orElseThrow().reinterpret(kCFStreamPropertySOCKSPassword_LAYOUT.byteSize()) }
@@ -4405,7 +4405,7 @@ var kCFStreamErrorDomainSSL: Int
     set(value) = kCFStreamErrorDomainSSL_VH.set(kCFStreamErrorDomainSSL_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : kCFStreamPropertySocketSecurityLevel typedef CFStringRef = (Declared(__CFString))*
+ * {@snippet lang=c : kCFStreamPropertySocketSecurityLevel (Declared(__CFString))*
  */
 private val kCFStreamPropertySocketSecurityLevel_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val kCFStreamPropertySocketSecurityLevel_SEGMENT: MemorySegment by lazy { LOOKUP.find("kCFStreamPropertySocketSecurityLevel").orElseThrow().reinterpret(kCFStreamPropertySocketSecurityLevel_LAYOUT.byteSize()) }
@@ -4417,7 +4417,7 @@ var kCFStreamPropertySocketSecurityLevel: MemorySegment
     set(value) = kCFStreamPropertySocketSecurityLevel_VH.set(kCFStreamPropertySocketSecurityLevel_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : kCFStreamSocketSecurityLevelNone typedef CFStringRef = (Declared(__CFString))*
+ * {@snippet lang=c : kCFStreamSocketSecurityLevelNone (Declared(__CFString))*
  */
 private val kCFStreamSocketSecurityLevelNone_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val kCFStreamSocketSecurityLevelNone_SEGMENT: MemorySegment by lazy { LOOKUP.find("kCFStreamSocketSecurityLevelNone").orElseThrow().reinterpret(kCFStreamSocketSecurityLevelNone_LAYOUT.byteSize()) }
@@ -4429,7 +4429,7 @@ var kCFStreamSocketSecurityLevelNone: MemorySegment
     set(value) = kCFStreamSocketSecurityLevelNone_VH.set(kCFStreamSocketSecurityLevelNone_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : kCFStreamSocketSecurityLevelSSLv2 typedef CFStringRef = (Declared(__CFString))*
+ * {@snippet lang=c : kCFStreamSocketSecurityLevelSSLv2 (Declared(__CFString))*
  */
 private val kCFStreamSocketSecurityLevelSSLv2_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val kCFStreamSocketSecurityLevelSSLv2_SEGMENT: MemorySegment by lazy { LOOKUP.find("kCFStreamSocketSecurityLevelSSLv2").orElseThrow().reinterpret(kCFStreamSocketSecurityLevelSSLv2_LAYOUT.byteSize()) }
@@ -4441,7 +4441,7 @@ var kCFStreamSocketSecurityLevelSSLv2: MemorySegment
     set(value) = kCFStreamSocketSecurityLevelSSLv2_VH.set(kCFStreamSocketSecurityLevelSSLv2_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : kCFStreamSocketSecurityLevelSSLv3 typedef CFStringRef = (Declared(__CFString))*
+ * {@snippet lang=c : kCFStreamSocketSecurityLevelSSLv3 (Declared(__CFString))*
  */
 private val kCFStreamSocketSecurityLevelSSLv3_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val kCFStreamSocketSecurityLevelSSLv3_SEGMENT: MemorySegment by lazy { LOOKUP.find("kCFStreamSocketSecurityLevelSSLv3").orElseThrow().reinterpret(kCFStreamSocketSecurityLevelSSLv3_LAYOUT.byteSize()) }
@@ -4453,7 +4453,7 @@ var kCFStreamSocketSecurityLevelSSLv3: MemorySegment
     set(value) = kCFStreamSocketSecurityLevelSSLv3_VH.set(kCFStreamSocketSecurityLevelSSLv3_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : kCFStreamSocketSecurityLevelTLSv1 typedef CFStringRef = (Declared(__CFString))*
+ * {@snippet lang=c : kCFStreamSocketSecurityLevelTLSv1 (Declared(__CFString))*
  */
 private val kCFStreamSocketSecurityLevelTLSv1_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val kCFStreamSocketSecurityLevelTLSv1_SEGMENT: MemorySegment by lazy { LOOKUP.find("kCFStreamSocketSecurityLevelTLSv1").orElseThrow().reinterpret(kCFStreamSocketSecurityLevelTLSv1_LAYOUT.byteSize()) }
@@ -4465,7 +4465,7 @@ var kCFStreamSocketSecurityLevelTLSv1: MemorySegment
     set(value) = kCFStreamSocketSecurityLevelTLSv1_VH.set(kCFStreamSocketSecurityLevelTLSv1_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : kCFStreamSocketSecurityLevelNegotiatedSSL typedef CFStringRef = (Declared(__CFString))*
+ * {@snippet lang=c : kCFStreamSocketSecurityLevelNegotiatedSSL (Declared(__CFString))*
  */
 private val kCFStreamSocketSecurityLevelNegotiatedSSL_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val kCFStreamSocketSecurityLevelNegotiatedSSL_SEGMENT: MemorySegment by lazy { LOOKUP.find("kCFStreamSocketSecurityLevelNegotiatedSSL").orElseThrow().reinterpret(kCFStreamSocketSecurityLevelNegotiatedSSL_LAYOUT.byteSize()) }
@@ -4477,7 +4477,7 @@ var kCFStreamSocketSecurityLevelNegotiatedSSL: MemorySegment
     set(value) = kCFStreamSocketSecurityLevelNegotiatedSSL_VH.set(kCFStreamSocketSecurityLevelNegotiatedSSL_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : kCFStreamPropertyShouldCloseNativeSocket typedef CFStringRef = (Declared(__CFString))*
+ * {@snippet lang=c : kCFStreamPropertyShouldCloseNativeSocket (Declared(__CFString))*
  */
 private val kCFStreamPropertyShouldCloseNativeSocket_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val kCFStreamPropertyShouldCloseNativeSocket_SEGMENT: MemorySegment by lazy { LOOKUP.find("kCFStreamPropertyShouldCloseNativeSocket").orElseThrow().reinterpret(kCFStreamPropertyShouldCloseNativeSocket_LAYOUT.byteSize()) }

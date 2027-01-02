@@ -128,7 +128,7 @@ open class NSTextStorage(override val ptr: MemorySegment) : NSMutableAttributedS
     }
 
     // @property textStorageObserver
-    /** @return id<NSTextStorageObserving> */
+    /** @return API_UNAVAILABLE(watchos) id<NSTextStorageObserving> */
     @PlatformAvailability(platform = "ios", introducedMajor = 15, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "macos", introducedMajor = 12, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "tvos", introducedMajor = 15, introducedMinor = 0, introducedSubminor = -1)

@@ -335,7 +335,7 @@ open class NSTreeController(override val ptr: MemorySegment) : NSObjectControlle
     }
 
     // @property selectedNodes
-    /** @return NSArray<NSTreeNode *> * */
+    /** @return API_AVAILABLE(macos(10.5)) NSArray<NSTreeNode *> * */
     @PlatformAvailability(platform = "ios", unavailable = true)
     @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 5, introducedSubminor = -1)
     open fun selectedNodes(): MemorySegment {

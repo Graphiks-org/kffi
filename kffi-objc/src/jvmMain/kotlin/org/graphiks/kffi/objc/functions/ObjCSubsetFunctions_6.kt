@@ -1106,7 +1106,7 @@ var NSRegistrationDomain: MemorySegment
     set(value) = NSRegistrationDomain_VH.set(NSRegistrationDomain_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSUserDefaultsSizeLimitExceededNotification typedef const NSNotificationName = (Void)*
+ * {@snippet lang=c : NSUserDefaultsSizeLimitExceededNotification (Void)*
  */
 private val NSUserDefaultsSizeLimitExceededNotification_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSUserDefaultsSizeLimitExceededNotification_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSUserDefaultsSizeLimitExceededNotification").orElseThrow().reinterpret(NSUserDefaultsSizeLimitExceededNotification_LAYOUT.byteSize()) }
@@ -1121,7 +1121,7 @@ var NSUserDefaultsSizeLimitExceededNotification: MemorySegment
     set(value) = NSUserDefaultsSizeLimitExceededNotification_VH.set(NSUserDefaultsSizeLimitExceededNotification_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSUbiquitousUserDefaultsNoCloudAccountNotification typedef const NSNotificationName = (Void)*
+ * {@snippet lang=c : NSUbiquitousUserDefaultsNoCloudAccountNotification (Void)*
  */
 private val NSUbiquitousUserDefaultsNoCloudAccountNotification_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSUbiquitousUserDefaultsNoCloudAccountNotification_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSUbiquitousUserDefaultsNoCloudAccountNotification").orElseThrow().reinterpret(NSUbiquitousUserDefaultsNoCloudAccountNotification_LAYOUT.byteSize()) }
@@ -1136,7 +1136,7 @@ var NSUbiquitousUserDefaultsNoCloudAccountNotification: MemorySegment
     set(value) = NSUbiquitousUserDefaultsNoCloudAccountNotification_VH.set(NSUbiquitousUserDefaultsNoCloudAccountNotification_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSUbiquitousUserDefaultsDidChangeAccountsNotification typedef const NSNotificationName = (Void)*
+ * {@snippet lang=c : NSUbiquitousUserDefaultsDidChangeAccountsNotification (Void)*
  */
 private val NSUbiquitousUserDefaultsDidChangeAccountsNotification_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSUbiquitousUserDefaultsDidChangeAccountsNotification_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSUbiquitousUserDefaultsDidChangeAccountsNotification").orElseThrow().reinterpret(NSUbiquitousUserDefaultsDidChangeAccountsNotification_LAYOUT.byteSize()) }
@@ -1151,7 +1151,7 @@ var NSUbiquitousUserDefaultsDidChangeAccountsNotification: MemorySegment
     set(value) = NSUbiquitousUserDefaultsDidChangeAccountsNotification_VH.set(NSUbiquitousUserDefaultsDidChangeAccountsNotification_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSUbiquitousUserDefaultsCompletedInitialSyncNotification typedef const NSNotificationName = (Void)*
+ * {@snippet lang=c : NSUbiquitousUserDefaultsCompletedInitialSyncNotification (Void)*
  */
 private val NSUbiquitousUserDefaultsCompletedInitialSyncNotification_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSUbiquitousUserDefaultsCompletedInitialSyncNotification_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSUbiquitousUserDefaultsCompletedInitialSyncNotification").orElseThrow().reinterpret(NSUbiquitousUserDefaultsCompletedInitialSyncNotification_LAYOUT.byteSize()) }

@@ -27,7 +27,7 @@ interface MTL4RenderCommandEncoder : MTL4CommandEncoder {
 
     @PlatformAvailability(platform = "ios", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "macos", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
-    fun setViewports_count(viewports: MTLViewportPointer, count: Long): Unit
+    fun setViewports_count(viewports: MemorySegment, count: Long): Unit
 
     @PlatformAvailability(platform = "ios", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "macos", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
@@ -55,7 +55,7 @@ interface MTL4RenderCommandEncoder : MTL4CommandEncoder {
 
     @PlatformAvailability(platform = "ios", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "macos", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
-    fun setScissorRects_count(scissorRects: MTLScissorRectPointer, count: Long): Unit
+    fun setScissorRects_count(scissorRects: MemorySegment, count: Long): Unit
 
     @PlatformAvailability(platform = "ios", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "macos", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)

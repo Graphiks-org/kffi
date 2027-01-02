@@ -127,7 +127,7 @@ var NSApplicationDidChangeScreenParametersNotification: MemorySegment
     set(value) = NSApplicationDidChangeScreenParametersNotification_VH.set(NSApplicationDidChangeScreenParametersNotification_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSApplicationProtectedDataWillBecomeUnavailableNotification typedef NSNotificationName = typedef NSString = (Void)*
+ * {@snippet lang=c : NSApplicationProtectedDataWillBecomeUnavailableNotification (Void)*
  */
 private val NSApplicationProtectedDataWillBecomeUnavailableNotification_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSApplicationProtectedDataWillBecomeUnavailableNotification_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSApplicationProtectedDataWillBecomeUnavailableNotification").orElseThrow().reinterpret(NSApplicationProtectedDataWillBecomeUnavailableNotification_LAYOUT.byteSize()) }
@@ -140,7 +140,7 @@ var NSApplicationProtectedDataWillBecomeUnavailableNotification: MemorySegment
     set(value) = NSApplicationProtectedDataWillBecomeUnavailableNotification_VH.set(NSApplicationProtectedDataWillBecomeUnavailableNotification_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSApplicationProtectedDataDidBecomeAvailableNotification typedef NSNotificationName = typedef NSString = (Void)*
+ * {@snippet lang=c : NSApplicationProtectedDataDidBecomeAvailableNotification (Void)*
  */
 private val NSApplicationProtectedDataDidBecomeAvailableNotification_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSApplicationProtectedDataDidBecomeAvailableNotification_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSApplicationProtectedDataDidBecomeAvailableNotification").orElseThrow().reinterpret(NSApplicationProtectedDataDidBecomeAvailableNotification_LAYOUT.byteSize()) }
@@ -153,7 +153,7 @@ var NSApplicationProtectedDataDidBecomeAvailableNotification: MemorySegment
     set(value) = NSApplicationProtectedDataDidBecomeAvailableNotification_VH.set(NSApplicationProtectedDataDidBecomeAvailableNotification_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSApplicationShouldBeginSuppressingHighDynamicRangeContentNotification typedef NSNotificationName = typedef NSString = (Void)*
+ * {@snippet lang=c : NSApplicationShouldBeginSuppressingHighDynamicRangeContentNotification (Void)*
  */
 private val NSApplicationShouldBeginSuppressingHighDynamicRangeContentNotification_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSApplicationShouldBeginSuppressingHighDynamicRangeContentNotification_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSApplicationShouldBeginSuppressingHighDynamicRangeContentNotification").orElseThrow().reinterpret(NSApplicationShouldBeginSuppressingHighDynamicRangeContentNotification_LAYOUT.byteSize()) }
@@ -166,7 +166,7 @@ var NSApplicationShouldBeginSuppressingHighDynamicRangeContentNotification: Memo
     set(value) = NSApplicationShouldBeginSuppressingHighDynamicRangeContentNotification_VH.set(NSApplicationShouldBeginSuppressingHighDynamicRangeContentNotification_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSApplicationShouldEndSuppressingHighDynamicRangeContentNotification typedef NSNotificationName = typedef NSString = (Void)*
+ * {@snippet lang=c : NSApplicationShouldEndSuppressingHighDynamicRangeContentNotification (Void)*
  */
 private val NSApplicationShouldEndSuppressingHighDynamicRangeContentNotification_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSApplicationShouldEndSuppressingHighDynamicRangeContentNotification_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSApplicationShouldEndSuppressingHighDynamicRangeContentNotification").orElseThrow().reinterpret(NSApplicationShouldEndSuppressingHighDynamicRangeContentNotification_LAYOUT.byteSize()) }
@@ -218,7 +218,7 @@ var NSApplicationLaunchRemoteNotificationKey: MemorySegment
     set(value) = NSApplicationLaunchRemoteNotificationKey_VH.set(NSApplicationLaunchRemoteNotificationKey_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSApplicationDidChangeOcclusionStateNotification typedef const NSNotificationName = (Void)*
+ * {@snippet lang=c : NSApplicationDidChangeOcclusionStateNotification (Void)*
  */
 private val NSApplicationDidChangeOcclusionStateNotification_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSApplicationDidChangeOcclusionStateNotification_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSApplicationDidChangeOcclusionStateNotification").orElseThrow().reinterpret(NSApplicationDidChangeOcclusionStateNotification_LAYOUT.byteSize()) }
@@ -367,7 +367,7 @@ var NSTouchBarItemIdentifierOtherItemsProxy: MemorySegment
     set(value) = NSTouchBarItemIdentifierOtherItemsProxy_VH.set(NSTouchBarItemIdentifierOtherItemsProxy_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSTouchBarItemIdentifierCandidateList typedef const NSTouchBarItemIdentifier = (Void)*
+ * {@snippet lang=c : NSTouchBarItemIdentifierCandidateList (Void)*
  */
 private val NSTouchBarItemIdentifierCandidateList_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSTouchBarItemIdentifierCandidateList_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSTouchBarItemIdentifierCandidateList").orElseThrow().reinterpret(NSTouchBarItemIdentifierCandidateList_LAYOUT.byteSize()) }
@@ -394,7 +394,7 @@ var NSPopoverCloseReasonKey: MemorySegment
     set(value) = NSPopoverCloseReasonKey_VH.set(NSPopoverCloseReasonKey_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSPopoverCloseReasonStandard typedef const NSPopoverCloseReasonValue = (Void)*
+ * {@snippet lang=c : NSPopoverCloseReasonStandard (Void)*
  */
 private val NSPopoverCloseReasonStandard_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSPopoverCloseReasonStandard_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSPopoverCloseReasonStandard").orElseThrow().reinterpret(NSPopoverCloseReasonStandard_LAYOUT.byteSize()) }
@@ -407,7 +407,7 @@ var NSPopoverCloseReasonStandard: MemorySegment
     set(value) = NSPopoverCloseReasonStandard_VH.set(NSPopoverCloseReasonStandard_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSPopoverCloseReasonDetachToWindow typedef const NSPopoverCloseReasonValue = (Void)*
+ * {@snippet lang=c : NSPopoverCloseReasonDetachToWindow (Void)*
  */
 private val NSPopoverCloseReasonDetachToWindow_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSPopoverCloseReasonDetachToWindow_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSPopoverCloseReasonDetachToWindow").orElseThrow().reinterpret(NSPopoverCloseReasonDetachToWindow_LAYOUT.byteSize()) }
@@ -420,7 +420,7 @@ var NSPopoverCloseReasonDetachToWindow: MemorySegment
     set(value) = NSPopoverCloseReasonDetachToWindow_VH.set(NSPopoverCloseReasonDetachToWindow_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSPopoverWillShowNotification typedef const NSNotificationName = (Void)*
+ * {@snippet lang=c : NSPopoverWillShowNotification (Void)*
  */
 private val NSPopoverWillShowNotification_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSPopoverWillShowNotification_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSPopoverWillShowNotification").orElseThrow().reinterpret(NSPopoverWillShowNotification_LAYOUT.byteSize()) }
@@ -433,7 +433,7 @@ var NSPopoverWillShowNotification: MemorySegment
     set(value) = NSPopoverWillShowNotification_VH.set(NSPopoverWillShowNotification_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSPopoverDidShowNotification typedef const NSNotificationName = (Void)*
+ * {@snippet lang=c : NSPopoverDidShowNotification (Void)*
  */
 private val NSPopoverDidShowNotification_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSPopoverDidShowNotification_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSPopoverDidShowNotification").orElseThrow().reinterpret(NSPopoverDidShowNotification_LAYOUT.byteSize()) }
@@ -446,7 +446,7 @@ var NSPopoverDidShowNotification: MemorySegment
     set(value) = NSPopoverDidShowNotification_VH.set(NSPopoverDidShowNotification_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSPopoverWillCloseNotification typedef const NSNotificationName = (Void)*
+ * {@snippet lang=c : NSPopoverWillCloseNotification (Void)*
  */
 private val NSPopoverWillCloseNotification_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSPopoverWillCloseNotification_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSPopoverWillCloseNotification").orElseThrow().reinterpret(NSPopoverWillCloseNotification_LAYOUT.byteSize()) }
@@ -459,7 +459,7 @@ var NSPopoverWillCloseNotification: MemorySegment
     set(value) = NSPopoverWillCloseNotification_VH.set(NSPopoverWillCloseNotification_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSPopoverDidCloseNotification typedef const NSNotificationName = (Void)*
+ * {@snippet lang=c : NSPopoverDidCloseNotification (Void)*
  */
 private val NSPopoverDidCloseNotification_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSPopoverDidCloseNotification_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSPopoverDidCloseNotification").orElseThrow().reinterpret(NSPopoverDidCloseNotification_LAYOUT.byteSize()) }
@@ -472,7 +472,7 @@ var NSPopoverDidCloseNotification: MemorySegment
     set(value) = NSPopoverDidCloseNotification_VH.set(NSPopoverDidCloseNotification_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSCollectionElementKindInterItemGapIndicator typedef const NSCollectionViewSupplementaryElementKind = (Void)*
+ * {@snippet lang=c : NSCollectionElementKindInterItemGapIndicator (Void)*
  */
 private val NSCollectionElementKindInterItemGapIndicator_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSCollectionElementKindInterItemGapIndicator_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSCollectionElementKindInterItemGapIndicator").orElseThrow().reinterpret(NSCollectionElementKindInterItemGapIndicator_LAYOUT.byteSize()) }
@@ -485,7 +485,7 @@ var NSCollectionElementKindInterItemGapIndicator: MemorySegment
     set(value) = NSCollectionElementKindInterItemGapIndicator_VH.set(NSCollectionElementKindInterItemGapIndicator_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSCollectionElementKindSectionHeader typedef const NSCollectionViewSupplementaryElementKind = (Void)*
+ * {@snippet lang=c : NSCollectionElementKindSectionHeader (Void)*
  */
 private val NSCollectionElementKindSectionHeader_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSCollectionElementKindSectionHeader_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSCollectionElementKindSectionHeader").orElseThrow().reinterpret(NSCollectionElementKindSectionHeader_LAYOUT.byteSize()) }
@@ -498,7 +498,7 @@ var NSCollectionElementKindSectionHeader: MemorySegment
     set(value) = NSCollectionElementKindSectionHeader_VH.set(NSCollectionElementKindSectionHeader_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSCollectionElementKindSectionFooter typedef const NSCollectionViewSupplementaryElementKind = (Void)*
+ * {@snippet lang=c : NSCollectionElementKindSectionFooter (Void)*
  */
 private val NSCollectionElementKindSectionFooter_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSCollectionElementKindSectionFooter_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSCollectionElementKindSectionFooter").orElseThrow().reinterpret(NSCollectionElementKindSectionFooter_LAYOUT.byteSize()) }
@@ -650,7 +650,7 @@ var NSFontFixedAdvanceAttribute: MemorySegment
     set(value) = NSFontFixedAdvanceAttribute_VH.set(NSFontFixedAdvanceAttribute_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSFontFeatureSettingsAttribute typedef NSFontDescriptorAttributeName = typedef NSString = (Void)*
+ * {@snippet lang=c : NSFontFeatureSettingsAttribute (Void)*
  */
 private val NSFontFeatureSettingsAttribute_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSFontFeatureSettingsAttribute_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSFontFeatureSettingsAttribute").orElseThrow().reinterpret(NSFontFeatureSettingsAttribute_LAYOUT.byteSize()) }
@@ -771,7 +771,7 @@ var NSFontVariationAxisNameKey: MemorySegment
     set(value) = NSFontVariationAxisNameKey_VH.set(NSFontVariationAxisNameKey_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSFontFeatureTypeIdentifierKey typedef NSFontDescriptorFeatureKey = typedef NSString = (Void)*
+ * {@snippet lang=c : NSFontFeatureTypeIdentifierKey (Void)*
  */
 private val NSFontFeatureTypeIdentifierKey_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSFontFeatureTypeIdentifierKey_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSFontFeatureTypeIdentifierKey").orElseThrow().reinterpret(NSFontFeatureTypeIdentifierKey_LAYOUT.byteSize()) }
@@ -784,7 +784,7 @@ var NSFontFeatureTypeIdentifierKey: MemorySegment
     set(value) = NSFontFeatureTypeIdentifierKey_VH.set(NSFontFeatureTypeIdentifierKey_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSFontFeatureSelectorIdentifierKey typedef NSFontDescriptorFeatureKey = typedef NSString = (Void)*
+ * {@snippet lang=c : NSFontFeatureSelectorIdentifierKey (Void)*
  */
 private val NSFontFeatureSelectorIdentifierKey_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSFontFeatureSelectorIdentifierKey_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSFontFeatureSelectorIdentifierKey").orElseThrow().reinterpret(NSFontFeatureSelectorIdentifierKey_LAYOUT.byteSize()) }
@@ -966,7 +966,7 @@ var NSFontWidthExpanded: Double
     set(value) = NSFontWidthExpanded_VH.set(NSFontWidthExpanded_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSFontDescriptorSystemDesignDefault typedef const NSFontDescriptorSystemDesign = (Void)*
+ * {@snippet lang=c : NSFontDescriptorSystemDesignDefault (Void)*
  */
 private val NSFontDescriptorSystemDesignDefault_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSFontDescriptorSystemDesignDefault_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSFontDescriptorSystemDesignDefault").orElseThrow().reinterpret(NSFontDescriptorSystemDesignDefault_LAYOUT.byteSize()) }
@@ -979,7 +979,7 @@ var NSFontDescriptorSystemDesignDefault: MemorySegment
     set(value) = NSFontDescriptorSystemDesignDefault_VH.set(NSFontDescriptorSystemDesignDefault_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSFontDescriptorSystemDesignSerif typedef const NSFontDescriptorSystemDesign = (Void)*
+ * {@snippet lang=c : NSFontDescriptorSystemDesignSerif (Void)*
  */
 private val NSFontDescriptorSystemDesignSerif_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSFontDescriptorSystemDesignSerif_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSFontDescriptorSystemDesignSerif").orElseThrow().reinterpret(NSFontDescriptorSystemDesignSerif_LAYOUT.byteSize()) }
@@ -992,7 +992,7 @@ var NSFontDescriptorSystemDesignSerif: MemorySegment
     set(value) = NSFontDescriptorSystemDesignSerif_VH.set(NSFontDescriptorSystemDesignSerif_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSFontDescriptorSystemDesignMonospaced typedef const NSFontDescriptorSystemDesign = (Void)*
+ * {@snippet lang=c : NSFontDescriptorSystemDesignMonospaced (Void)*
  */
 private val NSFontDescriptorSystemDesignMonospaced_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSFontDescriptorSystemDesignMonospaced_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSFontDescriptorSystemDesignMonospaced").orElseThrow().reinterpret(NSFontDescriptorSystemDesignMonospaced_LAYOUT.byteSize()) }
@@ -1005,7 +1005,7 @@ var NSFontDescriptorSystemDesignMonospaced: MemorySegment
     set(value) = NSFontDescriptorSystemDesignMonospaced_VH.set(NSFontDescriptorSystemDesignMonospaced_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSFontDescriptorSystemDesignRounded typedef const NSFontDescriptorSystemDesign = (Void)*
+ * {@snippet lang=c : NSFontDescriptorSystemDesignRounded (Void)*
  */
 private val NSFontDescriptorSystemDesignRounded_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSFontDescriptorSystemDesignRounded_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSFontDescriptorSystemDesignRounded").orElseThrow().reinterpret(NSFontDescriptorSystemDesignRounded_LAYOUT.byteSize()) }
@@ -1018,7 +1018,7 @@ var NSFontDescriptorSystemDesignRounded: MemorySegment
     set(value) = NSFontDescriptorSystemDesignRounded_VH.set(NSFontDescriptorSystemDesignRounded_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSFontTextStyleLargeTitle typedef const NSFontTextStyle = (Void)*
+ * {@snippet lang=c : NSFontTextStyleLargeTitle (Void)*
  */
 private val NSFontTextStyleLargeTitle_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSFontTextStyleLargeTitle_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSFontTextStyleLargeTitle").orElseThrow().reinterpret(NSFontTextStyleLargeTitle_LAYOUT.byteSize()) }
@@ -1031,7 +1031,7 @@ var NSFontTextStyleLargeTitle: MemorySegment
     set(value) = NSFontTextStyleLargeTitle_VH.set(NSFontTextStyleLargeTitle_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSFontTextStyleTitle1 typedef const NSFontTextStyle = (Void)*
+ * {@snippet lang=c : NSFontTextStyleTitle1 (Void)*
  */
 private val NSFontTextStyleTitle1_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSFontTextStyleTitle1_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSFontTextStyleTitle1").orElseThrow().reinterpret(NSFontTextStyleTitle1_LAYOUT.byteSize()) }
@@ -1044,7 +1044,7 @@ var NSFontTextStyleTitle1: MemorySegment
     set(value) = NSFontTextStyleTitle1_VH.set(NSFontTextStyleTitle1_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSFontTextStyleTitle2 typedef const NSFontTextStyle = (Void)*
+ * {@snippet lang=c : NSFontTextStyleTitle2 (Void)*
  */
 private val NSFontTextStyleTitle2_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSFontTextStyleTitle2_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSFontTextStyleTitle2").orElseThrow().reinterpret(NSFontTextStyleTitle2_LAYOUT.byteSize()) }
@@ -1057,7 +1057,7 @@ var NSFontTextStyleTitle2: MemorySegment
     set(value) = NSFontTextStyleTitle2_VH.set(NSFontTextStyleTitle2_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSFontTextStyleTitle3 typedef const NSFontTextStyle = (Void)*
+ * {@snippet lang=c : NSFontTextStyleTitle3 (Void)*
  */
 private val NSFontTextStyleTitle3_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSFontTextStyleTitle3_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSFontTextStyleTitle3").orElseThrow().reinterpret(NSFontTextStyleTitle3_LAYOUT.byteSize()) }
@@ -1070,7 +1070,7 @@ var NSFontTextStyleTitle3: MemorySegment
     set(value) = NSFontTextStyleTitle3_VH.set(NSFontTextStyleTitle3_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSFontTextStyleHeadline typedef const NSFontTextStyle = (Void)*
+ * {@snippet lang=c : NSFontTextStyleHeadline (Void)*
  */
 private val NSFontTextStyleHeadline_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSFontTextStyleHeadline_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSFontTextStyleHeadline").orElseThrow().reinterpret(NSFontTextStyleHeadline_LAYOUT.byteSize()) }
@@ -1083,7 +1083,7 @@ var NSFontTextStyleHeadline: MemorySegment
     set(value) = NSFontTextStyleHeadline_VH.set(NSFontTextStyleHeadline_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSFontTextStyleSubheadline typedef const NSFontTextStyle = (Void)*
+ * {@snippet lang=c : NSFontTextStyleSubheadline (Void)*
  */
 private val NSFontTextStyleSubheadline_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSFontTextStyleSubheadline_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSFontTextStyleSubheadline").orElseThrow().reinterpret(NSFontTextStyleSubheadline_LAYOUT.byteSize()) }
@@ -1096,7 +1096,7 @@ var NSFontTextStyleSubheadline: MemorySegment
     set(value) = NSFontTextStyleSubheadline_VH.set(NSFontTextStyleSubheadline_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSFontTextStyleBody typedef const NSFontTextStyle = (Void)*
+ * {@snippet lang=c : NSFontTextStyleBody (Void)*
  */
 private val NSFontTextStyleBody_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSFontTextStyleBody_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSFontTextStyleBody").orElseThrow().reinterpret(NSFontTextStyleBody_LAYOUT.byteSize()) }
@@ -1109,7 +1109,7 @@ var NSFontTextStyleBody: MemorySegment
     set(value) = NSFontTextStyleBody_VH.set(NSFontTextStyleBody_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSFontTextStyleCallout typedef const NSFontTextStyle = (Void)*
+ * {@snippet lang=c : NSFontTextStyleCallout (Void)*
  */
 private val NSFontTextStyleCallout_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSFontTextStyleCallout_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSFontTextStyleCallout").orElseThrow().reinterpret(NSFontTextStyleCallout_LAYOUT.byteSize()) }
@@ -1122,7 +1122,7 @@ var NSFontTextStyleCallout: MemorySegment
     set(value) = NSFontTextStyleCallout_VH.set(NSFontTextStyleCallout_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSFontTextStyleFootnote typedef const NSFontTextStyle = (Void)*
+ * {@snippet lang=c : NSFontTextStyleFootnote (Void)*
  */
 private val NSFontTextStyleFootnote_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSFontTextStyleFootnote_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSFontTextStyleFootnote").orElseThrow().reinterpret(NSFontTextStyleFootnote_LAYOUT.byteSize()) }
@@ -1135,7 +1135,7 @@ var NSFontTextStyleFootnote: MemorySegment
     set(value) = NSFontTextStyleFootnote_VH.set(NSFontTextStyleFootnote_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSFontTextStyleCaption1 typedef const NSFontTextStyle = (Void)*
+ * {@snippet lang=c : NSFontTextStyleCaption1 (Void)*
  */
 private val NSFontTextStyleCaption1_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSFontTextStyleCaption1_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSFontTextStyleCaption1").orElseThrow().reinterpret(NSFontTextStyleCaption1_LAYOUT.byteSize()) }
@@ -1148,7 +1148,7 @@ var NSFontTextStyleCaption1: MemorySegment
     set(value) = NSFontTextStyleCaption1_VH.set(NSFontTextStyleCaption1_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSFontTextStyleCaption2 typedef const NSFontTextStyle = (Void)*
+ * {@snippet lang=c : NSFontTextStyleCaption2 (Void)*
  */
 private val NSFontTextStyleCaption2_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSFontTextStyleCaption2_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSFontTextStyleCaption2").orElseThrow().reinterpret(NSFontTextStyleCaption2_LAYOUT.byteSize()) }
@@ -1161,7 +1161,7 @@ var NSFontTextStyleCaption2: MemorySegment
     set(value) = NSFontTextStyleCaption2_VH.set(NSFontTextStyleCaption2_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSFontColorAttribute typedef NSString = (Void)*
+ * {@snippet lang=c : NSFontColorAttribute (Void)*
  */
 private val NSFontColorAttribute_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSFontColorAttribute_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSFontColorAttribute").orElseThrow().reinterpret(NSFontColorAttribute_LAYOUT.byteSize()) }
@@ -1231,7 +1231,7 @@ fun NSConvertGlyphsToPackedGlyphs(arg0: MemorySegment, arg1: Long, arg2: NSMulti
 }
 
 /**
- * {@snippet lang=c : NSFontCollectionIncludeDisabledFontsOption typedef const NSFontCollectionMatchingOptionKey = (Void)*
+ * {@snippet lang=c : NSFontCollectionIncludeDisabledFontsOption (Void)*
  */
 private val NSFontCollectionIncludeDisabledFontsOption_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSFontCollectionIncludeDisabledFontsOption_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSFontCollectionIncludeDisabledFontsOption").orElseThrow().reinterpret(NSFontCollectionIncludeDisabledFontsOption_LAYOUT.byteSize()) }
@@ -1244,7 +1244,7 @@ var NSFontCollectionIncludeDisabledFontsOption: MemorySegment
     set(value) = NSFontCollectionIncludeDisabledFontsOption_VH.set(NSFontCollectionIncludeDisabledFontsOption_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSFontCollectionRemoveDuplicatesOption typedef const NSFontCollectionMatchingOptionKey = (Void)*
+ * {@snippet lang=c : NSFontCollectionRemoveDuplicatesOption (Void)*
  */
 private val NSFontCollectionRemoveDuplicatesOption_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSFontCollectionRemoveDuplicatesOption_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSFontCollectionRemoveDuplicatesOption").orElseThrow().reinterpret(NSFontCollectionRemoveDuplicatesOption_LAYOUT.byteSize()) }
@@ -1257,7 +1257,7 @@ var NSFontCollectionRemoveDuplicatesOption: MemorySegment
     set(value) = NSFontCollectionRemoveDuplicatesOption_VH.set(NSFontCollectionRemoveDuplicatesOption_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSFontCollectionDisallowAutoActivationOption typedef const NSFontCollectionMatchingOptionKey = (Void)*
+ * {@snippet lang=c : NSFontCollectionDisallowAutoActivationOption (Void)*
  */
 private val NSFontCollectionDisallowAutoActivationOption_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSFontCollectionDisallowAutoActivationOption_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSFontCollectionDisallowAutoActivationOption").orElseThrow().reinterpret(NSFontCollectionDisallowAutoActivationOption_LAYOUT.byteSize()) }
@@ -1270,7 +1270,7 @@ var NSFontCollectionDisallowAutoActivationOption: MemorySegment
     set(value) = NSFontCollectionDisallowAutoActivationOption_VH.set(NSFontCollectionDisallowAutoActivationOption_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSFontCollectionDidChangeNotification typedef const NSNotificationName = (Void)*
+ * {@snippet lang=c : NSFontCollectionDidChangeNotification (Void)*
  */
 private val NSFontCollectionDidChangeNotification_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSFontCollectionDidChangeNotification_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSFontCollectionDidChangeNotification").orElseThrow().reinterpret(NSFontCollectionDidChangeNotification_LAYOUT.byteSize()) }
@@ -1283,7 +1283,7 @@ var NSFontCollectionDidChangeNotification: MemorySegment
     set(value) = NSFontCollectionDidChangeNotification_VH.set(NSFontCollectionDidChangeNotification_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSFontCollectionActionKey typedef const NSFontCollectionUserInfoKey = (Void)*
+ * {@snippet lang=c : NSFontCollectionActionKey (Void)*
  */
 private val NSFontCollectionActionKey_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSFontCollectionActionKey_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSFontCollectionActionKey").orElseThrow().reinterpret(NSFontCollectionActionKey_LAYOUT.byteSize()) }
@@ -1296,7 +1296,7 @@ var NSFontCollectionActionKey: MemorySegment
     set(value) = NSFontCollectionActionKey_VH.set(NSFontCollectionActionKey_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSFontCollectionNameKey typedef const NSFontCollectionUserInfoKey = (Void)*
+ * {@snippet lang=c : NSFontCollectionNameKey (Void)*
  */
 private val NSFontCollectionNameKey_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSFontCollectionNameKey_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSFontCollectionNameKey").orElseThrow().reinterpret(NSFontCollectionNameKey_LAYOUT.byteSize()) }
@@ -1309,7 +1309,7 @@ var NSFontCollectionNameKey: MemorySegment
     set(value) = NSFontCollectionNameKey_VH.set(NSFontCollectionNameKey_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSFontCollectionOldNameKey typedef const NSFontCollectionUserInfoKey = (Void)*
+ * {@snippet lang=c : NSFontCollectionOldNameKey (Void)*
  */
 private val NSFontCollectionOldNameKey_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSFontCollectionOldNameKey_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSFontCollectionOldNameKey").orElseThrow().reinterpret(NSFontCollectionOldNameKey_LAYOUT.byteSize()) }
@@ -1322,7 +1322,7 @@ var NSFontCollectionOldNameKey: MemorySegment
     set(value) = NSFontCollectionOldNameKey_VH.set(NSFontCollectionOldNameKey_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSFontCollectionVisibilityKey typedef const NSFontCollectionUserInfoKey = (Void)*
+ * {@snippet lang=c : NSFontCollectionVisibilityKey (Void)*
  */
 private val NSFontCollectionVisibilityKey_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSFontCollectionVisibilityKey_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSFontCollectionVisibilityKey").orElseThrow().reinterpret(NSFontCollectionVisibilityKey_LAYOUT.byteSize()) }
@@ -1335,7 +1335,7 @@ var NSFontCollectionVisibilityKey: MemorySegment
     set(value) = NSFontCollectionVisibilityKey_VH.set(NSFontCollectionVisibilityKey_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSFontCollectionWasShown typedef const NSFontCollectionActionTypeKey = (Void)*
+ * {@snippet lang=c : NSFontCollectionWasShown (Void)*
  */
 private val NSFontCollectionWasShown_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSFontCollectionWasShown_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSFontCollectionWasShown").orElseThrow().reinterpret(NSFontCollectionWasShown_LAYOUT.byteSize()) }
@@ -1348,7 +1348,7 @@ var NSFontCollectionWasShown: MemorySegment
     set(value) = NSFontCollectionWasShown_VH.set(NSFontCollectionWasShown_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSFontCollectionWasHidden typedef const NSFontCollectionActionTypeKey = (Void)*
+ * {@snippet lang=c : NSFontCollectionWasHidden (Void)*
  */
 private val NSFontCollectionWasHidden_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSFontCollectionWasHidden_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSFontCollectionWasHidden").orElseThrow().reinterpret(NSFontCollectionWasHidden_LAYOUT.byteSize()) }
@@ -1361,7 +1361,7 @@ var NSFontCollectionWasHidden: MemorySegment
     set(value) = NSFontCollectionWasHidden_VH.set(NSFontCollectionWasHidden_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSFontCollectionWasRenamed typedef const NSFontCollectionActionTypeKey = (Void)*
+ * {@snippet lang=c : NSFontCollectionWasRenamed (Void)*
  */
 private val NSFontCollectionWasRenamed_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSFontCollectionWasRenamed_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSFontCollectionWasRenamed").orElseThrow().reinterpret(NSFontCollectionWasRenamed_LAYOUT.byteSize()) }
@@ -1374,7 +1374,7 @@ var NSFontCollectionWasRenamed: MemorySegment
     set(value) = NSFontCollectionWasRenamed_VH.set(NSFontCollectionWasRenamed_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSFontCollectionAllFonts typedef const NSFontCollectionName = (Void)*
+ * {@snippet lang=c : NSFontCollectionAllFonts (Void)*
  */
 private val NSFontCollectionAllFonts_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSFontCollectionAllFonts_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSFontCollectionAllFonts").orElseThrow().reinterpret(NSFontCollectionAllFonts_LAYOUT.byteSize()) }
@@ -1387,7 +1387,7 @@ var NSFontCollectionAllFonts: MemorySegment
     set(value) = NSFontCollectionAllFonts_VH.set(NSFontCollectionAllFonts_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSFontCollectionUser typedef const NSFontCollectionName = (Void)*
+ * {@snippet lang=c : NSFontCollectionUser (Void)*
  */
 private val NSFontCollectionUser_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSFontCollectionUser_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSFontCollectionUser").orElseThrow().reinterpret(NSFontCollectionUser_LAYOUT.byteSize()) }
@@ -1400,7 +1400,7 @@ var NSFontCollectionUser: MemorySegment
     set(value) = NSFontCollectionUser_VH.set(NSFontCollectionUser_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSFontCollectionFavorites typedef const NSFontCollectionName = (Void)*
+ * {@snippet lang=c : NSFontCollectionFavorites (Void)*
  */
 private val NSFontCollectionFavorites_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSFontCollectionFavorites_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSFontCollectionFavorites").orElseThrow().reinterpret(NSFontCollectionFavorites_LAYOUT.byteSize()) }
@@ -1413,7 +1413,7 @@ var NSFontCollectionFavorites: MemorySegment
     set(value) = NSFontCollectionFavorites_VH.set(NSFontCollectionFavorites_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSFontCollectionRecentlyUsed typedef const NSFontCollectionName = (Void)*
+ * {@snippet lang=c : NSFontCollectionRecentlyUsed (Void)*
  */
 private val NSFontCollectionRecentlyUsed_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSFontCollectionRecentlyUsed_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSFontCollectionRecentlyUsed").orElseThrow().reinterpret(NSFontCollectionRecentlyUsed_LAYOUT.byteSize()) }
@@ -1618,7 +1618,7 @@ var NSWindowDidEndSheetNotification: MemorySegment
     set(value) = NSWindowDidEndSheetNotification_VH.set(NSWindowDidEndSheetNotification_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSWindowDidChangeBackingPropertiesNotification typedef const NSNotificationName = (Void)*
+ * {@snippet lang=c : NSWindowDidChangeBackingPropertiesNotification (Void)*
  */
 private val NSWindowDidChangeBackingPropertiesNotification_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSWindowDidChangeBackingPropertiesNotification_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSWindowDidChangeBackingPropertiesNotification").orElseThrow().reinterpret(NSWindowDidChangeBackingPropertiesNotification_LAYOUT.byteSize()) }
@@ -1669,7 +1669,7 @@ var NSWindowDidChangeScreenProfileNotification: MemorySegment
     set(value) = NSWindowDidChangeScreenProfileNotification_VH.set(NSWindowDidChangeScreenProfileNotification_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSWindowWillStartLiveResizeNotification typedef const NSNotificationName = (Void)*
+ * {@snippet lang=c : NSWindowWillStartLiveResizeNotification (Void)*
  */
 private val NSWindowWillStartLiveResizeNotification_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSWindowWillStartLiveResizeNotification_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSWindowWillStartLiveResizeNotification").orElseThrow().reinterpret(NSWindowWillStartLiveResizeNotification_LAYOUT.byteSize()) }
@@ -1682,7 +1682,7 @@ var NSWindowWillStartLiveResizeNotification: MemorySegment
     set(value) = NSWindowWillStartLiveResizeNotification_VH.set(NSWindowWillStartLiveResizeNotification_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSWindowDidEndLiveResizeNotification typedef const NSNotificationName = (Void)*
+ * {@snippet lang=c : NSWindowDidEndLiveResizeNotification (Void)*
  */
 private val NSWindowDidEndLiveResizeNotification_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSWindowDidEndLiveResizeNotification_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSWindowDidEndLiveResizeNotification").orElseThrow().reinterpret(NSWindowDidEndLiveResizeNotification_LAYOUT.byteSize()) }
@@ -1695,7 +1695,7 @@ var NSWindowDidEndLiveResizeNotification: MemorySegment
     set(value) = NSWindowDidEndLiveResizeNotification_VH.set(NSWindowDidEndLiveResizeNotification_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSWindowWillEnterFullScreenNotification typedef const NSNotificationName = (Void)*
+ * {@snippet lang=c : NSWindowWillEnterFullScreenNotification (Void)*
  */
 private val NSWindowWillEnterFullScreenNotification_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSWindowWillEnterFullScreenNotification_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSWindowWillEnterFullScreenNotification").orElseThrow().reinterpret(NSWindowWillEnterFullScreenNotification_LAYOUT.byteSize()) }
@@ -1708,7 +1708,7 @@ var NSWindowWillEnterFullScreenNotification: MemorySegment
     set(value) = NSWindowWillEnterFullScreenNotification_VH.set(NSWindowWillEnterFullScreenNotification_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSWindowDidEnterFullScreenNotification typedef const NSNotificationName = (Void)*
+ * {@snippet lang=c : NSWindowDidEnterFullScreenNotification (Void)*
  */
 private val NSWindowDidEnterFullScreenNotification_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSWindowDidEnterFullScreenNotification_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSWindowDidEnterFullScreenNotification").orElseThrow().reinterpret(NSWindowDidEnterFullScreenNotification_LAYOUT.byteSize()) }
@@ -1721,7 +1721,7 @@ var NSWindowDidEnterFullScreenNotification: MemorySegment
     set(value) = NSWindowDidEnterFullScreenNotification_VH.set(NSWindowDidEnterFullScreenNotification_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSWindowWillExitFullScreenNotification typedef const NSNotificationName = (Void)*
+ * {@snippet lang=c : NSWindowWillExitFullScreenNotification (Void)*
  */
 private val NSWindowWillExitFullScreenNotification_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSWindowWillExitFullScreenNotification_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSWindowWillExitFullScreenNotification").orElseThrow().reinterpret(NSWindowWillExitFullScreenNotification_LAYOUT.byteSize()) }
@@ -1734,7 +1734,7 @@ var NSWindowWillExitFullScreenNotification: MemorySegment
     set(value) = NSWindowWillExitFullScreenNotification_VH.set(NSWindowWillExitFullScreenNotification_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSWindowDidExitFullScreenNotification typedef const NSNotificationName = (Void)*
+ * {@snippet lang=c : NSWindowDidExitFullScreenNotification (Void)*
  */
 private val NSWindowDidExitFullScreenNotification_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSWindowDidExitFullScreenNotification_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSWindowDidExitFullScreenNotification").orElseThrow().reinterpret(NSWindowDidExitFullScreenNotification_LAYOUT.byteSize()) }
@@ -1747,7 +1747,7 @@ var NSWindowDidExitFullScreenNotification: MemorySegment
     set(value) = NSWindowDidExitFullScreenNotification_VH.set(NSWindowDidExitFullScreenNotification_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSWindowWillEnterVersionBrowserNotification typedef const NSNotificationName = (Void)*
+ * {@snippet lang=c : NSWindowWillEnterVersionBrowserNotification (Void)*
  */
 private val NSWindowWillEnterVersionBrowserNotification_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSWindowWillEnterVersionBrowserNotification_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSWindowWillEnterVersionBrowserNotification").orElseThrow().reinterpret(NSWindowWillEnterVersionBrowserNotification_LAYOUT.byteSize()) }
@@ -1760,7 +1760,7 @@ var NSWindowWillEnterVersionBrowserNotification: MemorySegment
     set(value) = NSWindowWillEnterVersionBrowserNotification_VH.set(NSWindowWillEnterVersionBrowserNotification_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSWindowDidEnterVersionBrowserNotification typedef const NSNotificationName = (Void)*
+ * {@snippet lang=c : NSWindowDidEnterVersionBrowserNotification (Void)*
  */
 private val NSWindowDidEnterVersionBrowserNotification_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSWindowDidEnterVersionBrowserNotification_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSWindowDidEnterVersionBrowserNotification").orElseThrow().reinterpret(NSWindowDidEnterVersionBrowserNotification_LAYOUT.byteSize()) }
@@ -1773,7 +1773,7 @@ var NSWindowDidEnterVersionBrowserNotification: MemorySegment
     set(value) = NSWindowDidEnterVersionBrowserNotification_VH.set(NSWindowDidEnterVersionBrowserNotification_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSWindowWillExitVersionBrowserNotification typedef const NSNotificationName = (Void)*
+ * {@snippet lang=c : NSWindowWillExitVersionBrowserNotification (Void)*
  */
 private val NSWindowWillExitVersionBrowserNotification_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSWindowWillExitVersionBrowserNotification_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSWindowWillExitVersionBrowserNotification").orElseThrow().reinterpret(NSWindowWillExitVersionBrowserNotification_LAYOUT.byteSize()) }
@@ -1786,7 +1786,7 @@ var NSWindowWillExitVersionBrowserNotification: MemorySegment
     set(value) = NSWindowWillExitVersionBrowserNotification_VH.set(NSWindowWillExitVersionBrowserNotification_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSWindowDidExitVersionBrowserNotification typedef const NSNotificationName = (Void)*
+ * {@snippet lang=c : NSWindowDidExitVersionBrowserNotification (Void)*
  */
 private val NSWindowDidExitVersionBrowserNotification_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSWindowDidExitVersionBrowserNotification_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSWindowDidExitVersionBrowserNotification").orElseThrow().reinterpret(NSWindowDidExitVersionBrowserNotification_LAYOUT.byteSize()) }
@@ -1799,7 +1799,7 @@ var NSWindowDidExitVersionBrowserNotification: MemorySegment
     set(value) = NSWindowDidExitVersionBrowserNotification_VH.set(NSWindowDidExitVersionBrowserNotification_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSWindowDidChangeOcclusionStateNotification typedef const NSNotificationName = (Void)*
+ * {@snippet lang=c : NSWindowDidChangeOcclusionStateNotification (Void)*
  */
 private val NSWindowDidChangeOcclusionStateNotification_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSWindowDidChangeOcclusionStateNotification_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSWindowDidChangeOcclusionStateNotification").orElseThrow().reinterpret(NSWindowDidChangeOcclusionStateNotification_LAYOUT.byteSize()) }
@@ -2265,7 +2265,7 @@ var NSImageIPTCData: MemorySegment
     set(value) = NSImageIPTCData_VH.set(NSImageIPTCData_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSImageFallbackBackgroundColor typedef NSBitmapImageRepPropertyKey = typedef NSString = (Void)*
+ * {@snippet lang=c : NSImageFallbackBackgroundColor (Void)*
  */
 private val NSImageFallbackBackgroundColor_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSImageFallbackBackgroundColor_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSImageFallbackBackgroundColor").orElseThrow().reinterpret(NSImageFallbackBackgroundColor_LAYOUT.byteSize()) }
@@ -2882,7 +2882,7 @@ var kCIImageColorSpace: MemorySegment
     set(value) = kCIImageColorSpace_VH.set(kCIImageColorSpace_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : kCIImageApplyCleanAperture typedef const CIImageOption = (Void)*
+ * {@snippet lang=c : kCIImageApplyCleanAperture (Void)*
  */
 private val kCIImageApplyCleanAperture_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val kCIImageApplyCleanAperture_SEGMENT: MemorySegment by lazy { LOOKUP.find("kCIImageApplyCleanAperture").orElseThrow().reinterpret(kCIImageApplyCleanAperture_LAYOUT.byteSize()) }
@@ -2894,7 +2894,7 @@ var kCIImageApplyCleanAperture: MemorySegment
     set(value) = kCIImageApplyCleanAperture_VH.set(kCIImageApplyCleanAperture_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : kCIImageToneMapHDRtoSDR typedef const CIImageOption = (Void)*
+ * {@snippet lang=c : kCIImageToneMapHDRtoSDR (Void)*
  */
 private val kCIImageToneMapHDRtoSDR_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val kCIImageToneMapHDRtoSDR_SEGMENT: MemorySegment by lazy { LOOKUP.find("kCIImageToneMapHDRtoSDR").orElseThrow().reinterpret(kCIImageToneMapHDRtoSDR_LAYOUT.byteSize()) }
@@ -2906,7 +2906,7 @@ var kCIImageToneMapHDRtoSDR: MemorySegment
     set(value) = kCIImageToneMapHDRtoSDR_VH.set(kCIImageToneMapHDRtoSDR_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : kCIImageExpandToHDR typedef const CIImageOption = (Void)*
+ * {@snippet lang=c : kCIImageExpandToHDR (Void)*
  */
 private val kCIImageExpandToHDR_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val kCIImageExpandToHDR_SEGMENT: MemorySegment by lazy { LOOKUP.find("kCIImageExpandToHDR").orElseThrow().reinterpret(kCIImageExpandToHDR_LAYOUT.byteSize()) }
@@ -2918,7 +2918,7 @@ var kCIImageExpandToHDR: MemorySegment
     set(value) = kCIImageExpandToHDR_VH.set(kCIImageExpandToHDR_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : kCIImageContentHeadroom typedef const CIImageOption = (Void)*
+ * {@snippet lang=c : kCIImageContentHeadroom (Void)*
  */
 private val kCIImageContentHeadroom_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val kCIImageContentHeadroom_SEGMENT: MemorySegment by lazy { LOOKUP.find("kCIImageContentHeadroom").orElseThrow().reinterpret(kCIImageContentHeadroom_LAYOUT.byteSize()) }
@@ -2930,7 +2930,7 @@ var kCIImageContentHeadroom: MemorySegment
     set(value) = kCIImageContentHeadroom_VH.set(kCIImageContentHeadroom_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : kCIImageContentAverageLightLevel typedef const CIImageOption = (Void)*
+ * {@snippet lang=c : kCIImageContentAverageLightLevel (Void)*
  */
 private val kCIImageContentAverageLightLevel_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val kCIImageContentAverageLightLevel_SEGMENT: MemorySegment by lazy { LOOKUP.find("kCIImageContentAverageLightLevel").orElseThrow().reinterpret(kCIImageContentAverageLightLevel_LAYOUT.byteSize()) }
@@ -2942,7 +2942,7 @@ var kCIImageContentAverageLightLevel: MemorySegment
     set(value) = kCIImageContentAverageLightLevel_VH.set(kCIImageContentAverageLightLevel_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : kCIImageNearestSampling typedef const CIImageOption = (Void)*
+ * {@snippet lang=c : kCIImageNearestSampling (Void)*
  */
 private val kCIImageNearestSampling_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val kCIImageNearestSampling_SEGMENT: MemorySegment by lazy { LOOKUP.find("kCIImageNearestSampling").orElseThrow().reinterpret(kCIImageNearestSampling_LAYOUT.byteSize()) }
@@ -2965,7 +2965,7 @@ var kCIImageCacheImmediately: MemorySegment
     set(value) = kCIImageCacheImmediately_VH.set(kCIImageCacheImmediately_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : kCIImageProperties typedef const CIImageOption = (Void)*
+ * {@snippet lang=c : kCIImageProperties (Void)*
  */
 private val kCIImageProperties_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val kCIImageProperties_SEGMENT: MemorySegment by lazy { LOOKUP.find("kCIImageProperties").orElseThrow().reinterpret(kCIImageProperties_LAYOUT.byteSize()) }
@@ -2977,7 +2977,7 @@ var kCIImageProperties: MemorySegment
     set(value) = kCIImageProperties_VH.set(kCIImageProperties_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : kCIImageApplyOrientationProperty typedef const CIImageOption = (Void)*
+ * {@snippet lang=c : kCIImageApplyOrientationProperty (Void)*
  */
 private val kCIImageApplyOrientationProperty_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val kCIImageApplyOrientationProperty_SEGMENT: MemorySegment by lazy { LOOKUP.find("kCIImageApplyOrientationProperty").orElseThrow().reinterpret(kCIImageApplyOrientationProperty_LAYOUT.byteSize()) }
@@ -2989,7 +2989,7 @@ var kCIImageApplyOrientationProperty: MemorySegment
     set(value) = kCIImageApplyOrientationProperty_VH.set(kCIImageApplyOrientationProperty_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : kCIImageTextureTarget typedef const CIImageOption = (Void)*
+ * {@snippet lang=c : kCIImageTextureTarget (Void)*
  */
 private val kCIImageTextureTarget_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val kCIImageTextureTarget_SEGMENT: MemorySegment by lazy { LOOKUP.find("kCIImageTextureTarget").orElseThrow().reinterpret(kCIImageTextureTarget_LAYOUT.byteSize()) }
@@ -3001,7 +3001,7 @@ var kCIImageTextureTarget: MemorySegment
     set(value) = kCIImageTextureTarget_VH.set(kCIImageTextureTarget_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : kCIImageTextureFormat typedef const CIImageOption = (Void)*
+ * {@snippet lang=c : kCIImageTextureFormat (Void)*
  */
 private val kCIImageTextureFormat_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val kCIImageTextureFormat_SEGMENT: MemorySegment by lazy { LOOKUP.find("kCIImageTextureFormat").orElseThrow().reinterpret(kCIImageTextureFormat_LAYOUT.byteSize()) }
@@ -3013,7 +3013,7 @@ var kCIImageTextureFormat: MemorySegment
     set(value) = kCIImageTextureFormat_VH.set(kCIImageTextureFormat_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : kCIImageSubsampleFactor typedef const CIImageOption = (Void)*
+ * {@snippet lang=c : kCIImageSubsampleFactor (Void)*
  */
 private val kCIImageSubsampleFactor_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val kCIImageSubsampleFactor_SEGMENT: MemorySegment by lazy { LOOKUP.find("kCIImageSubsampleFactor").orElseThrow().reinterpret(kCIImageSubsampleFactor_LAYOUT.byteSize()) }
@@ -3029,7 +3029,7 @@ var kCIImageSubsampleFactor: MemorySegment
     set(value) = kCIImageSubsampleFactor_VH.set(kCIImageSubsampleFactor_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : kCIImageTypeIdentifierHint typedef const CIImageOption = (Void)*
+ * {@snippet lang=c : kCIImageTypeIdentifierHint (Void)*
  */
 private val kCIImageTypeIdentifierHint_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val kCIImageTypeIdentifierHint_SEGMENT: MemorySegment by lazy { LOOKUP.find("kCIImageTypeIdentifierHint").orElseThrow().reinterpret(kCIImageTypeIdentifierHint_LAYOUT.byteSize()) }
@@ -3045,7 +3045,7 @@ var kCIImageTypeIdentifierHint: MemorySegment
     set(value) = kCIImageTypeIdentifierHint_VH.set(kCIImageTypeIdentifierHint_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : kCIImageUseHardwareAcceleration typedef const CIImageOption = (Void)*
+ * {@snippet lang=c : kCIImageUseHardwareAcceleration (Void)*
  */
 private val kCIImageUseHardwareAcceleration_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val kCIImageUseHardwareAcceleration_SEGMENT: MemorySegment by lazy { LOOKUP.find("kCIImageUseHardwareAcceleration").orElseThrow().reinterpret(kCIImageUseHardwareAcceleration_LAYOUT.byteSize()) }
@@ -3061,7 +3061,7 @@ var kCIImageUseHardwareAcceleration: MemorySegment
     set(value) = kCIImageUseHardwareAcceleration_VH.set(kCIImageUseHardwareAcceleration_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : kCIImageAuxiliaryDepth typedef const CIImageOption = (Void)*
+ * {@snippet lang=c : kCIImageAuxiliaryDepth (Void)*
  */
 private val kCIImageAuxiliaryDepth_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val kCIImageAuxiliaryDepth_SEGMENT: MemorySegment by lazy { LOOKUP.find("kCIImageAuxiliaryDepth").orElseThrow().reinterpret(kCIImageAuxiliaryDepth_LAYOUT.byteSize()) }
@@ -3073,7 +3073,7 @@ var kCIImageAuxiliaryDepth: MemorySegment
     set(value) = kCIImageAuxiliaryDepth_VH.set(kCIImageAuxiliaryDepth_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : kCIImageAuxiliaryDisparity typedef const CIImageOption = (Void)*
+ * {@snippet lang=c : kCIImageAuxiliaryDisparity (Void)*
  */
 private val kCIImageAuxiliaryDisparity_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val kCIImageAuxiliaryDisparity_SEGMENT: MemorySegment by lazy { LOOKUP.find("kCIImageAuxiliaryDisparity").orElseThrow().reinterpret(kCIImageAuxiliaryDisparity_LAYOUT.byteSize()) }
@@ -3085,7 +3085,7 @@ var kCIImageAuxiliaryDisparity: MemorySegment
     set(value) = kCIImageAuxiliaryDisparity_VH.set(kCIImageAuxiliaryDisparity_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : kCIImageAuxiliaryPortraitEffectsMatte typedef const CIImageOption = (Void)*
+ * {@snippet lang=c : kCIImageAuxiliaryPortraitEffectsMatte (Void)*
  */
 private val kCIImageAuxiliaryPortraitEffectsMatte_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val kCIImageAuxiliaryPortraitEffectsMatte_SEGMENT: MemorySegment by lazy { LOOKUP.find("kCIImageAuxiliaryPortraitEffectsMatte").orElseThrow().reinterpret(kCIImageAuxiliaryPortraitEffectsMatte_LAYOUT.byteSize()) }
@@ -3097,7 +3097,7 @@ var kCIImageAuxiliaryPortraitEffectsMatte: MemorySegment
     set(value) = kCIImageAuxiliaryPortraitEffectsMatte_VH.set(kCIImageAuxiliaryPortraitEffectsMatte_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : kCIImageAuxiliarySemanticSegmentationSkinMatte typedef const CIImageOption = (Void)*
+ * {@snippet lang=c : kCIImageAuxiliarySemanticSegmentationSkinMatte (Void)*
  */
 private val kCIImageAuxiliarySemanticSegmentationSkinMatte_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val kCIImageAuxiliarySemanticSegmentationSkinMatte_SEGMENT: MemorySegment by lazy { LOOKUP.find("kCIImageAuxiliarySemanticSegmentationSkinMatte").orElseThrow().reinterpret(kCIImageAuxiliarySemanticSegmentationSkinMatte_LAYOUT.byteSize()) }
@@ -3109,7 +3109,7 @@ var kCIImageAuxiliarySemanticSegmentationSkinMatte: MemorySegment
     set(value) = kCIImageAuxiliarySemanticSegmentationSkinMatte_VH.set(kCIImageAuxiliarySemanticSegmentationSkinMatte_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : kCIImageAuxiliarySemanticSegmentationHairMatte typedef const CIImageOption = (Void)*
+ * {@snippet lang=c : kCIImageAuxiliarySemanticSegmentationHairMatte (Void)*
  */
 private val kCIImageAuxiliarySemanticSegmentationHairMatte_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val kCIImageAuxiliarySemanticSegmentationHairMatte_SEGMENT: MemorySegment by lazy { LOOKUP.find("kCIImageAuxiliarySemanticSegmentationHairMatte").orElseThrow().reinterpret(kCIImageAuxiliarySemanticSegmentationHairMatte_LAYOUT.byteSize()) }
@@ -3121,7 +3121,7 @@ var kCIImageAuxiliarySemanticSegmentationHairMatte: MemorySegment
     set(value) = kCIImageAuxiliarySemanticSegmentationHairMatte_VH.set(kCIImageAuxiliarySemanticSegmentationHairMatte_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : kCIImageAuxiliarySemanticSegmentationTeethMatte typedef const CIImageOption = (Void)*
+ * {@snippet lang=c : kCIImageAuxiliarySemanticSegmentationTeethMatte (Void)*
  */
 private val kCIImageAuxiliarySemanticSegmentationTeethMatte_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val kCIImageAuxiliarySemanticSegmentationTeethMatte_SEGMENT: MemorySegment by lazy { LOOKUP.find("kCIImageAuxiliarySemanticSegmentationTeethMatte").orElseThrow().reinterpret(kCIImageAuxiliarySemanticSegmentationTeethMatte_LAYOUT.byteSize()) }
@@ -3133,7 +3133,7 @@ var kCIImageAuxiliarySemanticSegmentationTeethMatte: MemorySegment
     set(value) = kCIImageAuxiliarySemanticSegmentationTeethMatte_VH.set(kCIImageAuxiliarySemanticSegmentationTeethMatte_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : kCIImageAuxiliarySemanticSegmentationGlassesMatte typedef const CIImageOption = (Void)*
+ * {@snippet lang=c : kCIImageAuxiliarySemanticSegmentationGlassesMatte (Void)*
  */
 private val kCIImageAuxiliarySemanticSegmentationGlassesMatte_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val kCIImageAuxiliarySemanticSegmentationGlassesMatte_SEGMENT: MemorySegment by lazy { LOOKUP.find("kCIImageAuxiliarySemanticSegmentationGlassesMatte").orElseThrow().reinterpret(kCIImageAuxiliarySemanticSegmentationGlassesMatte_LAYOUT.byteSize()) }
@@ -3145,7 +3145,7 @@ var kCIImageAuxiliarySemanticSegmentationGlassesMatte: MemorySegment
     set(value) = kCIImageAuxiliarySemanticSegmentationGlassesMatte_VH.set(kCIImageAuxiliarySemanticSegmentationGlassesMatte_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : kCIImageAuxiliarySemanticSegmentationSkyMatte typedef const CIImageOption = (Void)*
+ * {@snippet lang=c : kCIImageAuxiliarySemanticSegmentationSkyMatte (Void)*
  */
 private val kCIImageAuxiliarySemanticSegmentationSkyMatte_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val kCIImageAuxiliarySemanticSegmentationSkyMatte_SEGMENT: MemorySegment by lazy { LOOKUP.find("kCIImageAuxiliarySemanticSegmentationSkyMatte").orElseThrow().reinterpret(kCIImageAuxiliarySemanticSegmentationSkyMatte_LAYOUT.byteSize()) }
@@ -3157,7 +3157,7 @@ var kCIImageAuxiliarySemanticSegmentationSkyMatte: MemorySegment
     set(value) = kCIImageAuxiliarySemanticSegmentationSkyMatte_VH.set(kCIImageAuxiliarySemanticSegmentationSkyMatte_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : kCIImageAuxiliaryHDRGainMap typedef const CIImageOption = (Void)*
+ * {@snippet lang=c : kCIImageAuxiliaryHDRGainMap (Void)*
  */
 private val kCIImageAuxiliaryHDRGainMap_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val kCIImageAuxiliaryHDRGainMap_SEGMENT: MemorySegment by lazy { LOOKUP.find("kCIImageAuxiliaryHDRGainMap").orElseThrow().reinterpret(kCIImageAuxiliaryHDRGainMap_LAYOUT.byteSize()) }
@@ -3169,7 +3169,7 @@ var kCIImageAuxiliaryHDRGainMap: MemorySegment
     set(value) = kCIImageAuxiliaryHDRGainMap_VH.set(kCIImageAuxiliaryHDRGainMap_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : kCIImageAutoAdjustEnhance typedef const CIImageAutoAdjustmentOption = (Void)*
+ * {@snippet lang=c : kCIImageAutoAdjustEnhance (Void)*
  */
 private val kCIImageAutoAdjustEnhance_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val kCIImageAutoAdjustEnhance_SEGMENT: MemorySegment by lazy { LOOKUP.find("kCIImageAutoAdjustEnhance").orElseThrow().reinterpret(kCIImageAutoAdjustEnhance_LAYOUT.byteSize()) }
@@ -3181,7 +3181,7 @@ var kCIImageAutoAdjustEnhance: MemorySegment
     set(value) = kCIImageAutoAdjustEnhance_VH.set(kCIImageAutoAdjustEnhance_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : kCIImageAutoAdjustRedEye typedef const CIImageAutoAdjustmentOption = (Void)*
+ * {@snippet lang=c : kCIImageAutoAdjustRedEye (Void)*
  */
 private val kCIImageAutoAdjustRedEye_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val kCIImageAutoAdjustRedEye_SEGMENT: MemorySegment by lazy { LOOKUP.find("kCIImageAutoAdjustRedEye").orElseThrow().reinterpret(kCIImageAutoAdjustRedEye_LAYOUT.byteSize()) }
@@ -3193,7 +3193,7 @@ var kCIImageAutoAdjustRedEye: MemorySegment
     set(value) = kCIImageAutoAdjustRedEye_VH.set(kCIImageAutoAdjustRedEye_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : kCIImageAutoAdjustFeatures typedef const CIImageAutoAdjustmentOption = (Void)*
+ * {@snippet lang=c : kCIImageAutoAdjustFeatures (Void)*
  */
 private val kCIImageAutoAdjustFeatures_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val kCIImageAutoAdjustFeatures_SEGMENT: MemorySegment by lazy { LOOKUP.find("kCIImageAutoAdjustFeatures").orElseThrow().reinterpret(kCIImageAutoAdjustFeatures_LAYOUT.byteSize()) }
@@ -3205,7 +3205,7 @@ var kCIImageAutoAdjustFeatures: MemorySegment
     set(value) = kCIImageAutoAdjustFeatures_VH.set(kCIImageAutoAdjustFeatures_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : kCIImageAutoAdjustCrop typedef const CIImageAutoAdjustmentOption = (Void)*
+ * {@snippet lang=c : kCIImageAutoAdjustCrop (Void)*
  */
 private val kCIImageAutoAdjustCrop_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val kCIImageAutoAdjustCrop_SEGMENT: MemorySegment by lazy { LOOKUP.find("kCIImageAutoAdjustCrop").orElseThrow().reinterpret(kCIImageAutoAdjustCrop_LAYOUT.byteSize()) }
@@ -3217,7 +3217,7 @@ var kCIImageAutoAdjustCrop: MemorySegment
     set(value) = kCIImageAutoAdjustCrop_VH.set(kCIImageAutoAdjustCrop_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : kCIImageAutoAdjustLevel typedef const CIImageAutoAdjustmentOption = (Void)*
+ * {@snippet lang=c : kCIImageAutoAdjustLevel (Void)*
  */
 private val kCIImageAutoAdjustLevel_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val kCIImageAutoAdjustLevel_SEGMENT: MemorySegment by lazy { LOOKUP.find("kCIImageAutoAdjustLevel").orElseThrow().reinterpret(kCIImageAutoAdjustLevel_LAYOUT.byteSize()) }
@@ -3241,7 +3241,7 @@ var NSColorPanelColorDidChangeNotification: MemorySegment
     set(value) = NSColorPanelColorDidChangeNotification_VH.set(NSColorPanelColorDidChangeNotification_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSDraggingImageComponentIconKey typedef const NSDraggingImageComponentKey = (Void)*
+ * {@snippet lang=c : NSDraggingImageComponentIconKey (Void)*
  */
 private val NSDraggingImageComponentIconKey_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSDraggingImageComponentIconKey_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSDraggingImageComponentIconKey").orElseThrow().reinterpret(NSDraggingImageComponentIconKey_LAYOUT.byteSize()) }
@@ -3254,7 +3254,7 @@ var NSDraggingImageComponentIconKey: MemorySegment
     set(value) = NSDraggingImageComponentIconKey_VH.set(NSDraggingImageComponentIconKey_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSDraggingImageComponentLabelKey typedef const NSDraggingImageComponentKey = (Void)*
+ * {@snippet lang=c : NSDraggingImageComponentLabelKey (Void)*
  */
 private val NSDraggingImageComponentLabelKey_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSDraggingImageComponentLabelKey_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSDraggingImageComponentLabelKey").orElseThrow().reinterpret(NSDraggingImageComponentLabelKey_LAYOUT.byteSize()) }
@@ -3314,7 +3314,7 @@ var NSViewNoIntrinsicMetric: Double
     set(value) = NSViewNoIntrinsicMetric_VH.set(NSViewNoIntrinsicMetric_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSImageHintCTM typedef const NSImageHintKey = (Void)*
+ * {@snippet lang=c : NSImageHintCTM (Void)*
  */
 private val NSImageHintCTM_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSImageHintCTM_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSImageHintCTM").orElseThrow().reinterpret(NSImageHintCTM_LAYOUT.byteSize()) }
@@ -3327,7 +3327,7 @@ var NSImageHintCTM: MemorySegment
     set(value) = NSImageHintCTM_VH.set(NSImageHintCTM_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSImageHintInterpolation typedef const NSImageHintKey = (Void)*
+ * {@snippet lang=c : NSImageHintInterpolation (Void)*
  */
 private val NSImageHintInterpolation_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSImageHintInterpolation_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSImageHintInterpolation").orElseThrow().reinterpret(NSImageHintInterpolation_LAYOUT.byteSize()) }
@@ -3340,7 +3340,7 @@ var NSImageHintInterpolation: MemorySegment
     set(value) = NSImageHintInterpolation_VH.set(NSImageHintInterpolation_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSImageHintUserInterfaceLayoutDirection typedef const NSImageHintKey = (Void)*
+ * {@snippet lang=c : NSImageHintUserInterfaceLayoutDirection (Void)*
  */
 private val NSImageHintUserInterfaceLayoutDirection_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSImageHintUserInterfaceLayoutDirection_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSImageHintUserInterfaceLayoutDirection").orElseThrow().reinterpret(NSImageHintUserInterfaceLayoutDirection_LAYOUT.byteSize()) }
@@ -3379,7 +3379,7 @@ var NSImageNameBluetoothTemplate: MemorySegment
     set(value) = NSImageNameBluetoothTemplate_VH.set(NSImageNameBluetoothTemplate_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSImageNameBonjour typedef const NSImageName = (Void)*
+ * {@snippet lang=c : NSImageNameBonjour (Void)*
  */
 private val NSImageNameBonjour_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSImageNameBonjour_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSImageNameBonjour").orElseThrow().reinterpret(NSImageNameBonjour_LAYOUT.byteSize()) }
@@ -3405,7 +3405,7 @@ var NSImageNameBookmarksTemplate: MemorySegment
     set(value) = NSImageNameBookmarksTemplate_VH.set(NSImageNameBookmarksTemplate_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSImageNameCaution typedef const NSImageName = (Void)*
+ * {@snippet lang=c : NSImageNameCaution (Void)*
  */
 private val NSImageNameCaution_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSImageNameCaution_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSImageNameCaution").orElseThrow().reinterpret(NSImageNameCaution_LAYOUT.byteSize()) }
@@ -3418,7 +3418,7 @@ var NSImageNameCaution: MemorySegment
     set(value) = NSImageNameCaution_VH.set(NSImageNameCaution_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSImageNameComputer typedef const NSImageName = (Void)*
+ * {@snippet lang=c : NSImageNameComputer (Void)*
  */
 private val NSImageNameComputer_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSImageNameComputer_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSImageNameComputer").orElseThrow().reinterpret(NSImageNameComputer_LAYOUT.byteSize()) }
@@ -3431,7 +3431,7 @@ var NSImageNameComputer: MemorySegment
     set(value) = NSImageNameComputer_VH.set(NSImageNameComputer_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSImageNameEnterFullScreenTemplate typedef const NSImageName = (Void)*
+ * {@snippet lang=c : NSImageNameEnterFullScreenTemplate (Void)*
  */
 private val NSImageNameEnterFullScreenTemplate_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSImageNameEnterFullScreenTemplate_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSImageNameEnterFullScreenTemplate").orElseThrow().reinterpret(NSImageNameEnterFullScreenTemplate_LAYOUT.byteSize()) }
@@ -3444,7 +3444,7 @@ var NSImageNameEnterFullScreenTemplate: MemorySegment
     set(value) = NSImageNameEnterFullScreenTemplate_VH.set(NSImageNameEnterFullScreenTemplate_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSImageNameExitFullScreenTemplate typedef const NSImageName = (Void)*
+ * {@snippet lang=c : NSImageNameExitFullScreenTemplate (Void)*
  */
 private val NSImageNameExitFullScreenTemplate_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSImageNameExitFullScreenTemplate_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSImageNameExitFullScreenTemplate").orElseThrow().reinterpret(NSImageNameExitFullScreenTemplate_LAYOUT.byteSize()) }
@@ -3457,7 +3457,7 @@ var NSImageNameExitFullScreenTemplate: MemorySegment
     set(value) = NSImageNameExitFullScreenTemplate_VH.set(NSImageNameExitFullScreenTemplate_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSImageNameFolder typedef const NSImageName = (Void)*
+ * {@snippet lang=c : NSImageNameFolder (Void)*
  */
 private val NSImageNameFolder_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSImageNameFolder_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSImageNameFolder").orElseThrow().reinterpret(NSImageNameFolder_LAYOUT.byteSize()) }
@@ -3470,7 +3470,7 @@ var NSImageNameFolder: MemorySegment
     set(value) = NSImageNameFolder_VH.set(NSImageNameFolder_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSImageNameFolderBurnable typedef const NSImageName = (Void)*
+ * {@snippet lang=c : NSImageNameFolderBurnable (Void)*
  */
 private val NSImageNameFolderBurnable_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSImageNameFolderBurnable_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSImageNameFolderBurnable").orElseThrow().reinterpret(NSImageNameFolderBurnable_LAYOUT.byteSize()) }
@@ -3483,7 +3483,7 @@ var NSImageNameFolderBurnable: MemorySegment
     set(value) = NSImageNameFolderBurnable_VH.set(NSImageNameFolderBurnable_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSImageNameFolderSmart typedef const NSImageName = (Void)*
+ * {@snippet lang=c : NSImageNameFolderSmart (Void)*
  */
 private val NSImageNameFolderSmart_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSImageNameFolderSmart_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSImageNameFolderSmart").orElseThrow().reinterpret(NSImageNameFolderSmart_LAYOUT.byteSize()) }
@@ -3496,7 +3496,7 @@ var NSImageNameFolderSmart: MemorySegment
     set(value) = NSImageNameFolderSmart_VH.set(NSImageNameFolderSmart_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSImageNameFollowLinkFreestandingTemplate typedef const NSImageName = (Void)*
+ * {@snippet lang=c : NSImageNameFollowLinkFreestandingTemplate (Void)*
  */
 private val NSImageNameFollowLinkFreestandingTemplate_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSImageNameFollowLinkFreestandingTemplate_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSImageNameFollowLinkFreestandingTemplate").orElseThrow().reinterpret(NSImageNameFollowLinkFreestandingTemplate_LAYOUT.byteSize()) }
@@ -3522,7 +3522,7 @@ var NSImageNameHomeTemplate: MemorySegment
     set(value) = NSImageNameHomeTemplate_VH.set(NSImageNameHomeTemplate_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSImageNameIChatTheaterTemplate typedef const NSImageName = (Void)*
+ * {@snippet lang=c : NSImageNameIChatTheaterTemplate (Void)*
  */
 private val NSImageNameIChatTheaterTemplate_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSImageNameIChatTheaterTemplate_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSImageNameIChatTheaterTemplate").orElseThrow().reinterpret(NSImageNameIChatTheaterTemplate_LAYOUT.byteSize()) }
@@ -3561,7 +3561,7 @@ var NSImageNameLockUnlockedTemplate: MemorySegment
     set(value) = NSImageNameLockUnlockedTemplate_VH.set(NSImageNameLockUnlockedTemplate_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSImageNameNetwork typedef const NSImageName = (Void)*
+ * {@snippet lang=c : NSImageNameNetwork (Void)*
  */
 private val NSImageNameNetwork_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSImageNameNetwork_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSImageNameNetwork").orElseThrow().reinterpret(NSImageNameNetwork_LAYOUT.byteSize()) }
@@ -3600,7 +3600,7 @@ var NSImageNameQuickLookTemplate: MemorySegment
     set(value) = NSImageNameQuickLookTemplate_VH.set(NSImageNameQuickLookTemplate_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSImageNameRefreshFreestandingTemplate typedef const NSImageName = (Void)*
+ * {@snippet lang=c : NSImageNameRefreshFreestandingTemplate (Void)*
  */
 private val NSImageNameRefreshFreestandingTemplate_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSImageNameRefreshFreestandingTemplate_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSImageNameRefreshFreestandingTemplate").orElseThrow().reinterpret(NSImageNameRefreshFreestandingTemplate_LAYOUT.byteSize()) }
@@ -3639,7 +3639,7 @@ var NSImageNameRemoveTemplate: MemorySegment
     set(value) = NSImageNameRemoveTemplate_VH.set(NSImageNameRemoveTemplate_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSImageNameRevealFreestandingTemplate typedef const NSImageName = (Void)*
+ * {@snippet lang=c : NSImageNameRevealFreestandingTemplate (Void)*
  */
 private val NSImageNameRevealFreestandingTemplate_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSImageNameRevealFreestandingTemplate_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSImageNameRevealFreestandingTemplate").orElseThrow().reinterpret(NSImageNameRevealFreestandingTemplate_LAYOUT.byteSize()) }
@@ -3678,7 +3678,7 @@ var NSImageNameSlideshowTemplate: MemorySegment
     set(value) = NSImageNameSlideshowTemplate_VH.set(NSImageNameSlideshowTemplate_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSImageNameStatusAvailable typedef const NSImageName = (Void)*
+ * {@snippet lang=c : NSImageNameStatusAvailable (Void)*
  */
 private val NSImageNameStatusAvailable_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSImageNameStatusAvailable_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSImageNameStatusAvailable").orElseThrow().reinterpret(NSImageNameStatusAvailable_LAYOUT.byteSize()) }
@@ -3691,7 +3691,7 @@ var NSImageNameStatusAvailable: MemorySegment
     set(value) = NSImageNameStatusAvailable_VH.set(NSImageNameStatusAvailable_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSImageNameStatusNone typedef const NSImageName = (Void)*
+ * {@snippet lang=c : NSImageNameStatusNone (Void)*
  */
 private val NSImageNameStatusNone_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSImageNameStatusNone_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSImageNameStatusNone").orElseThrow().reinterpret(NSImageNameStatusNone_LAYOUT.byteSize()) }
@@ -3704,7 +3704,7 @@ var NSImageNameStatusNone: MemorySegment
     set(value) = NSImageNameStatusNone_VH.set(NSImageNameStatusNone_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSImageNameStatusPartiallyAvailable typedef const NSImageName = (Void)*
+ * {@snippet lang=c : NSImageNameStatusPartiallyAvailable (Void)*
  */
 private val NSImageNameStatusPartiallyAvailable_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSImageNameStatusPartiallyAvailable_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSImageNameStatusPartiallyAvailable").orElseThrow().reinterpret(NSImageNameStatusPartiallyAvailable_LAYOUT.byteSize()) }
@@ -3717,7 +3717,7 @@ var NSImageNameStatusPartiallyAvailable: MemorySegment
     set(value) = NSImageNameStatusPartiallyAvailable_VH.set(NSImageNameStatusPartiallyAvailable_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSImageNameStatusUnavailable typedef const NSImageName = (Void)*
+ * {@snippet lang=c : NSImageNameStatusUnavailable (Void)*
  */
 private val NSImageNameStatusUnavailable_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSImageNameStatusUnavailable_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSImageNameStatusUnavailable").orElseThrow().reinterpret(NSImageNameStatusUnavailable_LAYOUT.byteSize()) }
@@ -3730,7 +3730,7 @@ var NSImageNameStatusUnavailable: MemorySegment
     set(value) = NSImageNameStatusUnavailable_VH.set(NSImageNameStatusUnavailable_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSImageNameStopProgressFreestandingTemplate typedef const NSImageName = (Void)*
+ * {@snippet lang=c : NSImageNameStopProgressFreestandingTemplate (Void)*
  */
 private val NSImageNameStopProgressFreestandingTemplate_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSImageNameStopProgressFreestandingTemplate_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSImageNameStopProgressFreestandingTemplate").orElseThrow().reinterpret(NSImageNameStopProgressFreestandingTemplate_LAYOUT.byteSize()) }
@@ -3756,7 +3756,7 @@ var NSImageNameStopProgressTemplate: MemorySegment
     set(value) = NSImageNameStopProgressTemplate_VH.set(NSImageNameStopProgressTemplate_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSImageNameTrashEmpty typedef const NSImageName = (Void)*
+ * {@snippet lang=c : NSImageNameTrashEmpty (Void)*
  */
 private val NSImageNameTrashEmpty_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSImageNameTrashEmpty_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSImageNameTrashEmpty").orElseThrow().reinterpret(NSImageNameTrashEmpty_LAYOUT.byteSize()) }
@@ -3769,7 +3769,7 @@ var NSImageNameTrashEmpty: MemorySegment
     set(value) = NSImageNameTrashEmpty_VH.set(NSImageNameTrashEmpty_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSImageNameTrashFull typedef const NSImageName = (Void)*
+ * {@snippet lang=c : NSImageNameTrashFull (Void)*
  */
 private val NSImageNameTrashFull_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSImageNameTrashFull_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSImageNameTrashFull").orElseThrow().reinterpret(NSImageNameTrashFull_LAYOUT.byteSize()) }
@@ -3795,7 +3795,7 @@ var NSImageNameActionTemplate: MemorySegment
     set(value) = NSImageNameActionTemplate_VH.set(NSImageNameActionTemplate_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSImageNameSmartBadgeTemplate typedef const NSImageName = (Void)*
+ * {@snippet lang=c : NSImageNameSmartBadgeTemplate (Void)*
  */
 private val NSImageNameSmartBadgeTemplate_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSImageNameSmartBadgeTemplate_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSImageNameSmartBadgeTemplate").orElseThrow().reinterpret(NSImageNameSmartBadgeTemplate_LAYOUT.byteSize()) }
@@ -3847,7 +3847,7 @@ var NSImageNameColumnViewTemplate: MemorySegment
     set(value) = NSImageNameColumnViewTemplate_VH.set(NSImageNameColumnViewTemplate_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSImageNameFlowViewTemplate typedef const NSImageName = (Void)*
+ * {@snippet lang=c : NSImageNameFlowViewTemplate (Void)*
  */
 private val NSImageNameFlowViewTemplate_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSImageNameFlowViewTemplate_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSImageNameFlowViewTemplate").orElseThrow().reinterpret(NSImageNameFlowViewTemplate_LAYOUT.byteSize()) }
@@ -3860,7 +3860,7 @@ var NSImageNameFlowViewTemplate: MemorySegment
     set(value) = NSImageNameFlowViewTemplate_VH.set(NSImageNameFlowViewTemplate_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSImageNameInvalidDataFreestandingTemplate typedef const NSImageName = (Void)*
+ * {@snippet lang=c : NSImageNameInvalidDataFreestandingTemplate (Void)*
  */
 private val NSImageNameInvalidDataFreestandingTemplate_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSImageNameInvalidDataFreestandingTemplate_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSImageNameInvalidDataFreestandingTemplate").orElseThrow().reinterpret(NSImageNameInvalidDataFreestandingTemplate_LAYOUT.byteSize()) }
@@ -3925,7 +3925,7 @@ var NSImageNameGoLeftTemplate: MemorySegment
     set(value) = NSImageNameGoLeftTemplate_VH.set(NSImageNameGoLeftTemplate_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSImageNameRightFacingTriangleTemplate typedef const NSImageName = (Void)*
+ * {@snippet lang=c : NSImageNameRightFacingTriangleTemplate (Void)*
  */
 private val NSImageNameRightFacingTriangleTemplate_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSImageNameRightFacingTriangleTemplate_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSImageNameRightFacingTriangleTemplate").orElseThrow().reinterpret(NSImageNameRightFacingTriangleTemplate_LAYOUT.byteSize()) }
@@ -3938,7 +3938,7 @@ var NSImageNameRightFacingTriangleTemplate: MemorySegment
     set(value) = NSImageNameRightFacingTriangleTemplate_VH.set(NSImageNameRightFacingTriangleTemplate_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSImageNameLeftFacingTriangleTemplate typedef const NSImageName = (Void)*
+ * {@snippet lang=c : NSImageNameLeftFacingTriangleTemplate (Void)*
  */
 private val NSImageNameLeftFacingTriangleTemplate_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSImageNameLeftFacingTriangleTemplate_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSImageNameLeftFacingTriangleTemplate").orElseThrow().reinterpret(NSImageNameLeftFacingTriangleTemplate_LAYOUT.byteSize()) }
@@ -3951,7 +3951,7 @@ var NSImageNameLeftFacingTriangleTemplate: MemorySegment
     set(value) = NSImageNameLeftFacingTriangleTemplate_VH.set(NSImageNameLeftFacingTriangleTemplate_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSImageNameDotMac typedef const NSImageName = (Void)*
+ * {@snippet lang=c : NSImageNameDotMac (Void)*
  */
 private val NSImageNameDotMac_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSImageNameDotMac_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSImageNameDotMac").orElseThrow().reinterpret(NSImageNameDotMac_LAYOUT.byteSize()) }

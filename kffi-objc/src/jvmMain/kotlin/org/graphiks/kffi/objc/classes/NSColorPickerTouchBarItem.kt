@@ -75,7 +75,7 @@ open class NSColorPickerTouchBarItem(override val ptr: MemorySegment) : NSTouchB
     }
 
     // @property allowedColorSpaces
-    /** @return NSArray<NSColorSpace *> * */
+    /** @return API_AVAILABLE(macos(10.13)) NSArray<NSColorSpace *> * */
     @PlatformAvailability(platform = "ios", unavailable = true)
     @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 13, introducedSubminor = -1)
     open fun allowedColorSpaces(): MemorySegment {

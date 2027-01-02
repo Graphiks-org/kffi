@@ -316,7 +316,7 @@ fun NSToolbar.setShowsBaselineSeparator(showsBaselineSeparator: Boolean): Unit {
     ObjCRuntime.msgSend(null, this.ptr, sel, showsBaselineSeparator)
 }
 
-/** @return NSDictionary<NSString *,id> * */
+/** @return API_DEPRECATED("Use -itemIdentifiers and -displayMode instead.", macos(10.0, 15.0)) NSDictionary<NSString *,id> * */
 @PlatformAvailability(platform = "ios", unavailable = true)
 @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1, deprecated = true, deprecatedMajor = 15, deprecatedMinor = 0, deprecatedSubminor = -1, message = "Use -itemIdentifiers and -displayMode instead.")
 fun NSToolbar.configurationDictionary(): MemorySegment {

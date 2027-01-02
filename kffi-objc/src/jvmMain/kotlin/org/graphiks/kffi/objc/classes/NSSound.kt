@@ -28,7 +28,7 @@ open class NSSound(override val ptr: MemorySegment) : NSObject(ptr) {
             return ObjCRuntime.msgSend(ValueLayout.JAVA_BOOLEAN, _class, sel, pasteboard) as Boolean
         }
 
-        /** @return NSArray<NSString *> * */
+        /** @return API_AVAILABLE(macos(10.5)) NSArray<NSString *> * */
         @PlatformAvailability(platform = "ios", unavailable = true)
         @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 5, introducedSubminor = -1)
         fun soundUnfilteredTypes(): MemorySegment {
@@ -206,6 +206,16 @@ open class NSSound(override val ptr: MemorySegment) : NSObject(ptr) {
         val sel = ObjCRuntime.sel("setPlaybackDeviceIdentifier:")
         ObjCRuntime.msgSend(null, ptr, sel, value)
     }
+
+    /** Convenience overload — returns Kotlin [String] by converting the NSString via UTF8String. */
+    @PlatformAvailability(platform = "ios", unavailable = true)
+    @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 5, introducedSubminor = -1)
+    open fun playbackDeviceIdentifierAsString(): String = ObjCRuntime.toJavaString(playbackDeviceIdentifier())
+
+    /** Convenience overload — accepts Kotlin [String] for the NSString property. */
+    @PlatformAvailability(platform = "ios", unavailable = true)
+    @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 5, introducedSubminor = -1)
+    open fun setPlaybackDeviceIdentifier(value: String) = setPlaybackDeviceIdentifier(ObjCRuntime.newNSString(Arena.global(), value))
 
 }
 

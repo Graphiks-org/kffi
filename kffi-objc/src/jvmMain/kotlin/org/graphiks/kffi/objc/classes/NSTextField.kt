@@ -307,7 +307,7 @@ open class NSTextField(override val ptr: MemorySegment) : NSControl(ptr) {
     }
 
     // @property placeholderStrings
-    /** @return NSArray<NSString *> * */
+    /** @return API_AVAILABLE(macos(26.0)) NSArray<NSString *> * */
     @PlatformAvailability(platform = "ios", unavailable = true)
     @PlatformAvailability(platform = "macos", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
     open fun placeholderStrings(): MemorySegment {
@@ -322,7 +322,7 @@ open class NSTextField(override val ptr: MemorySegment) : NSControl(ptr) {
     }
 
     // @property placeholderAttributedStrings
-    /** @return NSArray<NSAttributedString *> * */
+    /** @return API_AVAILABLE(macos(26.0)) NSArray<NSAttributedString *> * */
     @PlatformAvailability(platform = "ios", unavailable = true)
     @PlatformAvailability(platform = "macos", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
     open fun placeholderAttributedStrings(): MemorySegment {

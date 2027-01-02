@@ -144,9 +144,9 @@ open class NSOpenGLContext(override val ptr: MemorySegment) : NSObject(ptr) {
 
     // @property CGLContextObj
     @PlatformAvailability(platform = "ios", unavailable = true)
-    open fun CGLContextObj(): CGLContextObj {
+    open fun CGLContextObj(): _CGLContextObjectPointer {
         val sel = ObjCRuntime.sel("CGLContextObj")
-        return CGLContextObj(ObjCRuntime.msgSend(ValueLayout.ADDRESS, ptr, sel) as MemorySegment)
+        return _CGLContextObjectPointer(ObjCRuntime.msgSend(ValueLayout.ADDRESS, ptr, sel) as MemorySegment)
     }
 
 }

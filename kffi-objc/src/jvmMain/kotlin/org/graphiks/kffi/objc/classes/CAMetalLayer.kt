@@ -50,7 +50,7 @@ open class CAMetalLayer(override val ptr: MemorySegment) : CALayer(ptr) {
     }
 
     // @property preferredDevice
-    /** @return id<MTLDevice> */
+    /** @return API_UNAVAILABLE(watchos) id<MTLDevice> */
     @PlatformAvailability(platform = "ios", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 15, introducedSubminor = -1)
     @PlatformAvailability(platform = "tvos", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1)
@@ -263,7 +263,7 @@ open class CAMetalLayer(override val ptr: MemorySegment) : CALayer(ptr) {
     }
 
     // @property residencySet
-    /** @return id<MTLResidencySet> */
+    /** @return API_UNAVAILABLE(watchos) id<MTLResidencySet> */
     @PlatformAvailability(platform = "ios", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "macos", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "tvos", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)

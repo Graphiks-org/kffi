@@ -359,7 +359,7 @@ var NSMarkedClauseSegmentAttributeName: MemorySegment
     set(value) = NSMarkedClauseSegmentAttributeName_VH.set(NSMarkedClauseSegmentAttributeName_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSTextAlternativesAttributeName typedef NSAttributedStringKey = typedef NSString = (Void)*
+ * {@snippet lang=c : NSTextAlternativesAttributeName (Void)*
  */
 private val NSTextAlternativesAttributeName_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSTextAlternativesAttributeName_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSTextAlternativesAttributeName").orElseThrow().reinterpret(NSTextAlternativesAttributeName_LAYOUT.byteSize()) }
@@ -448,7 +448,7 @@ var NSWebArchiveTextDocumentType: MemorySegment
     set(value) = NSWebArchiveTextDocumentType_VH.set(NSWebArchiveTextDocumentType_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSOfficeOpenXMLTextDocumentType typedef NSAttributedStringDocumentType = typedef NSString = (Void)*
+ * {@snippet lang=c : NSOfficeOpenXMLTextDocumentType (Void)*
  */
 private val NSOfficeOpenXMLTextDocumentType_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSOfficeOpenXMLTextDocumentType_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSOfficeOpenXMLTextDocumentType").orElseThrow().reinterpret(NSOfficeOpenXMLTextDocumentType_LAYOUT.byteSize()) }
@@ -460,7 +460,7 @@ var NSOfficeOpenXMLTextDocumentType: MemorySegment
     set(value) = NSOfficeOpenXMLTextDocumentType_VH.set(NSOfficeOpenXMLTextDocumentType_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSOpenDocumentTextDocumentType typedef NSAttributedStringDocumentType = typedef NSString = (Void)*
+ * {@snippet lang=c : NSOpenDocumentTextDocumentType (Void)*
  */
 private val NSOpenDocumentTextDocumentType_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSOpenDocumentTextDocumentType_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSOpenDocumentTextDocumentType").orElseThrow().reinterpret(NSOpenDocumentTextDocumentType_LAYOUT.byteSize()) }
@@ -483,7 +483,7 @@ var NSConvertedDocumentAttribute: MemorySegment
     set(value) = NSConvertedDocumentAttribute_VH.set(NSConvertedDocumentAttribute_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSFileTypeDocumentAttribute typedef NSAttributedStringDocumentAttributeKey = typedef NSString = (Void)*
+ * {@snippet lang=c : NSFileTypeDocumentAttribute (Void)*
  */
 private val NSFileTypeDocumentAttribute_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSFileTypeDocumentAttribute_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSFileTypeDocumentAttribute").orElseThrow().reinterpret(NSFileTypeDocumentAttribute_LAYOUT.byteSize()) }
@@ -605,7 +605,7 @@ var NSModificationTimeDocumentAttribute: MemorySegment
     set(value) = NSModificationTimeDocumentAttribute_VH.set(NSModificationTimeDocumentAttribute_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSManagerDocumentAttribute typedef NSAttributedStringDocumentAttributeKey = typedef NSString = (Void)*
+ * {@snippet lang=c : NSManagerDocumentAttribute (Void)*
  */
 private val NSManagerDocumentAttribute_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSManagerDocumentAttribute_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSManagerDocumentAttribute").orElseThrow().reinterpret(NSManagerDocumentAttribute_LAYOUT.byteSize()) }
@@ -617,7 +617,7 @@ var NSManagerDocumentAttribute: MemorySegment
     set(value) = NSManagerDocumentAttribute_VH.set(NSManagerDocumentAttribute_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSCategoryDocumentAttribute typedef NSAttributedStringDocumentAttributeKey = typedef NSString = (Void)*
+ * {@snippet lang=c : NSCategoryDocumentAttribute (Void)*
  */
 private val NSCategoryDocumentAttribute_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSCategoryDocumentAttribute_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSCategoryDocumentAttribute").orElseThrow().reinterpret(NSCategoryDocumentAttribute_LAYOUT.byteSize()) }
@@ -629,7 +629,7 @@ var NSCategoryDocumentAttribute: MemorySegment
     set(value) = NSCategoryDocumentAttribute_VH.set(NSCategoryDocumentAttribute_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSAppearanceDocumentAttribute typedef NSAttributedStringDocumentAttributeKey = typedef NSString = (Void)*
+ * {@snippet lang=c : NSAppearanceDocumentAttribute (Void)*
  */
 private val NSAppearanceDocumentAttribute_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSAppearanceDocumentAttribute_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSAppearanceDocumentAttribute").orElseThrow().reinterpret(NSAppearanceDocumentAttribute_LAYOUT.byteSize()) }
@@ -784,7 +784,7 @@ var NSTextSizeMultiplierDocumentOption: MemorySegment
     set(value) = NSTextSizeMultiplierDocumentOption_VH.set(NSTextSizeMultiplierDocumentOption_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSFileTypeDocumentOption typedef NSAttributedStringDocumentReadingOptionKey = typedef NSString = (Void)*
+ * {@snippet lang=c : NSFileTypeDocumentOption (Void)*
  */
 private val NSFileTypeDocumentOption_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSFileTypeDocumentOption_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSFileTypeDocumentOption").orElseThrow().reinterpret(NSFileTypeDocumentOption_LAYOUT.byteSize()) }
@@ -796,7 +796,7 @@ var NSFileTypeDocumentOption: MemorySegment
     set(value) = NSFileTypeDocumentOption_VH.set(NSFileTypeDocumentOption_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSCharacterShapeAttributeName typedef NSAttributedStringKey = typedef NSString = (Void)*
+ * {@snippet lang=c : NSCharacterShapeAttributeName (Void)*
  */
 private val NSCharacterShapeAttributeName_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSCharacterShapeAttributeName_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSCharacterShapeAttributeName").orElseThrow().reinterpret(NSCharacterShapeAttributeName_LAYOUT.byteSize()) }
@@ -808,7 +808,7 @@ var NSCharacterShapeAttributeName: MemorySegment
     set(value) = NSCharacterShapeAttributeName_VH.set(NSCharacterShapeAttributeName_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSUsesScreenFontsDocumentAttribute typedef NSAttributedStringKey = typedef NSString = (Void)*
+ * {@snippet lang=c : NSUsesScreenFontsDocumentAttribute (Void)*
  */
 private val NSUsesScreenFontsDocumentAttribute_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSUsesScreenFontsDocumentAttribute_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSUsesScreenFontsDocumentAttribute").orElseThrow().reinterpret(NSUsesScreenFontsDocumentAttribute_LAYOUT.byteSize()) }
@@ -844,7 +844,7 @@ var NSUnderlineByWordMask: Long
     set(value) = NSUnderlineByWordMask_VH.set(NSUnderlineByWordMask_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSTextStorageWillProcessEditingNotification typedef NSNotificationName = typedef NSString = (Void)*
+ * {@snippet lang=c : NSTextStorageWillProcessEditingNotification (Void)*
  */
 private val NSTextStorageWillProcessEditingNotification_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSTextStorageWillProcessEditingNotification_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSTextStorageWillProcessEditingNotification").orElseThrow().reinterpret(NSTextStorageWillProcessEditingNotification_LAYOUT.byteSize()) }
@@ -860,7 +860,7 @@ var NSTextStorageWillProcessEditingNotification: MemorySegment
     set(value) = NSTextStorageWillProcessEditingNotification_VH.set(NSTextStorageWillProcessEditingNotification_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSTextStorageDidProcessEditingNotification typedef NSNotificationName = typedef NSString = (Void)*
+ * {@snippet lang=c : NSTextStorageDidProcessEditingNotification (Void)*
  */
 private val NSTextStorageDidProcessEditingNotification_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSTextStorageDidProcessEditingNotification_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSTextStorageDidProcessEditingNotification").orElseThrow().reinterpret(NSTextStorageDidProcessEditingNotification_LAYOUT.byteSize()) }
@@ -876,7 +876,7 @@ var NSTextStorageDidProcessEditingNotification: MemorySegment
     set(value) = NSTextStorageDidProcessEditingNotification_VH.set(NSTextStorageDidProcessEditingNotification_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSToolbarItemKey typedef const NSToolbarUserInfoKey = (Void)*
+ * {@snippet lang=c : NSToolbarItemKey (Void)*
  */
 private val NSToolbarItemKey_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSToolbarItemKey_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSToolbarItemKey").orElseThrow().reinterpret(NSToolbarItemKey_LAYOUT.byteSize()) }
@@ -888,7 +888,7 @@ var NSToolbarItemKey: MemorySegment
     set(value) = NSToolbarItemKey_VH.set(NSToolbarItemKey_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSToolbarNewIndexKey typedef const NSToolbarUserInfoKey = (Void)*
+ * {@snippet lang=c : NSToolbarNewIndexKey (Void)*
  */
 private val NSToolbarNewIndexKey_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSToolbarNewIndexKey_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSToolbarNewIndexKey").orElseThrow().reinterpret(NSToolbarNewIndexKey_LAYOUT.byteSize()) }
@@ -900,7 +900,7 @@ var NSToolbarNewIndexKey: MemorySegment
     set(value) = NSToolbarNewIndexKey_VH.set(NSToolbarNewIndexKey_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSToolbarWillAddItemNotification typedef NSNotificationName = typedef NSString = (Void)*
+ * {@snippet lang=c : NSToolbarWillAddItemNotification (Void)*
  */
 private val NSToolbarWillAddItemNotification_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSToolbarWillAddItemNotification_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSToolbarWillAddItemNotification").orElseThrow().reinterpret(NSToolbarWillAddItemNotification_LAYOUT.byteSize()) }
@@ -912,7 +912,7 @@ var NSToolbarWillAddItemNotification: MemorySegment
     set(value) = NSToolbarWillAddItemNotification_VH.set(NSToolbarWillAddItemNotification_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSToolbarDidRemoveItemNotification typedef NSNotificationName = typedef NSString = (Void)*
+ * {@snippet lang=c : NSToolbarDidRemoveItemNotification (Void)*
  */
 private val NSToolbarDidRemoveItemNotification_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSToolbarDidRemoveItemNotification_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSToolbarDidRemoveItemNotification").orElseThrow().reinterpret(NSToolbarDidRemoveItemNotification_LAYOUT.byteSize()) }
@@ -924,7 +924,7 @@ var NSToolbarDidRemoveItemNotification: MemorySegment
     set(value) = NSToolbarDidRemoveItemNotification_VH.set(NSToolbarDidRemoveItemNotification_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSToolbarSpaceItemIdentifier typedef NSToolbarItemIdentifier = typedef NSString = (Void)*
+ * {@snippet lang=c : NSToolbarSpaceItemIdentifier (Void)*
  */
 private val NSToolbarSpaceItemIdentifier_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSToolbarSpaceItemIdentifier_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSToolbarSpaceItemIdentifier").orElseThrow().reinterpret(NSToolbarSpaceItemIdentifier_LAYOUT.byteSize()) }
@@ -936,7 +936,7 @@ var NSToolbarSpaceItemIdentifier: MemorySegment
     set(value) = NSToolbarSpaceItemIdentifier_VH.set(NSToolbarSpaceItemIdentifier_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSToolbarFlexibleSpaceItemIdentifier typedef NSToolbarItemIdentifier = typedef NSString = (Void)*
+ * {@snippet lang=c : NSToolbarFlexibleSpaceItemIdentifier (Void)*
  */
 private val NSToolbarFlexibleSpaceItemIdentifier_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSToolbarFlexibleSpaceItemIdentifier_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSToolbarFlexibleSpaceItemIdentifier").orElseThrow().reinterpret(NSToolbarFlexibleSpaceItemIdentifier_LAYOUT.byteSize()) }
@@ -948,7 +948,7 @@ var NSToolbarFlexibleSpaceItemIdentifier: MemorySegment
     set(value) = NSToolbarFlexibleSpaceItemIdentifier_VH.set(NSToolbarFlexibleSpaceItemIdentifier_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSToolbarShowColorsItemIdentifier typedef NSToolbarItemIdentifier = typedef NSString = (Void)*
+ * {@snippet lang=c : NSToolbarShowColorsItemIdentifier (Void)*
  */
 private val NSToolbarShowColorsItemIdentifier_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSToolbarShowColorsItemIdentifier_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSToolbarShowColorsItemIdentifier").orElseThrow().reinterpret(NSToolbarShowColorsItemIdentifier_LAYOUT.byteSize()) }
@@ -960,7 +960,7 @@ var NSToolbarShowColorsItemIdentifier: MemorySegment
     set(value) = NSToolbarShowColorsItemIdentifier_VH.set(NSToolbarShowColorsItemIdentifier_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSToolbarShowFontsItemIdentifier typedef NSToolbarItemIdentifier = typedef NSString = (Void)*
+ * {@snippet lang=c : NSToolbarShowFontsItemIdentifier (Void)*
  */
 private val NSToolbarShowFontsItemIdentifier_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSToolbarShowFontsItemIdentifier_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSToolbarShowFontsItemIdentifier").orElseThrow().reinterpret(NSToolbarShowFontsItemIdentifier_LAYOUT.byteSize()) }
@@ -972,7 +972,7 @@ var NSToolbarShowFontsItemIdentifier: MemorySegment
     set(value) = NSToolbarShowFontsItemIdentifier_VH.set(NSToolbarShowFontsItemIdentifier_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSToolbarPrintItemIdentifier typedef NSToolbarItemIdentifier = typedef NSString = (Void)*
+ * {@snippet lang=c : NSToolbarPrintItemIdentifier (Void)*
  */
 private val NSToolbarPrintItemIdentifier_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSToolbarPrintItemIdentifier_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSToolbarPrintItemIdentifier").orElseThrow().reinterpret(NSToolbarPrintItemIdentifier_LAYOUT.byteSize()) }
@@ -1010,7 +1010,7 @@ var NSToolbarToggleInspectorItemIdentifier: MemorySegment
     set(value) = NSToolbarToggleInspectorItemIdentifier_VH.set(NSToolbarToggleInspectorItemIdentifier_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSToolbarCloudSharingItemIdentifier typedef NSToolbarItemIdentifier = typedef NSString = (Void)*
+ * {@snippet lang=c : NSToolbarCloudSharingItemIdentifier (Void)*
  */
 private val NSToolbarCloudSharingItemIdentifier_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSToolbarCloudSharingItemIdentifier_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSToolbarCloudSharingItemIdentifier").orElseThrow().reinterpret(NSToolbarCloudSharingItemIdentifier_LAYOUT.byteSize()) }
@@ -1022,7 +1022,7 @@ var NSToolbarCloudSharingItemIdentifier: MemorySegment
     set(value) = NSToolbarCloudSharingItemIdentifier_VH.set(NSToolbarCloudSharingItemIdentifier_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSToolbarWritingToolsItemIdentifier typedef NSToolbarItemIdentifier = typedef NSString = (Void)*
+ * {@snippet lang=c : NSToolbarWritingToolsItemIdentifier (Void)*
  */
 private val NSToolbarWritingToolsItemIdentifier_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSToolbarWritingToolsItemIdentifier_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSToolbarWritingToolsItemIdentifier").orElseThrow().reinterpret(NSToolbarWritingToolsItemIdentifier_LAYOUT.byteSize()) }
@@ -1034,7 +1034,7 @@ var NSToolbarWritingToolsItemIdentifier: MemorySegment
     set(value) = NSToolbarWritingToolsItemIdentifier_VH.set(NSToolbarWritingToolsItemIdentifier_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSToolbarSidebarTrackingSeparatorItemIdentifier typedef NSToolbarItemIdentifier = typedef NSString = (Void)*
+ * {@snippet lang=c : NSToolbarSidebarTrackingSeparatorItemIdentifier (Void)*
  */
 private val NSToolbarSidebarTrackingSeparatorItemIdentifier_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSToolbarSidebarTrackingSeparatorItemIdentifier_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSToolbarSidebarTrackingSeparatorItemIdentifier").orElseThrow().reinterpret(NSToolbarSidebarTrackingSeparatorItemIdentifier_LAYOUT.byteSize()) }
@@ -1047,7 +1047,7 @@ var NSToolbarSidebarTrackingSeparatorItemIdentifier: MemorySegment
     set(value) = NSToolbarSidebarTrackingSeparatorItemIdentifier_VH.set(NSToolbarSidebarTrackingSeparatorItemIdentifier_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSToolbarInspectorTrackingSeparatorItemIdentifier typedef NSToolbarItemIdentifier = typedef NSString = (Void)*
+ * {@snippet lang=c : NSToolbarInspectorTrackingSeparatorItemIdentifier (Void)*
  */
 private val NSToolbarInspectorTrackingSeparatorItemIdentifier_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSToolbarInspectorTrackingSeparatorItemIdentifier_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSToolbarInspectorTrackingSeparatorItemIdentifier").orElseThrow().reinterpret(NSToolbarInspectorTrackingSeparatorItemIdentifier_LAYOUT.byteSize()) }
@@ -1060,7 +1060,7 @@ var NSToolbarInspectorTrackingSeparatorItemIdentifier: MemorySegment
     set(value) = NSToolbarInspectorTrackingSeparatorItemIdentifier_VH.set(NSToolbarInspectorTrackingSeparatorItemIdentifier_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSToolbarSeparatorItemIdentifier typedef NSToolbarItemIdentifier = typedef NSString = (Void)*
+ * {@snippet lang=c : NSToolbarSeparatorItemIdentifier (Void)*
  */
 private val NSToolbarSeparatorItemIdentifier_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSToolbarSeparatorItemIdentifier_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSToolbarSeparatorItemIdentifier").orElseThrow().reinterpret(NSToolbarSeparatorItemIdentifier_LAYOUT.byteSize()) }
@@ -1073,7 +1073,7 @@ var NSToolbarSeparatorItemIdentifier: MemorySegment
     set(value) = NSToolbarSeparatorItemIdentifier_VH.set(NSToolbarSeparatorItemIdentifier_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSToolbarCustomizeToolbarItemIdentifier typedef NSToolbarItemIdentifier = typedef NSString = (Void)*
+ * {@snippet lang=c : NSToolbarCustomizeToolbarItemIdentifier (Void)*
  */
 private val NSToolbarCustomizeToolbarItemIdentifier_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSToolbarCustomizeToolbarItemIdentifier_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSToolbarCustomizeToolbarItemIdentifier").orElseThrow().reinterpret(NSToolbarCustomizeToolbarItemIdentifier_LAYOUT.byteSize()) }
@@ -1134,7 +1134,7 @@ var NSComboBoxSelectionIsChangingNotification: MemorySegment
     set(value) = NSComboBoxSelectionIsChangingNotification_VH.set(NSComboBoxSelectionIsChangingNotification_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSAllRomanInputSourcesLocaleIdentifier typedef NSString = (Void)*
+ * {@snippet lang=c : NSAllRomanInputSourcesLocaleIdentifier (Void)*
  */
 private val NSAllRomanInputSourcesLocaleIdentifier_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSAllRomanInputSourcesLocaleIdentifier_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSAllRomanInputSourcesLocaleIdentifier").orElseThrow().reinterpret(NSAllRomanInputSourcesLocaleIdentifier_LAYOUT.byteSize()) }
@@ -1147,7 +1147,7 @@ var NSAllRomanInputSourcesLocaleIdentifier: MemorySegment
     set(value) = NSAllRomanInputSourcesLocaleIdentifier_VH.set(NSAllRomanInputSourcesLocaleIdentifier_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSTouchBarItemIdentifierCharacterPicker typedef const NSTouchBarItemIdentifier = (Void)*
+ * {@snippet lang=c : NSTouchBarItemIdentifierCharacterPicker (Void)*
  */
 private val NSTouchBarItemIdentifierCharacterPicker_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSTouchBarItemIdentifierCharacterPicker_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSTouchBarItemIdentifierCharacterPicker").orElseThrow().reinterpret(NSTouchBarItemIdentifierCharacterPicker_LAYOUT.byteSize()) }
@@ -1160,7 +1160,7 @@ var NSTouchBarItemIdentifierCharacterPicker: MemorySegment
     set(value) = NSTouchBarItemIdentifierCharacterPicker_VH.set(NSTouchBarItemIdentifierCharacterPicker_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSTouchBarItemIdentifierTextColorPicker typedef const NSTouchBarItemIdentifier = (Void)*
+ * {@snippet lang=c : NSTouchBarItemIdentifierTextColorPicker (Void)*
  */
 private val NSTouchBarItemIdentifierTextColorPicker_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSTouchBarItemIdentifierTextColorPicker_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSTouchBarItemIdentifierTextColorPicker").orElseThrow().reinterpret(NSTouchBarItemIdentifierTextColorPicker_LAYOUT.byteSize()) }
@@ -1173,7 +1173,7 @@ var NSTouchBarItemIdentifierTextColorPicker: MemorySegment
     set(value) = NSTouchBarItemIdentifierTextColorPicker_VH.set(NSTouchBarItemIdentifierTextColorPicker_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSTouchBarItemIdentifierTextStyle typedef const NSTouchBarItemIdentifier = (Void)*
+ * {@snippet lang=c : NSTouchBarItemIdentifierTextStyle (Void)*
  */
 private val NSTouchBarItemIdentifierTextStyle_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSTouchBarItemIdentifierTextStyle_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSTouchBarItemIdentifierTextStyle").orElseThrow().reinterpret(NSTouchBarItemIdentifierTextStyle_LAYOUT.byteSize()) }
@@ -1186,7 +1186,7 @@ var NSTouchBarItemIdentifierTextStyle: MemorySegment
     set(value) = NSTouchBarItemIdentifierTextStyle_VH.set(NSTouchBarItemIdentifierTextStyle_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSTouchBarItemIdentifierTextAlignment typedef const NSTouchBarItemIdentifier = (Void)*
+ * {@snippet lang=c : NSTouchBarItemIdentifierTextAlignment (Void)*
  */
 private val NSTouchBarItemIdentifierTextAlignment_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSTouchBarItemIdentifierTextAlignment_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSTouchBarItemIdentifierTextAlignment").orElseThrow().reinterpret(NSTouchBarItemIdentifierTextAlignment_LAYOUT.byteSize()) }
@@ -1199,7 +1199,7 @@ var NSTouchBarItemIdentifierTextAlignment: MemorySegment
     set(value) = NSTouchBarItemIdentifierTextAlignment_VH.set(NSTouchBarItemIdentifierTextAlignment_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSTouchBarItemIdentifierTextList typedef const NSTouchBarItemIdentifier = (Void)*
+ * {@snippet lang=c : NSTouchBarItemIdentifierTextList (Void)*
  */
 private val NSTouchBarItemIdentifierTextList_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSTouchBarItemIdentifierTextList_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSTouchBarItemIdentifierTextList").orElseThrow().reinterpret(NSTouchBarItemIdentifierTextList_LAYOUT.byteSize()) }
@@ -1212,7 +1212,7 @@ var NSTouchBarItemIdentifierTextList: MemorySegment
     set(value) = NSTouchBarItemIdentifierTextList_VH.set(NSTouchBarItemIdentifierTextList_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSTouchBarItemIdentifierTextFormat typedef const NSTouchBarItemIdentifier = (Void)*
+ * {@snippet lang=c : NSTouchBarItemIdentifierTextFormat (Void)*
  */
 private val NSTouchBarItemIdentifierTextFormat_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSTouchBarItemIdentifierTextFormat_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSTouchBarItemIdentifierTextFormat").orElseThrow().reinterpret(NSTouchBarItemIdentifierTextFormat_LAYOUT.byteSize()) }
@@ -1261,7 +1261,7 @@ var NSTextViewDidChangeTypingAttributesNotification: MemorySegment
     set(value) = NSTextViewDidChangeTypingAttributesNotification_VH.set(NSTextViewDidChangeTypingAttributesNotification_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSTextViewWillSwitchToNSLayoutManagerNotification typedef NSNotificationName = typedef NSString = (Void)*
+ * {@snippet lang=c : NSTextViewWillSwitchToNSLayoutManagerNotification (Void)*
  */
 private val NSTextViewWillSwitchToNSLayoutManagerNotification_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSTextViewWillSwitchToNSLayoutManagerNotification_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSTextViewWillSwitchToNSLayoutManagerNotification").orElseThrow().reinterpret(NSTextViewWillSwitchToNSLayoutManagerNotification_LAYOUT.byteSize()) }
@@ -1274,7 +1274,7 @@ var NSTextViewWillSwitchToNSLayoutManagerNotification: MemorySegment
     set(value) = NSTextViewWillSwitchToNSLayoutManagerNotification_VH.set(NSTextViewWillSwitchToNSLayoutManagerNotification_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSTextViewDidSwitchToNSLayoutManagerNotification typedef NSNotificationName = typedef NSString = (Void)*
+ * {@snippet lang=c : NSTextViewDidSwitchToNSLayoutManagerNotification (Void)*
  */
 private val NSTextViewDidSwitchToNSLayoutManagerNotification_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSTextViewDidSwitchToNSLayoutManagerNotification_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSTextViewDidSwitchToNSLayoutManagerNotification").orElseThrow().reinterpret(NSTextViewDidSwitchToNSLayoutManagerNotification_LAYOUT.byteSize()) }
@@ -1287,7 +1287,7 @@ var NSTextViewDidSwitchToNSLayoutManagerNotification: MemorySegment
     set(value) = NSTextViewDidSwitchToNSLayoutManagerNotification_VH.set(NSTextViewDidSwitchToNSLayoutManagerNotification_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSFindPanelSearchOptionsPboardType typedef NSPasteboardType = typedef NSString = (Void)*
+ * {@snippet lang=c : NSFindPanelSearchOptionsPboardType (Void)*
  */
 private val NSFindPanelSearchOptionsPboardType_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSFindPanelSearchOptionsPboardType_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSFindPanelSearchOptionsPboardType").orElseThrow().reinterpret(NSFindPanelSearchOptionsPboardType_LAYOUT.byteSize()) }
@@ -1300,7 +1300,7 @@ var NSFindPanelSearchOptionsPboardType: MemorySegment
     set(value) = NSFindPanelSearchOptionsPboardType_VH.set(NSFindPanelSearchOptionsPboardType_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSFindPanelCaseInsensitiveSearch typedef NSPasteboardTypeFindPanelSearchOptionKey = typedef NSString = (Void)*
+ * {@snippet lang=c : NSFindPanelCaseInsensitiveSearch (Void)*
  */
 private val NSFindPanelCaseInsensitiveSearch_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSFindPanelCaseInsensitiveSearch_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSFindPanelCaseInsensitiveSearch").orElseThrow().reinterpret(NSFindPanelCaseInsensitiveSearch_LAYOUT.byteSize()) }
@@ -1313,7 +1313,7 @@ var NSFindPanelCaseInsensitiveSearch: MemorySegment
     set(value) = NSFindPanelCaseInsensitiveSearch_VH.set(NSFindPanelCaseInsensitiveSearch_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSFindPanelSubstringMatch typedef NSPasteboardTypeFindPanelSearchOptionKey = typedef NSString = (Void)*
+ * {@snippet lang=c : NSFindPanelSubstringMatch (Void)*
  */
 private val NSFindPanelSubstringMatch_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSFindPanelSubstringMatch_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSFindPanelSubstringMatch").orElseThrow().reinterpret(NSFindPanelSubstringMatch_LAYOUT.byteSize()) }
@@ -1374,7 +1374,7 @@ var NSTableViewSelectionIsChangingNotification: MemorySegment
     set(value) = NSTableViewSelectionIsChangingNotification_VH.set(NSTableViewSelectionIsChangingNotification_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSTableViewRowViewKey typedef const NSUserInterfaceItemIdentifier = (Void)*
+ * {@snippet lang=c : NSTableViewRowViewKey (Void)*
  */
 private val NSTableViewRowViewKey_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSTableViewRowViewKey_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSTableViewRowViewKey").orElseThrow().reinterpret(NSTableViewRowViewKey_LAYOUT.byteSize()) }
@@ -1387,7 +1387,7 @@ var NSTableViewRowViewKey: MemorySegment
     set(value) = NSTableViewRowViewKey_VH.set(NSTableViewRowViewKey_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSOutlineViewDisclosureButtonKey typedef const NSUserInterfaceItemIdentifier = (Void)*
+ * {@snippet lang=c : NSOutlineViewDisclosureButtonKey (Void)*
  */
 private val NSOutlineViewDisclosureButtonKey_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSOutlineViewDisclosureButtonKey_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSOutlineViewDisclosureButtonKey").orElseThrow().reinterpret(NSOutlineViewDisclosureButtonKey_LAYOUT.byteSize()) }
@@ -1400,7 +1400,7 @@ var NSOutlineViewDisclosureButtonKey: MemorySegment
     set(value) = NSOutlineViewDisclosureButtonKey_VH.set(NSOutlineViewDisclosureButtonKey_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSOutlineViewShowHideButtonKey typedef const NSUserInterfaceItemIdentifier = (Void)*
+ * {@snippet lang=c : NSOutlineViewShowHideButtonKey (Void)*
  */
 private val NSOutlineViewShowHideButtonKey_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSOutlineViewShowHideButtonKey_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSOutlineViewShowHideButtonKey").orElseThrow().reinterpret(NSOutlineViewShowHideButtonKey_LAYOUT.byteSize()) }
@@ -1509,7 +1509,7 @@ var NSOutlineViewItemDidCollapseNotification: MemorySegment
     set(value) = NSOutlineViewItemDidCollapseNotification_VH.set(NSOutlineViewItemDidCollapseNotification_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSRulerViewUnitInches typedef const NSRulerViewUnitName = (Void)*
+ * {@snippet lang=c : NSRulerViewUnitInches (Void)*
  */
 private val NSRulerViewUnitInches_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSRulerViewUnitInches_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSRulerViewUnitInches").orElseThrow().reinterpret(NSRulerViewUnitInches_LAYOUT.byteSize()) }
@@ -1522,7 +1522,7 @@ var NSRulerViewUnitInches: MemorySegment
     set(value) = NSRulerViewUnitInches_VH.set(NSRulerViewUnitInches_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSRulerViewUnitCentimeters typedef const NSRulerViewUnitName = (Void)*
+ * {@snippet lang=c : NSRulerViewUnitCentimeters (Void)*
  */
 private val NSRulerViewUnitCentimeters_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSRulerViewUnitCentimeters_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSRulerViewUnitCentimeters").orElseThrow().reinterpret(NSRulerViewUnitCentimeters_LAYOUT.byteSize()) }
@@ -1535,7 +1535,7 @@ var NSRulerViewUnitCentimeters: MemorySegment
     set(value) = NSRulerViewUnitCentimeters_VH.set(NSRulerViewUnitCentimeters_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSRulerViewUnitPoints typedef const NSRulerViewUnitName = (Void)*
+ * {@snippet lang=c : NSRulerViewUnitPoints (Void)*
  */
 private val NSRulerViewUnitPoints_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSRulerViewUnitPoints_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSRulerViewUnitPoints").orElseThrow().reinterpret(NSRulerViewUnitPoints_LAYOUT.byteSize()) }
@@ -1548,7 +1548,7 @@ var NSRulerViewUnitPoints: MemorySegment
     set(value) = NSRulerViewUnitPoints_VH.set(NSRulerViewUnitPoints_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSRulerViewUnitPicas typedef const NSRulerViewUnitName = (Void)*
+ * {@snippet lang=c : NSRulerViewUnitPicas (Void)*
  */
 private val NSRulerViewUnitPicas_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSRulerViewUnitPicas_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSRulerViewUnitPicas").orElseThrow().reinterpret(NSRulerViewUnitPicas_LAYOUT.byteSize()) }
@@ -1607,7 +1607,7 @@ var NSSoundPboardType: MemorySegment
     set(value) = NSSoundPboardType_VH.set(NSSoundPboardType_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSDrawerWillOpenNotification typedef NSNotificationName = typedef NSString = (Void)*
+ * {@snippet lang=c : NSDrawerWillOpenNotification (Void)*
  */
 private val NSDrawerWillOpenNotification_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSDrawerWillOpenNotification_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSDrawerWillOpenNotification").orElseThrow().reinterpret(NSDrawerWillOpenNotification_LAYOUT.byteSize()) }
@@ -1620,7 +1620,7 @@ var NSDrawerWillOpenNotification: MemorySegment
     set(value) = NSDrawerWillOpenNotification_VH.set(NSDrawerWillOpenNotification_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSDrawerDidOpenNotification typedef NSNotificationName = typedef NSString = (Void)*
+ * {@snippet lang=c : NSDrawerDidOpenNotification (Void)*
  */
 private val NSDrawerDidOpenNotification_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSDrawerDidOpenNotification_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSDrawerDidOpenNotification").orElseThrow().reinterpret(NSDrawerDidOpenNotification_LAYOUT.byteSize()) }
@@ -1633,7 +1633,7 @@ var NSDrawerDidOpenNotification: MemorySegment
     set(value) = NSDrawerDidOpenNotification_VH.set(NSDrawerDidOpenNotification_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSDrawerWillCloseNotification typedef NSNotificationName = typedef NSString = (Void)*
+ * {@snippet lang=c : NSDrawerWillCloseNotification (Void)*
  */
 private val NSDrawerWillCloseNotification_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSDrawerWillCloseNotification_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSDrawerWillCloseNotification").orElseThrow().reinterpret(NSDrawerWillCloseNotification_LAYOUT.byteSize()) }
@@ -1646,7 +1646,7 @@ var NSDrawerWillCloseNotification: MemorySegment
     set(value) = NSDrawerWillCloseNotification_VH.set(NSDrawerWillCloseNotification_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSDrawerDidCloseNotification typedef NSNotificationName = typedef NSString = (Void)*
+ * {@snippet lang=c : NSDrawerDidCloseNotification (Void)*
  */
 private val NSDrawerDidCloseNotification_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSDrawerDidCloseNotification_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSDrawerDidCloseNotification").orElseThrow().reinterpret(NSDrawerDidCloseNotification_LAYOUT.byteSize()) }
@@ -1744,7 +1744,7 @@ fun CACurrentMediaTime(): Double {
 }
 
 /**
- * {@snippet lang=c : kCAFillModeForwards typedef const CAMediaTimingFillMode = (Void)*
+ * {@snippet lang=c : kCAFillModeForwards (Void)*
  */
 private val kCAFillModeForwards_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val kCAFillModeForwards_SEGMENT: MemorySegment by lazy { LOOKUP.find("kCAFillModeForwards").orElseThrow().reinterpret(kCAFillModeForwards_LAYOUT.byteSize()) }
@@ -1759,7 +1759,7 @@ var kCAFillModeForwards: MemorySegment
     set(value) = kCAFillModeForwards_VH.set(kCAFillModeForwards_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : kCAFillModeBackwards typedef const CAMediaTimingFillMode = (Void)*
+ * {@snippet lang=c : kCAFillModeBackwards (Void)*
  */
 private val kCAFillModeBackwards_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val kCAFillModeBackwards_SEGMENT: MemorySegment by lazy { LOOKUP.find("kCAFillModeBackwards").orElseThrow().reinterpret(kCAFillModeBackwards_LAYOUT.byteSize()) }
@@ -1774,7 +1774,7 @@ var kCAFillModeBackwards: MemorySegment
     set(value) = kCAFillModeBackwards_VH.set(kCAFillModeBackwards_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : kCAFillModeBoth typedef const CAMediaTimingFillMode = (Void)*
+ * {@snippet lang=c : kCAFillModeBoth (Void)*
  */
 private val kCAFillModeBoth_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val kCAFillModeBoth_SEGMENT: MemorySegment by lazy { LOOKUP.find("kCAFillModeBoth").orElseThrow().reinterpret(kCAFillModeBoth_LAYOUT.byteSize()) }
@@ -1789,7 +1789,7 @@ var kCAFillModeBoth: MemorySegment
     set(value) = kCAFillModeBoth_VH.set(kCAFillModeBoth_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : kCAFillModeRemoved typedef const CAMediaTimingFillMode = (Void)*
+ * {@snippet lang=c : kCAFillModeRemoved (Void)*
  */
 private val kCAFillModeRemoved_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val kCAFillModeRemoved_SEGMENT: MemorySegment by lazy { LOOKUP.find("kCAFillModeRemoved").orElseThrow().reinterpret(kCAFillModeRemoved_LAYOUT.byteSize()) }
@@ -2216,7 +2216,7 @@ fun CATransform3DGetAffineTransform(allocator: SegmentAllocator, arg0: CATransfo
 }
 
 /**
- * {@snippet lang=c : CAToneMapModeAutomatic typedef const CAToneMapMode = (Void)*
+ * {@snippet lang=c : CAToneMapModeAutomatic (Void)*
  */
 private val CAToneMapModeAutomatic_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val CAToneMapModeAutomatic_SEGMENT: MemorySegment by lazy { LOOKUP.find("CAToneMapModeAutomatic").orElseThrow().reinterpret(CAToneMapModeAutomatic_LAYOUT.byteSize()) }
@@ -2232,7 +2232,7 @@ var CAToneMapModeAutomatic: MemorySegment
     set(value) = CAToneMapModeAutomatic_VH.set(CAToneMapModeAutomatic_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : CAToneMapModeNever typedef const CAToneMapMode = (Void)*
+ * {@snippet lang=c : CAToneMapModeNever (Void)*
  */
 private val CAToneMapModeNever_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val CAToneMapModeNever_SEGMENT: MemorySegment by lazy { LOOKUP.find("CAToneMapModeNever").orElseThrow().reinterpret(CAToneMapModeNever_LAYOUT.byteSize()) }
@@ -2248,7 +2248,7 @@ var CAToneMapModeNever: MemorySegment
     set(value) = CAToneMapModeNever_VH.set(CAToneMapModeNever_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : CAToneMapModeIfSupported typedef const CAToneMapMode = (Void)*
+ * {@snippet lang=c : CAToneMapModeIfSupported (Void)*
  */
 private val CAToneMapModeIfSupported_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val CAToneMapModeIfSupported_SEGMENT: MemorySegment by lazy { LOOKUP.find("CAToneMapModeIfSupported").orElseThrow().reinterpret(CAToneMapModeIfSupported_LAYOUT.byteSize()) }
@@ -2264,7 +2264,7 @@ var CAToneMapModeIfSupported: MemorySegment
     set(value) = CAToneMapModeIfSupported_VH.set(CAToneMapModeIfSupported_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : CADynamicRangeAutomatic typedef const CADynamicRange = (Void)*
+ * {@snippet lang=c : CADynamicRangeAutomatic (Void)*
  */
 private val CADynamicRangeAutomatic_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val CADynamicRangeAutomatic_SEGMENT: MemorySegment by lazy { LOOKUP.find("CADynamicRangeAutomatic").orElseThrow().reinterpret(CADynamicRangeAutomatic_LAYOUT.byteSize()) }
@@ -2280,7 +2280,7 @@ var CADynamicRangeAutomatic: MemorySegment
     set(value) = CADynamicRangeAutomatic_VH.set(CADynamicRangeAutomatic_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : CADynamicRangeStandard typedef const CADynamicRange = (Void)*
+ * {@snippet lang=c : CADynamicRangeStandard (Void)*
  */
 private val CADynamicRangeStandard_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val CADynamicRangeStandard_SEGMENT: MemorySegment by lazy { LOOKUP.find("CADynamicRangeStandard").orElseThrow().reinterpret(CADynamicRangeStandard_LAYOUT.byteSize()) }
@@ -2296,7 +2296,7 @@ var CADynamicRangeStandard: MemorySegment
     set(value) = CADynamicRangeStandard_VH.set(CADynamicRangeStandard_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : CADynamicRangeConstrainedHigh typedef const CADynamicRange = (Void)*
+ * {@snippet lang=c : CADynamicRangeConstrainedHigh (Void)*
  */
 private val CADynamicRangeConstrainedHigh_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val CADynamicRangeConstrainedHigh_SEGMENT: MemorySegment by lazy { LOOKUP.find("CADynamicRangeConstrainedHigh").orElseThrow().reinterpret(CADynamicRangeConstrainedHigh_LAYOUT.byteSize()) }
@@ -2312,7 +2312,7 @@ var CADynamicRangeConstrainedHigh: MemorySegment
     set(value) = CADynamicRangeConstrainedHigh_VH.set(CADynamicRangeConstrainedHigh_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : CADynamicRangeHigh typedef const CADynamicRange = (Void)*
+ * {@snippet lang=c : CADynamicRangeHigh (Void)*
  */
 private val CADynamicRangeHigh_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val CADynamicRangeHigh_SEGMENT: MemorySegment by lazy { LOOKUP.find("CADynamicRangeHigh").orElseThrow().reinterpret(CADynamicRangeHigh_LAYOUT.byteSize()) }
@@ -2328,7 +2328,7 @@ var CADynamicRangeHigh: MemorySegment
     set(value) = CADynamicRangeHigh_VH.set(CADynamicRangeHigh_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : kCAGravityCenter typedef const CALayerContentsGravity = (Void)*
+ * {@snippet lang=c : kCAGravityCenter (Void)*
  */
 private val kCAGravityCenter_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val kCAGravityCenter_SEGMENT: MemorySegment by lazy { LOOKUP.find("kCAGravityCenter").orElseThrow().reinterpret(kCAGravityCenter_LAYOUT.byteSize()) }
@@ -2343,7 +2343,7 @@ var kCAGravityCenter: MemorySegment
     set(value) = kCAGravityCenter_VH.set(kCAGravityCenter_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : kCAGravityTop typedef const CALayerContentsGravity = (Void)*
+ * {@snippet lang=c : kCAGravityTop (Void)*
  */
 private val kCAGravityTop_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val kCAGravityTop_SEGMENT: MemorySegment by lazy { LOOKUP.find("kCAGravityTop").orElseThrow().reinterpret(kCAGravityTop_LAYOUT.byteSize()) }
@@ -2358,7 +2358,7 @@ var kCAGravityTop: MemorySegment
     set(value) = kCAGravityTop_VH.set(kCAGravityTop_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : kCAGravityBottom typedef const CALayerContentsGravity = (Void)*
+ * {@snippet lang=c : kCAGravityBottom (Void)*
  */
 private val kCAGravityBottom_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val kCAGravityBottom_SEGMENT: MemorySegment by lazy { LOOKUP.find("kCAGravityBottom").orElseThrow().reinterpret(kCAGravityBottom_LAYOUT.byteSize()) }
@@ -2373,7 +2373,7 @@ var kCAGravityBottom: MemorySegment
     set(value) = kCAGravityBottom_VH.set(kCAGravityBottom_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : kCAGravityLeft typedef const CALayerContentsGravity = (Void)*
+ * {@snippet lang=c : kCAGravityLeft (Void)*
  */
 private val kCAGravityLeft_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val kCAGravityLeft_SEGMENT: MemorySegment by lazy { LOOKUP.find("kCAGravityLeft").orElseThrow().reinterpret(kCAGravityLeft_LAYOUT.byteSize()) }
@@ -2388,7 +2388,7 @@ var kCAGravityLeft: MemorySegment
     set(value) = kCAGravityLeft_VH.set(kCAGravityLeft_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : kCAGravityRight typedef const CALayerContentsGravity = (Void)*
+ * {@snippet lang=c : kCAGravityRight (Void)*
  */
 private val kCAGravityRight_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val kCAGravityRight_SEGMENT: MemorySegment by lazy { LOOKUP.find("kCAGravityRight").orElseThrow().reinterpret(kCAGravityRight_LAYOUT.byteSize()) }
@@ -2403,7 +2403,7 @@ var kCAGravityRight: MemorySegment
     set(value) = kCAGravityRight_VH.set(kCAGravityRight_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : kCAGravityTopLeft typedef const CALayerContentsGravity = (Void)*
+ * {@snippet lang=c : kCAGravityTopLeft (Void)*
  */
 private val kCAGravityTopLeft_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val kCAGravityTopLeft_SEGMENT: MemorySegment by lazy { LOOKUP.find("kCAGravityTopLeft").orElseThrow().reinterpret(kCAGravityTopLeft_LAYOUT.byteSize()) }
@@ -2418,7 +2418,7 @@ var kCAGravityTopLeft: MemorySegment
     set(value) = kCAGravityTopLeft_VH.set(kCAGravityTopLeft_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : kCAGravityTopRight typedef const CALayerContentsGravity = (Void)*
+ * {@snippet lang=c : kCAGravityTopRight (Void)*
  */
 private val kCAGravityTopRight_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val kCAGravityTopRight_SEGMENT: MemorySegment by lazy { LOOKUP.find("kCAGravityTopRight").orElseThrow().reinterpret(kCAGravityTopRight_LAYOUT.byteSize()) }
@@ -2433,7 +2433,7 @@ var kCAGravityTopRight: MemorySegment
     set(value) = kCAGravityTopRight_VH.set(kCAGravityTopRight_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : kCAGravityBottomLeft typedef const CALayerContentsGravity = (Void)*
+ * {@snippet lang=c : kCAGravityBottomLeft (Void)*
  */
 private val kCAGravityBottomLeft_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val kCAGravityBottomLeft_SEGMENT: MemorySegment by lazy { LOOKUP.find("kCAGravityBottomLeft").orElseThrow().reinterpret(kCAGravityBottomLeft_LAYOUT.byteSize()) }
@@ -2448,7 +2448,7 @@ var kCAGravityBottomLeft: MemorySegment
     set(value) = kCAGravityBottomLeft_VH.set(kCAGravityBottomLeft_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : kCAGravityBottomRight typedef const CALayerContentsGravity = (Void)*
+ * {@snippet lang=c : kCAGravityBottomRight (Void)*
  */
 private val kCAGravityBottomRight_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val kCAGravityBottomRight_SEGMENT: MemorySegment by lazy { LOOKUP.find("kCAGravityBottomRight").orElseThrow().reinterpret(kCAGravityBottomRight_LAYOUT.byteSize()) }
@@ -2463,7 +2463,7 @@ var kCAGravityBottomRight: MemorySegment
     set(value) = kCAGravityBottomRight_VH.set(kCAGravityBottomRight_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : kCAGravityResize typedef const CALayerContentsGravity = (Void)*
+ * {@snippet lang=c : kCAGravityResize (Void)*
  */
 private val kCAGravityResize_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val kCAGravityResize_SEGMENT: MemorySegment by lazy { LOOKUP.find("kCAGravityResize").orElseThrow().reinterpret(kCAGravityResize_LAYOUT.byteSize()) }
@@ -2478,7 +2478,7 @@ var kCAGravityResize: MemorySegment
     set(value) = kCAGravityResize_VH.set(kCAGravityResize_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : kCAGravityResizeAspect typedef const CALayerContentsGravity = (Void)*
+ * {@snippet lang=c : kCAGravityResizeAspect (Void)*
  */
 private val kCAGravityResizeAspect_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val kCAGravityResizeAspect_SEGMENT: MemorySegment by lazy { LOOKUP.find("kCAGravityResizeAspect").orElseThrow().reinterpret(kCAGravityResizeAspect_LAYOUT.byteSize()) }
@@ -2493,7 +2493,7 @@ var kCAGravityResizeAspect: MemorySegment
     set(value) = kCAGravityResizeAspect_VH.set(kCAGravityResizeAspect_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : kCAGravityResizeAspectFill typedef const CALayerContentsGravity = (Void)*
+ * {@snippet lang=c : kCAGravityResizeAspectFill (Void)*
  */
 private val kCAGravityResizeAspectFill_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val kCAGravityResizeAspectFill_SEGMENT: MemorySegment by lazy { LOOKUP.find("kCAGravityResizeAspectFill").orElseThrow().reinterpret(kCAGravityResizeAspectFill_LAYOUT.byteSize()) }
@@ -2508,7 +2508,7 @@ var kCAGravityResizeAspectFill: MemorySegment
     set(value) = kCAGravityResizeAspectFill_VH.set(kCAGravityResizeAspectFill_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : kCAContentsFormatRGBA8Uint typedef const CALayerContentsFormat = (Void)*
+ * {@snippet lang=c : kCAContentsFormatRGBA8Uint (Void)*
  */
 private val kCAContentsFormatRGBA8Uint_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val kCAContentsFormatRGBA8Uint_SEGMENT: MemorySegment by lazy { LOOKUP.find("kCAContentsFormatRGBA8Uint").orElseThrow().reinterpret(kCAContentsFormatRGBA8Uint_LAYOUT.byteSize()) }
@@ -2523,7 +2523,7 @@ var kCAContentsFormatRGBA8Uint: MemorySegment
     set(value) = kCAContentsFormatRGBA8Uint_VH.set(kCAContentsFormatRGBA8Uint_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : kCAContentsFormatRGBA16Float typedef const CALayerContentsFormat = (Void)*
+ * {@snippet lang=c : kCAContentsFormatRGBA16Float (Void)*
  */
 private val kCAContentsFormatRGBA16Float_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val kCAContentsFormatRGBA16Float_SEGMENT: MemorySegment by lazy { LOOKUP.find("kCAContentsFormatRGBA16Float").orElseThrow().reinterpret(kCAContentsFormatRGBA16Float_LAYOUT.byteSize()) }
@@ -2538,7 +2538,7 @@ var kCAContentsFormatRGBA16Float: MemorySegment
     set(value) = kCAContentsFormatRGBA16Float_VH.set(kCAContentsFormatRGBA16Float_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : kCAContentsFormatGray8Uint typedef const CALayerContentsFormat = (Void)*
+ * {@snippet lang=c : kCAContentsFormatGray8Uint (Void)*
  */
 private val kCAContentsFormatGray8Uint_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val kCAContentsFormatGray8Uint_SEGMENT: MemorySegment by lazy { LOOKUP.find("kCAContentsFormatGray8Uint").orElseThrow().reinterpret(kCAContentsFormatGray8Uint_LAYOUT.byteSize()) }
@@ -2553,7 +2553,7 @@ var kCAContentsFormatGray8Uint: MemorySegment
     set(value) = kCAContentsFormatGray8Uint_VH.set(kCAContentsFormatGray8Uint_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : kCAContentsFormatAutomatic typedef const CALayerContentsFormat = (Void)*
+ * {@snippet lang=c : kCAContentsFormatAutomatic (Void)*
  */
 private val kCAContentsFormatAutomatic_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val kCAContentsFormatAutomatic_SEGMENT: MemorySegment by lazy { LOOKUP.find("kCAContentsFormatAutomatic").orElseThrow().reinterpret(kCAContentsFormatAutomatic_LAYOUT.byteSize()) }
@@ -2568,7 +2568,7 @@ var kCAContentsFormatAutomatic: MemorySegment
     set(value) = kCAContentsFormatAutomatic_VH.set(kCAContentsFormatAutomatic_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : kCAFilterNearest typedef const CALayerContentsFilter = (Void)*
+ * {@snippet lang=c : kCAFilterNearest (Void)*
  */
 private val kCAFilterNearest_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val kCAFilterNearest_SEGMENT: MemorySegment by lazy { LOOKUP.find("kCAFilterNearest").orElseThrow().reinterpret(kCAFilterNearest_LAYOUT.byteSize()) }
@@ -2583,7 +2583,7 @@ var kCAFilterNearest: MemorySegment
     set(value) = kCAFilterNearest_VH.set(kCAFilterNearest_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : kCAFilterLinear typedef const CALayerContentsFilter = (Void)*
+ * {@snippet lang=c : kCAFilterLinear (Void)*
  */
 private val kCAFilterLinear_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val kCAFilterLinear_SEGMENT: MemorySegment by lazy { LOOKUP.find("kCAFilterLinear").orElseThrow().reinterpret(kCAFilterLinear_LAYOUT.byteSize()) }
@@ -2598,7 +2598,7 @@ var kCAFilterLinear: MemorySegment
     set(value) = kCAFilterLinear_VH.set(kCAFilterLinear_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : kCAFilterTrilinear typedef const CALayerContentsFilter = (Void)*
+ * {@snippet lang=c : kCAFilterTrilinear (Void)*
  */
 private val kCAFilterTrilinear_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val kCAFilterTrilinear_SEGMENT: MemorySegment by lazy { LOOKUP.find("kCAFilterTrilinear").orElseThrow().reinterpret(kCAFilterTrilinear_LAYOUT.byteSize()) }
@@ -2613,7 +2613,7 @@ var kCAFilterTrilinear: MemorySegment
     set(value) = kCAFilterTrilinear_VH.set(kCAFilterTrilinear_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : kCACornerCurveCircular typedef const CALayerCornerCurve = (Void)*
+ * {@snippet lang=c : kCACornerCurveCircular (Void)*
  */
 private val kCACornerCurveCircular_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val kCACornerCurveCircular_SEGMENT: MemorySegment by lazy { LOOKUP.find("kCACornerCurveCircular").orElseThrow().reinterpret(kCACornerCurveCircular_LAYOUT.byteSize()) }
@@ -2628,7 +2628,7 @@ var kCACornerCurveCircular: MemorySegment
     set(value) = kCACornerCurveCircular_VH.set(kCACornerCurveCircular_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : kCACornerCurveContinuous typedef const CALayerCornerCurve = (Void)*
+ * {@snippet lang=c : kCACornerCurveContinuous (Void)*
  */
 private val kCACornerCurveContinuous_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val kCACornerCurveContinuous_SEGMENT: MemorySegment by lazy { LOOKUP.find("kCACornerCurveContinuous").orElseThrow().reinterpret(kCACornerCurveContinuous_LAYOUT.byteSize()) }
@@ -3056,7 +3056,7 @@ var NSRuleEditorRowsDidChangeNotification: MemorySegment
     set(value) = NSRuleEditorRowsDidChangeNotification_VH.set(NSRuleEditorRowsDidChangeNotification_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSTextInputContextKeyboardSelectionDidChangeNotification typedef NSNotificationName = typedef NSString = (Void)*
+ * {@snippet lang=c : NSTextInputContextKeyboardSelectionDidChangeNotification (Void)*
  */
 private val NSTextInputContextKeyboardSelectionDidChangeNotification_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSTextInputContextKeyboardSelectionDidChangeNotification_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSTextInputContextKeyboardSelectionDidChangeNotification").orElseThrow().reinterpret(NSTextInputContextKeyboardSelectionDidChangeNotification_LAYOUT.byteSize()) }
@@ -3069,7 +3069,7 @@ var NSTextInputContextKeyboardSelectionDidChangeNotification: MemorySegment
     set(value) = NSTextInputContextKeyboardSelectionDidChangeNotification_VH.set(NSTextInputContextKeyboardSelectionDidChangeNotification_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSApplicationDidFinishRestoringWindowsNotification typedef const NSNotificationName = (Void)*
+ * {@snippet lang=c : NSApplicationDidFinishRestoringWindowsNotification (Void)*
  */
 private val NSApplicationDidFinishRestoringWindowsNotification_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSApplicationDidFinishRestoringWindowsNotification_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSApplicationDidFinishRestoringWindowsNotification").orElseThrow().reinterpret(NSApplicationDidFinishRestoringWindowsNotification_LAYOUT.byteSize()) }
@@ -3082,7 +3082,7 @@ var NSApplicationDidFinishRestoringWindowsNotification: MemorySegment
     set(value) = NSApplicationDidFinishRestoringWindowsNotification_VH.set(NSApplicationDidFinishRestoringWindowsNotification_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSTextAlternativesSelectedAlternativeStringNotification typedef NSNotificationName = typedef NSString = (Void)*
+ * {@snippet lang=c : NSTextAlternativesSelectedAlternativeStringNotification (Void)*
  */
 private val NSTextAlternativesSelectedAlternativeStringNotification_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSTextAlternativesSelectedAlternativeStringNotification_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSTextAlternativesSelectedAlternativeStringNotification").orElseThrow().reinterpret(NSTextAlternativesSelectedAlternativeStringNotification_LAYOUT.byteSize()) }
@@ -3150,7 +3150,7 @@ var NSTypeIdentifierTransitInformationText: MemorySegment
     set(value) = NSTypeIdentifierTransitInformationText_VH.set(NSTypeIdentifierTransitInformationText_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : NSTextContentStorageUnsupportedAttributeAddedNotification typedef NSNotificationName = typedef NSString = (Void)*
+ * {@snippet lang=c : NSTextContentStorageUnsupportedAttributeAddedNotification (Void)*
  */
 private val NSTextContentStorageUnsupportedAttributeAddedNotification_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val NSTextContentStorageUnsupportedAttributeAddedNotification_SEGMENT: MemorySegment by lazy { LOOKUP.find("NSTextContentStorageUnsupportedAttributeAddedNotification").orElseThrow().reinterpret(NSTextContentStorageUnsupportedAttributeAddedNotification_LAYOUT.byteSize()) }
@@ -3166,7 +3166,7 @@ var NSTextContentStorageUnsupportedAttributeAddedNotification: MemorySegment
     set(value) = NSTextContentStorageUnsupportedAttributeAddedNotification_VH.set(NSTextContentStorageUnsupportedAttributeAddedNotification_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : CHHapticEventParameterIDHapticIntensity typedef CHHapticEventParameterID = typedef NSString = (Void)*
+ * {@snippet lang=c : CHHapticEventParameterIDHapticIntensity (Void)*
  */
 private val CHHapticEventParameterIDHapticIntensity_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val CHHapticEventParameterIDHapticIntensity_SEGMENT: MemorySegment by lazy { LOOKUP.find("CHHapticEventParameterIDHapticIntensity").orElseThrow().reinterpret(CHHapticEventParameterIDHapticIntensity_LAYOUT.byteSize()) }
@@ -3182,7 +3182,7 @@ var CHHapticEventParameterIDHapticIntensity: MemorySegment
     set(value) = CHHapticEventParameterIDHapticIntensity_VH.set(CHHapticEventParameterIDHapticIntensity_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : CHHapticEventParameterIDHapticSharpness typedef CHHapticEventParameterID = typedef NSString = (Void)*
+ * {@snippet lang=c : CHHapticEventParameterIDHapticSharpness (Void)*
  */
 private val CHHapticEventParameterIDHapticSharpness_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val CHHapticEventParameterIDHapticSharpness_SEGMENT: MemorySegment by lazy { LOOKUP.find("CHHapticEventParameterIDHapticSharpness").orElseThrow().reinterpret(CHHapticEventParameterIDHapticSharpness_LAYOUT.byteSize()) }
@@ -3198,7 +3198,7 @@ var CHHapticEventParameterIDHapticSharpness: MemorySegment
     set(value) = CHHapticEventParameterIDHapticSharpness_VH.set(CHHapticEventParameterIDHapticSharpness_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : CHHapticEventParameterIDAttackTime typedef CHHapticEventParameterID = typedef NSString = (Void)*
+ * {@snippet lang=c : CHHapticEventParameterIDAttackTime (Void)*
  */
 private val CHHapticEventParameterIDAttackTime_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val CHHapticEventParameterIDAttackTime_SEGMENT: MemorySegment by lazy { LOOKUP.find("CHHapticEventParameterIDAttackTime").orElseThrow().reinterpret(CHHapticEventParameterIDAttackTime_LAYOUT.byteSize()) }
@@ -3214,7 +3214,7 @@ var CHHapticEventParameterIDAttackTime: MemorySegment
     set(value) = CHHapticEventParameterIDAttackTime_VH.set(CHHapticEventParameterIDAttackTime_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : CHHapticEventParameterIDDecayTime typedef CHHapticEventParameterID = typedef NSString = (Void)*
+ * {@snippet lang=c : CHHapticEventParameterIDDecayTime (Void)*
  */
 private val CHHapticEventParameterIDDecayTime_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val CHHapticEventParameterIDDecayTime_SEGMENT: MemorySegment by lazy { LOOKUP.find("CHHapticEventParameterIDDecayTime").orElseThrow().reinterpret(CHHapticEventParameterIDDecayTime_LAYOUT.byteSize()) }
@@ -3230,7 +3230,7 @@ var CHHapticEventParameterIDDecayTime: MemorySegment
     set(value) = CHHapticEventParameterIDDecayTime_VH.set(CHHapticEventParameterIDDecayTime_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : CHHapticEventParameterIDReleaseTime typedef CHHapticEventParameterID = typedef NSString = (Void)*
+ * {@snippet lang=c : CHHapticEventParameterIDReleaseTime (Void)*
  */
 private val CHHapticEventParameterIDReleaseTime_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val CHHapticEventParameterIDReleaseTime_SEGMENT: MemorySegment by lazy { LOOKUP.find("CHHapticEventParameterIDReleaseTime").orElseThrow().reinterpret(CHHapticEventParameterIDReleaseTime_LAYOUT.byteSize()) }
@@ -3246,7 +3246,7 @@ var CHHapticEventParameterIDReleaseTime: MemorySegment
     set(value) = CHHapticEventParameterIDReleaseTime_VH.set(CHHapticEventParameterIDReleaseTime_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : CHHapticEventParameterIDSustained typedef CHHapticEventParameterID = typedef NSString = (Void)*
+ * {@snippet lang=c : CHHapticEventParameterIDSustained (Void)*
  */
 private val CHHapticEventParameterIDSustained_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val CHHapticEventParameterIDSustained_SEGMENT: MemorySegment by lazy { LOOKUP.find("CHHapticEventParameterIDSustained").orElseThrow().reinterpret(CHHapticEventParameterIDSustained_LAYOUT.byteSize()) }
@@ -3262,7 +3262,7 @@ var CHHapticEventParameterIDSustained: MemorySegment
     set(value) = CHHapticEventParameterIDSustained_VH.set(CHHapticEventParameterIDSustained_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : CHHapticEventParameterIDAudioVolume typedef CHHapticEventParameterID = typedef NSString = (Void)*
+ * {@snippet lang=c : CHHapticEventParameterIDAudioVolume (Void)*
  */
 private val CHHapticEventParameterIDAudioVolume_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val CHHapticEventParameterIDAudioVolume_SEGMENT: MemorySegment by lazy { LOOKUP.find("CHHapticEventParameterIDAudioVolume").orElseThrow().reinterpret(CHHapticEventParameterIDAudioVolume_LAYOUT.byteSize()) }
@@ -3278,7 +3278,7 @@ var CHHapticEventParameterIDAudioVolume: MemorySegment
     set(value) = CHHapticEventParameterIDAudioVolume_VH.set(CHHapticEventParameterIDAudioVolume_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : CHHapticEventParameterIDAudioPitch typedef CHHapticEventParameterID = typedef NSString = (Void)*
+ * {@snippet lang=c : CHHapticEventParameterIDAudioPitch (Void)*
  */
 private val CHHapticEventParameterIDAudioPitch_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val CHHapticEventParameterIDAudioPitch_SEGMENT: MemorySegment by lazy { LOOKUP.find("CHHapticEventParameterIDAudioPitch").orElseThrow().reinterpret(CHHapticEventParameterIDAudioPitch_LAYOUT.byteSize()) }
@@ -3294,7 +3294,7 @@ var CHHapticEventParameterIDAudioPitch: MemorySegment
     set(value) = CHHapticEventParameterIDAudioPitch_VH.set(CHHapticEventParameterIDAudioPitch_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : CHHapticEventParameterIDAudioPan typedef CHHapticEventParameterID = typedef NSString = (Void)*
+ * {@snippet lang=c : CHHapticEventParameterIDAudioPan (Void)*
  */
 private val CHHapticEventParameterIDAudioPan_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val CHHapticEventParameterIDAudioPan_SEGMENT: MemorySegment by lazy { LOOKUP.find("CHHapticEventParameterIDAudioPan").orElseThrow().reinterpret(CHHapticEventParameterIDAudioPan_LAYOUT.byteSize()) }
@@ -3310,7 +3310,7 @@ var CHHapticEventParameterIDAudioPan: MemorySegment
     set(value) = CHHapticEventParameterIDAudioPan_VH.set(CHHapticEventParameterIDAudioPan_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : CHHapticEventParameterIDAudioBrightness typedef CHHapticEventParameterID = typedef NSString = (Void)*
+ * {@snippet lang=c : CHHapticEventParameterIDAudioBrightness (Void)*
  */
 private val CHHapticEventParameterIDAudioBrightness_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val CHHapticEventParameterIDAudioBrightness_SEGMENT: MemorySegment by lazy { LOOKUP.find("CHHapticEventParameterIDAudioBrightness").orElseThrow().reinterpret(CHHapticEventParameterIDAudioBrightness_LAYOUT.byteSize()) }
@@ -3326,7 +3326,7 @@ var CHHapticEventParameterIDAudioBrightness: MemorySegment
     set(value) = CHHapticEventParameterIDAudioBrightness_VH.set(CHHapticEventParameterIDAudioBrightness_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : CHHapticDynamicParameterIDHapticIntensityControl typedef CHHapticDynamicParameterID = typedef NSString = (Void)*
+ * {@snippet lang=c : CHHapticDynamicParameterIDHapticIntensityControl (Void)*
  */
 private val CHHapticDynamicParameterIDHapticIntensityControl_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val CHHapticDynamicParameterIDHapticIntensityControl_SEGMENT: MemorySegment by lazy { LOOKUP.find("CHHapticDynamicParameterIDHapticIntensityControl").orElseThrow().reinterpret(CHHapticDynamicParameterIDHapticIntensityControl_LAYOUT.byteSize()) }
@@ -3342,7 +3342,7 @@ var CHHapticDynamicParameterIDHapticIntensityControl: MemorySegment
     set(value) = CHHapticDynamicParameterIDHapticIntensityControl_VH.set(CHHapticDynamicParameterIDHapticIntensityControl_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : CHHapticDynamicParameterIDHapticSharpnessControl typedef CHHapticDynamicParameterID = typedef NSString = (Void)*
+ * {@snippet lang=c : CHHapticDynamicParameterIDHapticSharpnessControl (Void)*
  */
 private val CHHapticDynamicParameterIDHapticSharpnessControl_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val CHHapticDynamicParameterIDHapticSharpnessControl_SEGMENT: MemorySegment by lazy { LOOKUP.find("CHHapticDynamicParameterIDHapticSharpnessControl").orElseThrow().reinterpret(CHHapticDynamicParameterIDHapticSharpnessControl_LAYOUT.byteSize()) }
@@ -3358,7 +3358,7 @@ var CHHapticDynamicParameterIDHapticSharpnessControl: MemorySegment
     set(value) = CHHapticDynamicParameterIDHapticSharpnessControl_VH.set(CHHapticDynamicParameterIDHapticSharpnessControl_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : CHHapticDynamicParameterIDHapticAttackTimeControl typedef CHHapticDynamicParameterID = typedef NSString = (Void)*
+ * {@snippet lang=c : CHHapticDynamicParameterIDHapticAttackTimeControl (Void)*
  */
 private val CHHapticDynamicParameterIDHapticAttackTimeControl_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val CHHapticDynamicParameterIDHapticAttackTimeControl_SEGMENT: MemorySegment by lazy { LOOKUP.find("CHHapticDynamicParameterIDHapticAttackTimeControl").orElseThrow().reinterpret(CHHapticDynamicParameterIDHapticAttackTimeControl_LAYOUT.byteSize()) }
@@ -3374,7 +3374,7 @@ var CHHapticDynamicParameterIDHapticAttackTimeControl: MemorySegment
     set(value) = CHHapticDynamicParameterIDHapticAttackTimeControl_VH.set(CHHapticDynamicParameterIDHapticAttackTimeControl_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : CHHapticDynamicParameterIDHapticDecayTimeControl typedef CHHapticDynamicParameterID = typedef NSString = (Void)*
+ * {@snippet lang=c : CHHapticDynamicParameterIDHapticDecayTimeControl (Void)*
  */
 private val CHHapticDynamicParameterIDHapticDecayTimeControl_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val CHHapticDynamicParameterIDHapticDecayTimeControl_SEGMENT: MemorySegment by lazy { LOOKUP.find("CHHapticDynamicParameterIDHapticDecayTimeControl").orElseThrow().reinterpret(CHHapticDynamicParameterIDHapticDecayTimeControl_LAYOUT.byteSize()) }
@@ -3390,7 +3390,7 @@ var CHHapticDynamicParameterIDHapticDecayTimeControl: MemorySegment
     set(value) = CHHapticDynamicParameterIDHapticDecayTimeControl_VH.set(CHHapticDynamicParameterIDHapticDecayTimeControl_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : CHHapticDynamicParameterIDHapticReleaseTimeControl typedef CHHapticDynamicParameterID = typedef NSString = (Void)*
+ * {@snippet lang=c : CHHapticDynamicParameterIDHapticReleaseTimeControl (Void)*
  */
 private val CHHapticDynamicParameterIDHapticReleaseTimeControl_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val CHHapticDynamicParameterIDHapticReleaseTimeControl_SEGMENT: MemorySegment by lazy { LOOKUP.find("CHHapticDynamicParameterIDHapticReleaseTimeControl").orElseThrow().reinterpret(CHHapticDynamicParameterIDHapticReleaseTimeControl_LAYOUT.byteSize()) }
@@ -3406,7 +3406,7 @@ var CHHapticDynamicParameterIDHapticReleaseTimeControl: MemorySegment
     set(value) = CHHapticDynamicParameterIDHapticReleaseTimeControl_VH.set(CHHapticDynamicParameterIDHapticReleaseTimeControl_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : CHHapticDynamicParameterIDAudioVolumeControl typedef CHHapticDynamicParameterID = typedef NSString = (Void)*
+ * {@snippet lang=c : CHHapticDynamicParameterIDAudioVolumeControl (Void)*
  */
 private val CHHapticDynamicParameterIDAudioVolumeControl_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val CHHapticDynamicParameterIDAudioVolumeControl_SEGMENT: MemorySegment by lazy { LOOKUP.find("CHHapticDynamicParameterIDAudioVolumeControl").orElseThrow().reinterpret(CHHapticDynamicParameterIDAudioVolumeControl_LAYOUT.byteSize()) }
@@ -3422,7 +3422,7 @@ var CHHapticDynamicParameterIDAudioVolumeControl: MemorySegment
     set(value) = CHHapticDynamicParameterIDAudioVolumeControl_VH.set(CHHapticDynamicParameterIDAudioVolumeControl_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : CHHapticDynamicParameterIDAudioPanControl typedef CHHapticDynamicParameterID = typedef NSString = (Void)*
+ * {@snippet lang=c : CHHapticDynamicParameterIDAudioPanControl (Void)*
  */
 private val CHHapticDynamicParameterIDAudioPanControl_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val CHHapticDynamicParameterIDAudioPanControl_SEGMENT: MemorySegment by lazy { LOOKUP.find("CHHapticDynamicParameterIDAudioPanControl").orElseThrow().reinterpret(CHHapticDynamicParameterIDAudioPanControl_LAYOUT.byteSize()) }
@@ -3438,7 +3438,7 @@ var CHHapticDynamicParameterIDAudioPanControl: MemorySegment
     set(value) = CHHapticDynamicParameterIDAudioPanControl_VH.set(CHHapticDynamicParameterIDAudioPanControl_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : CHHapticDynamicParameterIDAudioBrightnessControl typedef CHHapticDynamicParameterID = typedef NSString = (Void)*
+ * {@snippet lang=c : CHHapticDynamicParameterIDAudioBrightnessControl (Void)*
  */
 private val CHHapticDynamicParameterIDAudioBrightnessControl_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val CHHapticDynamicParameterIDAudioBrightnessControl_SEGMENT: MemorySegment by lazy { LOOKUP.find("CHHapticDynamicParameterIDAudioBrightnessControl").orElseThrow().reinterpret(CHHapticDynamicParameterIDAudioBrightnessControl_LAYOUT.byteSize()) }
@@ -3454,7 +3454,7 @@ var CHHapticDynamicParameterIDAudioBrightnessControl: MemorySegment
     set(value) = CHHapticDynamicParameterIDAudioBrightnessControl_VH.set(CHHapticDynamicParameterIDAudioBrightnessControl_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : CHHapticDynamicParameterIDAudioPitchControl typedef CHHapticDynamicParameterID = typedef NSString = (Void)*
+ * {@snippet lang=c : CHHapticDynamicParameterIDAudioPitchControl (Void)*
  */
 private val CHHapticDynamicParameterIDAudioPitchControl_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val CHHapticDynamicParameterIDAudioPitchControl_SEGMENT: MemorySegment by lazy { LOOKUP.find("CHHapticDynamicParameterIDAudioPitchControl").orElseThrow().reinterpret(CHHapticDynamicParameterIDAudioPitchControl_LAYOUT.byteSize()) }
@@ -3470,7 +3470,7 @@ var CHHapticDynamicParameterIDAudioPitchControl: MemorySegment
     set(value) = CHHapticDynamicParameterIDAudioPitchControl_VH.set(CHHapticDynamicParameterIDAudioPitchControl_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : CHHapticDynamicParameterIDAudioAttackTimeControl typedef CHHapticDynamicParameterID = typedef NSString = (Void)*
+ * {@snippet lang=c : CHHapticDynamicParameterIDAudioAttackTimeControl (Void)*
  */
 private val CHHapticDynamicParameterIDAudioAttackTimeControl_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val CHHapticDynamicParameterIDAudioAttackTimeControl_SEGMENT: MemorySegment by lazy { LOOKUP.find("CHHapticDynamicParameterIDAudioAttackTimeControl").orElseThrow().reinterpret(CHHapticDynamicParameterIDAudioAttackTimeControl_LAYOUT.byteSize()) }
@@ -3486,7 +3486,7 @@ var CHHapticDynamicParameterIDAudioAttackTimeControl: MemorySegment
     set(value) = CHHapticDynamicParameterIDAudioAttackTimeControl_VH.set(CHHapticDynamicParameterIDAudioAttackTimeControl_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : CHHapticDynamicParameterIDAudioDecayTimeControl typedef CHHapticDynamicParameterID = typedef NSString = (Void)*
+ * {@snippet lang=c : CHHapticDynamicParameterIDAudioDecayTimeControl (Void)*
  */
 private val CHHapticDynamicParameterIDAudioDecayTimeControl_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val CHHapticDynamicParameterIDAudioDecayTimeControl_SEGMENT: MemorySegment by lazy { LOOKUP.find("CHHapticDynamicParameterIDAudioDecayTimeControl").orElseThrow().reinterpret(CHHapticDynamicParameterIDAudioDecayTimeControl_LAYOUT.byteSize()) }
@@ -3502,7 +3502,7 @@ var CHHapticDynamicParameterIDAudioDecayTimeControl: MemorySegment
     set(value) = CHHapticDynamicParameterIDAudioDecayTimeControl_VH.set(CHHapticDynamicParameterIDAudioDecayTimeControl_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : CHHapticDynamicParameterIDAudioReleaseTimeControl typedef CHHapticDynamicParameterID = typedef NSString = (Void)*
+ * {@snippet lang=c : CHHapticDynamicParameterIDAudioReleaseTimeControl (Void)*
  */
 private val CHHapticDynamicParameterIDAudioReleaseTimeControl_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val CHHapticDynamicParameterIDAudioReleaseTimeControl_SEGMENT: MemorySegment by lazy { LOOKUP.find("CHHapticDynamicParameterIDAudioReleaseTimeControl").orElseThrow().reinterpret(CHHapticDynamicParameterIDAudioReleaseTimeControl_LAYOUT.byteSize()) }
@@ -3518,7 +3518,7 @@ var CHHapticDynamicParameterIDAudioReleaseTimeControl: MemorySegment
     set(value) = CHHapticDynamicParameterIDAudioReleaseTimeControl_VH.set(CHHapticDynamicParameterIDAudioReleaseTimeControl_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : CHHapticEventTypeHapticTransient typedef CHHapticEventType = typedef NSString = (Void)*
+ * {@snippet lang=c : CHHapticEventTypeHapticTransient (Void)*
  */
 private val CHHapticEventTypeHapticTransient_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val CHHapticEventTypeHapticTransient_SEGMENT: MemorySegment by lazy { LOOKUP.find("CHHapticEventTypeHapticTransient").orElseThrow().reinterpret(CHHapticEventTypeHapticTransient_LAYOUT.byteSize()) }
@@ -3534,7 +3534,7 @@ var CHHapticEventTypeHapticTransient: MemorySegment
     set(value) = CHHapticEventTypeHapticTransient_VH.set(CHHapticEventTypeHapticTransient_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : CHHapticEventTypeHapticContinuous typedef CHHapticEventType = typedef NSString = (Void)*
+ * {@snippet lang=c : CHHapticEventTypeHapticContinuous (Void)*
  */
 private val CHHapticEventTypeHapticContinuous_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val CHHapticEventTypeHapticContinuous_SEGMENT: MemorySegment by lazy { LOOKUP.find("CHHapticEventTypeHapticContinuous").orElseThrow().reinterpret(CHHapticEventTypeHapticContinuous_LAYOUT.byteSize()) }
@@ -3550,7 +3550,7 @@ var CHHapticEventTypeHapticContinuous: MemorySegment
     set(value) = CHHapticEventTypeHapticContinuous_VH.set(CHHapticEventTypeHapticContinuous_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : CHHapticEventTypeAudioContinuous typedef CHHapticEventType = typedef NSString = (Void)*
+ * {@snippet lang=c : CHHapticEventTypeAudioContinuous (Void)*
  */
 private val CHHapticEventTypeAudioContinuous_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val CHHapticEventTypeAudioContinuous_SEGMENT: MemorySegment by lazy { LOOKUP.find("CHHapticEventTypeAudioContinuous").orElseThrow().reinterpret(CHHapticEventTypeAudioContinuous_LAYOUT.byteSize()) }
@@ -3566,7 +3566,7 @@ var CHHapticEventTypeAudioContinuous: MemorySegment
     set(value) = CHHapticEventTypeAudioContinuous_VH.set(CHHapticEventTypeAudioContinuous_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : CHHapticEventTypeAudioCustom typedef CHHapticEventType = typedef NSString = (Void)*
+ * {@snippet lang=c : CHHapticEventTypeAudioCustom (Void)*
  */
 private val CHHapticEventTypeAudioCustom_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val CHHapticEventTypeAudioCustom_SEGMENT: MemorySegment by lazy { LOOKUP.find("CHHapticEventTypeAudioCustom").orElseThrow().reinterpret(CHHapticEventTypeAudioCustom_LAYOUT.byteSize()) }
@@ -3582,7 +3582,7 @@ var CHHapticEventTypeAudioCustom: MemorySegment
     set(value) = CHHapticEventTypeAudioCustom_VH.set(CHHapticEventTypeAudioCustom_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : CHHapticAudioResourceKeyUseVolumeEnvelope typedef CHHapticAudioResourceKey = typedef NSString = (Void)*
+ * {@snippet lang=c : CHHapticAudioResourceKeyUseVolumeEnvelope (Void)*
  */
 private val CHHapticAudioResourceKeyUseVolumeEnvelope_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val CHHapticAudioResourceKeyUseVolumeEnvelope_SEGMENT: MemorySegment by lazy { LOOKUP.find("CHHapticAudioResourceKeyUseVolumeEnvelope").orElseThrow().reinterpret(CHHapticAudioResourceKeyUseVolumeEnvelope_LAYOUT.byteSize()) }
@@ -3598,7 +3598,7 @@ var CHHapticAudioResourceKeyUseVolumeEnvelope: MemorySegment
     set(value) = CHHapticAudioResourceKeyUseVolumeEnvelope_VH.set(CHHapticAudioResourceKeyUseVolumeEnvelope_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : CHHapticAudioResourceKeyLoopEnabled typedef CHHapticAudioResourceKey = typedef NSString = (Void)*
+ * {@snippet lang=c : CHHapticAudioResourceKeyLoopEnabled (Void)*
  */
 private val CHHapticAudioResourceKeyLoopEnabled_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val CHHapticAudioResourceKeyLoopEnabled_SEGMENT: MemorySegment by lazy { LOOKUP.find("CHHapticAudioResourceKeyLoopEnabled").orElseThrow().reinterpret(CHHapticAudioResourceKeyLoopEnabled_LAYOUT.byteSize()) }
@@ -3614,7 +3614,7 @@ var CHHapticAudioResourceKeyLoopEnabled: MemorySegment
     set(value) = CHHapticAudioResourceKeyLoopEnabled_VH.set(CHHapticAudioResourceKeyLoopEnabled_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : CHHapticPatternKeyVersion typedef CHHapticPatternKey = typedef NSString = (Void)*
+ * {@snippet lang=c : CHHapticPatternKeyVersion (Void)*
  */
 private val CHHapticPatternKeyVersion_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val CHHapticPatternKeyVersion_SEGMENT: MemorySegment by lazy { LOOKUP.find("CHHapticPatternKeyVersion").orElseThrow().reinterpret(CHHapticPatternKeyVersion_LAYOUT.byteSize()) }
@@ -3630,7 +3630,7 @@ var CHHapticPatternKeyVersion: MemorySegment
     set(value) = CHHapticPatternKeyVersion_VH.set(CHHapticPatternKeyVersion_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : CHHapticPatternKeyPattern typedef CHHapticPatternKey = typedef NSString = (Void)*
+ * {@snippet lang=c : CHHapticPatternKeyPattern (Void)*
  */
 private val CHHapticPatternKeyPattern_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val CHHapticPatternKeyPattern_SEGMENT: MemorySegment by lazy { LOOKUP.find("CHHapticPatternKeyPattern").orElseThrow().reinterpret(CHHapticPatternKeyPattern_LAYOUT.byteSize()) }
@@ -3646,7 +3646,7 @@ var CHHapticPatternKeyPattern: MemorySegment
     set(value) = CHHapticPatternKeyPattern_VH.set(CHHapticPatternKeyPattern_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : CHHapticPatternKeyEvent typedef CHHapticPatternKey = typedef NSString = (Void)*
+ * {@snippet lang=c : CHHapticPatternKeyEvent (Void)*
  */
 private val CHHapticPatternKeyEvent_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val CHHapticPatternKeyEvent_SEGMENT: MemorySegment by lazy { LOOKUP.find("CHHapticPatternKeyEvent").orElseThrow().reinterpret(CHHapticPatternKeyEvent_LAYOUT.byteSize()) }
@@ -3662,7 +3662,7 @@ var CHHapticPatternKeyEvent: MemorySegment
     set(value) = CHHapticPatternKeyEvent_VH.set(CHHapticPatternKeyEvent_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : CHHapticPatternKeyEventType typedef CHHapticPatternKey = typedef NSString = (Void)*
+ * {@snippet lang=c : CHHapticPatternKeyEventType (Void)*
  */
 private val CHHapticPatternKeyEventType_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val CHHapticPatternKeyEventType_SEGMENT: MemorySegment by lazy { LOOKUP.find("CHHapticPatternKeyEventType").orElseThrow().reinterpret(CHHapticPatternKeyEventType_LAYOUT.byteSize()) }
@@ -3678,7 +3678,7 @@ var CHHapticPatternKeyEventType: MemorySegment
     set(value) = CHHapticPatternKeyEventType_VH.set(CHHapticPatternKeyEventType_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : CHHapticPatternKeyTime typedef CHHapticPatternKey = typedef NSString = (Void)*
+ * {@snippet lang=c : CHHapticPatternKeyTime (Void)*
  */
 private val CHHapticPatternKeyTime_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val CHHapticPatternKeyTime_SEGMENT: MemorySegment by lazy { LOOKUP.find("CHHapticPatternKeyTime").orElseThrow().reinterpret(CHHapticPatternKeyTime_LAYOUT.byteSize()) }
@@ -3694,7 +3694,7 @@ var CHHapticPatternKeyTime: MemorySegment
     set(value) = CHHapticPatternKeyTime_VH.set(CHHapticPatternKeyTime_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : CHHapticPatternKeyEventDuration typedef CHHapticPatternKey = typedef NSString = (Void)*
+ * {@snippet lang=c : CHHapticPatternKeyEventDuration (Void)*
  */
 private val CHHapticPatternKeyEventDuration_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val CHHapticPatternKeyEventDuration_SEGMENT: MemorySegment by lazy { LOOKUP.find("CHHapticPatternKeyEventDuration").orElseThrow().reinterpret(CHHapticPatternKeyEventDuration_LAYOUT.byteSize()) }
@@ -3710,7 +3710,7 @@ var CHHapticPatternKeyEventDuration: MemorySegment
     set(value) = CHHapticPatternKeyEventDuration_VH.set(CHHapticPatternKeyEventDuration_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : CHHapticPatternKeyEventWaveformPath typedef CHHapticPatternKey = typedef NSString = (Void)*
+ * {@snippet lang=c : CHHapticPatternKeyEventWaveformPath (Void)*
  */
 private val CHHapticPatternKeyEventWaveformPath_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val CHHapticPatternKeyEventWaveformPath_SEGMENT: MemorySegment by lazy { LOOKUP.find("CHHapticPatternKeyEventWaveformPath").orElseThrow().reinterpret(CHHapticPatternKeyEventWaveformPath_LAYOUT.byteSize()) }
@@ -3726,7 +3726,7 @@ var CHHapticPatternKeyEventWaveformPath: MemorySegment
     set(value) = CHHapticPatternKeyEventWaveformPath_VH.set(CHHapticPatternKeyEventWaveformPath_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : CHHapticPatternKeyEventParameters typedef CHHapticPatternKey = typedef NSString = (Void)*
+ * {@snippet lang=c : CHHapticPatternKeyEventParameters (Void)*
  */
 private val CHHapticPatternKeyEventParameters_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val CHHapticPatternKeyEventParameters_SEGMENT: MemorySegment by lazy { LOOKUP.find("CHHapticPatternKeyEventParameters").orElseThrow().reinterpret(CHHapticPatternKeyEventParameters_LAYOUT.byteSize()) }
@@ -3742,7 +3742,7 @@ var CHHapticPatternKeyEventParameters: MemorySegment
     set(value) = CHHapticPatternKeyEventParameters_VH.set(CHHapticPatternKeyEventParameters_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : CHHapticPatternKeyEventWaveformUseVolumeEnvelope typedef CHHapticPatternKey = typedef NSString = (Void)*
+ * {@snippet lang=c : CHHapticPatternKeyEventWaveformUseVolumeEnvelope (Void)*
  */
 private val CHHapticPatternKeyEventWaveformUseVolumeEnvelope_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val CHHapticPatternKeyEventWaveformUseVolumeEnvelope_SEGMENT: MemorySegment by lazy { LOOKUP.find("CHHapticPatternKeyEventWaveformUseVolumeEnvelope").orElseThrow().reinterpret(CHHapticPatternKeyEventWaveformUseVolumeEnvelope_LAYOUT.byteSize()) }
@@ -3758,7 +3758,7 @@ var CHHapticPatternKeyEventWaveformUseVolumeEnvelope: MemorySegment
     set(value) = CHHapticPatternKeyEventWaveformUseVolumeEnvelope_VH.set(CHHapticPatternKeyEventWaveformUseVolumeEnvelope_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : CHHapticPatternKeyEventWaveformLoopEnabled typedef CHHapticPatternKey = typedef NSString = (Void)*
+ * {@snippet lang=c : CHHapticPatternKeyEventWaveformLoopEnabled (Void)*
  */
 private val CHHapticPatternKeyEventWaveformLoopEnabled_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val CHHapticPatternKeyEventWaveformLoopEnabled_SEGMENT: MemorySegment by lazy { LOOKUP.find("CHHapticPatternKeyEventWaveformLoopEnabled").orElseThrow().reinterpret(CHHapticPatternKeyEventWaveformLoopEnabled_LAYOUT.byteSize()) }
@@ -3774,7 +3774,7 @@ var CHHapticPatternKeyEventWaveformLoopEnabled: MemorySegment
     set(value) = CHHapticPatternKeyEventWaveformLoopEnabled_VH.set(CHHapticPatternKeyEventWaveformLoopEnabled_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : CHHapticPatternKeyParameter typedef CHHapticPatternKey = typedef NSString = (Void)*
+ * {@snippet lang=c : CHHapticPatternKeyParameter (Void)*
  */
 private val CHHapticPatternKeyParameter_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val CHHapticPatternKeyParameter_SEGMENT: MemorySegment by lazy { LOOKUP.find("CHHapticPatternKeyParameter").orElseThrow().reinterpret(CHHapticPatternKeyParameter_LAYOUT.byteSize()) }
@@ -3790,7 +3790,7 @@ var CHHapticPatternKeyParameter: MemorySegment
     set(value) = CHHapticPatternKeyParameter_VH.set(CHHapticPatternKeyParameter_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : CHHapticPatternKeyParameterID typedef CHHapticPatternKey = typedef NSString = (Void)*
+ * {@snippet lang=c : CHHapticPatternKeyParameterID (Void)*
  */
 private val CHHapticPatternKeyParameterID_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val CHHapticPatternKeyParameterID_SEGMENT: MemorySegment by lazy { LOOKUP.find("CHHapticPatternKeyParameterID").orElseThrow().reinterpret(CHHapticPatternKeyParameterID_LAYOUT.byteSize()) }
@@ -3806,7 +3806,7 @@ var CHHapticPatternKeyParameterID: MemorySegment
     set(value) = CHHapticPatternKeyParameterID_VH.set(CHHapticPatternKeyParameterID_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : CHHapticPatternKeyParameterValue typedef CHHapticPatternKey = typedef NSString = (Void)*
+ * {@snippet lang=c : CHHapticPatternKeyParameterValue (Void)*
  */
 private val CHHapticPatternKeyParameterValue_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val CHHapticPatternKeyParameterValue_SEGMENT: MemorySegment by lazy { LOOKUP.find("CHHapticPatternKeyParameterValue").orElseThrow().reinterpret(CHHapticPatternKeyParameterValue_LAYOUT.byteSize()) }
@@ -3822,7 +3822,7 @@ var CHHapticPatternKeyParameterValue: MemorySegment
     set(value) = CHHapticPatternKeyParameterValue_VH.set(CHHapticPatternKeyParameterValue_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : CHHapticPatternKeyParameterCurve typedef CHHapticPatternKey = typedef NSString = (Void)*
+ * {@snippet lang=c : CHHapticPatternKeyParameterCurve (Void)*
  */
 private val CHHapticPatternKeyParameterCurve_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val CHHapticPatternKeyParameterCurve_SEGMENT: MemorySegment by lazy { LOOKUP.find("CHHapticPatternKeyParameterCurve").orElseThrow().reinterpret(CHHapticPatternKeyParameterCurve_LAYOUT.byteSize()) }
@@ -3838,7 +3838,7 @@ var CHHapticPatternKeyParameterCurve: MemorySegment
     set(value) = CHHapticPatternKeyParameterCurve_VH.set(CHHapticPatternKeyParameterCurve_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : CHHapticPatternKeyParameterCurveControlPoints typedef CHHapticPatternKey = typedef NSString = (Void)*
+ * {@snippet lang=c : CHHapticPatternKeyParameterCurveControlPoints (Void)*
  */
 private val CHHapticPatternKeyParameterCurveControlPoints_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val CHHapticPatternKeyParameterCurveControlPoints_SEGMENT: MemorySegment by lazy { LOOKUP.find("CHHapticPatternKeyParameterCurveControlPoints").orElseThrow().reinterpret(CHHapticPatternKeyParameterCurveControlPoints_LAYOUT.byteSize()) }

@@ -55,19 +55,19 @@ interface MTL4CommandQueue {
 
     @PlatformAvailability(platform = "ios", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "macos", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
-    fun updateTextureMappings_heap_operations_count(texture: MemorySegment, heap: MemorySegment, operations: MTL4UpdateSparseTextureMappingOperationPointer, count: Long): Unit
+    fun updateTextureMappings_heap_operations_count(texture: MemorySegment, heap: MemorySegment, operations: MemorySegment, count: Long): Unit
 
     @PlatformAvailability(platform = "ios", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "macos", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
-    fun copyTextureMappingsFromTexture_toTexture_operations_count(sourceTexture: MemorySegment, destinationTexture: MemorySegment, operations: MTL4CopySparseTextureMappingOperationPointer, count: Long): Unit
+    fun copyTextureMappingsFromTexture_toTexture_operations_count(sourceTexture: MemorySegment, destinationTexture: MemorySegment, operations: MemorySegment, count: Long): Unit
 
     @PlatformAvailability(platform = "ios", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "macos", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
-    fun updateBufferMappings_heap_operations_count(buffer: MemorySegment, heap: MemorySegment, operations: MTL4UpdateSparseBufferMappingOperationPointer, count: Long): Unit
+    fun updateBufferMappings_heap_operations_count(buffer: MemorySegment, heap: MemorySegment, operations: MemorySegment, count: Long): Unit
 
     @PlatformAvailability(platform = "ios", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "macos", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
-    fun copyBufferMappingsFromBuffer_toBuffer_operations_count(sourceBuffer: MemorySegment, destinationBuffer: MemorySegment, operations: MTL4CopySparseBufferMappingOperationPointer, count: Long): Unit
+    fun copyBufferMappingsFromBuffer_toBuffer_operations_count(sourceBuffer: MemorySegment, destinationBuffer: MemorySegment, operations: MemorySegment, count: Long): Unit
 
     /** @return id<MTLDevice> */
     @PlatformAvailability(platform = "ios", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)

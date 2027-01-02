@@ -19,7 +19,7 @@ interface MTLResourceStateCommandEncoder : MTLCommandEncoder {
     @PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "tvos", introducedMajor = 16, introducedMinor = 0, introducedSubminor = -1)
     // @optional
-    fun updateTextureMappings_mode_regions_mipLevels_slices_numRegions(texture: MemorySegment, mode: MTLSparseTextureMappingMode, regions: MTLRegionPointer, mipLevels: MemorySegment, slices: MemorySegment, numRegions: Long): Unit =
+    fun updateTextureMappings_mode_regions_mipLevels_slices_numRegions(texture: MemorySegment, mode: MTLSparseTextureMappingMode, regions: MemorySegment, mipLevels: MemorySegment, slices: MemorySegment, numRegions: Long): Unit =
         throw UnsupportedOperationException("Optional ObjC method 'updateTextureMappings:mode:regions:mipLevels:slices:numRegions:' not implemented")
 
     @PlatformAvailability(platform = "ios", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1)

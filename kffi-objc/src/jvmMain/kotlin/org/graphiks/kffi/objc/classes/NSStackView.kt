@@ -183,7 +183,7 @@ open class NSStackView(override val ptr: MemorySegment) : NSView(ptr) {
     }
 
     // @property arrangedSubviews
-    /** @return NSArray<__kindof NSView *> * */
+    /** @return API_AVAILABLE(macos(10.11)) NSArray<__kindof NSView *> * */
     @PlatformAvailability(platform = "ios", unavailable = true)
     @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
     open fun arrangedSubviews(): MemorySegment {

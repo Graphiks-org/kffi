@@ -52,7 +52,7 @@ open class NSCandidateListTouchBarItem(override val ptr: MemorySegment) : NSTouc
     }
 
     // @property delegate
-    /** @return id<NSCandidateListTouchBarItemDelegate> */
+    /** @return API_UNAVAILABLE(macCatalyst) id<NSCandidateListTouchBarItemDelegate> */
     @PlatformAvailability(platform = "ios", unavailable = true)
     @PlatformAvailability(platform = "maccatalyst", unavailable = true)
     open fun delegate(): MemorySegment {
@@ -129,7 +129,7 @@ open class NSCandidateListTouchBarItem(override val ptr: MemorySegment) : NSTouc
     }
 
     // @property candidates
-    /** @return NSArray<CandidateType> * */
+    /** @return API_UNAVAILABLE(macCatalyst) NSArray<CandidateType> * */
     @PlatformAvailability(platform = "ios", unavailable = true)
     @PlatformAvailability(platform = "maccatalyst", unavailable = true)
     open fun candidates(): MemorySegment {

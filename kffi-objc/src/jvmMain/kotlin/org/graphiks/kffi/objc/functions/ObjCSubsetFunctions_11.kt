@@ -1796,7 +1796,7 @@ fun CGPDFOperatorTableSetCallback(arg0: MemorySegment, arg1: MemorySegment, arg2
 }
 
 /**
- * {@snippet lang=c : kCGWindowNumber typedef const CFStringRef = (Declared(__CFString))*
+ * {@snippet lang=c : kCGWindowNumber (Declared(__CFString))*
  */
 private val kCGWindowNumber_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val kCGWindowNumber_SEGMENT: MemorySegment by lazy { LOOKUP.find("kCGWindowNumber").orElseThrow().reinterpret(kCGWindowNumber_LAYOUT.byteSize()) }
@@ -1808,7 +1808,7 @@ var kCGWindowNumber: MemorySegment
     set(value) = kCGWindowNumber_VH.set(kCGWindowNumber_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : kCGWindowStoreType typedef const CFStringRef = (Declared(__CFString))*
+ * {@snippet lang=c : kCGWindowStoreType (Declared(__CFString))*
  */
 private val kCGWindowStoreType_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val kCGWindowStoreType_SEGMENT: MemorySegment by lazy { LOOKUP.find("kCGWindowStoreType").orElseThrow().reinterpret(kCGWindowStoreType_LAYOUT.byteSize()) }
@@ -1820,7 +1820,7 @@ var kCGWindowStoreType: MemorySegment
     set(value) = kCGWindowStoreType_VH.set(kCGWindowStoreType_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : kCGWindowLayer typedef const CFStringRef = (Declared(__CFString))*
+ * {@snippet lang=c : kCGWindowLayer (Declared(__CFString))*
  */
 private val kCGWindowLayer_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val kCGWindowLayer_SEGMENT: MemorySegment by lazy { LOOKUP.find("kCGWindowLayer").orElseThrow().reinterpret(kCGWindowLayer_LAYOUT.byteSize()) }
@@ -1832,7 +1832,7 @@ var kCGWindowLayer: MemorySegment
     set(value) = kCGWindowLayer_VH.set(kCGWindowLayer_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : kCGWindowBounds typedef const CFStringRef = (Declared(__CFString))*
+ * {@snippet lang=c : kCGWindowBounds (Declared(__CFString))*
  */
 private val kCGWindowBounds_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val kCGWindowBounds_SEGMENT: MemorySegment by lazy { LOOKUP.find("kCGWindowBounds").orElseThrow().reinterpret(kCGWindowBounds_LAYOUT.byteSize()) }
@@ -1844,7 +1844,7 @@ var kCGWindowBounds: MemorySegment
     set(value) = kCGWindowBounds_VH.set(kCGWindowBounds_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : kCGWindowSharingState typedef const CFStringRef = (Declared(__CFString))*
+ * {@snippet lang=c : kCGWindowSharingState (Declared(__CFString))*
  */
 private val kCGWindowSharingState_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val kCGWindowSharingState_SEGMENT: MemorySegment by lazy { LOOKUP.find("kCGWindowSharingState").orElseThrow().reinterpret(kCGWindowSharingState_LAYOUT.byteSize()) }
@@ -1856,7 +1856,7 @@ var kCGWindowSharingState: MemorySegment
     set(value) = kCGWindowSharingState_VH.set(kCGWindowSharingState_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : kCGWindowAlpha typedef const CFStringRef = (Declared(__CFString))*
+ * {@snippet lang=c : kCGWindowAlpha (Declared(__CFString))*
  */
 private val kCGWindowAlpha_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val kCGWindowAlpha_SEGMENT: MemorySegment by lazy { LOOKUP.find("kCGWindowAlpha").orElseThrow().reinterpret(kCGWindowAlpha_LAYOUT.byteSize()) }
@@ -1868,7 +1868,7 @@ var kCGWindowAlpha: MemorySegment
     set(value) = kCGWindowAlpha_VH.set(kCGWindowAlpha_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : kCGWindowOwnerPID typedef const CFStringRef = (Declared(__CFString))*
+ * {@snippet lang=c : kCGWindowOwnerPID (Declared(__CFString))*
  */
 private val kCGWindowOwnerPID_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val kCGWindowOwnerPID_SEGMENT: MemorySegment by lazy { LOOKUP.find("kCGWindowOwnerPID").orElseThrow().reinterpret(kCGWindowOwnerPID_LAYOUT.byteSize()) }
@@ -1880,7 +1880,7 @@ var kCGWindowOwnerPID: MemorySegment
     set(value) = kCGWindowOwnerPID_VH.set(kCGWindowOwnerPID_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : kCGWindowMemoryUsage typedef const CFStringRef = (Declared(__CFString))*
+ * {@snippet lang=c : kCGWindowMemoryUsage (Declared(__CFString))*
  */
 private val kCGWindowMemoryUsage_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val kCGWindowMemoryUsage_SEGMENT: MemorySegment by lazy { LOOKUP.find("kCGWindowMemoryUsage").orElseThrow().reinterpret(kCGWindowMemoryUsage_LAYOUT.byteSize()) }
@@ -1892,7 +1892,7 @@ var kCGWindowMemoryUsage: MemorySegment
     set(value) = kCGWindowMemoryUsage_VH.set(kCGWindowMemoryUsage_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : kCGWindowWorkspace typedef const CFStringRef = (Declared(__CFString))*
+ * {@snippet lang=c : kCGWindowWorkspace (Declared(__CFString))*
  */
 private val kCGWindowWorkspace_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val kCGWindowWorkspace_SEGMENT: MemorySegment by lazy { LOOKUP.find("kCGWindowWorkspace").orElseThrow().reinterpret(kCGWindowWorkspace_LAYOUT.byteSize()) }
@@ -1904,7 +1904,7 @@ var kCGWindowWorkspace: MemorySegment
     set(value) = kCGWindowWorkspace_VH.set(kCGWindowWorkspace_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : kCGWindowOwnerName typedef const CFStringRef = (Declared(__CFString))*
+ * {@snippet lang=c : kCGWindowOwnerName (Declared(__CFString))*
  */
 private val kCGWindowOwnerName_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val kCGWindowOwnerName_SEGMENT: MemorySegment by lazy { LOOKUP.find("kCGWindowOwnerName").orElseThrow().reinterpret(kCGWindowOwnerName_LAYOUT.byteSize()) }
@@ -1916,7 +1916,7 @@ var kCGWindowOwnerName: MemorySegment
     set(value) = kCGWindowOwnerName_VH.set(kCGWindowOwnerName_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : kCGWindowName typedef const CFStringRef = (Declared(__CFString))*
+ * {@snippet lang=c : kCGWindowName (Declared(__CFString))*
  */
 private val kCGWindowName_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val kCGWindowName_SEGMENT: MemorySegment by lazy { LOOKUP.find("kCGWindowName").orElseThrow().reinterpret(kCGWindowName_LAYOUT.byteSize()) }
@@ -1928,7 +1928,7 @@ var kCGWindowName: MemorySegment
     set(value) = kCGWindowName_VH.set(kCGWindowName_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : kCGWindowIsOnscreen typedef const CFStringRef = (Declared(__CFString))*
+ * {@snippet lang=c : kCGWindowIsOnscreen (Declared(__CFString))*
  */
 private val kCGWindowIsOnscreen_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val kCGWindowIsOnscreen_SEGMENT: MemorySegment by lazy { LOOKUP.find("kCGWindowIsOnscreen").orElseThrow().reinterpret(kCGWindowIsOnscreen_LAYOUT.byteSize()) }
@@ -1940,7 +1940,7 @@ var kCGWindowIsOnscreen: MemorySegment
     set(value) = kCGWindowIsOnscreen_VH.set(kCGWindowIsOnscreen_SEGMENT, 0L, value)
 
 /**
- * {@snippet lang=c : kCGWindowBackingLocationVideoMemory typedef const CFStringRef = (Declared(__CFString))*
+ * {@snippet lang=c : kCGWindowBackingLocationVideoMemory (Declared(__CFString))*
  */
 private val kCGWindowBackingLocationVideoMemory_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val kCGWindowBackingLocationVideoMemory_SEGMENT: MemorySegment by lazy { LOOKUP.find("kCGWindowBackingLocationVideoMemory").orElseThrow().reinterpret(kCGWindowBackingLocationVideoMemory_LAYOUT.byteSize()) }
@@ -2378,7 +2378,7 @@ fun CGDisplayCopyAllDisplayModes(arg0: Int, arg1: MemorySegment): MemorySegment 
 }
 
 /**
- * {@snippet lang=c : kCGDisplayShowDuplicateLowResolutionModes typedef const CFStringRef = (Declared(__CFString))*
+ * {@snippet lang=c : kCGDisplayShowDuplicateLowResolutionModes (Declared(__CFString))*
  */
 private val kCGDisplayShowDuplicateLowResolutionModes_LAYOUT: ValueLayout by lazy { ValueLayout.ADDRESS }
 private val kCGDisplayShowDuplicateLowResolutionModes_SEGMENT: MemorySegment by lazy { LOOKUP.find("kCGDisplayShowDuplicateLowResolutionModes").orElseThrow().reinterpret(kCGDisplayShowDuplicateLowResolutionModes_LAYOUT.byteSize()) }

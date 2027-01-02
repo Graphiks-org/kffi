@@ -89,7 +89,7 @@ open class NSPrintPanel(override val ptr: MemorySegment) : NSObject(ptr) {
     }
 
     // @property accessoryControllers
-    /** @return NSArray<__kindof NSViewController *> * */
+    /** @return API_AVAILABLE(macos(10.5)) NSArray<__kindof NSViewController *> * */
     @PlatformAvailability(platform = "ios", unavailable = true)
     @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 5, introducedSubminor = -1)
     open fun accessoryControllers(): MemorySegment {
@@ -124,6 +124,16 @@ open class NSPrintPanel(override val ptr: MemorySegment) : NSObject(ptr) {
         val sel = ObjCRuntime.sel("setHelpAnchor:")
         ObjCRuntime.msgSend(null, ptr, sel, value)
     }
+
+    /** Convenience overload — returns Kotlin [String] by converting the NSString via UTF8String. */
+    @PlatformAvailability(platform = "ios", unavailable = true)
+    @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 5, introducedSubminor = -1)
+    open fun helpAnchorAsString(): String = ObjCRuntime.toJavaString(helpAnchor())
+
+    /** Convenience overload — accepts Kotlin [String] for the NSString property. */
+    @PlatformAvailability(platform = "ios", unavailable = true)
+    @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 5, introducedSubminor = -1)
+    open fun setHelpAnchor(value: String) = setHelpAnchor(ObjCRuntime.newNSString(Arena.global(), value))
 
     // @property jobStyleHint
     @PlatformAvailability(platform = "ios", unavailable = true)

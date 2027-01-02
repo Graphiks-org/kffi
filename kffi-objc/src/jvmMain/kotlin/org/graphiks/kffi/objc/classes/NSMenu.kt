@@ -2214,7 +2214,7 @@ fun NSMenu.setSelectionMode(selectionMode: NSMenuSelectionMode): Unit {
     ObjCRuntime.msgSend(null, this.ptr, sel, selectionMode.rawValue)
 }
 
-/** @return NSArray<NSMenuItem *> * */
+/** @return API_AVAILABLE(macos(14.0)) NSArray<NSMenuItem *> * */
 @PlatformAvailability(platform = "ios", unavailable = true)
 @PlatformAvailability(platform = "macos", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
 fun NSMenu.selectedItems(): MemorySegment {

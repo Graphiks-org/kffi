@@ -95,7 +95,7 @@ open class NSSavePanel(override val ptr: MemorySegment) : NSPanel(ptr) {
     }
 
     // @property allowedContentTypes
-    /** @return NSArray<UTType *> * */
+    /** @return API_AVAILABLE(macos(11.0)) NSArray<UTType *> * */
     @PlatformAvailability(platform = "ios", unavailable = true)
     @PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
     open fun allowedContentTypes(): MemorySegment {
@@ -338,7 +338,7 @@ open class NSSavePanel(override val ptr: MemorySegment) : NSPanel(ptr) {
     }
 
     // @property tagNames
-    /** @return NSArray<NSString *> * */
+    /** @return API_AVAILABLE(macos(10.9)) NSArray<NSString *> * */
     @PlatformAvailability(platform = "ios", unavailable = true)
     @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 9, introducedSubminor = -1)
     open fun tagNames(): MemorySegment {
@@ -426,7 +426,7 @@ fun NSSavePanel.selectText(sender: MemorySegment): Unit {
     ObjCRuntime.msgSend(null, this.ptr, sel, sender)
 }
 
-/** @return NSArray<NSString *> * */
+/** @return API_DEPRECATED("Use -allowedContentTypes instead", macos(10.3,12.0)) NSArray<NSString *> * */
 @PlatformAvailability(platform = "ios", unavailable = true)
 @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 3, introducedSubminor = -1, deprecated = true, deprecatedMajor = 12, deprecatedMinor = 0, deprecatedSubminor = -1, message = "Use -allowedContentTypes instead")
 fun NSSavePanel.allowedFileTypes(): MemorySegment {
