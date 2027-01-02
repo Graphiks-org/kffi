@@ -29,7 +29,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `MTLParallelRenderCommandEncoder`, including their generated inherited
   surfaces. Native tests exercise shader and pipeline creation, compute and
   blit encoding, and the parallel-render child/parent lifecycle. Object
-  returns keep the borrowed `MemorySegment` + `as…` convention;
+  returns keep the borrowed `MemorySegment` + `as…` convention except for
+  the eight ratified protocols typed above;
   `addPresentedHandler`/`addCompletedHandler` remain raw blocks outside the
   managed block lifecycle.
 - `kffi-objc` adds typed pointer receivers for the chained resource protocols
@@ -236,14 +237,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `kffi-objc` pins `kextract` to `98cab730b55cf9c9686d88469232c0c67144dd0d`
   (klang-toolkit/kextract PR #69) and regenerates the Objective-C bindings with
   the typed-return flags off. The pin drift is isolated in this change: 87
-  generated files, +1339/−975 lines. The regeneration adds NSString convenience
+  generated files, +1339/−975 raw diff lines including headers (content lines
+  +1252/−888). The regeneration adds NSString convenience
   overloads (`AsString` getters and `String` setter overloads), respells CF
   typedef use sites (the aliases are unchanged, e.g. `CGColorSpaceRef`), and
   simplifies pointer-typed parameters to `MemorySegment`. The four Metal 4
   pointer classes `MTL4UpdateSparseTextureMappingOperationPointer`,
   `MTL4UpdateSparseBufferMappingOperationPointer`,
   `MTL4CopySparseTextureMappingOperationPointer` and
-  `MTL4CopySparseBufferMappingOperationPointer` are removed. No in-repository
+  `MTL4CopySparseBufferMappingOperationPointer` are removed and replaced by
+  four full struct classes (`MTL4UpdateSparseTextureMappingOperation`,
+  `MTL4CopySparseTextureMappingOperation`,
+  `MTL4UpdateSparseBufferMappingOperation`,
+  `MTL4CopySparseBufferMappingOperation`) with `layout`, `byteSize`,
+  `allocate`, `allocateArray`, `asSlice`, `reinterpret` and VarHandle field
+  accessors, while the sparse-mapping methods now take raw `MemorySegment`
+  operation arrays (e.g.
+  `MTL4CommandQueue.updateTextureMappings_heap_operations_count` now takes
+  `operations: MemorySegment` instead of the pointer wrapper); the
+  regeneration also adds `typealias uuid_t = MemorySegment`. No in-repository
   consumer is affected (census: 0); external users of those Metal 4
   sparse/mapping and encoder-array APIs (`setViewports_count`,
   `setScissorRects_count`, sparse region conversions, buffer/texture mapping

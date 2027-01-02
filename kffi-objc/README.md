@@ -61,9 +61,10 @@ typed receiver instead of a raw `MemorySegment`: 40 distinct declarer/selector
 returns (38 distinct selector names), with no raw fallback left for the eight
 targets. The typing follows the return type, not the declarer, so typed
 returns also appear on non-target declarers (`MTLDevice`, `MTLLibrary`,
-`MTLCommandBuffer`, `MTL4Archive`, `MTL4Compiler`, the pipeline-descriptor
-classes), while returns for non-target protocols (`MTLTexture`, `MTLBuffer`,
-`MTLCommandQueue`, `MTLDrawable`, `MTLRenderCommandEncoder`, …) stay raw
+`MTLCommandBuffer`, `MTLFunctionLog`, `MTL4Archive`, `MTL4Compiler`, the
+pipeline-descriptor classes), while returns for non-target protocols
+(`MTLTexture`, `MTLBuffer`, `MTLCommandQueue`, `MTLDrawable`,
+`MTLRenderCommandEncoder`, …) stay raw
 `MemorySegment`. Parameters and setters are unchanged and still take
 `MemorySegment`, including `id<P>` parameters such as `setTileFunction:`.
 
@@ -79,6 +80,8 @@ contract for MTLFunction")` on native NULL instead of returning a NULL segment
 as before.
 
 ```kotlin
+import org.graphiks.kffi.objc.managed.release
+
 val encoder = commandBuffer.computeCommandEncoder() // MTLComputeCommandEncoder?, borrowed
 val function = library.newFunctionWithName(name)    // MTLFunction?, caller owns the +1
 
@@ -104,8 +107,11 @@ protocols get the public unwrap, and the carrier adds no ownership semantics.
 Ownership is unchanged by the typing: a +1 from the `new`/`alloc`/`copy`
 families is still owned by the caller and released exactly once through the
 raw segment — unwrap with `asMemorySegment()` and balance it with
-`ObjCRuntime.release`, or spend it with `takeOwnership()`
-(`org.graphiks.kffi.objc.managed`). Borrowed returns must not be released.
+`ObjCRuntime.release`; `takeOwnership()` (`org.graphiks.kffi.objc.managed`)
+is bounded to `NSObject` subclasses and does not apply to protocol-typed
+returns — unwrap with `asMemorySegment()` and call `ObjCRuntime.release`
+(import `org.graphiks.kffi.objc.managed.release`). Borrowed returns must not
+be released.
 
 **Breaking change:** the 40 retyped signatures changed return type from
 `MemorySegment` to `P?`/`P`. Call sites that passed the raw segment straight
