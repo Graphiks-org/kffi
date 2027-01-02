@@ -64,7 +64,9 @@ interface NSDraggingDestination {
  * Generated adapter for a borrowed Objective-C receiver conforming to [NSDraggingDestination].
  * The caller owns the native pointer lifetime and must not retain this adapter past it.
  */
-private class NSDraggingDestinationPointerReceiver(private val ptr: MemorySegment) : NSDraggingDestination {
+private class NSDraggingDestinationPointerReceiver(private val ptr: MemorySegment) : NSDraggingDestination, ObjCTypedReturnReceiver {
+    override val objcTypedReturnPointer: MemorySegment get() = ptr
+
     @PlatformAvailability(platform = "ios", unavailable = true)
     override fun draggingEntered(sender: MemorySegment): NSDragOperation {
         val sel = ObjCRuntime.sel("draggingEntered:")

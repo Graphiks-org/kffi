@@ -16,22 +16,22 @@ interface MTL4Archive {
     /** @return id<MTLComputePipelineState> */
     @PlatformAvailability(platform = "ios", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "macos", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
-    fun newComputePipelineStateWithDescriptor_error(descriptor: MemorySegment, error: MemorySegment): MemorySegment
+    fun newComputePipelineStateWithDescriptor_error(descriptor: MemorySegment, error: MemorySegment): MTLComputePipelineState?
 
     /** @return id<MTLComputePipelineState> */
     @PlatformAvailability(platform = "ios", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "macos", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
-    fun newComputePipelineStateWithDescriptor_dynamicLinkingDescriptor_error(descriptor: MemorySegment, dynamicLinkingDescriptor: MemorySegment, error: MemorySegment): MemorySegment
+    fun newComputePipelineStateWithDescriptor_dynamicLinkingDescriptor_error(descriptor: MemorySegment, dynamicLinkingDescriptor: MemorySegment, error: MemorySegment): MTLComputePipelineState?
 
     /** @return id<MTLRenderPipelineState> */
     @PlatformAvailability(platform = "ios", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "macos", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
-    fun newRenderPipelineStateWithDescriptor_error(descriptor: MemorySegment, error: MemorySegment): MemorySegment
+    fun newRenderPipelineStateWithDescriptor_error(descriptor: MemorySegment, error: MemorySegment): MTLRenderPipelineState?
 
     /** @return id<MTLRenderPipelineState> */
     @PlatformAvailability(platform = "ios", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "macos", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
-    fun newRenderPipelineStateWithDescriptor_dynamicLinkingDescriptor_error(descriptor: MemorySegment, dynamicLinkingDescriptor: MemorySegment, error: MemorySegment): MemorySegment
+    fun newRenderPipelineStateWithDescriptor_dynamicLinkingDescriptor_error(descriptor: MemorySegment, dynamicLinkingDescriptor: MemorySegment, error: MemorySegment): MTLRenderPipelineState?
 
     /** @return id<MTL4BinaryFunction> */
     @PlatformAvailability(platform = "ios", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)

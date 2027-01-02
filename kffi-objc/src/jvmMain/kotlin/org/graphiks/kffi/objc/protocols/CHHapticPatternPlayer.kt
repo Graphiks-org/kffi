@@ -71,7 +71,9 @@ interface CHHapticPatternPlayer {
  * Generated adapter for a borrowed Objective-C receiver conforming to [CHHapticPatternPlayer].
  * The caller owns the native pointer lifetime and must not retain this adapter past it.
  */
-private class CHHapticPatternPlayerPointerReceiver(private val ptr: MemorySegment) : CHHapticPatternPlayer {
+private class CHHapticPatternPlayerPointerReceiver(private val ptr: MemorySegment) : CHHapticPatternPlayer, ObjCTypedReturnReceiver {
+    override val objcTypedReturnPointer: MemorySegment get() = ptr
+
     @PlatformAvailability(platform = "ios", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "maccatalyst", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 15, introducedSubminor = -1)

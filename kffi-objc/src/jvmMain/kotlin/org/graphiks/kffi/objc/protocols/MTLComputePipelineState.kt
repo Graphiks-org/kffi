@@ -26,7 +26,7 @@ interface MTLComputePipelineState : MTLAllocation {
     /** @return id<MTLComputePipelineState> */
     @PlatformAvailability(platform = "ios", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "macos", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
-    fun newComputePipelineStateWithBinaryFunctions_error(additionalBinaryFunctions: MemorySegment, error: MemorySegment): MemorySegment
+    fun newComputePipelineStateWithBinaryFunctions_error(additionalBinaryFunctions: MemorySegment, error: MemorySegment): MTLComputePipelineState?
 
     @PlatformAvailability(platform = "ios", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "maccatalyst", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
@@ -44,7 +44,7 @@ interface MTLComputePipelineState : MTLAllocation {
     @PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "tvos", introducedMajor = 16, introducedMinor = 0, introducedSubminor = -1)
-    fun newComputePipelineStateWithAdditionalBinaryFunctions_error(functions: MemorySegment, error: MemorySegment): MemorySegment
+    fun newComputePipelineStateWithAdditionalBinaryFunctions_error(functions: MemorySegment, error: MemorySegment): MTLComputePipelineState?
 
     /** @return id<MTLVisibleFunctionTable> */
     @PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
@@ -114,7 +114,9 @@ interface MTLComputePipelineState : MTLAllocation {
  * Generated adapter for a borrowed Objective-C receiver conforming to [MTLComputePipelineState].
  * The caller owns the native pointer lifetime and must not retain this adapter past it.
  */
-private class MTLComputePipelineStatePointerReceiver(private val ptr: MemorySegment) : MTLComputePipelineState {
+private class MTLComputePipelineStatePointerReceiver(private val ptr: MemorySegment) : MTLComputePipelineState, ObjCTypedReturnReceiver {
+    override val objcTypedReturnPointer: MemorySegment get() = ptr
+
     @PlatformAvailability(platform = "ios", introducedMajor = 18, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "macos", introducedMajor = 15, introducedMinor = 0, introducedSubminor = -1)
     override fun allocatedSize(): Long {
@@ -138,9 +140,9 @@ private class MTLComputePipelineStatePointerReceiver(private val ptr: MemorySegm
 
     @PlatformAvailability(platform = "ios", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "macos", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
-    override fun newComputePipelineStateWithBinaryFunctions_error(additionalBinaryFunctions: MemorySegment, error: MemorySegment): MemorySegment {
+    override fun newComputePipelineStateWithBinaryFunctions_error(additionalBinaryFunctions: MemorySegment, error: MemorySegment): MTLComputePipelineState? {
         val sel = ObjCRuntime.sel("newComputePipelineStateWithBinaryFunctions:error:")
-        return ObjCRuntime.msgSend(ValueLayout.ADDRESS, ptr, sel, additionalBinaryFunctions, error) as MemorySegment
+        return (ObjCRuntime.msgSend(ValueLayout.ADDRESS, ptr, sel, additionalBinaryFunctions, error) as MemorySegment).let { value -> if (value == MemorySegment.NULL) null else value.asMTLComputePipelineState() }
     }
 
     @PlatformAvailability(platform = "ios", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
@@ -163,9 +165,9 @@ private class MTLComputePipelineStatePointerReceiver(private val ptr: MemorySegm
     @PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "tvos", introducedMajor = 16, introducedMinor = 0, introducedSubminor = -1)
-    override fun newComputePipelineStateWithAdditionalBinaryFunctions_error(functions: MemorySegment, error: MemorySegment): MemorySegment {
+    override fun newComputePipelineStateWithAdditionalBinaryFunctions_error(functions: MemorySegment, error: MemorySegment): MTLComputePipelineState? {
         val sel = ObjCRuntime.sel("newComputePipelineStateWithAdditionalBinaryFunctions:error:")
-        return ObjCRuntime.msgSend(ValueLayout.ADDRESS, ptr, sel, functions, error) as MemorySegment
+        return (ObjCRuntime.msgSend(ValueLayout.ADDRESS, ptr, sel, functions, error) as MemorySegment).let { value -> if (value == MemorySegment.NULL) null else value.asMTLComputePipelineState() }
     }
 
     @PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
@@ -273,3 +275,12 @@ private class MTLComputePipelineStatePointerReceiver(private val ptr: MemorySegm
 
 /** Wraps this borrowed native receiver as [MTLComputePipelineState] without retaining it. */
 fun MemorySegment.asMTLComputePipelineState(): MTLComputePipelineState = MTLComputePipelineStatePointerReceiver(this)
+
+/**
+ * Unwraps the borrowed native pointer behind this [MTLComputePipelineState].
+ * Does not transfer ownership: the caller keeps the native lifetime rules.
+ * Foreign implementations that do not wrap a native receiver are rejected.
+ */
+fun MTLComputePipelineState.asMemorySegment(): MemorySegment =
+    (this as? ObjCTypedReturnReceiver)?.objcTypedReturnPointer
+        ?: throw IllegalArgumentException("Object does not wrap a native MTLComputePipelineState receiver")

@@ -54,9 +54,9 @@ open class MTLComputePipelineDescriptor(override val ptr: MemorySegment) : NSObj
     /** @return id<MTLFunction> */
     @PlatformAvailability(platform = "ios", introducedMajor = 9, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
-    open fun computeFunction(): MemorySegment {
+    open fun computeFunction(): MTLFunction? {
         val sel = ObjCRuntime.sel("computeFunction")
-        return ObjCRuntime.msgSend(ValueLayout.ADDRESS, ptr, sel) as MemorySegment
+        return (ObjCRuntime.msgSend(ValueLayout.ADDRESS, ptr, sel) as MemorySegment).let { value -> if (value == MemorySegment.NULL) null else value.asMTLFunction() }
     }
     @PlatformAvailability(platform = "ios", introducedMajor = 9, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)

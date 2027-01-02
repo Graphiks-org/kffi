@@ -68,7 +68,9 @@ interface MTLBuffer : MTLResource {
  * Generated adapter for a borrowed Objective-C receiver conforming to [MTLBuffer].
  * The caller owns the native pointer lifetime and must not retain this adapter past it.
  */
-private class MTLBufferPointerReceiver(private val ptr: MemorySegment) : MTLBuffer {
+private class MTLBufferPointerReceiver(private val ptr: MemorySegment) : MTLBuffer, ObjCTypedReturnReceiver {
+    override val objcTypedReturnPointer: MemorySegment get() = ptr
+
     @PlatformAvailability(platform = "ios", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 13, introducedSubminor = -1)
     override fun allocatedSize(): Long {

@@ -47,7 +47,9 @@ interface MTLDrawable {
  * Generated adapter for a borrowed Objective-C receiver conforming to [MTLDrawable].
  * The caller owns the native pointer lifetime and must not retain this adapter past it.
  */
-private class MTLDrawablePointerReceiver(private val ptr: MemorySegment) : MTLDrawable {
+private class MTLDrawablePointerReceiver(private val ptr: MemorySegment) : MTLDrawable, ObjCTypedReturnReceiver {
+    override val objcTypedReturnPointer: MemorySegment get() = ptr
+
     @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
     override fun present(): Unit {

@@ -24,7 +24,7 @@ interface MTLFunctionLog {
     /** @return id<MTLFunction> */
     @PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
-    fun function(): MemorySegment
+    fun function(): MTLFunction?
 
     /** @return id<MTLFunctionLogDebugLocation> */
     @PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)

@@ -68,9 +68,9 @@ open class MTLTileRenderPipelineDescriptor(override val ptr: MemorySegment) : NS
     @PlatformAvailability(platform = "maccatalyst", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "tvos", introducedMajor = 14, introducedMinor = 5, introducedSubminor = -1)
-    open fun tileFunction(): MemorySegment {
+    open fun tileFunction(): MTLFunction {
         val sel = ObjCRuntime.sel("tileFunction")
-        return ObjCRuntime.msgSend(ValueLayout.ADDRESS, ptr, sel) as MemorySegment
+        return (ObjCRuntime.msgSend(ValueLayout.ADDRESS, ptr, sel) as MemorySegment).let { value -> if (value == MemorySegment.NULL) throw IllegalStateException("Objective-C return tileFunction violated nonnull contract for MTLFunction") else value.asMTLFunction() }
     }
     @PlatformAvailability(platform = "ios", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "maccatalyst", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)

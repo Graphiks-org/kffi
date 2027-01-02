@@ -26,7 +26,7 @@ interface MTLRenderPipelineState : MTLAllocation {
     /** @return id<MTLRenderPipelineState> */
     @PlatformAvailability(platform = "ios", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "macos", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
-    fun newRenderPipelineStateWithBinaryFunctions_error(binaryFunctionsDescriptor: MemorySegment, error: MemorySegment): MemorySegment
+    fun newRenderPipelineStateWithBinaryFunctions_error(binaryFunctionsDescriptor: MemorySegment, error: MemorySegment): MTLRenderPipelineState?
 
     @PlatformAvailability(platform = "ios", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "macos", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
@@ -60,7 +60,7 @@ interface MTLRenderPipelineState : MTLAllocation {
     @PlatformAvailability(platform = "ios", introducedMajor = 15, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "macos", introducedMajor = 12, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "tvos", introducedMajor = 16, introducedMinor = 0, introducedSubminor = -1)
-    fun newRenderPipelineStateWithAdditionalBinaryFunctions_error(additionalBinaryFunctions: MemorySegment, error: MemorySegment): MemorySegment
+    fun newRenderPipelineStateWithAdditionalBinaryFunctions_error(additionalBinaryFunctions: MemorySegment, error: MemorySegment): MTLRenderPipelineState?
 
     @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
@@ -143,7 +143,9 @@ interface MTLRenderPipelineState : MTLAllocation {
  * Generated adapter for a borrowed Objective-C receiver conforming to [MTLRenderPipelineState].
  * The caller owns the native pointer lifetime and must not retain this adapter past it.
  */
-private class MTLRenderPipelineStatePointerReceiver(private val ptr: MemorySegment) : MTLRenderPipelineState {
+private class MTLRenderPipelineStatePointerReceiver(private val ptr: MemorySegment) : MTLRenderPipelineState, ObjCTypedReturnReceiver {
+    override val objcTypedReturnPointer: MemorySegment get() = ptr
+
     @PlatformAvailability(platform = "ios", introducedMajor = 18, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "macos", introducedMajor = 15, introducedMinor = 0, introducedSubminor = -1)
     override fun allocatedSize(): Long {
@@ -167,9 +169,9 @@ private class MTLRenderPipelineStatePointerReceiver(private val ptr: MemorySegme
 
     @PlatformAvailability(platform = "ios", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "macos", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
-    override fun newRenderPipelineStateWithBinaryFunctions_error(binaryFunctionsDescriptor: MemorySegment, error: MemorySegment): MemorySegment {
+    override fun newRenderPipelineStateWithBinaryFunctions_error(binaryFunctionsDescriptor: MemorySegment, error: MemorySegment): MTLRenderPipelineState? {
         val sel = ObjCRuntime.sel("newRenderPipelineStateWithBinaryFunctions:error:")
-        return ObjCRuntime.msgSend(ValueLayout.ADDRESS, ptr, sel, binaryFunctionsDescriptor, error) as MemorySegment
+        return (ObjCRuntime.msgSend(ValueLayout.ADDRESS, ptr, sel, binaryFunctionsDescriptor, error) as MemorySegment).let { value -> if (value == MemorySegment.NULL) null else value.asMTLRenderPipelineState() }
     }
 
     @PlatformAvailability(platform = "ios", introducedMajor = 26, introducedMinor = 0, introducedSubminor = -1)
@@ -215,9 +217,9 @@ private class MTLRenderPipelineStatePointerReceiver(private val ptr: MemorySegme
     @PlatformAvailability(platform = "ios", introducedMajor = 15, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "macos", introducedMajor = 12, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "tvos", introducedMajor = 16, introducedMinor = 0, introducedSubminor = -1)
-    override fun newRenderPipelineStateWithAdditionalBinaryFunctions_error(additionalBinaryFunctions: MemorySegment, error: MemorySegment): MemorySegment {
+    override fun newRenderPipelineStateWithAdditionalBinaryFunctions_error(additionalBinaryFunctions: MemorySegment, error: MemorySegment): MTLRenderPipelineState? {
         val sel = ObjCRuntime.sel("newRenderPipelineStateWithAdditionalBinaryFunctions:error:")
-        return ObjCRuntime.msgSend(ValueLayout.ADDRESS, ptr, sel, additionalBinaryFunctions, error) as MemorySegment
+        return (ObjCRuntime.msgSend(ValueLayout.ADDRESS, ptr, sel, additionalBinaryFunctions, error) as MemorySegment).let { value -> if (value == MemorySegment.NULL) null else value.asMTLRenderPipelineState() }
     }
 
     @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
@@ -349,3 +351,12 @@ private class MTLRenderPipelineStatePointerReceiver(private val ptr: MemorySegme
 
 /** Wraps this borrowed native receiver as [MTLRenderPipelineState] without retaining it. */
 fun MemorySegment.asMTLRenderPipelineState(): MTLRenderPipelineState = MTLRenderPipelineStatePointerReceiver(this)
+
+/**
+ * Unwraps the borrowed native pointer behind this [MTLRenderPipelineState].
+ * Does not transfer ownership: the caller keeps the native lifetime rules.
+ * Foreign implementations that do not wrap a native receiver are rejected.
+ */
+fun MTLRenderPipelineState.asMemorySegment(): MemorySegment =
+    (this as? ObjCTypedReturnReceiver)?.objcTypedReturnPointer
+        ?: throw IllegalArgumentException("Object does not wrap a native MTLRenderPipelineState receiver")

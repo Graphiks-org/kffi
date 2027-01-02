@@ -54,9 +54,9 @@ open class MTLRenderPipelineDescriptor(override val ptr: MemorySegment) : NSObje
     /** @return id<MTLFunction> */
     @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
-    open fun vertexFunction(): MemorySegment {
+    open fun vertexFunction(): MTLFunction? {
         val sel = ObjCRuntime.sel("vertexFunction")
-        return ObjCRuntime.msgSend(ValueLayout.ADDRESS, ptr, sel) as MemorySegment
+        return (ObjCRuntime.msgSend(ValueLayout.ADDRESS, ptr, sel) as MemorySegment).let { value -> if (value == MemorySegment.NULL) null else value.asMTLFunction() }
     }
     @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
@@ -69,9 +69,9 @@ open class MTLRenderPipelineDescriptor(override val ptr: MemorySegment) : NSObje
     /** @return id<MTLFunction> */
     @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
-    open fun fragmentFunction(): MemorySegment {
+    open fun fragmentFunction(): MTLFunction? {
         val sel = ObjCRuntime.sel("fragmentFunction")
-        return ObjCRuntime.msgSend(ValueLayout.ADDRESS, ptr, sel) as MemorySegment
+        return (ObjCRuntime.msgSend(ValueLayout.ADDRESS, ptr, sel) as MemorySegment).let { value -> if (value == MemorySegment.NULL) null else value.asMTLFunction() }
     }
     @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)

@@ -53,7 +53,7 @@ interface MTLCommandBuffer {
     /** @return id<MTLBlitCommandEncoder> */
     @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
-    fun blitCommandEncoder(): MemorySegment
+    fun blitCommandEncoder(): MTLBlitCommandEncoder?
 
     /** @return id<MTLRenderCommandEncoder> */
     @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
@@ -63,22 +63,22 @@ interface MTLCommandBuffer {
     /** @return id<MTLComputeCommandEncoder> */
     @PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
-    fun computeCommandEncoderWithDescriptor(computePassDescriptor: MemorySegment): MemorySegment
+    fun computeCommandEncoderWithDescriptor(computePassDescriptor: MemorySegment): MTLComputeCommandEncoder?
 
     /** @return id<MTLBlitCommandEncoder> */
     @PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
-    fun blitCommandEncoderWithDescriptor(blitPassDescriptor: MemorySegment): MemorySegment
+    fun blitCommandEncoderWithDescriptor(blitPassDescriptor: MemorySegment): MTLBlitCommandEncoder?
 
     /** @return id<MTLComputeCommandEncoder> */
     @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
-    fun computeCommandEncoder(): MemorySegment
+    fun computeCommandEncoder(): MTLComputeCommandEncoder?
 
     /** @return id<MTLComputeCommandEncoder> */
     @PlatformAvailability(platform = "ios", introducedMajor = 12, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 14, introducedSubminor = -1)
-    fun computeCommandEncoderWithDispatchType(dispatchType: MTLDispatchType): MemorySegment
+    fun computeCommandEncoderWithDispatchType(dispatchType: MTLDispatchType): MTLComputeCommandEncoder?
 
     @PlatformAvailability(platform = "ios", introducedMajor = 12, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 14, introducedSubminor = -1)
@@ -91,7 +91,7 @@ interface MTLCommandBuffer {
     /** @return id<MTLParallelRenderCommandEncoder> */
     @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
-    fun parallelRenderCommandEncoderWithDescriptor(renderPassDescriptor: MemorySegment): MemorySegment
+    fun parallelRenderCommandEncoderWithDescriptor(renderPassDescriptor: MemorySegment): MTLParallelRenderCommandEncoder?
 
     /** @return id<MTLResourceStateCommandEncoder> */
     @PlatformAvailability(platform = "ios", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1)
@@ -198,7 +198,9 @@ interface MTLCommandBuffer {
  * Generated adapter for a borrowed Objective-C receiver conforming to [MTLCommandBuffer].
  * The caller owns the native pointer lifetime and must not retain this adapter past it.
  */
-private class MTLCommandBufferPointerReceiver(private val ptr: MemorySegment) : MTLCommandBuffer {
+private class MTLCommandBufferPointerReceiver(private val ptr: MemorySegment) : MTLCommandBuffer, ObjCTypedReturnReceiver {
+    override val objcTypedReturnPointer: MemorySegment get() = ptr
+
     @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
     override fun enqueue(): Unit {
@@ -265,9 +267,9 @@ private class MTLCommandBufferPointerReceiver(private val ptr: MemorySegment) : 
 
     @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
-    override fun blitCommandEncoder(): MemorySegment {
+    override fun blitCommandEncoder(): MTLBlitCommandEncoder? {
         val sel = ObjCRuntime.sel("blitCommandEncoder")
-        return ObjCRuntime.msgSend(ValueLayout.ADDRESS, ptr, sel) as MemorySegment
+        return (ObjCRuntime.msgSend(ValueLayout.ADDRESS, ptr, sel) as MemorySegment).let { value -> if (value == MemorySegment.NULL) null else value.asMTLBlitCommandEncoder() }
     }
 
     @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
@@ -279,30 +281,30 @@ private class MTLCommandBufferPointerReceiver(private val ptr: MemorySegment) : 
 
     @PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
-    override fun computeCommandEncoderWithDescriptor(computePassDescriptor: MemorySegment): MemorySegment {
+    override fun computeCommandEncoderWithDescriptor(computePassDescriptor: MemorySegment): MTLComputeCommandEncoder? {
         val sel = ObjCRuntime.sel("computeCommandEncoderWithDescriptor:")
-        return ObjCRuntime.msgSend(ValueLayout.ADDRESS, ptr, sel, computePassDescriptor) as MemorySegment
+        return (ObjCRuntime.msgSend(ValueLayout.ADDRESS, ptr, sel, computePassDescriptor) as MemorySegment).let { value -> if (value == MemorySegment.NULL) null else value.asMTLComputeCommandEncoder() }
     }
 
     @PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
-    override fun blitCommandEncoderWithDescriptor(blitPassDescriptor: MemorySegment): MemorySegment {
+    override fun blitCommandEncoderWithDescriptor(blitPassDescriptor: MemorySegment): MTLBlitCommandEncoder? {
         val sel = ObjCRuntime.sel("blitCommandEncoderWithDescriptor:")
-        return ObjCRuntime.msgSend(ValueLayout.ADDRESS, ptr, sel, blitPassDescriptor) as MemorySegment
+        return (ObjCRuntime.msgSend(ValueLayout.ADDRESS, ptr, sel, blitPassDescriptor) as MemorySegment).let { value -> if (value == MemorySegment.NULL) null else value.asMTLBlitCommandEncoder() }
     }
 
     @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
-    override fun computeCommandEncoder(): MemorySegment {
+    override fun computeCommandEncoder(): MTLComputeCommandEncoder? {
         val sel = ObjCRuntime.sel("computeCommandEncoder")
-        return ObjCRuntime.msgSend(ValueLayout.ADDRESS, ptr, sel) as MemorySegment
+        return (ObjCRuntime.msgSend(ValueLayout.ADDRESS, ptr, sel) as MemorySegment).let { value -> if (value == MemorySegment.NULL) null else value.asMTLComputeCommandEncoder() }
     }
 
     @PlatformAvailability(platform = "ios", introducedMajor = 12, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 14, introducedSubminor = -1)
-    override fun computeCommandEncoderWithDispatchType(dispatchType: MTLDispatchType): MemorySegment {
+    override fun computeCommandEncoderWithDispatchType(dispatchType: MTLDispatchType): MTLComputeCommandEncoder? {
         val sel = ObjCRuntime.sel("computeCommandEncoderWithDispatchType:")
-        return ObjCRuntime.msgSend(ValueLayout.ADDRESS, ptr, sel, dispatchType.rawValue) as MemorySegment
+        return (ObjCRuntime.msgSend(ValueLayout.ADDRESS, ptr, sel, dispatchType.rawValue) as MemorySegment).let { value -> if (value == MemorySegment.NULL) null else value.asMTLComputeCommandEncoder() }
     }
 
     @PlatformAvailability(platform = "ios", introducedMajor = 12, introducedMinor = 0, introducedSubminor = -1)
@@ -321,9 +323,9 @@ private class MTLCommandBufferPointerReceiver(private val ptr: MemorySegment) : 
 
     @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
-    override fun parallelRenderCommandEncoderWithDescriptor(renderPassDescriptor: MemorySegment): MemorySegment {
+    override fun parallelRenderCommandEncoderWithDescriptor(renderPassDescriptor: MemorySegment): MTLParallelRenderCommandEncoder? {
         val sel = ObjCRuntime.sel("parallelRenderCommandEncoderWithDescriptor:")
-        return ObjCRuntime.msgSend(ValueLayout.ADDRESS, ptr, sel, renderPassDescriptor) as MemorySegment
+        return (ObjCRuntime.msgSend(ValueLayout.ADDRESS, ptr, sel, renderPassDescriptor) as MemorySegment).let { value -> if (value == MemorySegment.NULL) null else value.asMTLParallelRenderCommandEncoder() }
     }
 
     @PlatformAvailability(platform = "ios", introducedMajor = 13, introducedMinor = 0, introducedSubminor = -1)

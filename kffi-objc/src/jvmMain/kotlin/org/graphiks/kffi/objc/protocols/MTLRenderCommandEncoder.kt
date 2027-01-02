@@ -595,7 +595,9 @@ interface MTLRenderCommandEncoder : MTLCommandEncoder {
  * Generated adapter for a borrowed Objective-C receiver conforming to [MTLRenderCommandEncoder].
  * The caller owns the native pointer lifetime and must not retain this adapter past it.
  */
-private class MTLRenderCommandEncoderPointerReceiver(private val ptr: MemorySegment) : MTLRenderCommandEncoder {
+private class MTLRenderCommandEncoderPointerReceiver(private val ptr: MemorySegment) : MTLRenderCommandEncoder, ObjCTypedReturnReceiver {
+    override val objcTypedReturnPointer: MemorySegment get() = ptr
+
     @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
     override fun endEncoding(): Unit {

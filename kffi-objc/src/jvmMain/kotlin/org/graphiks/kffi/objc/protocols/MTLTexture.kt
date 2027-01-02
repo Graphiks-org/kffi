@@ -201,7 +201,9 @@ interface MTLTexture : MTLResource {
  * Generated adapter for a borrowed Objective-C receiver conforming to [MTLTexture].
  * The caller owns the native pointer lifetime and must not retain this adapter past it.
  */
-private class MTLTexturePointerReceiver(private val ptr: MemorySegment) : MTLTexture {
+private class MTLTexturePointerReceiver(private val ptr: MemorySegment) : MTLTexture, ObjCTypedReturnReceiver {
+    override val objcTypedReturnPointer: MemorySegment get() = ptr
+
     @PlatformAvailability(platform = "ios", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 13, introducedSubminor = -1)
     override fun allocatedSize(): Long {

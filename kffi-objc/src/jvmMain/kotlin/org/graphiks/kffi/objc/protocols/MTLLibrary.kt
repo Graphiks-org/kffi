@@ -16,12 +16,12 @@ interface MTLLibrary {
     /** @return id<MTLFunction> */
     @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
-    fun newFunctionWithName(functionName: MemorySegment): MemorySegment
+    fun newFunctionWithName(functionName: MemorySegment): MTLFunction?
 
     /** @return id<MTLFunction> */
     @PlatformAvailability(platform = "ios", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 12, introducedSubminor = -1)
-    fun newFunctionWithName_constantValues_error(name: MemorySegment, constantValues: MemorySegment, error: MemorySegment): MemorySegment
+    fun newFunctionWithName_constantValues_error(name: MemorySegment, constantValues: MemorySegment, error: MemorySegment): MTLFunction?
 
     @PlatformAvailability(platform = "ios", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 12, introducedSubminor = -1)
@@ -38,7 +38,7 @@ interface MTLLibrary {
     /** @return id<MTLFunction> */
     @PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
-    fun newFunctionWithDescriptor_error(descriptor: MemorySegment, error: MemorySegment): MemorySegment
+    fun newFunctionWithDescriptor_error(descriptor: MemorySegment, error: MemorySegment): MTLFunction?
 
     @PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
@@ -49,7 +49,7 @@ interface MTLLibrary {
     @PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "tvos", introducedMajor = 16, introducedMinor = 0, introducedSubminor = -1)
-    fun newIntersectionFunctionWithDescriptor_error(descriptor: MemorySegment, error: MemorySegment): MemorySegment
+    fun newIntersectionFunctionWithDescriptor_error(descriptor: MemorySegment, error: MemorySegment): MTLFunction?
 
     @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
@@ -83,19 +83,21 @@ interface MTLLibrary {
  * Generated adapter for a borrowed Objective-C receiver conforming to [MTLLibrary].
  * The caller owns the native pointer lifetime and must not retain this adapter past it.
  */
-private class MTLLibraryPointerReceiver(private val ptr: MemorySegment) : MTLLibrary {
+private class MTLLibraryPointerReceiver(private val ptr: MemorySegment) : MTLLibrary, ObjCTypedReturnReceiver {
+    override val objcTypedReturnPointer: MemorySegment get() = ptr
+
     @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 11, introducedSubminor = -1)
-    override fun newFunctionWithName(functionName: MemorySegment): MemorySegment {
+    override fun newFunctionWithName(functionName: MemorySegment): MTLFunction? {
         val sel = ObjCRuntime.sel("newFunctionWithName:")
-        return ObjCRuntime.msgSend(ValueLayout.ADDRESS, ptr, sel, functionName) as MemorySegment
+        return (ObjCRuntime.msgSend(ValueLayout.ADDRESS, ptr, sel, functionName) as MemorySegment).let { value -> if (value == MemorySegment.NULL) null else value.asMTLFunction() }
     }
 
     @PlatformAvailability(platform = "ios", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "macos", introducedMajor = 10, introducedMinor = 12, introducedSubminor = -1)
-    override fun newFunctionWithName_constantValues_error(name: MemorySegment, constantValues: MemorySegment, error: MemorySegment): MemorySegment {
+    override fun newFunctionWithName_constantValues_error(name: MemorySegment, constantValues: MemorySegment, error: MemorySegment): MTLFunction? {
         val sel = ObjCRuntime.sel("newFunctionWithName:constantValues:error:")
-        return ObjCRuntime.msgSend(ValueLayout.ADDRESS, ptr, sel, name, constantValues, error) as MemorySegment
+        return (ObjCRuntime.msgSend(ValueLayout.ADDRESS, ptr, sel, name, constantValues, error) as MemorySegment).let { value -> if (value == MemorySegment.NULL) null else value.asMTLFunction() }
     }
 
     @PlatformAvailability(platform = "ios", introducedMajor = 10, introducedMinor = 0, introducedSubminor = -1)
@@ -121,9 +123,9 @@ private class MTLLibraryPointerReceiver(private val ptr: MemorySegment) : MTLLib
 
     @PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
-    override fun newFunctionWithDescriptor_error(descriptor: MemorySegment, error: MemorySegment): MemorySegment {
+    override fun newFunctionWithDescriptor_error(descriptor: MemorySegment, error: MemorySegment): MTLFunction? {
         val sel = ObjCRuntime.sel("newFunctionWithDescriptor:error:")
-        return ObjCRuntime.msgSend(ValueLayout.ADDRESS, ptr, sel, descriptor, error) as MemorySegment
+        return (ObjCRuntime.msgSend(ValueLayout.ADDRESS, ptr, sel, descriptor, error) as MemorySegment).let { value -> if (value == MemorySegment.NULL) null else value.asMTLFunction() }
     }
 
     @PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
@@ -137,9 +139,9 @@ private class MTLLibraryPointerReceiver(private val ptr: MemorySegment) : MTLLib
     @PlatformAvailability(platform = "ios", introducedMajor = 14, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "macos", introducedMajor = 11, introducedMinor = 0, introducedSubminor = -1)
     @PlatformAvailability(platform = "tvos", introducedMajor = 16, introducedMinor = 0, introducedSubminor = -1)
-    override fun newIntersectionFunctionWithDescriptor_error(descriptor: MemorySegment, error: MemorySegment): MemorySegment {
+    override fun newIntersectionFunctionWithDescriptor_error(descriptor: MemorySegment, error: MemorySegment): MTLFunction? {
         val sel = ObjCRuntime.sel("newIntersectionFunctionWithDescriptor:error:")
-        return ObjCRuntime.msgSend(ValueLayout.ADDRESS, ptr, sel, descriptor, error) as MemorySegment
+        return (ObjCRuntime.msgSend(ValueLayout.ADDRESS, ptr, sel, descriptor, error) as MemorySegment).let { value -> if (value == MemorySegment.NULL) null else value.asMTLFunction() }
     }
 
     @PlatformAvailability(platform = "ios", introducedMajor = 8, introducedMinor = 0, introducedSubminor = -1)
