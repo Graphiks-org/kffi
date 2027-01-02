@@ -49,6 +49,68 @@ ownership. `Metal.framework` is part of the generated symbol lookup, and
 `MTLCreateSystemDefaultDevice()` legitimately returns a null pointer on hosts
 without a Metal device.
 
+### Typed Metal protocol returns
+
+Eight protocols are ratified for typed object returns — `MTLFunction`,
+`MTLRenderPipelineState`, `MTLComputePipelineState`, `MTLDepthStencilState`,
+`MTLSamplerState`, `MTLComputeCommandEncoder`, `MTLBlitCommandEncoder` and
+`MTLParallelRenderCommandEncoder` — through the eight
+`--objc-typed-return-protocol` flags in `scripts/gen-kffi-objc.sh`. Any
+generated declaration returning `id<P>` for a ratified `P` now returns the
+typed receiver instead of a raw `MemorySegment`: 40 distinct declarer/selector
+returns (38 distinct selector names), with no raw fallback left for the eight
+targets. The typing follows the return type, not the declarer, so typed
+returns also appear on non-target declarers (`MTLDevice`, `MTLLibrary`,
+`MTLCommandBuffer`, `MTL4Archive`, `MTL4Compiler`, the pipeline-descriptor
+classes), while returns for non-target protocols (`MTLTexture`, `MTLBuffer`,
+`MTLCommandQueue`, `MTLDrawable`, `MTLRenderCommandEncoder`, …) stay raw
+`MemorySegment`. Parameters and setters are unchanged and still take
+`MemorySegment`, including `id<P>` parameters such as `setTileFunction:`.
+
+Typed adapters keep the borrowed semantics of every `as…` adapter: no retain,
+release or autorelease hides in the wrap or the unwrap, and the adapter must
+not outlive the native pointer. Nullability follows the SDK annotation: a
+non-null return maps to `P` and throws `IllegalStateException` on a native
+NULL; a nullable or unspecified return maps to `P?` and maps native NULL to
+`null`. 39 of the 40 retyped returns are nullable; the single non-null case is
+`MTLTileRenderPipelineDescriptor.tileFunction(): MTLFunction`, which throws
+`IllegalStateException("Objective-C return tileFunction violated nonnull
+contract for MTLFunction")` on native NULL instead of returning a NULL segment
+as before.
+
+```kotlin
+val encoder = commandBuffer.computeCommandEncoder() // MTLComputeCommandEncoder?, borrowed
+val function = library.newFunctionWithName(name)    // MTLFunction?, caller owns the +1
+
+// Raw boundary: unwrap the borrowed pointer explicitly.
+val raw: MemorySegment? = encoder?.asMemorySegment()
+
+// The +1 is released exactly once through the raw segment.
+ObjCRuntime.release(function?.asMemorySegment() ?: MemorySegment.NULL)
+```
+
+Each ratified protocol `P` gains a public `P.asMemorySegment()` unwrap for raw
+boundaries (ownership ledgers, block handlers, setters). It returns the
+borrowed native pointer and throws `IllegalArgumentException` for foreign
+implementations that do not wrap a native receiver. The unwrap is a pure
+carrier check: 21 generated pointer receivers implement the internal
+`ObjCTypedReturnReceiver` interface — the eight targets plus 13 non-target
+protocols (`CAMetalDrawable`, `CHHapticPatternPlayer`, `NSDraggingInfo`,
+`NSDraggingDestination`, `MTLBuffer`, `MTLCommandBuffer`, `MTLCommandEncoder`,
+`MTLCommandQueue`, `MTLDevice`, `MTLDrawable`, `MTLLibrary`,
+`MTLRenderCommandEncoder`, `MTLTexture`) — but only the eight ratified
+protocols get the public unwrap, and the carrier adds no ownership semantics.
+
+Ownership is unchanged by the typing: a +1 from the `new`/`alloc`/`copy`
+families is still owned by the caller and released exactly once through the
+raw segment — unwrap with `asMemorySegment()` and balance it with
+`ObjCRuntime.release`, or spend it with `takeOwnership()`
+(`org.graphiks.kffi.objc.managed`). Borrowed returns must not be released.
+
+**Breaking change:** the 40 retyped signatures changed return type from
+`MemorySegment` to `P?`/`P`. Call sites that passed the raw segment straight
+through must now unwrap explicitly or handle `null`.
+
 ## Managed HID inventory
 
 `HidManager` observes input-oriented HID devices as detached Kotlin values. Its
